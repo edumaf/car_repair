@@ -39,12 +39,23 @@ export function useDetailsValues(d: CarDetails): {
   };
 }
 
-export function CarDetailsForm({ value, onChange }: { value: CarDetails; onChange: (d: CarDetails) => void }) {
+export function CarDetailsForm({
+  value,
+  onChange,
+  heading = 'Optional details',
+  unit: fixedUnit,
+}: {
+  value: CarDetails;
+  onChange: (d: CarDetails) => void;
+  heading?: string | null;
+  /** A saved car keeps the unit it was added with; a new car uses the region's. */
+  unit?: MileageUnit;
+}) {
   const region = useRegion();
-  const unit = defaultMileageUnit(region);
+  const unit = fixedUnit ?? defaultMileageUnit(region);
   return (
     <View style={{ gap: space.lg }}>
-      <AppText variant="heading">Optional details</AppText>
+      {heading ? <AppText variant="heading">{heading}</AppText> : null}
       <TextField
         label="Asking price"
         prefix={currencySymbol(region) || undefined}

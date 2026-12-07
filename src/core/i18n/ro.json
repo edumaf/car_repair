@@ -748,5 +748,9 @@
   "Every check has an answer.": "Toate verificările au un răspuns.",
   "No checks match “{q}”.": "Nicio verificare nu se potrivește cu „{q}”.",
   "Not answered yet": "Fără răspuns încă",
-  "You’re here": "Ești aici"
+  "You’re here": "Ești aici",
+  "The fair range needs this car’s asking price and mileage.": "Intervalul de preț corect are nevoie de prețul cerut și kilometrajul acestei mașini.",
+  "No mileage": "Fără kilometraj",
+  "Add price and mileage": "Adaugă prețul și kilometrajul",
+  "Edit price and mileage": "Modifică prețul și kilometrajul"
 }

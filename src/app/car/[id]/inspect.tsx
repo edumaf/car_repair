@@ -77,7 +77,6 @@ function SectionChips({
   };
   useEffect(() => {
     showChip(currentSection, true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentSection]);
   return (
     <ScrollView

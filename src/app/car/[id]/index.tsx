@@ -12,7 +12,7 @@ import { ApiError, type VehicleLookup } from '@/core/api/types';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
-import { formatNumber, historyLinks, money } from '@/core/region';
+import { formatNumber, historyLinks } from '@/core/region';
 import { complaintGroupLabel, recallComponentLabel } from '@/core/vehicle/labels';
 import type { ComplaintGroupStat, Recall, VehicleReport } from '@/core/vehicle/types';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
@@ -20,6 +20,7 @@ import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { CarHeader } from '@/design/components/CarHeader';
+import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
 import { ProblemAreaBar } from '@/design/components/ProblemAreaBar';
 import { Divider } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
@@ -191,25 +192,6 @@ function SafetyCard({ report }: { report: VehicleReport }) {
         <AppText tone="muted">Not rated by NHTSA for this model year.</AppText>
       )}
     </Card>
-  );
-}
-
-const SELLER_LABELS = { private: 'Private seller', dealer: 'Dealer', unknown: 'Seller not set' } as const;
-
-function DetailsCard({ car }: { car: CarRecord }) {
-  const seller = tr(SELLER_LABELS[car.sellerType]);
-  return (
-    <View style={styles.details}>
-      <AppText variant="label" tone="muted">
-        {[
-          car.askingPrice != null ? tr('Asking {price}', { price: money(car.askingPrice) }) : tr('No asking price'),
-          car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null,
-          seller,
-        ]
-          .filter(Boolean)
-          .join(' · ')}
-      </AppText>
-    </View>
   );
 }
 
@@ -562,7 +544,7 @@ export default function CarReport() {
           vin={c.vin}
           kind={bodyKind(c.body, c.modelId ? getModel(c.modelId)?.body[0] : null)}
         />
-        <DetailsCard car={c} />
+        <CarDetailsEditor car={c} />
         <GlanceTiles car={c} report={report ?? null} onJump={jump} />
         <Button
           label={premium ? 'Price check' : 'Price check (Premium)'}

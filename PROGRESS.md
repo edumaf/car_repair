@@ -62,9 +62,19 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   8. The section chip strip didn't follow the current check (in "Test drive" the lit chip was off screen) → the
      strip centers the current chip by itself (`core/ui/centerOffset.ts`, tested). Checked in a browser. Needs a
      phone check.
+  9. Price and mileage of a saved car couldn't be changed, so the price check never showed a fair range (it needs
+     both) → **Edit price and mileage** card on the car report and the price check (`features/car/CarDetailsEditor`).
+     Needs a phone check.
+- ✅ H listing check · ✅ I Diagnose · 🟡 J Premium features (price check waits for fix 9).
 - **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
   ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner
   finds the car report page "too AI-made" — redesign it (and review the other screens) once A–Q pass.
+  **2026-12-07:** owner wants **every car** pickable and **aftermarket parts per car** (e.g. sport vs comfort
+  suspension brands) **now, before launch**; per-model photos postponed (stock photos = copyright/logo risk; the
+  idea of the owner's own photo of the car stays on the list). Plan: (a) names list of all makes/models sold in
+  Europe (US already covered by NHTSA lists), (b) ~100 more full model pages incl. Chery Tiggo, MG, BYD,
+  (c) parts guide: brands by part category and purpose, fitment checked via a parts shop's catalogue link (not AI),
+  RAR approval note for suspension changes in Romania. Told the owner Dec 20 is at risk until the accounts exist.
 - Known, not urgent: `expo lint` shows 11 React Compiler errors (refs read during render in the car report,
   VerdictSignal, useKeyboardShown; setState in an effect). They predate this round; the compiler skips those
   components, so they work — clean up during the interface pass. Region change doesn't redraw already-open screens

@@ -15,6 +15,7 @@ import type { PricePosition } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
+import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { Divider } from '@/design/components/Row';
@@ -22,7 +23,6 @@ import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { TextField, parseNumber } from '@/design/components/TextField';
 import { space, useTheme, type SignalColor } from '@/design/tokens';
-import { useUpdateCar } from '@/hooks/useCars';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
 import { tr } from '@/core/i18n/i18n';
@@ -59,9 +59,7 @@ export default function PriceCheckScreen() {
   const region = useRegion();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { car, comps, add, remove, result } = usePriceCheck(id);
-  const update = useUpdateCar(id);
   const [form, setForm] = useState({ price: '', mileage: '', year: '', note: '' });
-  const [asking, setAsking] = useState('');
   const [reading, setReading] = useState(false);
   const compsCount = comps.data?.length;
   const lastCount = useRef<number | undefined>(undefined);
@@ -130,23 +128,7 @@ export default function PriceCheckScreen() {
           .join(' · ') || 'Add the asking price and mileage to compare.'}
       </AppText>
 
-      {c.askingPrice == null ? (
-        <Card>
-          <TextField
-            label="Asking price"
-            keyboardType="number-pad"
-            value={asking}
-            onChangeText={setAsking}
-            placeholder={tr('e.g. 8500')}
-          />
-          <Button
-            label="Save"
-            kind="secondary"
-            disabled={!parseNumber(asking)}
-            onPress={() => update.mutate({ askingPrice: parseNumber(asking) })}
-          />
-        </Card>
-      ) : null}
+      <CarDetailsEditor car={c} hint={tr('The fair range needs this car’s asking price and mileage.')} />
 
       <Card>
         <AppText variant="overline" tone="muted">
