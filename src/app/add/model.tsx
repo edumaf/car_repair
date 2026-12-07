@@ -8,7 +8,10 @@ import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 're
 
 import type { CarModel, Engine } from '@/core/data/knowledgeSchema';
 import { manualReport } from '@/core/models/manualReport';
+import { BODY_TYPES, type BodyType, type CatalogModel } from '@/core/data/catalog';
 import { findModelsByVin, listAllMakes, modelPagesForMake, otherModelsForMake } from '@/core/models/matchModels';
+import { BodyChoice } from '@/features/add/BodyChoice';
+import { YearChoice } from '@/features/add/YearChoice';
 import type { Powertrain } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
@@ -78,7 +81,17 @@ export default function PickModel() {
   const [search, setSearch] = useState('');
   const [details, setDetails] = useState(EMPTY_DETAILS);
   const values = useDetailsValues(details);
-  const [manual, setManual] = useState({ make: '', model: '', year: '', fuel: 'gas' as Powertrain });
+  const [manual, setManual] = useState({
+    make: '',
+    model: '',
+    year: '',
+    fuel: 'gas' as Powertrain,
+    // Body types the picked model came in (from the car list); the user picks one only if there are several.
+    bodies: [...BODY_TYPES] as BodyType[],
+    body: null as BodyType | null,
+  });
+  // Model-page cars: the body, asked only when the generation came in several (e.g. sedan and estate).
+  const [pageBody, setPageBody] = useState<BodyType | null>(null);
   // The manual form was reached by picking a model name from the list (make and model already known).
   const [fromList, setFromList] = useState(false);
   const create = useCreateCar();
@@ -106,7 +119,7 @@ export default function PickModel() {
 
   const save = async () => {
     if (!model) return;
-    const report = manualReport({ model, engine, year, vin: p.vin ?? null });
+    const report = manualReport({ model, engine, year, vin: p.vin ?? null, body: pageBody });
     const id = await create.mutateAsync({ report, modelId: model.id, engineId: engine?.id ?? null, ...values });
     track('car_added', { method: 'model_list', powertrain: report.decode.powertrain, has_report: false });
     openCar(id);
@@ -118,6 +131,7 @@ export default function PickModel() {
       modelName: manual.model.trim(),
       year: Number(manual.year) || null,
       powertrain: manual.fuel,
+      body: manual.body,
       vin: p.vin ?? null,
     });
     const id = await create.mutateAsync({ report, ...values });
@@ -167,7 +181,7 @@ export default function PickModel() {
       label="My car isn’t listed"
       kind="ghost"
       onPress={() => {
-        setManual((m) => ({ ...m, make: make?.split(' / ')[0] ?? m.make, model: '' }));
+        setManual((m) => ({ ...m, make: make?.split(' / ')[0] ?? m.make, model: '', bodies: [...BODY_TYPES], body: null }));
         setFromList(false);
         setStep('manual');
       }}
@@ -213,8 +227,8 @@ export default function PickModel() {
       .sort((a, b) => Number(vinCandidates.has(b.id)) - Number(vinCandidates.has(a.id)));
     // Every other model of the make, from the catalog: picked by name, then year and fuel (no model page yet).
     // (Not when choosing the model for a saved car: only model pages can be linked to it.)
-    const others = attaching ? [] : otherModelsForMake(make).filter((n) => !s || n.toLowerCase().includes(s));
-    type Item = { kind: 'page'; model: CarModel } | { kind: 'label'; text: string } | { kind: 'name'; name: string };
+    const others = attaching ? [] : otherModelsForMake(make).filter((n) => !s || n.name.toLowerCase().includes(s));
+    type Item = { kind: 'page'; model: CarModel } | { kind: 'label'; text: string } | { kind: 'name'; name: CatalogModel };
     const items: Item[] = [
       ...(models.length ? [{ kind: 'label' as const, text: tr('With known problems and checks') }] : []),
       ...models.map((m) => ({ kind: 'page' as const, model: m })),
@@ -237,7 +251,7 @@ export default function PickModel() {
           </View>
         }
         data={items}
-        keyExtractor={(x) => (x.kind === 'page' ? x.model.id : x.kind === 'name' ? `name:${x.name}` : `label:${x.text}`)}
+        keyExtractor={(x) => (x.kind === 'page' ? x.model.id : x.kind === 'name' ? `name:${x.name.name}` : `label:${x.text}`)}
         ItemSeparatorComponent={() => <View style={{ height: space.sm }} />}
         renderItem={({ item: x }) =>
           x.kind === 'label' ? (
@@ -257,10 +271,16 @@ export default function PickModel() {
             />
           ) : (
             <Row
-              title={x.name}
+              title={x.name.name}
               onPress={() => {
-                // Make and model are known: only year and fuel left (the manual form without the name fields).
-                setManual((m) => ({ ...m, make: make.split(' / ')[0], model: x.name }));
+                // Make, model and body types are known: only year and fuel left (+ body if it came in several).
+                setManual((m) => ({
+                  ...m,
+                  make: make.split(' / ')[0],
+                  model: x.name.name,
+                  bodies: x.name.bodies,
+                  body: x.name.bodies.length === 1 ? x.name.bodies[0] : null,
+                }));
                 setFromList(true);
                 setSearch('');
                 setStep('manual');
@@ -397,13 +417,10 @@ export default function PickModel() {
             />
           </>
         )}
-        <TextField
-          label="Year"
-          keyboardType="number-pad"
-          value={manual.year}
-          onChangeText={(v) => setManual({ ...manual, year: v })}
-          placeholder={tr('e.g. 2012')}
-        />
+        {manual.bodies.length > 1 ? (
+          <BodyChoice bodies={manual.bodies} value={manual.body} onChange={(body) => setManual({ ...manual, body })} />
+        ) : null}
+        <YearChoice value={manual.year} onChange={(year) => setManual({ ...manual, year })} />
         <ChoiceChips label="Fuel" choices={FUELS} value={manual.fuel} onChange={(fuel) => setManual({ ...manual, fuel })} />
         <CarDetailsForm value={details} onChange={setDetails} />
         <Button
@@ -418,6 +435,7 @@ export default function PickModel() {
   }
 
   if (step === 'save' && model) {
+    const pageBodies = model.body.filter((b): b is BodyType => (BODY_TYPES as readonly string[]).includes(b));
     return (
       <FormScroll contentContainerStyle={styles.list}>
         <CarHeader
@@ -427,9 +445,10 @@ export default function PickModel() {
           engineDesc={engine?.name ?? 'Engine not chosen'}
           powertrain={engine?.fuel ?? model.engines[0].fuel}
           vin={p.vin ?? null}
-          kind={bodyKind(model.body[0])}
+          kind={bodyKind(pageBody ?? model.body[0])}
         />
         <Button label="Change" kind="ghost" onPress={() => setStep('engine')} />
+        {pageBodies.length > 1 ? <BodyChoice bodies={pageBodies} value={pageBody} onChange={setPageBody} /> : null}
         <CarDetailsForm value={details} onChange={setDetails} />
         <Button label="Save and see the report" icon="arrow-forward" loading={create.isPending} onPress={save} />
       </FormScroll>

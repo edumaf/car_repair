@@ -6,6 +6,7 @@ import type { BodyKind } from '@/core/vehicle/bodyKind';
 const ART: Record<BodyKind, number> = {
   sedan: require('../../../assets/images/cars/sedan.png'),
   hatchback: require('../../../assets/images/cars/hatchback.png'),
+  estate: require('../../../assets/images/cars/estate.png'),
   suv: require('../../../assets/images/cars/suv.png'),
   pickup: require('../../../assets/images/cars/pickup.png'),
   coupe: require('../../../assets/images/cars/coupe.png'),

@@ -36,7 +36,7 @@ const TEXT_KEYS = new Set(['title', 'headerTitle', 'tabBarAccessibilityLabel', '
 // UPPER_CASE object constants whose string values are shown to the user.
 const LABEL_TABLE = /(LABELS?|HEADLINES?|HELP|BY_LETTER|TEXTS?)$/;
 // Any other multi-word literal is treated as visible text, except in these files (schemas, network, makes list).
-const NOT_UI = /(Schema\.ts|nhtsa\.ts|popularMakes\.ts|scripts\/)/;
+const NOT_UI = /(Schema\.ts|catalog\.ts|nhtsa\.ts|popularMakes\.ts|scripts\/)/;
 const SKIP_CALLS = /(Error|console\.|require|\.(get|run|exec|prepare)\w*Async|describe|^it$|^test$)/;
 const looksLikeText = (s: string) =>
   /^[A-Za-z“‘"(¿]/.test(s) && /[A-Za-z’']{2,} [A-Za-z(“]{1,}/.test(s) && !/^(SELECT|INSERT|UPDATE|DELETE|CREATE|PRAGMA|ALTER)\b/.test(s);

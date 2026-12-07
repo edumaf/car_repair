@@ -73,6 +73,12 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   per make: models with a full page first, then all others by name (→ year + fuel, no typing). Cars without a page
   say "We don't have known problems for this model yet" (no more "choose the exact model" when none exists).
   Tested (`catalog.test.ts`) and clicked through in a browser. **Owner: skim the names list.**
+- Fixes from that test (owner, 2026-12-07): 11. year is **tapped from a grid** (newest first, "Older…" to type);
+  12. **body type known per model** (catalog v2: `[name, ...bodies]`, 174 models with several) → the body is
+  asked only when there are several (also on model pages, e.g. Golf hatchback/estate); a Tiggo 4 showed as a
+  sedan before; 13. **car drawings redrawn** so front and back differ (side mirror, almond headlight, tail-light
+  block; sedan with a short boot and long bonnet) + a new **estate** drawing (`assets/source/cars/*.svg` → PNG
+  1x/2x/3x, white on transparent). All checked in a browser. Need a phone check.
 - **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
   ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner
   finds the car report page "too AI-made" — redesign it (and review the other screens) once A–Q pass.

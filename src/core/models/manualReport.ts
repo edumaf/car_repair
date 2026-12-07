@@ -6,8 +6,8 @@ import type { VehicleReport } from '../vehicle/types';
 
 export function manualReport(
   input:
-    | { model: CarModel; engine: Engine | null; year: number | null; vin: string | null }
-    | { make: string; modelName: string; year: number | null; powertrain: Powertrain; vin: string | null },
+    | { model: CarModel; engine: Engine | null; year: number | null; vin: string | null; body?: string | null }
+    | { make: string; modelName: string; year: number | null; powertrain: Powertrain; vin: string | null; body?: string | null },
   now: number = Date.now(),
 ): VehicleReport {
   const fromDb = 'model' in input;
@@ -18,7 +18,8 @@ export function manualReport(
       make: fromDb ? input.model.make : input.make,
       model: fromDb ? input.model.model : input.modelName,
       trim: fromDb ? input.model.generation : null,
-      body: fromDb ? input.model.body[0] : null,
+      // The body the user picked when the model came in several; else the model page's first (or none).
+      body: input.body ?? (fromDb ? input.model.body[0] : null),
       powertrain: fromDb ? (input.engine?.fuel ?? input.model.engines[0].fuel) : input.powertrain,
       engineDesc: fromDb ? (input.engine?.name ?? null) : null,
       drive: null,

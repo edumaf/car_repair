@@ -1,6 +1,6 @@
 // Finding our model-database entries (CLAUDE.md §20) for a car: from a VIN, or from make/model/year text.
 // Pure TS. VIN hints only pre-fill; the user always confirms the model.
-import { CATALOG, type CatalogMake } from '../data/catalog';
+import { CATALOG, catalogModel, type CatalogMake, type CatalogModel } from '../data/catalog';
 import { MODELS } from '../data/knowledge';
 import type { CarModel, ModelProblem } from '../data/knowledgeSchema';
 import type { Powertrain } from '../types';
@@ -62,22 +62,27 @@ const modelKey = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9+]/g, '');
 
-/** The make's other models (names only, from the catalog): those without any full model page. */
-export function otherModelsForMake(make: string, catalog: readonly CatalogMake[] = CATALOG, models: readonly CarModel[] = MODELS): string[] {
+/** The make's other models (name + body types, from the catalog): those without any full model page. */
+export function otherModelsForMake(
+  make: string,
+  catalog: readonly CatalogMake[] = CATALOG,
+  models: readonly CarModel[] = MODELS,
+): CatalogModel[] {
   const wanted = names(make);
   const withPage = new Set(modelPagesForMake(make, models).flatMap((m) => m.model.split('/').map(modelKey)));
   const seen = new Set<string>();
-  const out: string[] = [];
+  const out: CatalogModel[] = [];
   for (const c of catalog) {
     if (!wanted.includes(norm(c.make))) continue;
-    for (const name of c.models) {
-      const key = modelKey(name);
+    for (const entry of c.models) {
+      const m = catalogModel(entry);
+      const key = modelKey(m.name);
       if (withPage.has(key) || seen.has(key)) continue;
       seen.add(key);
-      out.push(name);
+      out.push(m);
     }
   }
-  return out.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 }
 
 export interface VinMatch {

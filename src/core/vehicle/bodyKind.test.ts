@@ -11,8 +11,9 @@ describe('bodyKind', () => {
     ['Cargo Van', 'van'],
     ['Coupe', 'coupe'],
     ['Convertible/Cabriolet', 'coupe'],
-    ['Wagon', 'hatchback'],
-    ['estate', 'hatchback'],
+    ['Wagon', 'estate'],
+    ['estate', 'estate'],
+    ['convertible', 'coupe'],
     ['mpv', 'van'],
     ['suv', 'suv'],
   ])('%s → %s', (body, kind) => expect(bodyKind(body)).toBe(kind));
