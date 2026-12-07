@@ -8,7 +8,7 @@ import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 're
 
 import type { CarModel, Engine } from '@/core/data/knowledgeSchema';
 import { manualReport } from '@/core/models/manualReport';
-import { findModelsByVin, listMakes, modelsForMake } from '@/core/models/matchModels';
+import { findModelsByVin, listAllMakes, modelPagesForMake, otherModelsForMake } from '@/core/models/matchModels';
 import type { Powertrain } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
@@ -79,6 +79,8 @@ export default function PickModel() {
   const [details, setDetails] = useState(EMPTY_DETAILS);
   const values = useDetailsValues(details);
   const [manual, setManual] = useState({ make: '', model: '', year: '', fuel: 'gas' as Powertrain });
+  // The manual form was reached by picking a model name from the list (make and model already known).
+  const [fromList, setFromList] = useState(false);
   const create = useCreateCar();
   const update = useUpdateCar(p.carId ?? '');
 
@@ -165,14 +167,15 @@ export default function PickModel() {
       label="My car isn’t listed"
       kind="ghost"
       onPress={() => {
-        setManual((m) => ({ ...m, make: make ?? m.make }));
+        setManual((m) => ({ ...m, make: make?.split(' / ')[0] ?? m.make, model: '' }));
+        setFromList(false);
         setStep('manual');
       }}
     />
   );
 
   if (step === 'make') {
-    const makes = listMakes().filter((m) => !s || m.toLowerCase().includes(s));
+    const makes = listAllMakes().filter((m) => !s || m.toLowerCase().includes(s));
     return (
       <FlatList
         key="makes"
@@ -205,9 +208,21 @@ export default function PickModel() {
   }
 
   if (step === 'model' && make) {
-    const models = modelsForMake(make)
+    const models = modelPagesForMake(make)
       .filter((m) => !s || `${m.model} ${m.generation}`.toLowerCase().includes(s))
       .sort((a, b) => Number(vinCandidates.has(b.id)) - Number(vinCandidates.has(a.id)));
+    // Every other model of the make, from the catalog: picked by name, then year and fuel (no model page yet).
+    // (Not when choosing the model for a saved car: only model pages can be linked to it.)
+    const others = attaching ? [] : otherModelsForMake(make).filter((n) => !s || n.toLowerCase().includes(s));
+    type Item = { kind: 'page'; model: CarModel } | { kind: 'label'; text: string } | { kind: 'name'; name: string };
+    const items: Item[] = [
+      ...(models.length ? [{ kind: 'label' as const, text: tr('With known problems and checks') }] : []),
+      ...models.map((m) => ({ kind: 'page' as const, model: m })),
+      ...(others.length
+        ? [{ kind: 'label' as const, text: models.length ? tr('Other {make} models', { make }) : tr('{make} models', { make }) }]
+        : []),
+      ...others.map((n) => ({ kind: 'name' as const, name: n })),
+    ];
     return (
       <FlatList
         key="models"
@@ -221,21 +236,38 @@ export default function PickModel() {
             {searchBox('Search models')}
           </View>
         }
-        data={models}
-        keyExtractor={(m) => m.id}
+        data={items}
+        keyExtractor={(x) => (x.kind === 'page' ? x.model.id : x.kind === 'name' ? `name:${x.name}` : `label:${x.text}`)}
         ItemSeparatorComponent={() => <View style={{ height: space.sm }} />}
-        renderItem={({ item }) => (
-          <Row
-            title={item.model}
-            subtitle={`${item.generation} · ${yearsLabel(item)}${vinCandidates.has(item.id) ? ` · ${tr('fits your VIN')}` : ''}`}
-            highlight={vinCandidates.has(item.id)}
-            onPress={() => {
-              setModel(item);
-              setSearch('');
-              setStep('engine');
-            }}
-          />
-        )}
+        renderItem={({ item: x }) =>
+          x.kind === 'label' ? (
+            <AppText variant="overline" tone="muted" style={styles.groupLabel}>
+              {x.text}
+            </AppText>
+          ) : x.kind === 'page' ? (
+            <Row
+              title={x.model.model}
+              subtitle={`${x.model.generation} · ${yearsLabel(x.model)}${vinCandidates.has(x.model.id) ? ` · ${tr('fits your VIN')}` : ''}`}
+              highlight={vinCandidates.has(x.model.id)}
+              onPress={() => {
+                setModel(x.model);
+                setSearch('');
+                setStep('engine');
+              }}
+            />
+          ) : (
+            <Row
+              title={x.name}
+              onPress={() => {
+                // Make and model are known: only year and fuel left (the manual form without the name fields).
+                setManual((m) => ({ ...m, make: make.split(' / ')[0], model: x.name }));
+                setFromList(true);
+                setSearch('');
+                setStep('manual');
+              }}
+            />
+          )
+        }
         ListFooterComponent={
           <View>
             <Button
@@ -336,22 +368,35 @@ export default function PickModel() {
     const canSave = manual.make.trim() && manual.model.trim();
     return (
       <FormScroll contentContainerStyle={styles.list}>
-        {header('Tell us about the car', 'Not in our list')}
+        {fromList ? header(`${manual.make} ${manual.model}`, 'Add a car') : header('Tell us about the car', 'Not in our list')}
         <AppText variant="label" tone="muted">
           You’ll still get the full inspection and verdict. We just won’t have model-specific problems for it yet.
         </AppText>
-        <TextField
-          label="Make"
-          value={manual.make}
-          onChangeText={(v) => setManual({ ...manual, make: v })}
-          placeholder={tr('e.g. Lada')}
-        />
-        <TextField
-          label="Model"
-          value={manual.model}
-          onChangeText={(v) => setManual({ ...manual, model: v })}
-          placeholder={tr('e.g. Niva')}
-        />
+        {fromList ? (
+          <Button
+            label="Change the model"
+            kind="ghost"
+            onPress={() => {
+              setFromList(false);
+              setStep('model');
+            }}
+          />
+        ) : (
+          <>
+            <TextField
+              label="Make"
+              value={manual.make}
+              onChangeText={(v) => setManual({ ...manual, make: v })}
+              placeholder={tr('e.g. Lada')}
+            />
+            <TextField
+              label="Model"
+              value={manual.model}
+              onChangeText={(v) => setManual({ ...manual, model: v })}
+              placeholder={tr('e.g. Niva')}
+            />
+          </>
+        )}
         <TextField
           label="Year"
           keyboardType="number-pad"
@@ -404,6 +449,7 @@ const styles = StyleSheet.create({
   vinPick: { borderWidth: 1.5, borderRadius: radius.md, padding: space.lg, gap: space.xs },
   list: { padding: space.xl, gap: space.sm, paddingBottom: space.xxxl },
   header: { gap: space.xs, marginBottom: space.sm },
+  groupLabel: { marginTop: space.md },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

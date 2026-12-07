@@ -752,5 +752,11 @@
   "The fair range needs this car’s asking price and mileage.": "Intervalul de preț corect are nevoie de prețul cerut și kilometrajul acestei mașini.",
   "No mileage": "Fără kilometraj",
   "Add price and mileage": "Adaugă prețul și kilometrajul",
-  "Edit price and mileage": "Modifică prețul și kilometrajul"
+  "Edit price and mileage": "Modifică prețul și kilometrajul",
+  "With known problems and checks": "Cu probleme cunoscute și verificări",
+  "Other {make} models": "Alte modele {make}",
+  "{make} models": "Modele {make}",
+  "Not in our data yet": "Nu e încă în datele noastre",
+  "We don’t have known problems for this model yet. The inspection still covers what matters on any car.": "Nu avem încă probleme cunoscute pentru acest model. Inspecția acoperă oricum tot ce contează la orice mașină.",
+  "Choose a different model": "Alege alt model"
 }

@@ -41,7 +41,7 @@ import { useRegion } from '@/hooks/useRegion';
 import { plural, tr } from '@/core/i18n/i18n';
 import { getModel } from '@/core/data/knowledge';
 import { bodyKind } from '@/core/vehicle/bodyKind';
-import { engineFromDecode, problemsFor } from '@/core/models/matchModels';
+import { engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
 import { recallsBucket } from '@/core/analyticsEvents';
 
@@ -410,7 +410,13 @@ function GlanceTiles({ car, report, onJump }: { car: CarRecord; report: VehicleR
       icon: 'construct-outline',
       label: 'Known problems',
       value: known ? String(known.length) : '—',
-      sub: known ? (engine ? tr('For this engine') : tr('For this model')) : tr('Choose the model'),
+      sub: known
+        ? engine
+          ? tr('For this engine')
+          : tr('For this model')
+        : findModelsByName(car.make, car.model, car.year).length
+          ? tr('Choose the model')
+          : tr('Not in our data yet'),
       color: known && known.some((p) => p.severity === 'critical' || p.severity === 'major') ? 'warn' : 'slate',
     },
     {

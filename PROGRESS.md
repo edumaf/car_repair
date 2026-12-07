@@ -67,7 +67,12 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
      Needs a phone check.
   10. Tapping the new price field on the car report scrolled the page far down (every keyboard jumped to the
      listing card) → only the listing box jumps there now. Needs a phone check.
-- ✅ H listing check · ✅ I Diagnose · 🟡 J Premium features (price check waits for fix 9).
+- ✅ H listing check · ✅ I Diagnose · ✅ J Premium features.
+- **Every car pickable (owner request, 2026-12-07):** `data/catalog.json` = 85 makes, 1,043 model names sold in Europe
+  and the US since ~1995 (incl. Chery, MG, BYD, Omoda, Leapmotor, Lada, Daewoo, ARO). The picker lists every make;
+  per make: models with a full page first, then all others by name (→ year + fuel, no typing). Cars without a page
+  say "We don't have known problems for this model yet" (no more "choose the exact model" when none exists).
+  Tested (`catalog.test.ts`) and clicked through in a browser. **Owner: skim the names list.**
 - **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
   ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner
   finds the car report page "too AI-made" — redesign it (and review the other screens) once A–Q pass.

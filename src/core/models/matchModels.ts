@@ -1,5 +1,6 @@
 // Finding our model-database entries (CLAUDE.md §20) for a car: from a VIN, or from make/model/year text.
 // Pure TS. VIN hints only pre-fill; the user always confirms the model.
+import { CATALOG, type CatalogMake } from '../data/catalog';
 import { MODELS } from '../data/knowledge';
 import type { CarModel, ModelProblem } from '../data/knowledgeSchema';
 import type { Powertrain } from '../types';
@@ -34,6 +35,49 @@ export function listMakes(models: readonly CarModel[] = MODELS): string[] {
 
 export function modelsForMake(make: string, models: readonly CarModel[] = MODELS): CarModel[] {
   return models.filter((m) => m.make === make).sort((a, b) => a.model.localeCompare(b.model) || a.years[0] - b.years[0]);
+}
+
+/** Every make we offer when picking a car: the catalog plus any make that has full model pages. */
+export function listAllMakes(catalog: readonly CatalogMake[] = CATALOG, models: readonly CarModel[] = MODELS): string[] {
+  const out = new Map<string, string>();
+  for (const c of catalog) out.set(norm(c.make), c.make);
+  // Model pages may group makes ("Opel / Vauxhall"): each name is already in the catalog; add any that isn't.
+  for (const m of models) if (!names(m.make).some((n) => out.has(n))) out.set(norm(m.make), m.make);
+  return [...out.values()].sort((a, b) => a.localeCompare(b));
+}
+
+/** Model generations with a full page for this make (also when the page groups makes: "Hyundai / Kia" for Kia). */
+export function modelPagesForMake(make: string, models: readonly CarModel[] = MODELS): CarModel[] {
+  const wanted = names(make);
+  return models
+    .filter((m) => names(m.make).some((n) => wanted.includes(n)))
+    .sort((a, b) => a.model.localeCompare(b.model) || a.years[0] - b.years[0]);
+}
+
+/** Model-name key for the catalog: keeps "+" ("Ka" vs "Ka+") and folds accents ("Citroën" = "citroen"). */
+const modelKey = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9+]/g, '');
+
+/** The make's other models (names only, from the catalog): those without any full model page. */
+export function otherModelsForMake(make: string, catalog: readonly CatalogMake[] = CATALOG, models: readonly CarModel[] = MODELS): string[] {
+  const wanted = names(make);
+  const withPage = new Set(modelPagesForMake(make, models).flatMap((m) => m.model.split('/').map(modelKey)));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const c of catalog) {
+    if (!wanted.includes(norm(c.make))) continue;
+    for (const name of c.models) {
+      const key = modelKey(name);
+      if (withPage.has(key) || seen.has(key)) continue;
+      seen.add(key);
+      out.push(name);
+    }
+  }
+  return out.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 }
 
 export interface VinMatch {

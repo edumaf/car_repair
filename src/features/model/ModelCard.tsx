@@ -8,7 +8,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { getModel } from '@/core/data/knowledge';
 import type { ModelProblem } from '@/core/data/knowledgeSchema';
 import { getRepairCost } from '@/core/data/seed';
-import { engineChangesProblems, engineFromDecode, problemsFor } from '@/core/models/matchModels';
+import { engineChangesProblems, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { showRepairCosts } from '@/core/region';
 import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
@@ -82,15 +82,22 @@ export function ModelCard({ car }: { car: CarRecord }) {
   const model = car.modelId ? getModel(car.modelId) : undefined;
 
   if (!model) {
+    // A model page may fit (then the user picks the generation); otherwise say plainly we have none for it yet
+    // (cars picked by name from the full make/model list, e.g. a Chery Tiggo 7 Pro).
+    const pageMayFit = findModelsByName(car.make, car.model, car.year).length > 0;
     return (
       <Card>
         <AppText variant="overline" tone="muted">
           Known problems for this model
         </AppText>
-        <AppText variant="label">Choose the exact model to see its common problems and what to check.</AppText>
+        <AppText variant="label">
+          {pageMayFit
+            ? 'Choose the exact model to see its common problems and what to check.'
+            : 'We don’t have known problems for this model yet. The inspection still covers what matters on any car.'}
+        </AppText>
         <Button
-          label="Choose the model"
-          kind="secondary"
+          label={pageMayFit ? 'Choose the model' : 'Choose a different model'}
+          kind={pageMayFit ? 'secondary' : 'ghost'}
           icon="list-outline"
           onPress={() => router.push({ pathname: '/add/model', params: { carId: car.id } })}
         />
