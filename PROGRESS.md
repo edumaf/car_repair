@@ -65,6 +65,8 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   9. Price and mileage of a saved car couldn't be changed, so the price check never showed a fair range (it needs
      both) → **Edit price and mileage** card on the car report and the price check (`features/car/CarDetailsEditor`).
      Needs a phone check.
+  10. Tapping the new price field on the car report scrolled the page far down (every keyboard jumped to the
+     listing card) → only the listing box jumps there now. Needs a phone check.
 - ✅ H listing check · ✅ I Diagnose · 🟡 J Premium features (price check waits for fix 9).
 - **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
   ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner

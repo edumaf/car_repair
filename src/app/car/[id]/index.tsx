@@ -210,6 +210,7 @@ function ListingCard({
   premium,
   onSave,
   onFill,
+  onTyping,
 }: {
   car: CarRecord;
   priceResult: PriceCheckResult | null;
@@ -217,6 +218,8 @@ function ListingCard({
   onSave: (text: string | null) => void;
   /** Asking price / mileage read from screenshots, for the fields the user hasn't filled in. */
   onFill: (fields: { askingPrice?: number; mileage?: number }) => void;
+  /** The listing box got the keyboard: bring the card into view. */
+  onTyping: () => void;
 }) {
   const [editing, setEditing] = useState(!car.listingText);
   const [text, setText] = useState(car.listingText ?? '');
@@ -282,6 +285,7 @@ function ListingCard({
             multiline
             value={text}
             onChangeText={setText}
+            onFocus={onTyping}
             placeholder={tr('Copy the ad’s description from Facebook Marketplace, Craigslist or a dealer site and paste it here.')}
           />
           <Button
@@ -461,8 +465,10 @@ export default function CarReport() {
   const mark = (a: Anchor) => (e: LayoutChangeEvent) => {
     anchors.current[a] = e.nativeEvent.layout.y;
   };
-  // Typing in the listing box: hide the bottom button and bring the listing card above the keyboard.
-  const typing = useKeyboardShown(() => jump('listing'));
+  // While typing: hide the bottom button. Only the listing box jumps the report to the listing card (a big multi-line
+  // box); other fields (price, mileage) are kept above the keyboard by the ScrollView itself. Jumping on every
+  // keyboard threw the price field off screen (phone test 2026-12-07).
+  const typing = useKeyboardShown();
   const jump = (a: Anchor) => {
     const y = anchors.current[a];
     if (y !== undefined) scroll.current?.scrollTo({ y: Math.max(0, y - space.md), animated: true });
@@ -579,6 +585,7 @@ export default function CarReport() {
                 premium={premium}
                 onSave={(text) => update.mutate({ listingText: text })}
                 onFill={(fields) => update.mutate(fields)}
+                onTyping={() => setTimeout(() => jump('listing'), 250)}
               />
             </View>
           </>
@@ -603,6 +610,7 @@ export default function CarReport() {
                 premium={premium}
                 onSave={(text) => update.mutate({ listingText: text })}
                 onFill={(fields) => update.mutate(fields)}
+                onTyping={() => setTimeout(() => jump('listing'), 250)}
               />
             </View>
             <AppText variant="caption" tone="muted">
