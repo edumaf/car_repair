@@ -91,6 +91,10 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   model page without problems: **model → engine → year → save** (one question per screen; one engine → no engine
   screen; "Not sure" + several fuels → fuel question on the save screen). The car never stores a fake model id.
   The typed-in form is only for "My car isn't listed".
+  Owner: after picking an engine, show only the years that engine was fitted → engines can carry `years`:
+  model pages 152 engines (`scripts/catalog/model_page_engine_years.py`, applied to data/models), car list 782 of
+  2,812 engines (`engine_years.py` + "(2024)"-style hints in names). The engine list shows them ("Hybrid · from
+  2024", "2015–2020"); the year screen offers only those years. Build/schema/tests reject years outside the model's.
 - **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
   ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner
   finds the car report page "too AI-made" — redesign it (and review the other screens) once A–Q pass.

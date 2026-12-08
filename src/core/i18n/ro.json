@@ -773,5 +773,6 @@
   "Older year": "An mai vechi",
   "e.g. 1987": "ex. 1987",
   "Engine size (litres, optional)": "Capacitate motor (litri, opțional)",
-  "It’s on the registration document, the listing, or the back of the car.": "E în talon, în anunț sau pe spatele mașinii."
+  "It’s on the registration document, the listing, or the back of the car.": "E în talon, în anunț sau pe spatele mașinii.",
+  "from {year}": "din {year}"
 }

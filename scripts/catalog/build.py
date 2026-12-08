@@ -10,7 +10,33 @@ for f in sorted(glob.glob(os.path.join(G, 'engines*.py'))):
     e = {}; exec(open(f).read(), e)
     for make, models in e['E'].items():
         E.setdefault(make, {}).update(models)
+ey = {}; exec(open(os.path.join(G, 'engine_years.py')).read(), ey)
+EY = {mk: {md: dict(en) for md, en in v.items()} for mk, v in ey['Y'].items()}            # unused ones are reported
 FUEL = {'g': 'gas', 'd': 'diesel', 'h': 'hybrid', 'e': 'ev'}
+HINT = re.compile(r'\s*\((?:(US)\s+|([^()]*?),\s*)?((?:19|20)\d\d)(?:,\s*([^()]*))?\)')
+
+def engine_entry(make, model, raw, years):
+    # "1.5 hybrid|h" → [name, fuel] or [name, fuel, from, to]; years from engine_years.py or a "(2024)" hint.
+    name, fuel = raw.rsplit('|', 1)
+    name, fuel = name.strip(), FUEL[fuel.strip()]
+    rng = EY.get(make, {}).get(model, {}).pop(name, None)
+    m = HINT.search(name)
+    if m:  # "(2024)" → years from 2024; keep any other words in the brackets: "(US 2024)" → "(US)"
+        rest = ', '.join(x for x in (m.group(1), m.group(2), m.group(4)) if x)
+        name = (name[:m.start()] + (f' ({rest})' if rest else '') + name[m.end():]).strip()
+        if rng is None: rng = f'{m.group(3)}-'
+    name = name.replace(' (1990s)', '')
+    if rng is None:
+        return [name, fuel]
+    a, b = rng.split('-')
+    a, b = int(a), (int(b) if b else None)
+    lo, hi = years
+    if a < lo or (hi is not None and (a > hi or (b is not None and b > hi))) or (b is not None and b < a):
+        problems.append(f'engine years outside the model years: {make} {model} {name} {rng} (model {lo}-{hi or ""})')
+    if a == lo and (b == hi):
+        return [name, fuel]
+    return [name, fuel, a, b]
+
 B, C, Y = ns['B'], ns['C'], ns['Y']
 problems = []
 makes = []
@@ -28,11 +54,14 @@ for make, spec in sorted(C.items(), key=lambda kv: kv[0].lower()):
         else: m["years"] = years.pop(name)
         eng = E.get(make, {}).pop(name, None)
         if eng:
-            m["engines"] = [[e.rsplit('|', 1)[0].strip(), FUEL[e.rsplit('|', 1)[1].strip()]] for e in eng.split(';')]
+            m["engines"] = [engine_entry(make, name, e, m["years"]) for e in eng.split(';')]
         models.append(m)
     for left in years: problems.append(f'years for unknown model: {make} {left}')
     for left in E.get(make, {}): problems.append(f'engines for unknown model: {make} {left}')
     makes.append({"make": make, "models": models})
+for mk, mds in EY.items():
+    for md, ens in mds.items():
+        for en in ens: problems.append(f'engine_years.py: no engine "{en}" for {mk} {md}')
 if problems:
     print('\n'.join(problems)); sys.exit(1)
 meta = {"version": 3, "note": "Makes and models sold in Europe and the US since about 1995, for picking a car: name, body types as sold, production years (to = null: still sold) and, where filled in, engines [name, fuel]. No facts about problems. AI-drafted from general knowledge; owner/mechanic to review. Models without engines get a fuel + engine-size question. US cars are also covered by NHTSA's own make/model lists."}

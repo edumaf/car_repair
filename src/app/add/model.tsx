@@ -11,12 +11,14 @@ import { manualReport } from '@/core/models/manualReport';
 import { BODY_TYPES, type BodyType, type CatalogModel } from '@/core/data/catalog';
 import {
   catalogAsModel,
+  engineYearsLabel,
   findModelsByVin,
   isCatalogModel,
   listAllMakes,
   modelPagesForMake,
   modelTitle,
   otherModelsForMake,
+  yearsFor,
 } from '@/core/models/matchModels';
 import type { Powertrain } from '@/core/types';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
@@ -120,7 +122,8 @@ export default function PickModel() {
       return;
     }
     const vinYear = vinMatch?.year;
-    if (vinYear && vinYear >= m.years[0] && vinYear <= m.years[1]) {
+    const [from, to] = yearsFor(m, e);
+    if (vinYear && vinYear >= from && vinYear <= to) {
       setYear(vinYear);
       setStep('save');
     } else setStep('year');
@@ -363,7 +366,12 @@ export default function PickModel() {
           <Row
             key={e.id}
             title={e.name}
-            subtitle={FUELS.find((f) => f.value === e.fuel)?.label}
+            subtitle={[
+              tr(FUELS.find((f) => f.value === e.fuel)?.label ?? ''),
+              e.years ? engineYearsLabel(e.years, model.years) : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
             onPress={() => {
               setEngine(e);
               pickYear(model, e);
@@ -383,7 +391,9 @@ export default function PickModel() {
   }
 
   if (step === 'year' && model) {
-    const years = Array.from({ length: model.years[1] - model.years[0] + 1 }, (_, i) => model.years[1] - i);
+    // Only the years the chosen engine was fitted (owner, 2026-12-08); "Not sure" → the whole model range.
+    const [from, to] = yearsFor(model, engine);
+    const years = Array.from({ length: to - from + 1 }, (_, i) => to - i);
     return (
       <FlatList
         key="years"

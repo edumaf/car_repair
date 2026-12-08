@@ -178,7 +178,11 @@
     {
      "id": "tsi14tc",
      "name": "1.4 TSI twincharger (140-170 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2006,
+      2009
+     ]
     },
     {
      "id": "tfsi20",
@@ -656,12 +660,20 @@
     {
      "id": "tsi10",
      "name": "1.0 TSI (110-115 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2015,
+      2020
+     ]
     },
     {
      "id": "tsi12",
      "name": "1.2 TSI (85-110 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2012,
+      2018
+     ]
     },
     {
      "id": "tsi14",
@@ -691,12 +703,20 @@
     {
      "id": "egolf",
      "name": "e-Golf (electric)",
-     "fuel": "ev"
+     "fuel": "ev",
+     "years": [
+      2014,
+      2020
+     ]
     },
     {
      "id": "gte",
      "name": "GTE plug-in hybrid",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2014,
+      2020
+     ]
     }
    ],
    "strengths": [
@@ -1004,7 +1024,11 @@
     {
      "id": "mpi12",
      "name": "1.2 (60-70 hp, 3-cyl)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2009,
+      2014
+     ]
     },
     {
      "id": "tsi12",
@@ -1014,22 +1038,38 @@
     {
      "id": "tsi10",
      "name": "1.0 TSI (95-110 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2015,
+      2017
+     ]
     },
     {
      "id": "tdi12",
      "name": "1.2 TDI (75 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2014
+     ]
     },
     {
      "id": "tdi16",
      "name": "1.6 TDI (75-105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2014
+     ]
     },
     {
      "id": "tdi14",
      "name": "1.4 TDI (75-90 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2014,
+      2017
+     ]
     }
    ],
    "strengths": [
@@ -1214,7 +1254,11 @@
     {
      "id": "tdi16",
      "name": "1.6 TDI",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2021
+     ]
     }
    ],
    "strengths": [
@@ -1469,12 +1513,20 @@
     {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140-170 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2005,
+      2008
+     ]
     },
     {
      "id": "tdi20",
      "name": "2.0 TDI CR (110-170 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2010
+     ]
     }
    ],
    "strengths": [
@@ -2092,7 +2144,11 @@
     {
      "id": "gas25",
      "name": "2.5 five-cylinder (170 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2010,
+      2014
+     ]
     },
     {
      "id": "tsi14",
@@ -2102,7 +2158,11 @@
     {
      "id": "tsi18",
      "name": "1.8 TSI (170 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2014,
+      2018
+     ]
     },
     {
      "id": "tdi20",
@@ -2112,7 +2172,11 @@
     {
      "id": "hybrid14",
      "name": "1.4 TSI hybrid",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2013,
+      2016
+     ]
     }
    ],
    "strengths": [
@@ -2491,7 +2555,11 @@
     {
      "id": "ehybrid",
      "name": "eHybrid plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2020,
+      2024
+     ]
     }
    ],
    "strengths": [
@@ -2652,32 +2720,56 @@
     {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2003,
+      2010
+     ]
     },
     {
      "id": "tsi14",
      "name": "1.4 TSI (140-170 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2006,
+      2015
+     ]
     },
     {
      "id": "tdi19",
      "name": "1.9 TDI (90-105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2010
+     ]
     },
     {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2010
+     ]
     },
     {
      "id": "tdi16",
      "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2015
+     ]
     },
     {
      "id": "tdi20",
      "name": "2.0 TDI CR (140 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2015
+     ]
     }
    ],
    "strengths": [
@@ -3154,7 +3246,11 @@
     {
      "id": "hybrid",
      "name": "3.0 hybrid",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2010,
+      2014
+     ]
     }
    ],
    "strengths": [
@@ -3272,12 +3368,20 @@
     {
      "id": "tsi10",
      "name": "1.0 TSI (90-115 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2017,
+      2023
+     ]
     },
     {
      "id": "eup",
      "name": "e-up! (electric)",
-     "fuel": "ev"
+     "fuel": "ev",
+     "years": [
+      2013,
+      2023
+     ]
     }
    ],
    "strengths": [
@@ -3470,12 +3574,20 @@
     {
      "id": "tdi19",
      "name": "1.9 TDI",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2010
+     ]
     },
     {
      "id": "tdi16",
      "name": "1.6 TDI",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2015
+     ]
     },
     {
      "id": "tdi20",
@@ -3624,17 +3736,29 @@
     {
      "id": "tdi19",
      "name": "1.9 TDI (85-105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2009
+     ]
     },
     {
      "id": "tdi25",
      "name": "2.5 TDI R5 (130-174 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2009
+     ]
     },
     {
      "id": "tdi20",
      "name": "2.0 TDI (84-180 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2015
+     ]
     }
    ],
    "strengths": [
@@ -4022,22 +4146,38 @@
     {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2004,
+      2008
+     ]
     },
     {
      "id": "tsi12",
      "name": "1.2 TSI (105 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2010,
+      2013
+     ]
     },
     {
      "id": "tsi14",
      "name": "1.4 TSI (122 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2008,
+      2013
+     ]
     },
     {
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2008,
+      2013
+     ]
     },
     {
      "id": "tfsi20",
@@ -4047,22 +4187,38 @@
     {
      "id": "tdi19",
      "name": "1.9 TDI (105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2004,
+      2010
+     ]
     },
     {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140-170 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2004,
+      2008
+     ]
     },
     {
      "id": "tdi16",
      "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2013
+     ]
     },
     {
      "id": "tdi20",
      "name": "2.0 TDI CR (140-170 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2013
+     ]
     }
    ],
    "strengths": [
@@ -4324,7 +4480,11 @@
     {
      "id": "tsi10",
      "name": "1.0 TSI (115 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2015,
+      2020
+     ]
     },
     {
      "id": "tsi12",
@@ -4653,7 +4813,11 @@
     {
      "id": "tsi12",
      "name": "1.2 TSI (86-105 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2010,
+      2014
+     ]
     },
     {
      "id": "mpi14",
@@ -4663,12 +4827,20 @@
     {
      "id": "tdi16",
      "name": "1.6 TDI (75-105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2014
+     ]
     },
     {
      "id": "tdi14",
      "name": "1.4 TDI PD (70-80 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2007,
+      2010
+     ]
     }
    ],
    "strengths": [
@@ -5188,7 +5360,11 @@
     {
      "id": "iv",
      "name": "iV plug-in hybrid",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2024
+     ]
     }
    ],
    "strengths": [
@@ -5977,17 +6153,29 @@
     {
      "id": "tsi12",
      "name": "1.2 TSI (105 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2010,
+      2012
+     ]
     },
     {
      "id": "tsi14",
      "name": "1.4 TSI (125 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2008,
+      2012
+     ]
     },
     {
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2007,
+      2012
+     ]
     },
     {
      "id": "tfsi20",
@@ -5997,22 +6185,38 @@
     {
      "id": "tdi19",
      "name": "1.9 TDI (105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2005,
+      2010
+     ]
     },
     {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140-170 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2005,
+      2009
+     ]
     },
     {
      "id": "tdi16",
      "name": "1.6 TDI (90-105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2012
+     ]
     },
     {
      "id": "tdi20",
      "name": "2.0 TDI CR",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2012
+     ]
     }
    ],
    "strengths": [
@@ -6273,7 +6477,11 @@
     {
      "id": "tsi10",
      "name": "1.0 TSI (115 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2015,
+      2020
+     ]
     },
     {
      "id": "tsi12",
@@ -6475,7 +6683,11 @@
     {
      "id": "tsi12",
      "name": "1.2 TSI (90-105 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2009,
+      2015
+     ]
     },
     {
      "id": "tsi14",
@@ -6490,7 +6702,11 @@
     {
      "id": "tdi12",
      "name": "1.2 TDI",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2015
+     ]
     }
    ],
    "strengths": [
@@ -7027,12 +7243,20 @@
     {
      "id": "tsi14",
      "name": "1.2/1.4 TFSI (105-125 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2007,
+      2013
+     ]
     },
     {
      "id": "tsi18",
      "name": "1.8 TFSI (160 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2006,
+      2013
+     ]
     },
     {
      "id": "tfsi20",
@@ -7042,22 +7266,38 @@
     {
      "id": "tdi19",
      "name": "1.9 TDI (105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2010
+     ]
     },
     {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140-170 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2008
+     ]
     },
     {
      "id": "tdi16",
      "name": "1.6 TDI (90-105 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2013
+     ]
     },
     {
      "id": "tdi20",
      "name": "2.0 TDI CR",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2013
+     ]
     }
    ],
    "strengths": [
@@ -7344,7 +7584,11 @@
     {
      "id": "etron",
      "name": "e-tron plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2014,
+      2020
+     ]
     }
    ],
    "strengths": [
@@ -8004,12 +8248,20 @@
     {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2004,
+      2008
+     ]
     },
     {
      "id": "tdi20",
      "name": "2.0 TDI CR (136-170 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2011
+     ]
     },
     {
      "id": "tdi27",

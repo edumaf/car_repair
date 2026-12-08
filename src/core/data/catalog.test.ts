@@ -1,6 +1,6 @@
 import { MODELS } from './knowledge';
 import { CATALOG, catalogFileSchema, catalogModel, rawCatalog } from './catalog';
-import { catalogAsModel, isCatalogModel, listAllMakes, modelPagesForMake, modelTitle, otherModelsForMake } from '../models/matchModels';
+import { catalogAsModel, isCatalogModel, listAllMakes, modelPagesForMake, modelTitle, otherModelsForMake, yearsFor } from '../models/matchModels';
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const modelKey = (s: string) =>
@@ -93,5 +93,15 @@ describe('catalog of makes and models (pick any car)', () => {
     expect(m.problems).toEqual([]);
     expect(modelTitle(m)).toBe('Chery Tiggo 4');
     expect(modelTitle(MODELS.find((x) => x.generation === 'Mk7')!)).toMatch(/ · Mk7$/);
+  });
+
+  it('after picking an engine, only the years it was fitted are offered (owner, 2026-12-08)', () => {
+    const tiggo = catalogAsModel('Chery', otherModelsForMake('Chery').find((m) => m.name === 'Tiggo 4')!, 2026);
+    expect(yearsFor(tiggo, tiggo.engines.find((e) => e.name === '1.5 hybrid')!)).toEqual([2024, 2026]);
+    expect(yearsFor(tiggo, tiggo.engines.find((e) => e.name.startsWith('1.5 turbo'))!)).toEqual([2017, 2026]);
+    expect(yearsFor(tiggo, null)).toEqual([2017, 2026]);
+    const golf7 = MODELS.find((m) => m.id === 'vw_golf_mk7')!;
+    expect(yearsFor(golf7, golf7.engines.find((e) => e.id === 'tsi10')!)).toEqual([2015, 2020]);
+    expect(yearsFor(golf7, golf7.engines.find((e) => e.id === 'tdi20')!)).toEqual([2012, 2020]);
   });
 });

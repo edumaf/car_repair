@@ -186,17 +186,29 @@
     {
      "id": "sce10",
      "name": "1.0 SCe (73-75 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2016,
+      2020
+     ]
     },
     {
      "id": "tce09",
      "name": "0.9 TCe (90 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2013,
+      2020
+     ]
     },
     {
      "id": "mpi12",
      "name": "1.2 16v (75 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2012,
+      2016
+     ]
     },
     {
      "id": "dci15",
@@ -434,7 +446,11 @@
     {
      "id": "tce12",
      "name": "1.2 TCe (125 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2013,
+      2017
+     ]
     },
     {
      "id": "dci15",
@@ -613,12 +629,20 @@
     {
      "id": "tce10",
      "name": "1.0 TCe (90-100 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2019,
+      2024
+     ]
     },
     {
      "id": "tce13",
      "name": "1.3 TCe (130-150 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2018,
+      2024
+     ]
     },
     {
      "id": "dci15",
@@ -628,7 +652,11 @@
     {
      "id": "sce16",
      "name": "1.6 SCe (115 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2017,
+      2020
+     ]
     }
    ],
    "strengths": [
@@ -945,7 +973,11 @@
     {
      "id": "tce12",
      "name": "1.2 TCe (100 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2007,
+      2014
+     ]
     },
     {
      "id": "k4m16",
@@ -1297,7 +1329,11 @@
     {
      "id": "etech",
      "name": "E-Tech hybrid",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2020,
+      2026
+     ]
     }
    ],
    "strengths": [
@@ -1583,12 +1619,20 @@
     {
      "id": "tce12",
      "name": "1.2 TCe (115-130 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2012,
+      2016
+     ]
     },
     {
      "id": "tce14",
      "name": "1.4 TCe (130 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2008,
+      2012
+     ]
     },
     {
      "id": "dci15",
@@ -1598,12 +1642,20 @@
     {
      "id": "dci16",
      "name": "1.6 dCi (130 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2011,
+      2016
+     ]
     },
     {
      "id": "dci19",
      "name": "1.9 dCi (130 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2011
+     ]
     }
    ],
    "strengths": [
@@ -1781,7 +1833,11 @@
     {
      "id": "etech",
      "name": "E-Tech plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2020,
+      2023
+     ]
     }
    ],
    "strengths": [
@@ -2244,7 +2300,11 @@
     {
      "id": "ze",
      "name": "Z.E. electric",
-     "fuel": "ev"
+     "fuel": "ev",
+     "years": [
+      2011,
+      2021
+     ]
     }
    ],
    "strengths": [
@@ -3747,7 +3807,11 @@
     {
      "id": "hybrid",
      "name": "Hybrid / Hybrid4 plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2024
+     ]
     }
    ],
    "strengths": [
@@ -4183,7 +4247,11 @@
     {
      "id": "puretech",
      "name": "1.0/1.2 PureTech",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2012,
+      2016
+     ]
     },
     {
      "id": "thp",

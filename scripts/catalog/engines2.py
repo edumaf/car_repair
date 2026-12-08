@@ -105,7 +105,7 @@ E = {
   "Grand C-Max": "1.0 EcoBoost|g; 1.6|g; 1.5 TDCi|d; 1.6 TDCi|d; 2.0 TDCi|d", "Ka": "1.2|g; 1.3|g; 1.3 TDCi|d", "Ka+": "1.2|g; 1.5 TDCi|d",
   "Maverick": "2.5 hybrid|h; 2.0 EcoBoost|g", "Mustang": "2.3 EcoBoost|g; 3.7 V6|g; 4.0 V6|g; 5.0 V8|g; 5.2 V8|g",
   "Mustang Mach-E": "Electric RWD|e; Electric AWD|e", "Puma": "1.0 EcoBoost (95-155 hp)|g; 1.0 EcoBoost mild hybrid|g; 1.5 EcoBoost (ST)|g; 1.4|g; 1.7|g; Electric (Gen-E)|e",
-  "Ranger": "2.2 TDCi|d; 3.2 TDCi|d; 2.0 EcoBlue|d; 3.0 V6 diesel|d; 2.3 EcoBoost|g; 2.3 plug-in hybrid|h", "S-Max": "2.0|g; 2.3|g; 1.5 EcoBoost|g; 2.0 EcoBoost|g; 1.8 TDCi|d; 2.0 TDCi|d; 2.0 EcoBlue|d; 2.5 hybrid (2021)|h",
+  "Ranger": "2.5 TD / 2.5 TDCi / 3.0 TDCi|d; 2.2 TDCi|d; 3.2 TDCi|d; 2.0 EcoBlue|d; 3.0 V6 diesel|d; 2.3 EcoBoost|g; 2.3 plug-in hybrid|h", "S-Max": "2.0|g; 2.3|g; 1.5 EcoBoost|g; 2.0 EcoBoost|g; 1.8 TDCi|d; 2.0 TDCi|d; 2.0 EcoBlue|d; 2.5 hybrid (2021)|h",
   "Taurus": "3.0 V6|g; 3.5 V6|g; 2.0 EcoBoost|g", "Tourneo Connect": "1.0 EcoBoost|g; 1.5 EcoBoost|g; 1.8 TDCi|d; 1.5 TDCi|d; 2.0 TDI|d; 1.5 plug-in hybrid (2024)|h",
   "Tourneo Custom": "2.0 EcoBlue|d; 2.2 TDCi|d; 2.0 plug-in hybrid|h; Electric|e", "Transit": "2.0 EcoBlue|d; 2.2 TDCi|d; 2.4 TDCi|d; 3.2 TDCi|d; Electric (E-Transit)|e",
   "Transit Connect": "1.0 EcoBoost|g; 1.8 TDCi|d; 1.5 TDCi|d; 1.5 EcoBlue|d; 2.0 TDI|d", "Transit Courier": "1.0 EcoBoost|g; 1.5 TDCi|d; Electric|e",

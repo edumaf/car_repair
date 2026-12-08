@@ -2,7 +2,8 @@
 // Pure TS. VIN hints only pre-fill; the user always confirms the model.
 import { CATALOG, catalogModel, type CatalogMake, type CatalogModel } from '../data/catalog';
 import { MODELS } from '../data/knowledge';
-import type { CarModel, ModelProblem } from '../data/knowledgeSchema';
+import type { CarModel, Engine, ModelProblem } from '../data/knowledgeSchema';
+import { tr } from '../i18n/i18n';
 import type { Powertrain } from '../types';
 
 const YEAR_CODES = 'ABCDEFGHJKLMNPRSTVWXY123456789';
@@ -101,7 +102,12 @@ export function catalogAsModel(make: string, m: CatalogModel, thisYear: number =
     years: [m.years[0], m.years[1] ?? thisYear],
     markets: ['global'],
     body: m.bodies,
-    engines: m.engines.map((e, i) => ({ id: `e${i + 1}`, name: e.name, fuel: e.fuel })),
+    engines: m.engines.map((e, i) => ({
+      id: `e${i + 1}`,
+      name: e.name,
+      fuel: e.fuel,
+      ...(e.years ? { years: [e.years[0], e.years[1] ?? m.years[1] ?? thisYear] as [number, number] } : {}),
+    })),
     strengths: [],
     problems: [],
     buying_tips: [],
@@ -110,6 +116,18 @@ export function catalogAsModel(make: string, m: CatalogModel, thisYear: number =
 
 /** True for a car-list model shaped by catalogAsModel (it has no model page: never store its id). */
 export const isCatalogModel = (m: CarModel) => m.id.startsWith(CATALOG_ID);
+
+/** Years to offer once an engine is picked: the engine's own years when it wasn't fitted for the whole model. */
+export function yearsFor(m: CarModel, e: Engine | null): [number, number] {
+  if (!e?.years) return m.years;
+  return [Math.max(m.years[0], e.years[0]), Math.min(m.years[1], e.years[1])];
+}
+
+/** "2017–2020", or "from 2024" when the engine runs to the model's last (or current) year. */
+export function engineYearsLabel(e: [number, number], model: [number, number], thisYear: number = new Date().getFullYear()): string {
+  if (e[1] >= model[1] && model[1] >= thisYear) return tr('from {year}', { year: e[0] });
+  return e[0] === e[1] ? String(e[0]) : `${e[0]}–${e[1]}`;
+}
 
 /** "Volkswagen Golf · Mk7", or "Chery Tiggo 4" for a car-list model (no generation). */
 export const modelTitle = (m: CarModel) => `${m.make} ${m.model}${m.generation ? ` · ${m.generation}` : ''}`;

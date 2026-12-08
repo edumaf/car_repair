@@ -52,7 +52,11 @@
     {
      "id": "st25",
      "name": "2.5 turbo ST/RS",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2005,
+      2011
+     ]
     }
    ],
    "strengths": [
@@ -212,7 +216,11 @@
     {
      "id": "eb10",
      "name": "1.0 EcoBoost (100-125 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2012,
+      2018
+     ]
     },
     {
      "id": "eb16",
@@ -242,7 +250,11 @@
     {
      "id": "ev",
      "name": "Focus Electric",
-     "fuel": "ev"
+     "fuel": "ev",
+     "years": [
+      2011,
+      2018
+     ]
     }
    ],
    "strengths": [
@@ -649,7 +661,11 @@
     {
      "id": "eb10",
      "name": "1.0 EcoBoost (100-140 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2012,
+      2017
+     ]
     },
     {
      "id": "tdci",
@@ -659,7 +675,11 @@
     {
      "id": "st16",
      "name": "1.6 EcoBoost ST",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2013,
+      2017
+     ]
     }
    ],
    "strengths": [
@@ -807,7 +827,11 @@
     {
      "id": "eb20",
      "name": "2.0 EcoBoost (203-240 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2010,
+      2015
+     ]
     },
     {
      "id": "tdci18",
@@ -1237,12 +1261,20 @@
     {
      "id": "tdci22",
      "name": "2.2 TDCi (100-155 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2012,
+      2016
+     ]
     },
     {
      "id": "ecoblue",
      "name": "2.0 EcoBlue (105-185 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2016,
+      2023
+     ]
     }
    ],
    "strengths": [
@@ -1368,22 +1400,38 @@
     {
      "id": "v8_54",
      "name": "5.4 V8 (310 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2009,
+      2010
+     ]
     },
     {
      "id": "v8_50",
      "name": "5.0 V8 Coyote (360 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2011,
+      2014
+     ]
     },
     {
      "id": "eb35",
      "name": "3.5 EcoBoost V6",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2011,
+      2014
+     ]
     },
     {
      "id": "v6_37",
      "name": "3.7 V6",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2011,
+      2014
+     ]
     }
    ],
    "strengths": [
@@ -1522,7 +1570,11 @@
     {
      "id": "pwrstroke",
      "name": "3.0 Power Stroke diesel",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2020
+     ]
     }
    ],
    "strengths": [
@@ -1751,12 +1803,20 @@
     {
      "id": "n47",
      "name": "118d/120d/123d (N47)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2007,
+      2011
+     ]
     },
     {
      "id": "m47",
      "name": "118d/120d (M47, to 2007)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2004,
+      2007
+     ]
     }
    ],
    "strengths": [
@@ -1897,12 +1957,20 @@
     {
      "id": "n13",
      "name": "114i/116i/118i (N13 1.6 turbo)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2011,
+      2016
+     ]
     },
     {
      "id": "b38",
      "name": "116i/118i (B38 3-cyl)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
     },
     {
      "id": "n20",
@@ -1912,12 +1980,20 @@
     {
      "id": "n47",
      "name": "116d-125d (N47, to 2015)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2011,
+      2015
+     ]
     },
     {
      "id": "b47",
      "name": "116d-125d (B37/B47, 2015+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2019
+     ]
     }
    ],
    "strengths": [
@@ -2076,12 +2152,20 @@
     {
      "id": "n47",
      "name": "318d/320d (N47, 2007+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2007,
+      2012
+     ]
     },
     {
      "id": "m47",
      "name": "320d (M47, to 2007)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2005,
+      2007
+     ]
     },
     {
      "id": "m57",
@@ -2268,17 +2352,29 @@
     {
      "id": "n13",
      "name": "316i (N13)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2012,
+      2015
+     ]
     },
     {
      "id": "n20",
      "name": "320i/328i (N20, to 2016)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2011,
+      2016
+     ]
     },
     {
      "id": "b48",
      "name": "320i/330i (B48, 2015+)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
     },
     {
      "id": "n55",
@@ -2288,12 +2384,20 @@
     {
      "id": "n47",
      "name": "316d-320d (N47, to 2015)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2011,
+      2015
+     ]
     },
     {
      "id": "b47",
      "name": "318d-320d (B47, 2015+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2019
+     ]
     },
     {
      "id": "n57",
@@ -2303,7 +2407,11 @@
     {
      "id": "phev",
      "name": "330e plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2015,
+      2019
+     ]
     }
    ],
    "strengths": [
@@ -2598,12 +2706,20 @@
     {
      "id": "n47",
      "name": "520d (N47, 2007+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2007,
+      2010
+     ]
     },
     {
      "id": "m47",
      "name": "520d (M47, to 2007)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2007
+     ]
     },
     {
      "id": "v8",
@@ -2794,12 +2910,20 @@
     {
      "id": "n47",
      "name": "518d/520d (N47, to 2014)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2014
+     ]
     },
     {
      "id": "b47",
      "name": "520d (B47, 2014+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2014,
+      2017
+     ]
     },
     {
      "id": "n57",
@@ -3245,7 +3369,11 @@
     {
      "id": "phev",
      "name": "25e plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2022
+     ]
     }
    ],
    "strengths": [
@@ -3491,12 +3619,20 @@
     {
      "id": "n47",
      "name": "xDrive20d (N47, to 2014)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2014
+     ]
     },
     {
      "id": "b47",
      "name": "xDrive20d (B47, 2014+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2014,
+      2017
+     ]
     },
     {
      "id": "n57",
@@ -3659,7 +3795,11 @@
     {
      "id": "phev",
      "name": "30e plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2024
+     ]
     }
    ],
    "strengths": [
@@ -3754,12 +3894,20 @@
     {
      "id": "n52",
      "name": "3.0si/xDrive30i (N52)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2006,
+      2010
+     ]
     },
     {
      "id": "n55",
      "name": "xDrive35i (N55)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2010,
+      2013
+     ]
     },
     {
      "id": "m57",
@@ -3910,7 +4058,11 @@
     {
      "id": "phev",
      "name": "xDrive40e plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2015,
+      2018
+     ]
     },
     {
      "id": "n63",
@@ -4541,17 +4693,29 @@
     {
      "id": "cdi22",
      "name": "C200d-C250d (OM651)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2014,
+      2018
+     ]
     },
     {
      "id": "om654",
      "name": "C200d/C220d (OM654, 2018+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2021
+     ]
     },
     {
      "id": "phev",
      "name": "C300e/C350e plug-in",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2015,
+      2021
+     ]
     }
    ],
    "strengths": [
@@ -4808,7 +4972,11 @@
     {
      "id": "m274",
      "name": "E200/E250 petrol",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2013,
+      2016
+     ]
     },
     {
      "id": "v6",
@@ -5849,7 +6017,11 @@
     {
      "id": "hybrid",
      "name": "1.0 mild hybrid",
-     "fuel": "hybrid"
+     "fuel": "hybrid",
+     "years": [
+      2020,
+      2026
+     ]
     }
    ],
    "strengths": [
@@ -5960,7 +6132,11 @@
     {
      "id": "fire10",
      "name": "1.0 / 1.5 hybrid",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2020,
+      2026
+     ]
     },
     {
      "id": "mj16",
@@ -6061,7 +6237,11 @@
     {
      "id": "d4vea",
      "name": "D3/D4 2.0 Drive-E diesel (2014+)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2014,
+      2017
+     ]
     },
     {
      "id": "t5",
@@ -6312,7 +6492,11 @@
     {
      "id": "d2",
      "name": "D2 1.6 diesel (PSA)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2012,
+      2015
+     ]
     },
     {
      "id": "d3",
