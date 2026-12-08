@@ -23,7 +23,8 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-08, parts session** (Parts for each car, PR edumaf/car_repair#4). Before that, 2026-12-08:
+Last updated: **2026-12-08, end of parts session** (Parts for each car, PR edumaf/car_repair#4, phone test R
+passed; owner switches to a new chat). Before that, 2026-12-08:
 phone test round 2 with fixes 1–13, every car pickable with body types, years and engines per model, engine years,
 redrawn car art. Before that, 2026-11-17: phone-test fixes,
 listing/VIN photo features, data eval, analytics, full Romanian, release prep, bug hunt, design round 2.
@@ -39,11 +40,16 @@ listing/VIN photo features, data eval, analytics, full Romanian, release prep, b
   (see "Session 2026-12-08, parts" below). Merge order: **#2 → #3 → #4**. Quality gates: `tsc` clean · **442 Jest
   tests** pass · `expo lint` the same 10 old errors · iOS bundle exports · browser click-through (EN + RO, light +
   dark, iPhone SE) · `expo-doctor` 19/20 (newer Expo patch versions are out; not from this PR, upgrade separately).
-- **Test from branch `claude/inspiring-ride-lbv5hj`** (it has everything from #2 and #3 too). Phone test **R**
-  (parts) is new: steps 1–3 passed on the phone (2026-12-08); the shop link was then removed (below).
+- **Test from branch `claude/inspiring-ride-lbv5hj`** (it has everything from #2 and #3 too).
+- ✅ **R parts** passed on the phone (2026-12-08): picker → Golf 6 1.6 TDI 2011, Manual/Automatic hides the clutch,
+  suspension Sport + RAR note, "Getting the exact part" box, EV (Tesla) shows only what applies, saved car → "Parts
+  for this car" keeps the gearbox answer. Not checked on purpose: R3 (oil & filters, tires box) and R6 (Romanian +
+  dark) — quick, do them with K–Q. During the test the owner dropped the shop links (eMAG showed parts for other
+  cars) and declined "known weak point for your engine" marks on parts (already on the report).
 - Still open from the phone test: **K–Q** (Learn, icon + delete data, VIN photo, listing screenshots, price far
-  below, looks, design round 2). Then merge #2 → #3. Then the **interface pass** the owner asked for (car report
-  page looks "too AI-made").
+  below, looks, design round 2) + R3/R6. Then **merge #2 → #3 → #4** (after #3 merges, #4's base must be `main`:
+  GitHub switches it by itself if #3's branch is deleted on merge, else change the base on the PR page). Then the
+  **interface pass** the owner asked for (car report page looks "too AI-made").
 - **Schedule:** Dec 20 submission depends on the owner's accounts (Supabase + AI key, RevenueCat + App Store Connect
   products, Expo account, app name, privacy/terms URLs). None exist yet. If not ready by ~Dec 14 → early January.
 
