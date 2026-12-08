@@ -73,4 +73,13 @@ describe('catalog of makes and models (pick any car)', () => {
     expect(otherModelsForMake('KGM / SsangYong').map((m) => m.name)).toEqual(expect.arrayContaining(['Tivoli', 'Korando']));
     for (const make of listAllMakes()) expect({ make, n: modelPagesForMake(make).length + otherModelsForMake(make).length }).not.toEqual({ make, n: 0 });
   });
+
+  it('every model without a full page has its engines (owner: all models must have engines and years)', () => {
+    const missing = listAllMakes().flatMap((make) =>
+      otherModelsForMake(make)
+        .filter((m) => m.engines.length === 0)
+        .map((m) => `${make} ${m.name}`),
+    );
+    expect(missing).toEqual([]);
+  });
 });

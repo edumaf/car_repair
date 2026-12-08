@@ -83,8 +83,10 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   years and everything"):** every model has **production years** (year grid shows only those) and, batch by batch,
   its **engines as sold** [name, fuel]; picking an engine sets the fuel; "Not sure" → fuel + engine size. Models
   without a list yet ask fuel + size. Sources: `scripts/catalog/` (bodies.py, years.py, engines*.py →
-  `python3 scripts/catalog/build.py data/catalog.json`). Batch 1 (141 models): Chery, Omoda, Jaecoo, MG, BYD,
-  Leapmotor, VW, Skoda, Seat, Cupra, Audi, Dacia, Renault. Fixed: KGM / SsangYong listed no models.
+  `python3 scripts/catalog/build.py data/catalog.json`). **All models now have years and engines**: 888 from the
+  car list (4 batches: Chinese brands + VW group + Dacia/Renault; mainstream EU/Asian; premium; US/Eastern Europe/
+  exotics) + 155 with full model pages; a test fails if any name-only model lacks engines. Fixed: KGM / SsangYong
+  listed no models. **Owner/mechanic: the engine lists are AI-drafted from general knowledge — skim them.**
 - **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
   ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner
   finds the car report page "too AI-made" — redesign it (and review the other screens) once A–Q pass.
