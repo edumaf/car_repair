@@ -1,0 +1,700 @@
+{
+ "_meta": {
+  "version": 1,
+  "ai_drafted": true,
+  "note": "Aftermarket parts guide: part categories split by purpose, with well-known brands / product lines, what each is known for and a rough price tier. AI-drafted in Dec 2026 from general knowledge, public tests (ADAC, Auto Express, Autocar) and retailer buying guides. A mechanic must review it before launch. Brand names only: no prices, no links, no fitment (fitment is checked in a parts shop's catalogue). We sell nothing and earn nothing from these brands. Markets: us = US only, eu = Europe (incl. UK and Romania), ro = Romania only, global = everywhere."
+ },
+ "categories": [
+  {
+   "id": "brakes",
+   "title": "Brakes",
+   "blurb": "Pads and discs",
+   "icon": "disc-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "mechanic",
+   "by_engine": false,
+   "shop_term": {"en": "brake pads", "ro": "placute frana"},
+   "notes": [
+    {"text": "Change pads and discs on both sides of the same axle together."},
+    {"text": "Hybrids and EVs brake mostly with the motor, so discs often rust from little use before they wear out.", "fuels": ["hybrid", "ev"]}
+   ],
+   "purposes": [
+    {
+     "id": "daily",
+     "title": "Daily driving (like original)",
+     "summary": "Quiet, low dust, long life. Right for most cars.",
+     "brands": [
+      {"name": "ATE", "line": "Original / Ceramic", "known_for": "Original supplier to many European makes; quiet and predictable.", "tier": "mid", "markets": "global"},
+      {"name": "TRW", "line": "DTEC", "known_for": "Big original supplier (ZF group); consistent quality at a fair price.", "tier": "mid", "markets": "global"},
+      {"name": "Textar", "line": null, "known_for": "Original supplier to German premium makes; low noise.", "tier": "mid", "markets": "eu"},
+      {"name": "Bosch", "line": "QuietCast", "known_for": "Pads and discs for almost every car, easy to find.", "tier": "mid", "markets": "global"},
+      {"name": "Brembo", "line": null, "known_for": "Italian brake specialist; also makes original-style pads and discs.", "tier": "premium", "markets": "global"},
+      {"name": "Akebono", "line": "ProACT Ultra-Premium", "known_for": "Ceramic pads known for very low dust and noise.", "tier": "premium", "markets": "us"},
+      {"name": "Ferodo", "line": "Premier", "known_for": "Long-standing friction brand; solid everyday pads.", "tier": "mid", "markets": "eu"},
+      {"name": "Wagner", "line": "ThermoQuiet / OEx", "known_for": "US brand; quiet pads with built-in shims.", "tier": "mid", "markets": "us"},
+      {"name": "Metelli", "line": null, "known_for": "Italian maker of low-cost pads and discs.", "tier": "budget", "markets": "eu"},
+      {"name": "ACDelco", "line": "Silver", "known_for": "GM's parts brand; Silver is the value line.", "tier": "budget", "markets": "us"}
+     ]
+    },
+    {
+     "id": "performance",
+     "title": "Performance / heavy use",
+     "summary": "More bite when hot: towing, mountain roads, track days. Often noisier and dustier.",
+     "brands": [
+      {"name": "Brembo", "line": "Sport HP2000 / Max discs", "known_for": "Strong, fade-resistant sport pads and slotted discs.", "tier": "premium", "markets": "global"},
+      {"name": "EBC", "line": "Yellowstuff / Redstuff", "known_for": "UK sport brand; a popular pad upgrade for fast road use.", "tier": "mid", "markets": "global"},
+      {"name": "Ferodo", "line": "DS Performance", "known_for": "Racing-derived pads for spirited road driving.", "tier": "premium", "markets": "eu"},
+      {"name": "Pagid", "line": "RS", "known_for": "Track pads; usually too aggressive for daily driving.", "tier": "premium", "markets": "global"},
+      {"name": "Hawk", "line": "HPS 5.0", "known_for": "US performance pads; more bite and more dust.", "tier": "mid", "markets": "us"},
+      {"name": "Zimmermann", "line": "Sport Z", "known_for": "German discs, also drilled or slotted for better cooling.", "tier": "mid", "markets": "eu"},
+      {"name": "Power Stop", "line": "Z23 / Z36", "known_for": "US pad-and-disc upgrade kits; Z36 for trucks and towing.", "tier": "mid", "markets": "us"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suspension",
+   "title": "Suspension",
+   "blurb": "Shocks, springs, coilovers",
+   "icon": "car-sport-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "mechanic",
+   "by_engine": false,
+   "shop_term": {"en": "shock absorbers", "ro": "amortizoare"},
+   "notes": [
+    {"text": "Change shocks in pairs (both sides of an axle) and get a wheel alignment afterwards."},
+    {"text": "Top mounts and bump stops are cheap: change them with the shocks."}
+   ],
+   "purposes": [
+    {
+     "id": "comfort",
+     "title": "Comfort (like original)",
+     "summary": "Brings back the original ride. Right for daily driving and worn shocks.",
+     "brands": [
+      {"name": "Bilstein", "line": "B4", "known_for": "Gas shocks made to the original spec; a firm, controlled ride.", "tier": "mid", "markets": "global"},
+      {"name": "Sachs", "line": "Super Touring", "known_for": "Original supplier to many European makes (ZF group).", "tier": "mid", "markets": "global"},
+      {"name": "KYB", "line": "Excel-G", "known_for": "Japanese original supplier; feels like the car did when new.", "tier": "mid", "markets": "global"},
+      {"name": "Monroe", "line": "Original / OESpectrum", "known_for": "Widely available shocks; good value.", "tier": "budget", "markets": "global"},
+      {"name": "Koni", "line": "Special Active", "known_for": "Adapts to the road: soft over bumps, firm in corners.", "tier": "premium", "markets": "global"}
+     ]
+    },
+    {
+     "id": "sport",
+     "title": "Sport (shocks + lowering springs)",
+     "summary": "Less body roll and sharper handling, with a firmer ride. Lowering springs drop the car a little.",
+     "notes": [
+      {"text": "Romania: lowering springs, coilovers or any change to the ride height need RAR approval (omologare). Without it the car can fail the ITP. Ask RAR before you buy.", "regions": ["ro"]},
+      {"text": "In much of Europe, lowering springs and coilovers need approval papers (e.g. TÜV/ABE in Germany). Check your country's rules.", "regions": ["eu"]},
+      {"text": "UK: tell your insurer about any suspension change.", "regions": ["uk"]}
+     ],
+     "brands": [
+      {"name": "Bilstein", "line": "B6 Performance", "known_for": "Monotube sport shocks for standard-height springs.", "tier": "mid", "markets": "global"},
+      {"name": "Bilstein", "line": "B8 Performance Plus", "known_for": "Shorter sport shocks made to work with lowering springs.", "tier": "premium", "markets": "global"},
+      {"name": "Koni", "line": "Sport (yellow)", "known_for": "Adjustable firmness; a classic sport upgrade.", "tier": "premium", "markets": "global"},
+      {"name": "KYB", "line": "Gas-a-Just", "known_for": "Firmer monotube shocks; more control for little extra cost.", "tier": "mid", "markets": "us"},
+      {"name": "KYB", "line": "Ultra SR", "known_for": "Firmer KYB shocks; more control for little extra cost.", "tier": "mid", "markets": "eu"},
+      {"name": "Eibach", "line": "Pro-Kit", "known_for": "Lowering springs known for keeping a usable everyday ride.", "tier": "mid", "markets": "global"},
+      {"name": "H&R", "line": "Sport Springs", "known_for": "German lowering springs; a mild drop and a firmer feel.", "tier": "mid", "markets": "global"}
+     ]
+    },
+    {
+     "id": "coilovers",
+     "title": "Coilovers (adjustable height)",
+     "summary": "Set the ride height yourself, and on some the firmness too. For enthusiasts; usually a firm ride.",
+     "notes": [
+      {"text": "Romania: lowering springs, coilovers or any change to the ride height need RAR approval (omologare). Without it the car can fail the ITP. Ask RAR before you buy.", "regions": ["ro"]},
+      {"text": "In much of Europe, lowering springs and coilovers need approval papers (e.g. TÜV/ABE in Germany). Check your country's rules.", "regions": ["eu"]},
+      {"text": "UK: tell your insurer about any suspension change.", "regions": ["uk"]}
+     ],
+     "brands": [
+      {"name": "KW", "line": "V1 / V2 / V3", "known_for": "German coilovers; V2 and V3 add adjustable damping.", "tier": "premium", "markets": "global"},
+      {"name": "H&R", "line": "Coilovers", "known_for": "Height-adjustable kits with a road-focused setup.", "tier": "premium", "markets": "global"},
+      {"name": "Bilstein", "line": "B14 / B16", "known_for": "Height-adjustable; B16 adds adjustable damping.", "tier": "premium", "markets": "global"},
+      {"name": "BC Racing", "line": "BR", "known_for": "Low-cost coilovers with many adjustments; firm ride.", "tier": "budget", "markets": "global"}
+     ]
+    },
+    {
+     "id": "heavy",
+     "title": "Heavy loads and towing",
+     "summary": "Stiffer shocks or helper springs for vans, pickups, SUVs and towing.",
+     "brands": [
+      {"name": "Bilstein", "line": "5100 / B6 4600", "known_for": "Monotube truck and SUV shocks; the 5100 suits lifted trucks.", "tier": "mid", "markets": "us"},
+      {"name": "Monroe", "line": "Reflex", "known_for": "Firmer Monroe line for vans and loaded cars.", "tier": "budget", "markets": "eu"},
+      {"name": "Monroe", "line": "Gas-Magnum", "known_for": "Heavy-duty Monroe shocks for trucks and vans.", "tier": "budget", "markets": "us"},
+      {"name": "Koni", "line": "Heavy Track", "known_for": "Heavy-duty shocks for SUVs, 4x4s and vans.", "tier": "mid", "markets": "eu"},
+      {"name": "Rancho", "line": "RS5000X", "known_for": "Truck and SUV shocks, popular on lifted trucks.", "tier": "mid", "markets": "us"},
+      {"name": "Fox", "line": "2.0 Performance", "known_for": "Off-road shocks with very good control on rough roads.", "tier": "premium", "markets": "us"},
+      {"name": "Air Lift", "line": "LoadLifter 5000", "known_for": "Air helper springs that level a loaded rear end.", "tier": "mid", "markets": "us"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steering",
+   "title": "Steering & suspension joints",
+   "blurb": "Control arms, tie rods, ball joints",
+   "icon": "git-network-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "mechanic",
+   "by_engine": false,
+   "shop_term": {"en": "control arm", "ro": "brat suspensie"},
+   "notes": [
+    {"text": "Clunks over bumps or loose steering often come from worn joints or bushes."},
+    {"text": "Get a wheel alignment after changing steering or suspension parts."}
+   ],
+   "purposes": [
+    {
+     "id": "original",
+     "title": "Like original",
+     "summary": "Control arms, tie-rod ends, ball joints and bushes made to the original spec.",
+     "brands": [
+      {"name": "Lemförder", "line": null, "known_for": "ZF brand and original supplier to many German makes.", "tier": "premium", "markets": "global"},
+      {"name": "TRW", "line": null, "known_for": "ZF brand; original-level quality, a bit cheaper than Lemförder.", "tier": "mid", "markets": "global"},
+      {"name": "Febi Bilstein", "line": null, "known_for": "Huge range of chassis parts at fair prices.", "tier": "mid", "markets": "global"},
+      {"name": "Delphi", "line": null, "known_for": "Original supplier with a wide steering range.", "tier": "mid", "markets": "global"},
+      {"name": "Moog", "line": null, "known_for": "Chassis specialist; many of its joints can be greased.", "tier": "mid", "markets": "global"}
+     ]
+    },
+    {
+     "id": "heavy_duty",
+     "title": "Heavy-duty",
+     "summary": "Reinforced versions of parts that wear out early on some cars.",
+     "brands": [
+      {"name": "Meyle", "line": "HD", "known_for": "Reinforced HD parts designed to outlast the original.", "tier": "mid", "markets": "global"},
+      {"name": "Moog", "line": "Problem Solver", "known_for": "Redesigned parts that fix known weak spots.", "tier": "mid", "markets": "us"},
+      {"name": "Powerflex", "line": null, "known_for": "Polyurethane bushes: last longer, a little more vibration.", "tier": "mid", "markets": "global"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tires",
+   "title": "Tires",
+   "blurb": "Summer, winter, all-season",
+   "icon": "radio-button-on-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "pro",
+   "by_engine": false,
+   "by_car": false,
+   "shop_term": {"en": "tires", "ro": "anvelope"},
+   "notes": [
+    {"text": "Your tire size is on the tire sidewall (e.g. 205/55 R16 91V) and on a sticker in the door frame."},
+    {"text": "Tires older than about 6 years get hard, even with good tread: check the date code."},
+    {"text": "Romania: tires marked M+S are required when the road is covered in snow or ice.", "regions": ["ro"]},
+    {"text": "Germany and some other countries require the snowflake-on-mountain symbol on winter roads.", "regions": ["eu"]}
+   ],
+   "purposes": [
+    {
+     "id": "summer",
+     "title": "Summer",
+     "summary": "Most grip and shortest braking above about 7 °C. Hard and slippery in the cold.",
+     "shop_term": {"en": "summer tires", "ro": "anvelope vara"},
+     "brands": [
+      {"name": "Michelin", "line": "Primacy 4+ / Pilot Sport 5", "known_for": "Long-lasting and quiet; Pilot Sport for sporty cars.", "tier": "premium", "markets": "global"},
+      {"name": "Continental", "line": "PremiumContact 7 / SportContact 7", "known_for": "Frequent test winners for wet and dry braking.", "tier": "premium", "markets": "global"},
+      {"name": "Bridgestone", "line": "Turanza 6 / Potenza Sport", "known_for": "Strong all-rounders; Potenza Sport rated top for grip in tests.", "tier": "premium", "markets": "global"},
+      {"name": "Goodyear", "line": "EfficientGrip Performance 2 / Eagle F1 Asymmetric 6", "known_for": "Efficient everyday tire; Eagle F1 for sporty cars.", "tier": "premium", "markets": "global"},
+      {"name": "Hankook", "line": "Ventus Prime4 / Ventus S1 evo3", "known_for": "Near-premium grip for less money.", "tier": "mid", "markets": "global"},
+      {"name": "Barum", "line": "Bravuris 5HM", "known_for": "Continental's budget brand; decent grip for the price.", "tier": "budget", "markets": "eu"},
+      {"name": "Nexen", "line": "N'Fera Primus", "known_for": "Korean budget brand with fair test results.", "tier": "budget", "markets": "global"}
+     ]
+    },
+    {
+     "id": "winter",
+     "title": "Winter",
+     "summary": "Soft rubber for snow, slush and ice. Use them below about 7 °C.",
+     "shop_term": {"en": "winter tires", "ro": "anvelope iarna"},
+     "brands": [
+      {"name": "Michelin", "line": "Alpin", "known_for": "Long life and strong braking on wet and snowy roads.", "tier": "premium", "markets": "eu"},
+      {"name": "Michelin", "line": "X-Ice Snow", "known_for": "Ice and snow tire for hard North American winters.", "tier": "premium", "markets": "us"},
+      {"name": "Continental", "line": "WinterContact TS 870", "known_for": "Frequent winter test winner in Europe.", "tier": "premium", "markets": "eu"},
+      {"name": "Nokian", "line": "Hakkapeliitta / Snowproof", "known_for": "Finnish winter specialist; Hakkapeliitta for hard winters.", "tier": "premium", "markets": "global"},
+      {"name": "Bridgestone", "line": "Blizzak", "known_for": "Well known for grip on ice and snow.", "tier": "premium", "markets": "global"},
+      {"name": "Goodyear", "line": "UltraGrip Performance 3", "known_for": "Balanced winter tire for European roads.", "tier": "premium", "markets": "eu"},
+      {"name": "Hankook", "line": "Winter i*cept", "known_for": "Good winter grip at a mid price.", "tier": "mid", "markets": "global"},
+      {"name": "Barum", "line": "Polaris 6", "known_for": "Continental's budget winter tire.", "tier": "budget", "markets": "eu"},
+      {"name": "Debica", "line": "Frigo", "known_for": "Goodyear group's budget winter tire.", "tier": "budget", "markets": "eu"},
+      {"name": "Firestone", "line": "Winterforce 2", "known_for": "Budget US winter tire; can take studs.", "tier": "budget", "markets": "us"}
+     ]
+    },
+    {
+     "id": "all_season",
+     "title": "All-season",
+     "summary": "One set all year, for mild winters and city driving. A compromise in deep snow and summer heat.",
+     "shop_term": {"en": "all season tires", "ro": "anvelope all season"},
+     "notes": [
+      {"text": "US all-season tires often lack the snowflake symbol. For real winters, choose all-weather or winter tires.", "regions": ["us"]}
+     ],
+     "brands": [
+      {"name": "Michelin", "line": "CrossClimate", "known_for": "Pioneered all-season tires with the snowflake symbol.", "tier": "premium", "markets": "global"},
+      {"name": "Goodyear", "line": "Vector 4Seasons Gen-3", "known_for": "A top pick in European all-season tests.", "tier": "premium", "markets": "eu"},
+      {"name": "Continental", "line": "AllSeasonContact 2", "known_for": "Strong in snow and wet; a top pick in tests.", "tier": "premium", "markets": "eu"},
+      {"name": "Michelin", "line": "Defender2", "known_for": "Long-lasting US all-season tire, not made for real winters.", "tier": "premium", "markets": "us"},
+      {"name": "Hankook", "line": "Kinergy 4S2", "known_for": "Good-value all-season tire with the snowflake symbol.", "tier": "mid", "markets": "global"},
+      {"name": "Kleber", "line": "Quadraxer 3", "known_for": "Michelin group's value all-season tire.", "tier": "budget", "markets": "eu"},
+      {"name": "General", "line": "Altimax RT45", "known_for": "Low-cost US all-season tire with long wear.", "tier": "budget", "markets": "us"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "battery",
+   "title": "Battery",
+   "blurb": "Standard, EFB, AGM, 12 V",
+   "icon": "battery-charging-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "diy",
+   "by_engine": false,
+   "shop_term": {"en": "car battery", "ro": "baterie auto"},
+   "notes": [
+    {"text": "Match the type (standard, EFB or AGM), the size and the capacity (Ah) of the old battery."},
+    {"text": "On start-stop cars the new battery often has to be registered with a diagnostic tool.", "fuels": ["gas", "diesel"]}
+   ],
+   "purposes": [
+    {
+     "id": "standard",
+     "title": "Standard (no start-stop)",
+     "summary": "Classic lead-acid battery for cars without start-stop.",
+     "fuels": ["gas", "diesel"],
+     "brands": [
+      {"name": "Varta", "line": "Blue Dynamic / Silver Dynamic", "known_for": "Original supplier to many makes; Silver for bigger engines.", "tier": "mid", "markets": "eu"},
+      {"name": "Bosch", "line": "S4 / S5", "known_for": "Reliable everyday batteries; S5 for more power.", "tier": "mid", "markets": "eu"},
+      {"name": "Exide", "line": "Premium / Excell", "known_for": "Wide range; Excell is the budget line.", "tier": "mid", "markets": "eu"},
+      {"name": "Rombat", "line": null, "known_for": "Romanian maker, widely sold in Romania.", "tier": "budget", "markets": "ro"},
+      {"name": "Interstate", "line": "Mega-Tron Plus", "known_for": "US battery with a large network for replacements.", "tier": "mid", "markets": "us"},
+      {"name": "DieHard", "line": "Gold", "known_for": "Long-running US brand; Gold is the everyday line.", "tier": "mid", "markets": "us"},
+      {"name": "EverStart", "line": "Maxx", "known_for": "Walmart's own brand: low price, easy to swap.", "tier": "budget", "markets": "us"}
+     ]
+    },
+    {
+     "id": "efb",
+     "title": "EFB (start-stop)",
+     "summary": "For start-stop cars that came with an EFB battery. Handles far more restarts than a standard one.",
+     "fuels": ["gas", "diesel"],
+     "brands": [
+      {"name": "Varta", "line": "Blue Dynamic EFB", "known_for": "A common original fit in start-stop cars.", "tier": "mid", "markets": "eu"},
+      {"name": "Bosch", "line": "S4 EFB", "known_for": "Bosch's battery for basic start-stop.", "tier": "mid", "markets": "eu"},
+      {"name": "Exide", "line": "Start-Stop EFB", "known_for": "Works in cars with or without start-stop.", "tier": "mid", "markets": "eu"},
+      {"name": "Banner", "line": "Running Bull EFB", "known_for": "Austrian battery maker with a solid reputation.", "tier": "mid", "markets": "eu"},
+      {"name": "DieHard", "line": "EFB", "known_for": "US option for start-stop cars that came with EFB.", "tier": "mid", "markets": "us"}
+     ]
+    },
+    {
+     "id": "agm",
+     "title": "AGM (advanced start-stop)",
+     "summary": "For cars that came with AGM, often with brake energy recovery. Replace AGM only with AGM.",
+     "fuels": ["gas", "diesel"],
+     "brands": [
+      {"name": "Varta", "line": "Silver Dynamic AGM", "known_for": "Original fit in many premium start-stop cars.", "tier": "premium", "markets": "eu"},
+      {"name": "Bosch", "line": "S5 AGM", "known_for": "Bosch's top battery for advanced start-stop.", "tier": "premium", "markets": "eu"},
+      {"name": "Exide", "line": "AGM", "known_for": "A lower-priced AGM option.", "tier": "mid", "markets": "eu"},
+      {"name": "Optima", "line": "YellowTop / RedTop", "known_for": "Very tough spiral-cell AGM; popular for off-road use.", "tier": "premium", "markets": "global"},
+      {"name": "Odyssey", "line": "Performance / Extreme", "known_for": "Heavy-duty AGM with a strong reputation.", "tier": "premium", "markets": "us"},
+      {"name": "DieHard", "line": "Platinum AGM", "known_for": "US AGM line for newer cars with lots of electronics.", "tier": "premium", "markets": "us"}
+     ]
+    },
+    {
+     "id": "aux_12v",
+     "title": "12 V battery (hybrid or electric)",
+     "summary": "The small battery that runs the electronics. Buy the exact type: most are AGM, some newer ones lithium.",
+     "fuels": ["hybrid", "ev"],
+     "notes": [
+      {"text": "The big drive battery is high voltage: never open it yourself. That is a specialist job."}
+     ],
+     "brands": [
+      {"name": "Varta", "line": "Silver Dynamic AGM", "known_for": "A common AGM fit, also in many hybrids.", "tier": "premium", "markets": "eu"},
+      {"name": "Bosch", "line": "S5 AGM", "known_for": "Bosch's AGM range covers many hybrid 12 V sizes.", "tier": "premium", "markets": "eu"},
+      {"name": "Optima", "line": "YellowTop", "known_for": "Very tough spiral-cell AGM.", "tier": "premium", "markets": "global"},
+      {"name": "Yuasa", "line": "AGM", "known_for": "Japanese battery maker with AGM types for hybrids.", "tier": "mid", "markets": "global"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oil_filters",
+   "title": "Oil & filters",
+   "blurb": "Engine oil, filters, cabin filter",
+   "icon": "water-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "pro",
+   "by_engine": true,
+   "shop_term": {"en": "oil filter", "ro": "filtru ulei"},
+   "notes": [],
+   "purposes": [
+    {
+     "id": "oil",
+     "title": "Engine oil",
+     "summary": "Use the grade and approval in your handbook (e.g. 5W-30, VW 504 00, ACEA C3, API SP).",
+     "fuels": ["gas", "diesel", "hybrid"],
+     "shop_term": {"en": "engine oil", "ro": "ulei motor"},
+     "notes": [
+      {"text": "The approval matters more than the brand: any brand that lists your car's approval on the can will do."},
+      {"text": "Diesels with a particulate filter (DPF) need low-ash oil (ACEA C class).", "fuels": ["diesel"]}
+     ],
+     "brands": [
+      {"name": "Castrol", "line": "EDGE / Magnatec", "known_for": "Big range covering most car-maker approvals.", "tier": "mid", "markets": "global"},
+      {"name": "Mobil 1", "line": "ESP / FS", "known_for": "Fully synthetic oils with many car-maker approvals.", "tier": "premium", "markets": "global"},
+      {"name": "Shell", "line": "Helix Ultra", "known_for": "Fully synthetic range with many approvals.", "tier": "mid", "markets": "eu"},
+      {"name": "Pennzoil", "line": "Platinum / Ultra Platinum", "known_for": "Shell-group synthetic oils, popular in the US.", "tier": "mid", "markets": "us"},
+      {"name": "Liqui Moly", "line": "Top Tec / Special Tec", "known_for": "German oils with many approvals; popular in Europe.", "tier": "mid", "markets": "eu"},
+      {"name": "Motul", "line": "8100 / Specific", "known_for": "French oils; the Specific lines match single car makers.", "tier": "mid", "markets": "global"},
+      {"name": "TotalEnergies", "line": "Quartz INEO", "known_for": "Original fill partner for many French cars.", "tier": "mid", "markets": "eu"},
+      {"name": "Valvoline", "line": "SynPower / Advanced", "known_for": "Long-running oil brand with a full synthetic range.", "tier": "mid", "markets": "global"},
+      {"name": "Mannol", "line": null, "known_for": "Low-cost oils; check the approvals on the can.", "tier": "budget", "markets": "eu"}
+     ]
+    },
+    {
+     "id": "filters",
+     "title": "Oil, air and fuel filters",
+     "summary": "Change them at every service: cheap protection for the engine.",
+     "fuels": ["gas", "diesel", "hybrid"],
+     "brands": [
+      {"name": "Mann-Filter", "line": null, "known_for": "Original supplier to most European makes.", "tier": "mid", "markets": "global"},
+      {"name": "Mahle", "line": null, "known_for": "Original supplier with a full filter range.", "tier": "mid", "markets": "global"},
+      {"name": "Bosch", "line": null, "known_for": "Full filter range, easy to find.", "tier": "mid", "markets": "global"},
+      {"name": "Hengst", "line": null, "known_for": "German original supplier, known for oil filters.", "tier": "mid", "markets": "eu"},
+      {"name": "Purflux", "line": null, "known_for": "Original filters for many French cars.", "tier": "mid", "markets": "eu"},
+      {"name": "WIX", "line": "XP", "known_for": "Popular US filters with good value.", "tier": "mid", "markets": "us"},
+      {"name": "Fram", "line": "Ultra Synthetic / Tough Guard", "known_for": "Common US filters; Ultra for long oil-change intervals.", "tier": "budget", "markets": "us"},
+      {"name": "K&N", "line": null, "known_for": "Washable, reusable air filters; little real power gain.", "tier": "mid", "markets": "global"},
+      {"name": "Filtron", "line": null, "known_for": "Mann group's value brand.", "tier": "budget", "markets": "eu"}
+     ]
+    },
+    {
+     "id": "cabin",
+     "title": "Cabin (pollen) filter",
+     "summary": "Cleans the air inside the car. Change it yearly; a carbon filter also cuts smells.",
+     "fitting": "diy",
+     "shop_term": {"en": "cabin air filter", "ro": "filtru polen"},
+     "brands": [
+      {"name": "Mann-Filter", "line": "FreciousPlus", "known_for": "Traps pollen, fine dust and allergens.", "tier": "premium", "markets": "global"},
+      {"name": "Bosch", "line": "FILTER+", "known_for": "Carbon and anti-allergen filters that cut smells.", "tier": "mid", "markets": "global"},
+      {"name": "Mahle", "line": "CareMetix", "known_for": "Premium filter aimed at allergy sufferers.", "tier": "premium", "markets": "eu"},
+      {"name": "Valeo", "line": "ClimFilter", "known_for": "Original-style filters, also with carbon.", "tier": "mid", "markets": "eu"},
+      {"name": "Fram", "line": "Fresh Breeze", "known_for": "Low-cost filter with baking soda against smells.", "tier": "budget", "markets": "us"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "timing",
+   "title": "Timing belt / chain kit",
+   "blurb": "Belt, tensioner, water pump, chain",
+   "icon": "sync-outline",
+   "fuels": ["gas", "diesel", "hybrid"],
+   "fitting": "pro",
+   "by_engine": true,
+   "shop_term": {"en": "timing belt kit", "ro": "kit distributie"},
+   "notes": [
+    {"text": "Your engine has either a belt or a chain: the handbook or the shop's catalogue tells you which."},
+    {"text": "Change a belt at the interval in your handbook (km or years, whichever comes first). If it snaps, the engine can be wrecked."},
+    {"text": "Always fit the whole kit, not just the belt."}
+   ],
+   "purposes": [
+    {
+     "id": "belt",
+     "title": "Belt kit",
+     "summary": "Belt, tensioner and idler pulleys.",
+     "brands": [
+      {"name": "Gates", "line": "PowerGrip", "known_for": "Belt specialist; kits with all the parts for the job.", "tier": "mid", "markets": "global"},
+      {"name": "ContiTech", "line": null, "known_for": "Continental's belt brand and an original supplier.", "tier": "mid", "markets": "global"},
+      {"name": "INA", "line": null, "known_for": "Schaeffler brand; original supplier of tensioners and pulleys.", "tier": "mid", "markets": "global"},
+      {"name": "Dayco", "line": null, "known_for": "Italian belt maker with complete kits.", "tier": "mid", "markets": "global"},
+      {"name": "SKF", "line": "VKMA", "known_for": "Bearing maker; complete belt kits.", "tier": "mid", "markets": "global"},
+      {"name": "Aisin", "line": null, "known_for": "Toyota-group original supplier; common for Japanese cars.", "tier": "mid", "markets": "global"}
+     ]
+    },
+    {
+     "id": "belt_pump",
+     "title": "Belt kit + water pump",
+     "summary": "If the belt drives the water pump, change the pump in the same job: one labour bill.",
+     "brands": [
+      {"name": "Gates", "line": "PowerGrip + water pump", "known_for": "Complete belt and pump kits.", "tier": "mid", "markets": "global"},
+      {"name": "ContiTech", "line": null, "known_for": "Belt kits with a matching water pump.", "tier": "mid", "markets": "global"},
+      {"name": "INA", "line": null, "known_for": "Schaeffler kits including the water pump.", "tier": "mid", "markets": "global"},
+      {"name": "SKF", "line": "VKMC", "known_for": "Kits with a water pump and gasket.", "tier": "mid", "markets": "global"},
+      {"name": "Dayco", "line": null, "known_for": "Complete kits with a water pump.", "tier": "mid", "markets": "global"}
+     ]
+    },
+    {
+     "id": "chain",
+     "title": "Chain kit",
+     "summary": "Chain, guides and tensioner, for engines with a timing chain. Change it when worn or rattling.",
+     "brands": [
+      {"name": "iwis", "line": null, "known_for": "German original chain maker for many European engines.", "tier": "premium", "markets": "eu"},
+      {"name": "INA", "line": null, "known_for": "Schaeffler brand; complete chain kits.", "tier": "mid", "markets": "global"},
+      {"name": "Febi Bilstein", "line": null, "known_for": "Wide range of chain kits for European cars.", "tier": "mid", "markets": "eu"},
+      {"name": "Cloyes", "line": null, "known_for": "US timing-chain specialist.", "tier": "mid", "markets": "us"},
+      {"name": "Swag", "line": null, "known_for": "Value chain kits from the Febi group.", "tier": "budget", "markets": "eu"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clutch",
+   "title": "Clutch & flywheel",
+   "blurb": "Clutch kit, dual-mass flywheel",
+   "icon": "cog-outline",
+   "fuels": ["gas", "diesel", "hybrid"],
+   "manual_only": true,
+   "fitting": "pro",
+   "by_engine": true,
+   "shop_term": {"en": "clutch kit", "ro": "kit ambreiaj"},
+   "notes": [
+    {"text": "Many diesels and newer petrol cars have a dual-mass flywheel (DMF). If it rattles or vibrates at idle, change it with the clutch."}
+   ],
+   "purposes": [
+    {
+     "id": "original",
+     "title": "Like original",
+     "summary": "Clutch disc, pressure plate and release bearing; a kit with a flywheel if yours is worn.",
+     "brands": [
+      {"name": "LuK", "line": "RepSet / RepSet DMF", "known_for": "Original supplier to many makes; RepSet DMF includes the flywheel.", "tier": "mid", "markets": "global"},
+      {"name": "Sachs", "line": null, "known_for": "ZF brand, original on many European cars.", "tier": "mid", "markets": "global"},
+      {"name": "Valeo", "line": null, "known_for": "French original supplier; kits with or without a flywheel.", "tier": "mid", "markets": "global"},
+      {"name": "Exedy", "line": null, "known_for": "Japanese original supplier; a common choice for Asian cars.", "tier": "mid", "markets": "global"},
+      {"name": "Aisin", "line": null, "known_for": "Toyota-group original supplier.", "tier": "mid", "markets": "global"}
+     ]
+    },
+    {
+     "id": "conversion",
+     "title": "Solid-flywheel kit (cheaper)",
+     "summary": "Replaces a dual-mass flywheel with a solid one. Cheaper and tougher, but more vibration and noise.",
+     "notes": [
+      {"text": "Ask your mechanic first: on some cars it causes vibration, noise or warning lights."}
+     ],
+     "brands": [
+      {"name": "Valeo", "line": "KIT4P", "known_for": "Conversion kit with a long-travel damper to soften vibration.", "tier": "mid", "markets": "global"}
+     ]
+    },
+    {
+     "id": "heavy_duty",
+     "title": "Heavy-duty / tuned",
+     "summary": "Stronger clamping for towing or engines with more power. The pedal can be heavier.",
+     "brands": [
+      {"name": "Sachs", "line": "Performance", "known_for": "Sachs' motorsport arm; reinforced clutches.", "tier": "premium", "markets": "eu"},
+      {"name": "Exedy", "line": "Stage 1", "known_for": "Popular upgrade for tuned Japanese and other cars.", "tier": "mid", "markets": "global"},
+      {"name": "Centerforce", "line": null, "known_for": "US performance clutches with more grip.", "tier": "mid", "markets": "us"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spark_plugs",
+   "title": "Spark plugs",
+   "blurb": "Petrol and hybrid engines",
+   "icon": "flash-outline",
+   "fuels": ["gas", "hybrid"],
+   "fitting": "diy",
+   "by_engine": true,
+   "shop_term": {"en": "spark plugs", "ro": "bujii"},
+   "notes": [
+    {"text": "Use the exact plug type for your engine (handbook or shop catalogue). Performance plugs rarely add power."},
+    {"text": "Change them with the engine cold and tighten them to the torque in the handbook."},
+    {"text": "On some engines (e.g. V6) the rear plugs are hard to reach: a mechanic is quicker."}
+   ],
+   "purposes": [
+    {
+     "id": "original",
+     "title": "Like original",
+     "summary": "The same type as the factory fit, often long-life iridium or platinum.",
+     "brands": [
+      {"name": "NGK", "line": "Laser Iridium / Laser Platinum", "known_for": "Original supplier to many makes; the most common factory plug.", "tier": "mid", "markets": "global"},
+      {"name": "Denso", "line": "Iridium TT / Iridium Long Life", "known_for": "Japanese original supplier, common on Toyota and Honda.", "tier": "mid", "markets": "global"},
+      {"name": "Bosch", "line": "Double Iridium / Platinum", "known_for": "Original on many European engines, incl. direct injection.", "tier": "mid", "markets": "global"},
+      {"name": "Champion", "line": "Iridium", "known_for": "Lower-priced plugs, widely available.", "tier": "budget", "markets": "global"}
+     ]
+    },
+    {
+     "id": "budget",
+     "title": "Budget (nickel)",
+     "summary": "Cheaper plugs that need changing more often. Only if your engine came with them.",
+     "brands": [
+      {"name": "NGK", "line": "V-Line", "known_for": "NGK's value range.", "tier": "budget", "markets": "eu"},
+      {"name": "Bosch", "line": "Super Plus", "known_for": "Bosch's value range.", "tier": "budget", "markets": "eu"},
+      {"name": "Champion", "line": "Copper Plus", "known_for": "Classic low-cost copper plug.", "tier": "budget", "markets": "us"},
+      {"name": "Autolite", "line": "Copper Core", "known_for": "US value plugs.", "tier": "budget", "markets": "us"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glow_plugs",
+   "title": "Glow plugs",
+   "blurb": "Diesel cold starts",
+   "icon": "flame-outline",
+   "fuels": ["diesel"],
+   "fitting": "pro",
+   "by_engine": true,
+   "shop_term": {"en": "glow plugs", "ro": "bujii incandescente"},
+   "notes": [
+    {"text": "Old glow plugs can seize in the engine, and snapping one is a costly repair. Let a mechanic change them on high-mileage diesels."},
+    {"text": "Hard starting and white smoke on cold mornings are typical signs. Change them all at once."}
+   ],
+   "purposes": [
+    {
+     "id": "original",
+     "title": "Like original",
+     "summary": "Heats the engine so a cold diesel starts easily.",
+     "brands": [
+      {"name": "Bosch", "line": "Duraterm", "known_for": "Fast-heating glow plugs with strong owner ratings.", "tier": "mid", "markets": "global"},
+      {"name": "Beru", "line": null, "known_for": "Long-time original supplier for European diesels (BorgWarner).", "tier": "mid", "markets": "global"},
+      {"name": "NGK", "line": null, "known_for": "Original supplier, common on Japanese diesels.", "tier": "mid", "markets": "global"},
+      {"name": "Denso", "line": null, "known_for": "Original glow plugs for many Asian diesels.", "tier": "mid", "markets": "global"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adblue",
+   "title": "AdBlue (DEF)",
+   "blurb": "Fluid and system parts",
+   "icon": "beaker-outline",
+   "fuels": ["diesel"],
+   "min_year": 2010,
+   "condition": "Only if your car has a blue AdBlue filler cap (next to the diesel cap or in the boot).",
+   "fitting": "diy",
+   "by_engine": false,
+   "shop_term": {"en": "AdBlue", "ro": "AdBlue"},
+   "notes": [
+    {"text": "Never put AdBlue in the diesel tank, or diesel in the AdBlue tank: the damage is very costly."},
+    {"text": "Never top it up with water or additives."}
+   ],
+   "purposes": [
+    {
+     "id": "fluid",
+     "title": "AdBlue fluid",
+     "summary": "Any brand with ISO 22241 on the label works, so the cheapest one is fine.",
+     "brands": [
+      {"name": "Yara", "line": "Air1", "known_for": "Large AdBlue maker; canisters and pumps.", "tier": "mid", "markets": "eu"},
+      {"name": "TotalEnergies", "line": "AdBlue", "known_for": "Sold at many fuel stations.", "tier": "mid", "markets": "eu"},
+      {"name": "Greenchem", "line": "AdBlue", "known_for": "Common lower-priced AdBlue in Europe.", "tier": "budget", "markets": "eu"},
+      {"name": "BlueDEF", "line": null, "known_for": "Common DEF brand in US stores.", "tier": "mid", "markets": "us"}
+     ]
+    },
+    {
+     "id": "system",
+     "title": "AdBlue system parts",
+     "summary": "The pump, heater and NOx sensors can fail on some cars. A job for a specialist.",
+     "fitting": "pro",
+     "brands": [
+      {"name": "Bosch", "line": "Denoxtronic", "known_for": "Original AdBlue dosing systems on many diesels.", "tier": "premium", "markets": "global"},
+      {"name": "NTK", "line": null, "known_for": "Big original maker of NOx sensors (NGK group).", "tier": "mid", "markets": "global"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wipers",
+   "title": "Wiper blades",
+   "blurb": "Flat, classic, winter",
+   "icon": "rainy-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "diy",
+   "by_engine": false,
+   "shop_term": {"en": "wiper blades", "ro": "stergatoare"},
+   "notes": [
+    {"text": "Driver and passenger blades are often different lengths: measure yours or use the shop's list. Don't forget the rear wiper."},
+    {"text": "In Europe, good flat blades usually cope with winter fine.", "regions": ["ro", "eu", "uk"]}
+   ],
+   "purposes": [
+    {
+     "id": "flat",
+     "title": "Flat (beam) blades",
+     "summary": "On most cars since about 2005. Even pressure, quiet, and they shed snow well.",
+     "brands": [
+      {"name": "Bosch", "line": "Aerotwin", "known_for": "Frequent test winner; original on many European cars.", "tier": "mid", "markets": "global"},
+      {"name": "Valeo", "line": "Silencio", "known_for": "French original supplier; Silencio is the quiet line.", "tier": "mid", "markets": "eu"},
+      {"name": "Michelin", "line": "Stealth Ultra", "known_for": "Popular US hybrid blade.", "tier": "mid", "markets": "us"},
+      {"name": "Rain-X", "line": "Latitude", "known_for": "US beam blade with a water-repellent coating.", "tier": "mid", "markets": "us"},
+      {"name": "Denso", "line": null, "known_for": "Japanese original supplier.", "tier": "mid", "markets": "global"},
+      {"name": "Heyner", "line": null, "known_for": "German value brand.", "tier": "budget", "markets": "eu"}
+     ]
+    },
+    {
+     "id": "classic",
+     "title": "Classic (frame) blades",
+     "summary": "For older cars that came with metal-frame blades.",
+     "brands": [
+      {"name": "Bosch", "line": "Twin", "known_for": "Classic frame blades, easy to fit.", "tier": "budget", "markets": "eu"},
+      {"name": "Valeo", "line": "Compact", "known_for": "Low-cost frame blades.", "tier": "budget", "markets": "eu"},
+      {"name": "Anco", "line": "31-Series", "known_for": "Common US value blades.", "tier": "budget", "markets": "us"},
+      {"name": "Trico", "line": "Exact Fit", "known_for": "Value frame blades in exact sizes.", "tier": "budget", "markets": "us"}
+     ]
+    },
+    {
+     "id": "winter",
+     "title": "Winter blades",
+     "summary": "A rubber boot keeps ice and snow out of the frame.",
+     "brands": [
+      {"name": "Trico", "line": "Ice", "known_for": "Winter blade with a sealed boot.", "tier": "mid", "markets": "us"},
+      {"name": "Michelin", "line": "Winter", "known_for": "Winter blade with a rubber boot.", "tier": "mid", "markets": "us"},
+      {"name": "Anco", "line": "Winter", "known_for": "Low-cost winter blade.", "tier": "budget", "markets": "us"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bulbs",
+   "title": "Bulbs",
+   "blurb": "Headlights: standard, brighter, xenon",
+   "icon": "bulb-outline",
+   "fuels": ["gas", "diesel", "hybrid", "ev"],
+   "fitting": "diy",
+   "by_engine": false,
+   "shop_term": {"en": "headlight bulb", "ro": "bec far"},
+   "notes": [
+    {"text": "Change headlight bulbs in pairs so both sides match."},
+    {"text": "On some cars the bumper or headlight has to come off to change a bulb: a garage does it quickly."},
+    {"text": "LED replacement bulbs in halogen headlights are usually not road-legal unless approved for your exact car (see the maker's list)."},
+    {"text": "Romania: unapproved LED or xenon kits can fail the ITP.", "regions": ["ro"]}
+   ],
+   "purposes": [
+    {
+     "id": "original",
+     "title": "Like original (halogen)",
+     "summary": "Standard bulbs: good light, normal life.",
+     "brands": [
+      {"name": "Philips", "line": "Vision", "known_for": "Original bulb supplier; good standard bulbs.", "tier": "mid", "markets": "global"},
+      {"name": "Osram", "line": "Original Line", "known_for": "Original supplier; plain, reliable bulbs.", "tier": "mid", "markets": "eu"},
+      {"name": "Sylvania", "line": "Basic", "known_for": "Osram's US brand; standard bulbs.", "tier": "budget", "markets": "us"}
+     ]
+    },
+    {
+     "id": "brighter",
+     "title": "Brighter halogen",
+     "summary": "More light on the road, but a shorter life.",
+     "brands": [
+      {"name": "Philips", "line": "RacingVision GT200", "known_for": "Top-rated in UK bulb tests; one of the brightest legal halogens.", "tier": "premium", "markets": "global"},
+      {"name": "Osram", "line": "Night Breaker 200", "known_for": "Very bright legal halogen; shorter life.", "tier": "premium", "markets": "eu"},
+      {"name": "Philips", "line": "X-tremeVision Pro150", "known_for": "Bright, with a longer life than the brightest bulbs.", "tier": "mid", "markets": "global"},
+      {"name": "Sylvania", "line": "SilverStar Ultra", "known_for": "Bright US halogen line; shorter life.", "tier": "mid", "markets": "us"}
+     ]
+    },
+    {
+     "id": "long_life",
+     "title": "Long life",
+     "summary": "Lasts several times longer: good where bulbs are hard to reach.",
+     "brands": [
+      {"name": "Philips", "line": "LongLife EcoVision", "known_for": "Built for long life rather than extra brightness.", "tier": "mid", "markets": "global"},
+      {"name": "Osram", "line": "Ultra Life", "known_for": "Long-life halogen bulbs.", "tier": "mid", "markets": "eu"},
+      {"name": "Sylvania", "line": "Long Life", "known_for": "Long-life US halogen line.", "tier": "mid", "markets": "us"}
+     ]
+    },
+    {
+     "id": "xenon",
+     "title": "Xenon (HID)",
+     "summary": "Only for cars that came with xenon headlights. Change them in pairs.",
+     "fitting": "pro",
+     "notes": [
+      {"text": "Xenon lights run on high voltage: switch them off and let them cool. A garage is the safer choice."}
+     ],
+     "brands": [
+      {"name": "Philips", "line": "Xenon Vision / X-tremeVision", "known_for": "Original xenon supplier with brighter upgrade lines.", "tier": "premium", "markets": "global"},
+      {"name": "Osram", "line": "Xenarc Original / Night Breaker Laser", "known_for": "Original xenon supplier; Night Breaker for more light.", "tier": "premium", "markets": "global"}
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -25,6 +25,10 @@ export interface AnalyticsEvents {
   purchase_completed: { product: string };
   share_card_shared: { verdict: Verdict; format: string };
   data_deleted: Record<string, never>;
+  /** "Parts for each car": a part category opened (category = our id from data/parts.json; no car, no VIN). */
+  parts_viewed: { category: string };
+  /** "Check it fits your car" tapped (opens the region's parts shop). */
+  parts_shop_opened: { category: string };
 }
 export type AnalyticsEvent = keyof AnalyticsEvents;
 
