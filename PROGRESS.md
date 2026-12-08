@@ -23,21 +23,31 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-11-25, during the phone test** (round 2, fixes 1–6 below). Before that, 2026-11-17: phone-test
-fixes, listing/VIN photo features, data eval, analytics, full Romanian, release prep, bug hunt, design round 2.
+Last updated: **2026-12-08, end of session** (phone test round 2 with fixes 1–13, every car pickable with body
+types, years and engines per model, engine years, redrawn car art). Before that, 2026-11-17: phone-test fixes,
+listing/VIN photo features, data eval, analytics, full Romanian, release prep, bug hunt, design round 2.
 
 ## ▶ NEXT CHAT: START HERE
 
-**State:**
+**State (2026-12-08):**
 - PR edumaf/car_repair#2 (branch `claude/fervent-bohr-s8o6sg`): everything up to 2026-11-16. Not merged.
 - PR edumaf/car_repair#3 (branch `claude/vibrant-cori-kyx5fo`) is **built on top of #2**: merge #2 first, then #3.
-- **Test from branch `claude/vibrant-cori-kyx5fo`** (it has everything in #2 plus this session's work).
+  It now also has all of this session's work (see the round-2 list below). Quality gates at the end of the session:
+  `tsc` clean · **395 Jest tests** pass · `expo lint` 10 old React Compiler errors, nothing new · iOS bundle exports.
+- **Test from branch `claude/vibrant-cori-kyx5fo`**.
+- **Next work, in a new chat: "Parts for each car"** (owner decision 2026-12-07, before launch). The owner has the
+  prompt; the plan must be shown to the owner before building.
+- Still open from the phone test: **K–Q** (Learn, icon + delete data, VIN photo, listing screenshots, price far
+  below, looks, design round 2). Then merge #2 → #3. Then the **interface pass** the owner asked for (car report
+  page looks "too AI-made").
+- **Schedule:** Dec 20 submission depends on the owner's accounts (Supabase + AI key, RevenueCat + App Store Connect
+  products, Expo account, app name, privacy/terms URLs). None exist yet. If not ready by ~Dec 14 → early January.
 
 **Full phone test, second round (2026-11-18 → 11-25, branch `claude/vibrant-cori-kyx5fo`):**
 - ✅ A onboarding · ✅ B language · ✅ C region · ✅ D US car by VIN · ✅ E European VIN · ✅ F pick make and model.
-- 🟡 **G inspection:** steps 1–7 ✅ (answer colors, Next item, keyboard, notes, photo chip, "Known for this model"
-  box). Step 8 (verdict script) waits for ≥ 40% of the checks (see fix 6).
-- ⏳ H–Q not done yet.
+- ✅ **G inspection** (all 8 steps, incl. the verdict script after ≥ 40% of the checks).
+- ✅ H listing check · ✅ I Diagnose · ✅ J Premium features (price check, compare, share card) · ✅ every car
+  pickable (catalog, body types, years, engines, engine years). ⏳ **K–Q** not done yet.
 - **Fixes from this round (all pushed to PR #3):**
   1. Screen headers stayed in the starting language after switching (React Compiler cached `tr()` in the root
      layout) → root layout opts out (`'use no memo'`), regression test `core/i18n/compilerSafety.test.ts`. ✅ re-tested
@@ -49,7 +59,7 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   5. No way back to the car report from the inspection → Garage opens inspection/verdict **on top of the report**
      (`features/car/openCar.ts`, router test), back button says "Report". ✅ re-tested
   6. Owner couldn't find Friendly/Firm on a "Keep checking" verdict → card says when the script appears
-     ("once you've done 22 of the 54 checks"). Needs a phone check.
+     ("once you've done 22 of the 54 checks"). ✅ re-tested.
   7. Going through 54 checks with only Back/Next was slow → **All checks** list (tap "All checks 14/54" under the
      section chips): every check by section with its answer icon, search (accents ignored, RO + EN), "Only
      unanswered", tap to jump (`features/inspection/AllChecksSheet.tsx`, `core/checklist/checksList.ts`, tested).
@@ -64,10 +74,9 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
      phone check.
   9. Price and mileage of a saved car couldn't be changed, so the price check never showed a fair range (it needs
      both) → **Edit price and mileage** card on the car report and the price check (`features/car/CarDetailsEditor`).
-     Needs a phone check.
+     ✅ re-tested.
   10. Tapping the new price field on the car report scrolled the page far down (every keyboard jumped to the
-     listing card) → only the listing box jumps there now. Needs a phone check.
-- ✅ H listing check · ✅ I Diagnose · ✅ J Premium features.
+     listing card) → only the listing box jumps there now. ✅ re-tested.
 - **Every car pickable (owner request, 2026-12-07):** `data/catalog.json` = 85 makes, 1,043 model names sold in Europe
   and the US since ~1995 (incl. Chery, MG, BYD, Omoda, Leapmotor, Lada, Daewoo, ARO). The picker lists every make;
   per make: models with a full page first, then all others by name (→ year + fuel, no typing). Cars without a page
@@ -78,7 +87,7 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   asked only when there are several (also on model pages, e.g. Golf hatchback/estate); a Tiggo 4 showed as a
   sedan before; 13. **car drawings redrawn** so front and back differ (side mirror, almond headlight, tail-light
   block; sedan with a short boot and long bonnet) + a new **estate** drawing (`assets/source/cars/*.svg` → PNG
-  1x/2x/3x, white on transparent). All checked in a browser. Need a phone check.
+  1x/2x/3x, white on transparent). All checked in a browser. ✅ re-tested.
 - **Catalog v3 (2026-12-08, owner: Tiggo 4 showed years back to 1990 and no engines; "all models must have engines,
   years and everything"):** every model has **production years** (year grid shows only those) and, batch by batch,
   its **engines as sold** [name, fuel]; picking an engine sets the fuel; "Not sure" → fuel + engine size. Models
@@ -300,7 +309,8 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 
 ## Owner actions (open)
 
-1. **Test PR #3 on the iPhone** (resume at test E, then the new items M–P below).
+1. **Finish the phone test: K–Q** (list below), then merge PR #2 → PR #3. Skim the new car data:
+   `data/catalog.json` names and `scripts/catalog/engines*.py` / `engine_years.py` (engines and years are AI-drafted).
 2. **Supabase project** for this app (separate from Crystal Check) → then I deploy the backend step by step. Needs an
    **AI key** (Anthropic or Gemini) as a Supabase secret. Never paste keys in the chat.
 3. **RevenueCat + App Store Connect**: products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99),
