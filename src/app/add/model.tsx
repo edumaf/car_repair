@@ -1,9 +1,11 @@
 // Pick a car from our model database: make → model generation → engine → year (CLAUDE.md §20.2). Works for any
 // country. With a VIN, we pre-fill what the VIN tells us (make, VW-group model code, year). With carId, it attaches
-// a model/engine to an existing car instead of creating one.
+// a model/engine to an existing car instead of creating one. With for=parts, it picks a car for the parts guide
+// (nothing is saved to the garage) and swaps itself for that car's parts.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { router, useLocalSearchParams, useNavigation } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import type { CarModel, Engine } from '@/core/data/knowledgeSchema';
@@ -20,7 +22,11 @@ import {
   otherModelsForMake,
   yearsFor,
 } from '@/core/models/matchModels';
+import { partsCarToParams } from '@/core/parts/params';
+import { partsCarTitle, type PartsCar } from '@/core/parts/parts';
 import type { Powertrain } from '@/core/types';
+import { carTitle } from '@/db/carsRepository';
+import { saveLastPartsCar, useLastPartsCar } from '@/features/parts/usePartsCar';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { BodyChoice } from '@/features/add/BodyChoice';
 import { YearChoice } from '@/features/add/YearChoice';
@@ -33,12 +39,12 @@ import { TextField } from '@/design/components/TextField';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
 import { CarDetailsForm, EMPTY_DETAILS, useDetailsValues } from '@/features/add/CarDetailsForm';
-import { useCar, useCreateCar, useUpdateCar } from '@/hooks/useCars';
+import { useCar, useCars, useCreateCar, useUpdateCar } from '@/hooks/useCars';
 import { tr } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { track } from '@/analytics/analytics';
 
-type Step = 'make' | 'model' | 'engine' | 'year' | 'save' | 'manual';
+type Step = 'make' | 'model' | 'engine' | 'year' | 'fuel' | 'save' | 'manual';
 
 const FUELS = [
   { value: 'gas', label: 'Petrol / gas' },
@@ -78,9 +84,18 @@ const yearsLabel = (m: CarModel) => `${m.years[0]}–${m.years[1] >= new Date().
 
 export default function PickModel() {
   const t = useTheme();
-  const p = useLocalSearchParams<{ vin?: string; carId?: string }>();
+  const p = useLocalSearchParams<{ vin?: string; carId?: string; for?: string }>();
   const attachCar = useCar(p.carId);
   const attaching = !!p.carId;
+  const forParts = p.for === 'parts';
+  const nav = useNavigation();
+  const qc = useQueryClient();
+  // Parts mode: the garage's cars and the last picked car as one-tap choices.
+  const savedCars = useCars();
+  const lastParts = useLastPartsCar();
+  useEffect(() => {
+    if (forParts) nav.setOptions({ title: tr('Parts for your car') });
+  }, [forParts, nav]);
   const vinMatch = useMemo(() => (p.vin ? findModelsByVin(p.vin) : null), [p.vin]);
 
   const only = vinMatch && vinMatch.candidates.length === 1 ? vinMatch.candidates[0] : null;
@@ -115,6 +130,23 @@ export default function PickModel() {
     if (router.canDismiss()) router.dismissAll();
     router.push({ pathname: '/car/[id]', params: { id } });
   };
+
+  /** Parts mode: remember the car and show its parts in place of the picker. */
+  const showParts = async (car: PartsCar) => {
+    await saveLastPartsCar(car, qc);
+    router.replace({ pathname: '/parts', params: partsCarToParams(car) });
+  };
+  const pickedForParts = (m: CarModel, e: Engine | null, y: number | null, fuel: Powertrain | null): PartsCar => ({
+    make: m.make,
+    model: m.model,
+    generation: m.generation || null,
+    year: y,
+    powertrain: e?.fuel ?? fuel ?? m.engines[0].fuel,
+    engine: e?.name ?? null,
+    body: m.body[0] ?? null,
+  });
+  // "Not sure" of the engine on a model with petrol and diesel (etc.): the fuel decides which parts apply.
+  const needsFuel = (m: CarModel, e: Engine | null) => !e && new Set(m.engines.map((x) => x.fuel)).size > 1;
 
   const pickYear = (m: CarModel, e: Engine | null) => {
     if (attaching) {
@@ -213,6 +245,38 @@ export default function PickModel() {
     />
   );
 
+  // Parts mode, make step: the last picked car and the garage's cars, one tap away.
+  const garage = (savedCars.data ?? []).filter((c) => c.make && c.model);
+  const last = lastParts.data;
+  const lastIsSaved = !!last && garage.some((c) => partsCarTitle(last) === carTitle({ year: c.year, make: c.make, model: c.model }));
+  const partsQuickPicks =
+    (last && !lastIsSaved) || garage.length ? (
+      <View style={{ gap: space.sm, marginBottom: space.sm }}>
+        <AppText variant="overline" tone="muted">
+          Your cars
+        </AppText>
+        {last && !lastIsSaved ? (
+          <Row
+            title={partsCarTitle(last)}
+            subtitle={[last.generation, last.engine].filter(Boolean).join(' · ') || undefined}
+            highlight
+            onPress={() => router.replace({ pathname: '/parts', params: partsCarToParams(last) })}
+          />
+        ) : null}
+        {garage.map((c) => (
+          <Row
+            key={c.id}
+            title={carTitle({ year: c.year, make: c.make, model: c.model })}
+            subtitle={[c.trim, c.engineDesc].filter(Boolean).join(' · ') || undefined}
+            onPress={() => router.replace({ pathname: '/parts', params: { carId: c.id } })}
+          />
+        ))}
+        <AppText variant="overline" tone="muted" style={styles.groupLabel}>
+          Or pick another car
+        </AppText>
+      </View>
+    ) : null;
+
   if (step === 'make') {
     const makes = listAllMakes().filter((m) => !s || m.toLowerCase().includes(s));
     return (
@@ -224,7 +288,8 @@ export default function PickModel() {
         keyboardDismissMode="on-drag"
         ListHeaderComponent={
           <View style={{ gap: space.md }}>
-            {header('Which make?', attaching ? 'Choose the model' : 'Add a car')}
+            {header('Which make?', forParts ? 'Pick your car' : attaching ? 'Choose the model' : 'Add a car')}
+            {forParts && !s ? partsQuickPicks : null}
             {searchBox('Search makes')}
           </View>
         }
@@ -410,7 +475,9 @@ export default function PickModel() {
             accessibilityLabel={String(item)}
             onPress={() => {
               setYear(item);
-              setStep('save');
+              if (!forParts) setStep('save');
+              else if (needsFuel(model, engine)) setStep('fuel');
+              else showParts(pickedForParts(model, engine, item, null));
             }}
             style={({ pressed }) => [styles.yearCell, { borderColor: t.border, backgroundColor: pressed ? t.sunken : t.surface }]}>
             <AppText variant="heading">{item}</AppText>
@@ -420,13 +487,30 @@ export default function PickModel() {
     );
   }
 
+  if (step === 'fuel' && model) {
+    return (
+      <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.list}>
+        {header('Petrol, diesel or…?', modelTitle(model))}
+        <AppText variant="label" tone="muted">
+          The parts differ by fuel (glow plugs, spark plugs, AdBlue…).
+        </AppText>
+        {FUELS.filter((f) => model.engines.some((e) => e.fuel === f.value)).map((f) => (
+          <Row key={f.value} title={f.label} onPress={() => showParts(pickedForParts(model, null, year, f.value))} />
+        ))}
+        <Button label="Change the engine" kind="ghost" onPress={() => setStep('engine')} />
+      </ScrollView>
+    );
+  }
+
   if (step === 'manual') {
     const canSave = manual.make.trim() && manual.model.trim();
     return (
       <FormScroll contentContainerStyle={styles.list}>
         {header('Tell us about the car', 'Not in our list')}
         <AppText variant="label" tone="muted">
-          You’ll still get the full inspection and verdict. We just won’t have model-specific problems for it yet.
+          {forParts
+            ? 'We’ll show the parts for this kind of car. Your VIN gets you the exact part at any parts shop.'
+            : 'You’ll still get the full inspection and verdict. We just won’t have model-specific problems for it yet.'}
         </AppText>
         <TextField
           label="Make"
@@ -445,14 +529,34 @@ export default function PickModel() {
         ) : null}
         <YearChoice value={manual.year} onChange={(year) => setManual({ ...manual, year })} />
         <EngineChoice engines={[]} value={manual.engine} onChange={(engine) => setManual({ ...manual, engine })} />
-        <CarDetailsForm value={details} onChange={setDetails} />
-        <Button
-          label="Save and see the report"
-          icon="arrow-forward"
-          disabled={!canSave}
-          loading={create.isPending}
-          onPress={saveManual}
-        />
+        {forParts ? (
+          <Button
+            label="Show parts"
+            icon="arrow-forward"
+            disabled={!canSave}
+            onPress={() =>
+              showParts({
+                make: manual.make.trim(),
+                model: manual.model.trim(),
+                year: Number(manual.year) || null,
+                powertrain: manual.engine.fuel,
+                engine: engineDescription(manual.engine),
+                body: manual.body,
+              })
+            }
+          />
+        ) : (
+          <>
+            <CarDetailsForm value={details} onChange={setDetails} />
+            <Button
+              label="Save and see the report"
+              icon="arrow-forward"
+              disabled={!canSave}
+              loading={create.isPending}
+              onPress={saveManual}
+            />
+          </>
+        )}
       </FormScroll>
     );
   }

@@ -43,6 +43,7 @@ import { getModel } from '@/core/data/knowledge';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
+import { PartsEntryCard } from '@/features/parts/PartsUi';
 import { recallsBucket } from '@/core/analyticsEvents';
 
 function RecallItem({ recall }: { recall: Recall }) {
@@ -568,6 +569,13 @@ export default function CarReport() {
               : router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } })
           }
         />
+        {c.make && c.model ? (
+          <PartsEntryCard
+            title="Parts for this car"
+            subtitle="Brakes, battery, filters and more: well-known brands, from budget to premium."
+            onPress={() => router.push({ pathname: '/parts', params: { carId: c.id } })}
+          />
+        ) : null}
         {c.verdict ? (
           <Button
             label="See the verdict"
