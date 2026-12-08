@@ -73,7 +73,8 @@ export function otherModelsForMake(
   const seen = new Set<string>();
   const out: CatalogModel[] = [];
   for (const c of catalog) {
-    if (!wanted.includes(norm(c.make))) continue;
+    // (Catalog makes can be grouped too: "KGM / SsangYong".)
+    if (!names(c.make).some((n) => wanted.includes(n))) continue;
     for (const entry of c.models) {
       const m = catalogModel(entry);
       const key = modelKey(m.name);

@@ -19,7 +19,7 @@ describe('catalog of makes and models (pick any car)', () => {
     const makes = CATALOG.map((c) => norm(c.make));
     expect(new Set(makes).size).toBe(makes.length);
     for (const c of CATALOG) {
-      const models = c.models.map((m) => modelKey(m[0]));
+      const models = c.models.map((m) => modelKey(m.name));
       expect({ make: c.make, dupes: models.filter((m, i) => models.indexOf(m) !== i) }).toEqual({ make: c.make, dupes: [] });
     }
   });
@@ -28,7 +28,7 @@ describe('catalog of makes and models (pick any car)', () => {
     expect(CATALOG.length).toBeGreaterThanOrEqual(80);
     const all = listAllMakes();
     for (const make of ['Chery', 'MG', 'BYD', 'Omoda', 'Leapmotor', 'Lada', 'Daewoo', 'Cupra', 'Mini', 'Land Rover']) expect(all).toContain(make);
-    expect(CATALOG.find((c) => c.make === 'Chery')?.models.map((m) => m[0])).toEqual(expect.arrayContaining(['Tiggo 4', 'Tiggo 7', 'Tiggo 8']));
+    expect(CATALOG.find((c) => c.make === 'Chery')?.models.map((m) => m.name)).toEqual(expect.arrayContaining(['Tiggo 4', 'Tiggo 7', 'Tiggo 8']));
   });
 
   it('every make with full model pages is in the list, also grouped ones (Opel / Vauxhall, Hyundai / Kia)', () => {
@@ -48,10 +48,29 @@ describe('catalog of makes and models (pick any car)', () => {
 
   it('knows each model’s body type, and lists several only where the model came in several', () => {
     const find = (make: string, name: string) =>
-      catalogModel(CATALOG.find((c) => c.make === make)!.models.find((m) => m[0] === name)!);
+      catalogModel(CATALOG.find((c) => c.make === make)!.models.find((m) => m.name === name)!);
     expect(find('Chery', 'Tiggo 4').bodies).toEqual(['suv']); // owner: it showed as a sedan
     expect(find('Volkswagen', 'Passat').bodies).toEqual(['sedan', 'estate']);
     expect(find('Dacia', 'Logan MCV').bodies).toEqual(['estate']);
     expect(find('Ford', 'Ranger').bodies).toEqual(['pickup']);
+  });
+
+  it('knows the years and, for the first batch of makes, the engines (owner: Tiggo 4 showed years back to 1990, no engines)', () => {
+    const find = (make: string, name: string) =>
+      catalogModel(CATALOG.find((c) => c.make === make)!.models.find((m) => m.name === name)!);
+    expect(find('Chery', 'Tiggo 4').years).toEqual([2017, null]);
+    expect(find('Chery', 'Tiggo 4').engines.length).toBeGreaterThan(0);
+    expect(find('Volkswagen', 'Arteon').years).toEqual([2017, 2024]);
+    expect(find('Volkswagen', 'Arteon').engines.map((e) => e.fuel)).toEqual(expect.arrayContaining(['gas', 'diesel', 'hybrid']));
+    const thisYear = new Date().getFullYear();
+    for (const c of CATALOG) for (const m of c.models) {
+      expect(m.years[0]).toBeGreaterThanOrEqual(1950);
+      expect(m.years[1] ?? thisYear).toBeLessThanOrEqual(thisYear + 1);
+    }
+  });
+
+  it('grouped catalog makes still list their models (KGM / SsangYong was empty)', () => {
+    expect(otherModelsForMake('KGM / SsangYong').map((m) => m.name)).toEqual(expect.arrayContaining(['Tivoli', 'Korando']));
+    for (const make of listAllMakes()) expect({ make, n: modelPagesForMake(make).length + otherModelsForMake(make).length }).not.toEqual({ make, n: 0 });
   });
 });

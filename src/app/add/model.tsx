@@ -12,12 +12,11 @@ import { BODY_TYPES, type BodyType, type CatalogModel } from '@/core/data/catalo
 import { findModelsByVin, listAllMakes, modelPagesForMake, otherModelsForMake } from '@/core/models/matchModels';
 import { BodyChoice } from '@/features/add/BodyChoice';
 import { YearChoice } from '@/features/add/YearChoice';
-import type { Powertrain } from '@/core/types';
+import { EngineChoice, engineDescription, type EngineValue } from '@/features/add/EngineChoice';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
 import { Button } from '@/design/components/Button';
 import { CarHeader } from '@/design/components/CarHeader';
-import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { TextField } from '@/design/components/TextField';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
@@ -85,10 +84,13 @@ export default function PickModel() {
     make: '',
     model: '',
     year: '',
-    fuel: 'gas' as Powertrain,
     // Body types the picked model came in (from the car list); the user picks one only if there are several.
     bodies: [...BODY_TYPES] as BodyType[],
     body: null as BodyType | null,
+    // The picked model's years and engines (from the car list); none when the user types the car in.
+    years: null as [number, number | null] | null,
+    engines: [] as CatalogModel['engines'],
+    engine: { engine: null, fuel: 'gas', size: null } as EngineValue,
   });
   // Model-page cars: the body, asked only when the generation came in several (e.g. sedan and estate).
   const [pageBody, setPageBody] = useState<BodyType | null>(null);
@@ -130,7 +132,8 @@ export default function PickModel() {
       make: manual.make.trim(),
       modelName: manual.model.trim(),
       year: Number(manual.year) || null,
-      powertrain: manual.fuel,
+      powertrain: manual.engine.fuel,
+      engineDesc: engineDescription(manual.engine),
       body: manual.body,
       vin: p.vin ?? null,
     });
@@ -181,7 +184,16 @@ export default function PickModel() {
       label="My car isn’t listed"
       kind="ghost"
       onPress={() => {
-        setManual((m) => ({ ...m, make: make?.split(' / ')[0] ?? m.make, model: '', bodies: [...BODY_TYPES], body: null }));
+        setManual((m) => ({
+          ...m,
+          make: make?.split(' / ')[0] ?? m.make,
+          model: '',
+          bodies: [...BODY_TYPES],
+          body: null,
+          years: null,
+          engines: [],
+          engine: { engine: null, fuel: 'gas', size: null },
+        }));
         setFromList(false);
         setStep('manual');
       }}
@@ -278,8 +290,16 @@ export default function PickModel() {
                   ...m,
                   make: make.split(' / ')[0],
                   model: x.name.name,
+                  year: '',
                   bodies: x.name.bodies,
                   body: x.name.bodies.length === 1 ? x.name.bodies[0] : null,
+                  years: x.name.years,
+                  engines: x.name.engines,
+                  // One engine (or one fuel, e.g. electric only): nothing to ask.
+                  engine:
+                    x.name.engines.length === 1
+                      ? { engine: x.name.engines[0].name, fuel: x.name.engines[0].fuel, size: null }
+                      : { engine: null, fuel: x.name.engines[0]?.fuel ?? 'gas', size: null },
                 }));
                 setFromList(true);
                 setSearch('');
@@ -420,8 +440,10 @@ export default function PickModel() {
         {manual.bodies.length > 1 ? (
           <BodyChoice bodies={manual.bodies} value={manual.body} onChange={(body) => setManual({ ...manual, body })} />
         ) : null}
-        <YearChoice value={manual.year} onChange={(year) => setManual({ ...manual, year })} />
-        <ChoiceChips label="Fuel" choices={FUELS} value={manual.fuel} onChange={(fuel) => setManual({ ...manual, fuel })} />
+        <YearChoice value={manual.year} onChange={(year) => setManual({ ...manual, year })} range={manual.years ?? undefined} />
+        {manual.engines.length === 1 ? null : (
+          <EngineChoice engines={manual.engines} value={manual.engine} onChange={(engine) => setManual({ ...manual, engine })} />
+        )}
         <CarDetailsForm value={details} onChange={setDetails} />
         <Button
           label="Save and see the report"
