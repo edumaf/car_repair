@@ -87,6 +87,10 @@ fixes, listing/VIN photo features, data eval, analytics, full Romanian, release 
   car list (4 batches: Chinese brands + VW group + Dacia/Renault; mainstream EU/Asian; premium; US/Eastern Europe/
   exotics) + 155 with full model pages; a test fails if any name-only model lacks engines. Fixed: KGM / SsangYong
   listed no models. **Owner/mechanic: the engine lists are AI-drafted from general knowledge — skim them.**
+  Owner: car-list models must use the same steps as a model page (Golf Mk7) → `catalogAsModel` shapes them like a
+  model page without problems: **model → engine → year → save** (one question per screen; one engine → no engine
+  screen; "Not sure" + several fuels → fuel question on the save screen). The car never stores a fake model id.
+  The typed-in form is only for "My car isn't listed".
 - **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
   ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner
   finds the car report page "too AI-made" — redesign it (and review the other screens) once A–Q pass.

@@ -6,7 +6,15 @@ import type { VehicleReport } from '../vehicle/types';
 
 export function manualReport(
   input:
-    | { model: CarModel; engine: Engine | null; year: number | null; vin: string | null; body?: string | null }
+    | {
+        model: CarModel;
+        engine: Engine | null;
+        year: number | null;
+        vin: string | null;
+        body?: string | null;
+        /** Fuel the user picked when the engine is "Not sure" and the model's engines use different fuels. */
+        powertrain?: Powertrain | null;
+      }
     | {
         make: string;
         modelName: string;
@@ -25,10 +33,10 @@ export function manualReport(
       year: input.year,
       make: fromDb ? input.model.make : input.make,
       model: fromDb ? input.model.model : input.modelName,
-      trim: fromDb ? input.model.generation : null,
+      trim: fromDb ? input.model.generation || null : null,
       // The body the user picked when the model came in several; else the model page's first (or none).
       body: input.body ?? (fromDb ? input.model.body[0] : null),
-      powertrain: fromDb ? (input.engine?.fuel ?? input.model.engines[0].fuel) : input.powertrain,
+      powertrain: fromDb ? (input.engine?.fuel ?? input.powertrain ?? input.model.engines[0].fuel) : input.powertrain,
       engineDesc: fromDb ? (input.engine?.name ?? null) : (input.engineDesc ?? null),
       drive: null,
       plantCountry: null,

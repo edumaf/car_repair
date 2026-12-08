@@ -1,6 +1,6 @@
 import { MODELS } from './knowledge';
 import { CATALOG, catalogFileSchema, catalogModel, rawCatalog } from './catalog';
-import { listAllMakes, modelPagesForMake, otherModelsForMake } from '../models/matchModels';
+import { catalogAsModel, isCatalogModel, listAllMakes, modelPagesForMake, modelTitle, otherModelsForMake } from '../models/matchModels';
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const modelKey = (s: string) =>
@@ -81,5 +81,17 @@ describe('catalog of makes and models (pick any car)', () => {
         .map((m) => `${make} ${m.name}`),
     );
     expect(missing).toEqual([]);
+  });
+
+  it('a car-list model goes through the model-page screens (engine → year → save), without a model page id', () => {
+    const tiggo = otherModelsForMake('Chery').find((m) => m.name === 'Tiggo 4')!;
+    const m = catalogAsModel('Chery', tiggo, 2026);
+    expect(isCatalogModel(m)).toBe(true);
+    expect(isCatalogModel(MODELS[0])).toBe(false);
+    expect(m.years).toEqual([2017, 2026]);
+    expect(m.engines.map((e) => e.name)).toEqual(tiggo.engines.map((e) => e.name));
+    expect(m.problems).toEqual([]);
+    expect(modelTitle(m)).toBe('Chery Tiggo 4');
+    expect(modelTitle(MODELS.find((x) => x.generation === 'Mk7')!)).toMatch(/ · Mk7$/);
   });
 });

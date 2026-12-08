@@ -86,6 +86,34 @@ export function otherModelsForMake(
   return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 }
 
+const CATALOG_ID = 'catalog:';
+
+/**
+ * A model from the car list (name, years, engines, bodies) shaped like a model page with no known problems, so
+ * picking it goes through the same screens as a model page: engine → year → save (owner, 2026-12-08).
+ */
+export function catalogAsModel(make: string, m: CatalogModel, thisYear: number = new Date().getFullYear()): CarModel {
+  return {
+    id: `${CATALOG_ID}${norm(make)}:${modelKey(m.name)}`,
+    make,
+    model: m.name,
+    generation: '',
+    years: [m.years[0], m.years[1] ?? thisYear],
+    markets: ['global'],
+    body: m.bodies,
+    engines: m.engines.map((e, i) => ({ id: `e${i + 1}`, name: e.name, fuel: e.fuel })),
+    strengths: [],
+    problems: [],
+    buying_tips: [],
+  };
+}
+
+/** True for a car-list model shaped by catalogAsModel (it has no model page: never store its id). */
+export const isCatalogModel = (m: CarModel) => m.id.startsWith(CATALOG_ID);
+
+/** "Volkswagen Golf · Mk7", or "Chery Tiggo 4" for a car-list model (no generation). */
+export const modelTitle = (m: CarModel) => `${m.make} ${m.model}${m.generation ? ` · ${m.generation}` : ''}`;
+
 export interface VinMatch {
   /** Make guessed from the manufacturer code (first 3 characters), if we know it. */
   make: string | null;

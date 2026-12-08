@@ -9,7 +9,17 @@ import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 're
 import type { CarModel, Engine } from '@/core/data/knowledgeSchema';
 import { manualReport } from '@/core/models/manualReport';
 import { BODY_TYPES, type BodyType, type CatalogModel } from '@/core/data/catalog';
-import { findModelsByVin, listAllMakes, modelPagesForMake, otherModelsForMake } from '@/core/models/matchModels';
+import {
+  catalogAsModel,
+  findModelsByVin,
+  isCatalogModel,
+  listAllMakes,
+  modelPagesForMake,
+  modelTitle,
+  otherModelsForMake,
+} from '@/core/models/matchModels';
+import type { Powertrain } from '@/core/types';
+import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { BodyChoice } from '@/features/add/BodyChoice';
 import { YearChoice } from '@/features/add/YearChoice';
 import { EngineChoice, engineDescription, type EngineValue } from '@/features/add/EngineChoice';
@@ -87,15 +97,12 @@ export default function PickModel() {
     // Body types the picked model came in (from the car list); the user picks one only if there are several.
     bodies: [...BODY_TYPES] as BodyType[],
     body: null as BodyType | null,
-    // The picked model's years and engines (from the car list); none when the user types the car in.
-    years: null as [number, number | null] | null,
-    engines: [] as CatalogModel['engines'],
     engine: { engine: null, fuel: 'gas', size: null } as EngineValue,
   });
   // Model-page cars: the body, asked only when the generation came in several (e.g. sedan and estate).
   const [pageBody, setPageBody] = useState<BodyType | null>(null);
-  // The manual form was reached by picking a model name from the list (make and model already known).
-  const [fromList, setFromList] = useState(false);
+  // Engine "Not sure" on a model whose engines use different fuels: which fuel (decides the checks that apply).
+  const [unsureFuel, setUnsureFuel] = useState<Powertrain | null>(null);
   const create = useCreateCar();
   const update = useUpdateCar(p.carId ?? '');
 
@@ -121,8 +128,14 @@ export default function PickModel() {
 
   const save = async () => {
     if (!model) return;
-    const report = manualReport({ model, engine, year, vin: p.vin ?? null, body: pageBody });
-    const id = await create.mutateAsync({ report, modelId: model.id, engineId: engine?.id ?? null, ...values });
+    const listed = isCatalogModel(model);
+    const report = manualReport({ model, engine, year, vin: p.vin ?? null, body: pageBody, powertrain: engine ? null : unsureFuel });
+    const id = await create.mutateAsync({
+      report,
+      modelId: listed ? null : model.id,
+      engineId: listed ? null : (engine?.id ?? null),
+      ...values,
+    });
     track('car_added', { method: 'model_list', powertrain: report.decode.powertrain, has_report: false });
     openCar(id);
   };
@@ -190,11 +203,8 @@ export default function PickModel() {
           model: '',
           bodies: [...BODY_TYPES],
           body: null,
-          years: null,
-          engines: [],
           engine: { engine: null, fuel: 'gas', size: null },
         }));
-        setFromList(false);
         setStep('manual');
       }}
     />
@@ -285,25 +295,20 @@ export default function PickModel() {
             <Row
               title={x.name.name}
               onPress={() => {
-                // Make, model and body types are known: only year and fuel left (+ body if it came in several).
-                setManual((m) => ({
-                  ...m,
-                  make: make.split(' / ')[0],
-                  model: x.name.name,
-                  year: '',
-                  bodies: x.name.bodies,
-                  body: x.name.bodies.length === 1 ? x.name.bodies[0] : null,
-                  years: x.name.years,
-                  engines: x.name.engines,
-                  // One engine (or one fuel, e.g. electric only): nothing to ask.
-                  engine:
-                    x.name.engines.length === 1
-                      ? { engine: x.name.engines[0].name, fuel: x.name.engines[0].fuel, size: null }
-                      : { engine: null, fuel: x.name.engines[0]?.fuel ?? 'gas', size: null },
-                }));
-                setFromList(true);
+                // Same screens as a model page (engine → year → save), just without known problems.
+                const m = catalogAsModel(make.split(' / ')[0], x.name);
+                setModel(m);
                 setSearch('');
-                setStep('manual');
+                setPageBody(null);
+                setUnsureFuel(null);
+                if (m.engines.length === 1) {
+                  // One engine (e.g. electric only): nothing to ask.
+                  setEngine(m.engines[0]);
+                  pickYear(m, m.engines[0]);
+                } else {
+                  setEngine(null);
+                  setStep('engine');
+                }
               }}
             />
           )
@@ -347,11 +352,12 @@ export default function PickModel() {
             Which engine?
           </AppText>
         ) : (
-          header('Which engine?', `${model.make} ${model.model} · ${model.generation}`)
+          header('Which engine?', modelTitle(model))
         )}
         <AppText variant="label" tone="muted">
-          It’s on the registration document, the listing, or the back of the car. Not sure? Pick “Not sure”: you’ll see the problems for all
-          engines.
+          {isCatalogModel(model)
+            ? 'It’s on the registration document, the listing, or the back of the car.'
+            : 'It’s on the registration document, the listing, or the back of the car. Not sure? Pick “Not sure”: you’ll see the problems for all engines.'}
         </AppText>
         {model.engines.map((e) => (
           <Row
@@ -383,7 +389,7 @@ export default function PickModel() {
         key="years"
         style={{ backgroundColor: t.bg }}
         contentContainerStyle={styles.list}
-        ListHeaderComponent={header('Which year?', `${model.make} ${model.model} · ${model.generation}`)}
+        ListHeaderComponent={header('Which year?', modelTitle(model))}
         data={years}
         numColumns={3}
         columnWrapperStyle={{ gap: space.sm }}
@@ -408,42 +414,27 @@ export default function PickModel() {
     const canSave = manual.make.trim() && manual.model.trim();
     return (
       <FormScroll contentContainerStyle={styles.list}>
-        {fromList ? header(`${manual.make} ${manual.model}`, 'Add a car') : header('Tell us about the car', 'Not in our list')}
+        {header('Tell us about the car', 'Not in our list')}
         <AppText variant="label" tone="muted">
           You’ll still get the full inspection and verdict. We just won’t have model-specific problems for it yet.
         </AppText>
-        {fromList ? (
-          <Button
-            label="Change the model"
-            kind="ghost"
-            onPress={() => {
-              setFromList(false);
-              setStep('model');
-            }}
-          />
-        ) : (
-          <>
-            <TextField
-              label="Make"
-              value={manual.make}
-              onChangeText={(v) => setManual({ ...manual, make: v })}
-              placeholder={tr('e.g. Lada')}
-            />
-            <TextField
-              label="Model"
-              value={manual.model}
-              onChangeText={(v) => setManual({ ...manual, model: v })}
-              placeholder={tr('e.g. Niva')}
-            />
-          </>
-        )}
+        <TextField
+          label="Make"
+          value={manual.make}
+          onChangeText={(v) => setManual({ ...manual, make: v })}
+          placeholder={tr('e.g. Lada')}
+        />
+        <TextField
+          label="Model"
+          value={manual.model}
+          onChangeText={(v) => setManual({ ...manual, model: v })}
+          placeholder={tr('e.g. Niva')}
+        />
         {manual.bodies.length > 1 ? (
           <BodyChoice bodies={manual.bodies} value={manual.body} onChange={(body) => setManual({ ...manual, body })} />
         ) : null}
-        <YearChoice value={manual.year} onChange={(year) => setManual({ ...manual, year })} range={manual.years ?? undefined} />
-        {manual.engines.length === 1 ? null : (
-          <EngineChoice engines={manual.engines} value={manual.engine} onChange={(engine) => setManual({ ...manual, engine })} />
-        )}
+        <YearChoice value={manual.year} onChange={(year) => setManual({ ...manual, year })} />
+        <EngineChoice engines={[]} value={manual.engine} onChange={(engine) => setManual({ ...manual, engine })} />
         <CarDetailsForm value={details} onChange={setDetails} />
         <Button
           label="Save and see the report"
@@ -463,14 +454,22 @@ export default function PickModel() {
         <CarHeader
           overline="Your car"
           title={[year, model.make, model.model].filter(Boolean).join(' ')}
-          trim={model.generation}
+          trim={model.generation || null}
           engineDesc={engine?.name ?? 'Engine not chosen'}
-          powertrain={engine?.fuel ?? model.engines[0].fuel}
+          powertrain={engine?.fuel ?? unsureFuel ?? model.engines[0].fuel}
           vin={p.vin ?? null}
           kind={bodyKind(pageBody ?? model.body[0])}
         />
         <Button label="Change" kind="ghost" onPress={() => setStep('engine')} />
         {pageBodies.length > 1 ? <BodyChoice bodies={pageBodies} value={pageBody} onChange={setPageBody} /> : null}
+        {!engine && new Set(model.engines.map((e) => e.fuel)).size > 1 ? (
+          <ChoiceChips
+            label="Fuel"
+            choices={FUELS.filter((f) => model.engines.some((e) => e.fuel === f.value))}
+            value={unsureFuel}
+            onChange={setUnsureFuel}
+          />
+        ) : null}
         <CarDetailsForm value={details} onChange={setDetails} />
         <Button label="Save and see the report" icon="arrow-forward" loading={create.isPending} onPress={save} />
       </FormScroll>
