@@ -71,8 +71,8 @@ export default function PartsHome() {
         <View style={styles.trustRow}>
           <Ionicons name="barcode-outline" size={20} color={t.brand} />
           <AppText variant="label" style={{ flex: 1 }}>
-            Whether a part fits is checked in the shop’s catalogue, never guessed by AI. Give the shop or your mechanic your
-            VIN to get the exact part number.
+            Whether a part fits your car is never guessed by the app or AI. Give the parts shop or your mechanic your VIN
+            to get the exact part number.
           </AppText>
         </View>
         <View style={styles.trustRow}>

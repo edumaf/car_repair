@@ -10,7 +10,6 @@ import { partsCarTitle } from '@/core/parts/parts';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { powertrainLabel } from '@/core/vehicle/labels';
 import { AppText } from '@/design/components/AppText';
-import { Button } from '@/design/components/Button';
 import { CarArt } from '@/design/components/CarArt';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { NightPanel } from '@/design/components/NightPanel';
@@ -254,19 +253,23 @@ export function FittingNote({ fitting }: { fitting: PartFitting }) {
   return <NoteBox strong={f.strong} text={f.text} color={f.color} icon={f.icon} />;
 }
 
-/** "Check it fits your car" button with the shop name and the VIN advice. */
-export function CheckFitsButton({ shopName, how, onPress }: { shopName: string; how: 'car_catalog' | 'search'; onPress: () => void }) {
-  return (
-    <View style={{ gap: space.xs }}>
-      <Button label="Check it fits your car" icon="open-outline" onPress={onPress} />
-      <AppText variant="caption" tone="muted" align="center">
-        {how === 'car_catalog'
-          ? tr('Opens {shop}’s catalogue for your car. Give the shop or your mechanic your VIN to get the exact part number.', {
-              shop: shopName,
-            })
-          : tr('Opens a search on {shop}. Give the shop or your mechanic your VIN to get the exact part number.', { shop: shopName })}
-      </AppText>
-    </View>
+/** How to get the exact part: the VIN at any parts shop or mechanic (tires: the size on the sidewall). No shop links:
+ *  people buy wherever they want (owner, 2026-12-08), and fitment is never guessed by the app or AI. */
+export function ExactPartNote({ byCar }: { byCar: boolean }) {
+  return byCar ? (
+    <NoteBox
+      strong="Getting the exact part"
+      text="Give the parts shop or your mechanic your VIN (it’s on the registration document) and they’ll find the exact part number. Buy from any shop you trust."
+      color="brand"
+      icon="barcode-outline"
+    />
+  ) : (
+    <NoteBox
+      strong="Getting the right size"
+      text="Tires go by size: copy it from the side of your tire (e.g. 205/55 R16 91V) and buy from any shop you trust."
+      color="brand"
+      icon="resize-outline"
+    />
   );
 }
 

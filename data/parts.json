@@ -2,7 +2,7 @@
  "_meta": {
   "version": 1,
   "ai_drafted": true,
-  "note": "Aftermarket parts guide: part categories split by purpose, with well-known brands / product lines, what each is known for and a rough price tier. AI-drafted in Dec 2026 from general knowledge, public tests (ADAC, Auto Express, Autocar) and retailer buying guides. A mechanic must review it before launch. Brand names only: no prices, no links, no fitment (fitment is checked in a parts shop's catalogue). We sell nothing and earn nothing from these brands. Markets: us = US only, eu = Europe (incl. UK and Romania), ro = Romania only, global = everywhere."
+  "note": "Aftermarket parts guide: part categories split by purpose, with well-known brands / product lines, what each is known for and a rough price tier. AI-drafted in Dec 2026 from general knowledge, public tests (ADAC, Auto Express, Autocar) and retailer buying guides. A mechanic must review it before launch. Brand names only: no prices, no links, no fitment (the parts shop or a mechanic finds the exact part from the car's VIN). We sell nothing and earn nothing from these brands. Markets: us = US only, eu = Europe (incl. UK and Romania), ro = Romania only, global = everywhere."
  },
  "categories": [
   {
@@ -12,8 +12,6 @@
    "icon": "disc-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "mechanic",
-   "by_engine": false,
-   "shop_term": {"en": "brake pads", "ro": "placute frana"},
    "notes": [
     {"text": "Change pads and discs on both sides of the same axle together."},
     {"text": "Hybrids and EVs brake mostly with the motor, so discs often rust from little use before they wear out.", "fuels": ["hybrid", "ev"]}
@@ -59,8 +57,6 @@
    "icon": "car-sport-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "mechanic",
-   "by_engine": false,
-   "shop_term": {"en": "shock absorbers", "ro": "amortizoare"},
    "notes": [
     {"text": "Change shocks in pairs (both sides of an axle) and get a wheel alignment afterwards."},
     {"text": "Top mounts and bump stops are cheap: change them with the shocks."}
@@ -136,8 +132,6 @@
    "icon": "git-network-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "mechanic",
-   "by_engine": false,
-   "shop_term": {"en": "control arm", "ro": "brat suspensie"},
    "notes": [
     {"text": "Clunks over bumps or loose steering often come from worn joints or bushes."},
     {"text": "Get a wheel alignment after changing steering or suspension parts."}
@@ -174,9 +168,7 @@
    "icon": "radio-button-on-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "pro",
-   "by_engine": false,
    "by_car": false,
-   "shop_term": {"en": "tires", "ro": "anvelope"},
    "notes": [
     {"text": "Your tire size is on the tire sidewall (e.g. 205/55 R16 91V) and on a sticker in the door frame."},
     {"text": "Tires older than about 6 years get hard, even with good tread: check the date code."},
@@ -188,7 +180,6 @@
      "id": "summer",
      "title": "Summer",
      "summary": "Most grip and shortest braking above about 7 °C. Hard and slippery in the cold.",
-     "shop_term": {"en": "summer tires", "ro": "anvelope vara"},
      "brands": [
       {"name": "Michelin", "line": "Primacy 4+ / Pilot Sport 5", "known_for": "Long-lasting and quiet; Pilot Sport for sporty cars.", "tier": "premium", "markets": "global"},
       {"name": "Continental", "line": "PremiumContact 7 / SportContact 7", "known_for": "Frequent test winners for wet and dry braking.", "tier": "premium", "markets": "global"},
@@ -203,7 +194,6 @@
      "id": "winter",
      "title": "Winter",
      "summary": "Soft rubber for snow, slush and ice. Use them below about 7 °C.",
-     "shop_term": {"en": "winter tires", "ro": "anvelope iarna"},
      "brands": [
       {"name": "Michelin", "line": "Alpin", "known_for": "Long life and strong braking on wet and snowy roads.", "tier": "premium", "markets": "eu"},
       {"name": "Michelin", "line": "X-Ice Snow", "known_for": "Ice and snow tire for hard North American winters.", "tier": "premium", "markets": "us"},
@@ -221,7 +211,6 @@
      "id": "all_season",
      "title": "All-season",
      "summary": "One set all year, for mild winters and city driving. A compromise in deep snow and summer heat.",
-     "shop_term": {"en": "all season tires", "ro": "anvelope all season"},
      "notes": [
       {"text": "US all-season tires often lack the snowflake symbol. For real winters, choose all-weather or winter tires.", "regions": ["us"]}
      ],
@@ -244,8 +233,6 @@
    "icon": "battery-charging-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "diy",
-   "by_engine": false,
-   "shop_term": {"en": "car battery", "ro": "baterie auto"},
    "notes": [
     {"text": "Match the type (standard, EFB or AGM), the size and the capacity (Ah) of the old battery."},
     {"text": "On start-stop cars the new battery often has to be registered with a diagnostic tool.", "fuels": ["gas", "diesel"]}
@@ -317,8 +304,6 @@
    "icon": "water-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "pro",
-   "by_engine": true,
-   "shop_term": {"en": "oil filter", "ro": "filtru ulei"},
    "notes": [],
    "purposes": [
     {
@@ -326,7 +311,6 @@
      "title": "Engine oil",
      "summary": "Use the grade and approval in your handbook (e.g. 5W-30, VW 504 00, ACEA C3, API SP).",
      "fuels": ["gas", "diesel", "hybrid"],
-     "shop_term": {"en": "engine oil", "ro": "ulei motor"},
      "notes": [
       {"text": "The approval matters more than the brand: any brand that lists your car's approval on the can will do."},
       {"text": "Diesels with a particulate filter (DPF) need low-ash oil (ACEA C class).", "fuels": ["diesel"]}
@@ -365,7 +349,6 @@
      "title": "Cabin (pollen) filter",
      "summary": "Cleans the air inside the car. Change it yearly; a carbon filter also cuts smells.",
      "fitting": "diy",
-     "shop_term": {"en": "cabin air filter", "ro": "filtru polen"},
      "brands": [
       {"name": "Mann-Filter", "line": "FreciousPlus", "known_for": "Traps pollen, fine dust and allergens.", "tier": "premium", "markets": "global"},
       {"name": "Bosch", "line": "FILTER+", "known_for": "Carbon and anti-allergen filters that cut smells.", "tier": "mid", "markets": "global"},
@@ -383,8 +366,6 @@
    "icon": "sync-outline",
    "fuels": ["gas", "diesel", "hybrid"],
    "fitting": "pro",
-   "by_engine": true,
-   "shop_term": {"en": "timing belt kit", "ro": "kit distributie"},
    "notes": [
     {"text": "Your engine has either a belt or a chain: the handbook or the shop's catalogue tells you which."},
     {"text": "Change a belt at the interval in your handbook (km or years, whichever comes first). If it snaps, the engine can be wrecked."},
@@ -438,8 +419,6 @@
    "fuels": ["gas", "diesel", "hybrid"],
    "manual_only": true,
    "fitting": "pro",
-   "by_engine": true,
-   "shop_term": {"en": "clutch kit", "ro": "kit ambreiaj"},
    "notes": [
     {"text": "Many diesels and newer petrol cars have a dual-mass flywheel (DMF). If it rattles or vibrates at idle, change it with the clutch."}
    ],
@@ -486,8 +465,6 @@
    "icon": "flash-outline",
    "fuels": ["gas", "hybrid"],
    "fitting": "diy",
-   "by_engine": true,
-   "shop_term": {"en": "spark plugs", "ro": "bujii"},
    "notes": [
     {"text": "Use the exact plug type for your engine (handbook or shop catalogue). Performance plugs rarely add power."},
     {"text": "Change them with the engine cold and tighten them to the torque in the handbook."},
@@ -525,8 +502,6 @@
    "icon": "flame-outline",
    "fuels": ["diesel"],
    "fitting": "pro",
-   "by_engine": true,
-   "shop_term": {"en": "glow plugs", "ro": "bujii incandescente"},
    "notes": [
     {"text": "Old glow plugs can seize in the engine, and snapping one is a costly repair. Let a mechanic change them on high-mileage diesels."},
     {"text": "Hard starting and white smoke on cold mornings are typical signs. Change them all at once."}
@@ -554,8 +529,6 @@
    "min_year": 2010,
    "condition": "Only if your car has a blue AdBlue filler cap (next to the diesel cap or in the boot).",
    "fitting": "diy",
-   "by_engine": false,
-   "shop_term": {"en": "AdBlue", "ro": "AdBlue"},
    "notes": [
     {"text": "Never put AdBlue in the diesel tank, or diesel in the AdBlue tank: the damage is very costly."},
     {"text": "Never top it up with water or additives."}
@@ -591,8 +564,6 @@
    "icon": "rainy-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "diy",
-   "by_engine": false,
-   "shop_term": {"en": "wiper blades", "ro": "stergatoare"},
    "notes": [
     {"text": "Driver and passenger blades are often different lengths: measure yours or use the shop's list. Don't forget the rear wiper."},
     {"text": "In Europe, good flat blades usually cope with winter fine.", "regions": ["ro", "eu", "uk"]}
@@ -641,8 +612,6 @@
    "icon": "bulb-outline",
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "diy",
-   "by_engine": false,
-   "shop_term": {"en": "headlight bulb", "ro": "bec far"},
    "notes": [
     {"text": "Change headlight bulbs in pairs so both sides match."},
     {"text": "On some cars the bumper or headlight has to come off to change a bulb: a garage does it quickly."},

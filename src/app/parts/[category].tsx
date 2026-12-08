@@ -1,15 +1,14 @@
 // One part category for one car: pick what it's for (purpose), see well-known brands from budget to premium, the
-// notes that matter (RAR, fitting), and open the region's parts shop to check what fits. Fitment is never guessed.
+// notes that matter (RAR, fitting) and how to get the exact part (the VIN, at any shop). Fitment is never guessed.
+// No shop links (owner, 2026-12-08: people buy wherever they want).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { type ComponentProps, useEffect, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { track } from '@/analytics/analytics';
 import { plural, tr } from '@/core/i18n/i18n';
 import { partsCarTitle, partsForCar, TIER_LEVEL } from '@/core/parts/parts';
-import { shopLink } from '@/core/parts/shops';
 import { currencySymbol } from '@/core/region';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
@@ -17,7 +16,7 @@ import { Card } from '@/design/components/Card';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { LoadingState } from '@/design/components/States';
 import { radius, space, useTheme } from '@/design/tokens';
-import { BrandCard, CheckFitsButton, FittingNote, NoteBox, PARTS_DISCLAIMER } from '@/features/parts/PartsUi';
+import { BrandCard, ExactPartNote, FittingNote, NoteBox, PARTS_DISCLAIMER } from '@/features/parts/PartsUi';
 import { usePartsCar, type PartsRouteParams } from '@/features/parts/usePartsCar';
 import { useRegion } from '@/hooks/useRegion';
 
@@ -55,11 +54,6 @@ export default function PartsCategory() {
   // Budget first, premium last (stable: keeps the data's order within a tier).
   const brands = [...purpose.brands].sort((a, b) => TIER_LEVEL[a.tier] - TIER_LEVEL[b.tier]);
   const symbol = currencySymbol(region);
-  const link = shopLink(car, { term: purpose.shopTerm, byCar: shown.byCar, byEngine: shown.byEngine }, region);
-  const openShop = () => {
-    track('parts_shop_opened', { category: shown.id });
-    Linking.openURL(link.url).catch(() => {});
-  };
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -119,6 +113,7 @@ export default function PartsCategory() {
           ))}
         </View>
 
+        <ExactPartNote byCar={shown.byCar} />
         <FittingNote fitting={purpose.fitting} />
 
         {shown.notes.length ? (
@@ -142,9 +137,6 @@ export default function PartsCategory() {
           {PARTS_DISCLAIMER}
         </AppText>
       </ScrollView>
-      <SafeAreaView edges={['bottom']} style={[styles.cta, { backgroundColor: t.surface, borderTopColor: t.border }]}>
-        <CheckFitsButton shopName={link.shop.name} how={link.shop.how} onPress={openShop} />
-      </SafeAreaView>
     </View>
   );
 }
@@ -156,5 +148,4 @@ const styles = StyleSheet.create({
   purpose: { borderWidth: 1, borderRadius: radius.md, padding: space.lg, gap: space.xs },
   brandsHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: space.sm },
   bullet: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
-  cta: { paddingHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.sm, borderTopWidth: StyleSheet.hairlineWidth },
 });

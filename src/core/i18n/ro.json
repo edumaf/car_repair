@@ -784,7 +784,6 @@
   "Or pick another car": "Sau alege altă mașină",
   "Petrol, diesel or…?": "Benzină, diesel sau…?",
   "The parts differ by fuel (glow plugs, spark plugs, AdBlue…).": "Piesele diferă după combustibil (bujii incandescente, bujii, AdBlue…).",
-  "We’ll show the parts for this kind of car. The shop’s catalogue checks what fits.": "Îți arătăm piesele pentru acest tip de mașină. Catalogul magazinului verifică ce se potrivește.",
   "Show parts": "Vezi piesele",
   "Parts for this car": "Piese pentru această mașină",
   "Not for this car": "Nu e pentru această mașină",
@@ -801,7 +800,6 @@
   "Pick a car": "Alege o mașină",
   "Pick a part": "Alege o piesă",
   "Well-known brands for each job, from budget to premium. Only what applies to this car.": "Mărci cunoscute pentru fiecare lucrare, de la buget la premium. Doar ce se aplică acestei mașini.",
-  "Whether a part fits is checked in the shop’s catalogue, never guessed by AI. Give the shop or your mechanic your VIN to get the exact part number.": "Dacă o piesă se potrivește se verifică în catalogul magazinului, nu e ghicit de AI. Dă magazinului sau mecanicului VIN-ul (seria de șasiu) ca să afli codul exact al piesei.",
   "Brakes, steering, suspension and airbags: have them fitted by a mechanic.": "Frânele, direcția, suspensia și airbagurile: montajul se face la mecanic.",
   "A guide drafted from public tests and buying guides, not a recommendation for your exact car. Brands change their ranges; prices vary by shop.": "Un ghid alcătuit din teste publice și ghiduri de cumpărare, nu o recomandare pentru mașina ta exactă. Mărcile își schimbă gamele; prețurile diferă de la un magazin la altul.",
   "Change car": "Schimbă mașina",
@@ -824,9 +822,12 @@
   "It needs tools or know-how most owners don’t have.": "Necesită scule sau cunoștințe pe care majoritatea proprietarilor nu le au.",
   "Most owners can fit this": "Majoritatea proprietarilor o pot monta singuri",
   "If you’re not sure, any garage does it quickly.": "Dacă nu ești sigur, orice service o face repede.",
-  "Check it fits your car": "Verifică dacă se potrivește",
-  "Opens {shop}’s catalogue for your car. Give the shop or your mechanic your VIN to get the exact part number.": "Deschide catalogul {shop} pentru mașina ta. Dă magazinului sau mecanicului VIN-ul (seria de șasiu) ca să afli codul exact al piesei.",
-  "Opens a search on {shop}. Give the shop or your mechanic your VIN to get the exact part number.": "Deschide o căutare pe {shop}. Dă magazinului sau mecanicului VIN-ul (seria de șasiu) ca să afli codul exact al piesei.",
   "Garage job": "La service",
-  "Pick your car": "Alege mașina"
+  "Pick your car": "Alege mașina",
+  "We’ll show the parts for this kind of car. Your VIN gets you the exact part at any parts shop.": "Îți arătăm piesele pentru acest tip de mașină. Cu VIN-ul primești piesa exactă la orice magazin de piese.",
+  "Whether a part fits your car is never guessed by the app or AI. Give the parts shop or your mechanic your VIN to get the exact part number.": "Aplicația sau AI-ul nu ghicesc niciodată dacă o piesă se potrivește. Dă magazinului de piese sau mecanicului VIN-ul (seria de șasiu) ca să afli codul exact al piesei.",
+  "Getting the exact part": "Cum iei piesa exactă",
+  "Give the parts shop or your mechanic your VIN (it’s on the registration document) and they’ll find the exact part number. Buy from any shop you trust.": "Dă magazinului de piese sau mecanicului VIN-ul (seria de șasiu, e în talon) și îți găsesc codul exact al piesei. Cumpără de la orice magazin în care ai încredere.",
+  "Getting the right size": "Cum iei dimensiunea potrivită",
+  "Tires go by size: copy it from the side of your tire (e.g. 205/55 R16 91V) and buy from any shop you trust.": "Anvelopele se aleg după dimensiune: copiaz-o de pe flancul anvelopei (ex. 205/55 R16 91V) și cumpără de la orice magazin în care ai încredere."
 }

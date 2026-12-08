@@ -1,6 +1,6 @@
 import type { Region } from '../region';
 import type { Powertrain } from '../types';
-import { asksGearbox, defaultGearbox, engineForSearch, partsCarTitle, partsForCar, type Gearbox } from './parts';
+import { asksGearbox, defaultGearbox, partsCarTitle, partsForCar, type Gearbox } from './parts';
 
 const ids = (p: Powertrain, opts: { year?: number | null; gearbox?: Gearbox; region?: Region } = {}) =>
   partsForCar({ powertrain: p, year: opts.year === undefined ? 2016 : opts.year }, opts.region ?? 'ro', opts.gearbox ?? null).map((c) => c.id);
@@ -100,16 +100,6 @@ describe('helpers', () => {
     expect(defaultGearbox('diesel')).toBeNull();
     expect(asksGearbox('ev')).toBe(false);
     expect(asksGearbox('gas')).toBe(true);
-  });
-
-  it.each([
-    ['1.6 TDI (105 hp)', '1.6 TDI'],
-    ['1.4 T-Jet (135-180 hp)', '1.4 T-Jet'],
-    ['Electric', null],
-    ['  ', null],
-    [null, null],
-  ])('engineForSearch(%p) = %p', (input, expected) => {
-    expect(engineForSearch(input)).toBe(expected);
   });
 
   it('title', () => {

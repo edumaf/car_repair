@@ -1,5 +1,5 @@
 // "Parts for each car": which part categories, purposes and brands apply to a car (data/parts.json). Fitment is
-// never decided here (or by AI): each category links to a parts shop's catalogue (shops.ts). Pure TS.
+// never decided here (or by AI): the app tells the user to give the parts shop or mechanic the car's VIN. Pure TS.
 import { PART_CATEGORIES } from '../data/parts';
 import type { PartBrand, PartCategory, PartFitting, PartMarket, PartNote } from '../data/partsSchema';
 import type { Region } from '../region';
@@ -28,7 +28,6 @@ export interface ShownPurpose {
   fitting: PartFitting;
   notes: string[];
   brands: PartBrand[];
-  shopTerm: { en: string; ro: string };
 }
 
 export interface ShownCategory {
@@ -42,7 +41,6 @@ export interface ShownCategory {
   condition: string | null;
   /** Clutch shown because the gearbox isn't known: tag it "Manual gearbox only". */
   manualOnly: boolean;
-  byEngine: boolean;
   byCar: boolean;
   notes: string[];
   purposes: ShownPurpose[];
@@ -100,7 +98,6 @@ export function partsForCar(
             fitting: p.fitting ?? c.fitting,
             notes: (p.notes ?? []).filter((n) => noteApplies(n, region, car.powertrain)).map((n) => n.text),
             brands: p.brands.filter((b) => markets.includes(b.markets)),
-            shopTerm: p.shop_term ?? c.shop_term,
           }),
         )
         .filter((p) => p.brands.length > 0);
@@ -113,7 +110,6 @@ export function partsForCar(
         fitting,
         condition: c.condition ?? null,
         manualOnly: !!c.manual_only && (gearbox ?? defaultGearbox(car.powertrain)) !== 'manual',
-        byEngine: c.by_engine,
         byCar: c.by_car ?? true,
         notes: c.notes.filter((n) => noteApplies(n, region, car.powertrain)).map((n) => n.text),
         purposes,
@@ -121,13 +117,6 @@ export function partsForCar(
       };
     })
     .filter((c) => c.purposes.length > 0);
-}
-
-/** "1.6 TDI (105 hp)" → "1.6 TDI"; "Electric" / unknown → null (not useful in a shop search). */
-export function engineForSearch(engine: string | null | undefined): string | null {
-  const short = (engine ?? '').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim();
-  if (!short || /^(electric|not sure)$/i.test(short)) return null;
-  return short;
 }
 
 /** "2011 Volkswagen Golf" (+ generation) for headers. */

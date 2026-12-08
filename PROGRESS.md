@@ -36,11 +36,11 @@ listing/VIN photo features, data eval, analytics, full Romanian, release prep, b
   It now also has all of this session's work (see the round-2 list below). Quality gates at the end of the session:
   `tsc` clean · **395 Jest tests** pass · `expo lint` 10 old React Compiler errors, nothing new · iOS bundle exports.
 - PR edumaf/car_repair#4 (branch `claude/inspiring-ride-lbv5hj`) is **built on top of #3**: **Parts for each car**
-  (see "Session 2026-12-08, parts" below). Merge order: **#2 → #3 → #4**. Quality gates: `tsc` clean · **458 Jest
+  (see "Session 2026-12-08, parts" below). Merge order: **#2 → #3 → #4**. Quality gates: `tsc` clean · **442 Jest
   tests** pass · `expo lint` the same 10 old errors · iOS bundle exports · browser click-through (EN + RO, light +
   dark, iPhone SE) · `expo-doctor` 19/20 (newer Expo patch versions are out; not from this PR, upgrade separately).
 - **Test from branch `claude/inspiring-ride-lbv5hj`** (it has everything from #2 and #3 too). Phone test **R**
-  (parts) is new; the owner also checks that the eMAG / Autodoc links give useful results.
+  (parts) is new: steps 1–3 passed on the phone (2026-12-08); the shop link was then removed (below).
 - Still open from the phone test: **K–Q** (Learn, icon + delete data, VIN photo, listing screenshots, price far
   below, looks, design round 2). Then merge #2 → #3. Then the **interface pass** the owner asked for (car report
   page looks "too AI-made").
@@ -115,7 +115,7 @@ listing/VIN photo features, data eval, analytics, full Romanian, release prep, b
   suspension brands) **now, before launch**; per-model photos postponed (stock photos = copyright/logo risk; the
   idea of the owner's own photo of the car stays on the list). Plan: (a) names list of all makes/models sold in
   Europe (US already covered by NHTSA lists), (b) ~100 more full model pages incl. Chery Tiggo, MG, BYD,
-  (c) parts guide: brands by part category and purpose, fitment checked via a parts shop's catalogue link (not AI),
+  (c) parts guide: brands by part category and purpose, exact part via the VIN at any shop (never AI),
   RAR approval note for suspension changes in Romania. Told the owner Dec 20 is at risk until the accounts exist.
 - Known, not urgent: `expo lint` shows 11 React Compiler errors (refs read during render in the car report,
   VerdictSignal, useKeyboardShown; setState in an effect). They predate this round; the compiler skips those
@@ -178,21 +178,20 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
     car; not sure → "Manual only" tag; hybrids default to automatic), EVs get only brakes, suspension, steering,
     tires, the 12 V battery, the cabin filter, wipers, bulbs; glow plugs only on diesels; AdBlue only on diesels
     from 2010 with "only if your car has a blue AdBlue filler cap". Tiles list only the types that apply.
-  - **Fitment is never decided by AI:** "Check it fits your car" opens **one shop per region** (`core/parts/shops.ts`):
-    US + other countries → RockAuto's catalogue for that make/year/model; Romania → eMAG search (part words in
-    Romanian + car); UK → autodoc.co.uk search; rest of Europe → auto-doc.ie search. Tires search by type only (they
-    fit by size). Under the button: "Give the shop or your mechanic your VIN to get the exact part number". No
-    affiliate links; we say we earn nothing from these brands. (autodoc.ro is **not** Autodoc: unrelated garage.)
+  - **Fitment is never decided by the app or AI**, and there are **no shop links** (owner, 2026-12-08, after the
+    eMAG search showed parts for other cars: "we'll do it without a site, people buy wherever they want"). Each part
+    page has a **Getting the exact part** box: give the parts shop or mechanic your VIN (on the registration
+    document) for the exact part number, buy from any shop you trust; tires: copy the size from the sidewall. We say
+    we sell nothing and earn nothing from these brands. (The first version opened RockAuto / eMAG / Autodoc
+    searches: removed, see git history of `src/core/parts/shops.ts` if ever wanted again.)
   - Screens: `/parts` (car hero, gearbox chips, 2-column category grid, trust card), `/parts/[category]` (purpose
-    chips, brands budget → premium, fitting advice, notes, sticky shop button). Picker reuse: `/add/model?for=parts`
+    chips, brands budget → premium, fitting advice, "getting the exact part", notes). Picker reuse: `/add/model?for=parts`
     (garage cars + last car as quick picks; "Not sure" engine on a petrol/diesel model → fuel question; nothing is
     saved to the garage). Entry points: car report **Parts for this car**, Diagnose **Parts for my car** (opens the
     last car, or the picker). `AppText raw` keeps brand names untranslated.
-  - Analytics: `parts_viewed`, `parts_shop_opened` (category only).
+  - Analytics: `parts_viewed` (category only).
   - Checked in a browser: EV (Tesla), hybrid (Prius: no "Not sure" gearbox), diesel (Golf, Logan), saved car, RO + EN,
-    light + dark, iPhone SE width, shop URLs (RockAuto `…/catalog/dacia,2012,logan`, eMAG
-    `…/search/amortizoare%20Dacia%20Logan%202012`).
-  - Owner said (2026-12-08) shops are "for now, see later"; the parts list itself is the point.
+    light + dark, iPhone SE width.
 
 ### Session 2026-11-17
 - **Phone-test fixes 1–4** done (see above). Network errors are friendly and translated (were "Failed to fetch").
@@ -357,8 +356,6 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 8. **Mechanic review** of `data/models/*.json`, `obd_codes.json`, `symptoms.json`, `repair_costs.json`,
    `listing_red_flags.json`, **`parts.json`** (brands, tiers, "fitted by a mechanic" advice, RAR note) (start with
    Logan, Golf, Octavia, Astra, Focus, Passat, Duster).
-11. **Parts shop links** (test R): on the phone, check that eMAG (Romania) and Autodoc (UK/EU) searches show useful
-   results; those sites block automated checks. Tell me if another shop works better in a country.
 9. **Review the Romanian texts**: `src/core/i18n/ro.json` (UI) and `data/i18n/ro.json` (data, now ~2,900 lines).
 10. Employment-contract check; **eval photos by Dec 6** (§16.2).
 
@@ -447,8 +444,10 @@ the verdict.
    top, Manual / Automatic, a grid of parts. Glow plugs and AdBlue are there (diesel); tap **Manual**: Clutch stays;
    **Automatic**: Clutch disappears.
 2. Tap **Suspension** → pick **Sport**: brands from budget to premium; in region Romania an orange **RAR** note.
-   Tap **Check it fits your car** → eMAG opens with a search (RockAuto's catalogue in the US). Back.
-3. Tap **Oil & filters**, **Tires** (search by type only). Prices show as €€€ / $$$ levels, never a price.
+   Under the brands: a blue **Getting the exact part** box (give your VIN to any parts shop or mechanic). No shop
+   button.
+3. Tap **Oil & filters**, **Tires** (the box says to copy the tire size from the sidewall). Prices show as €€€ / $$$
+   levels, never a price.
 4. Back to Diagnose: the card now names the Golf and opens it straight away. On the parts screen, **Change car** →
    pick a Tesla Model 3 → no oil, plugs, timing or clutch; Battery = 12 V only; Oil & filters = cabin filter only.
 5. Garage → a saved car → report → **Parts for this car** → its parts. The Manual/Automatic answer is kept.

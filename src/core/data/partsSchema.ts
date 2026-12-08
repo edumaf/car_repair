@@ -1,6 +1,6 @@
 // zod schema for data/parts.json ("Parts for each car", owner decision 2026-12-07): part categories split by
 // purpose, with well-known aftermarket brands, what each is known for and a price tier. No prices, links or fitment
-// in the data: fitment is checked in a parts shop's catalogue (core/parts/shops.ts), never by AI. Pure TS.
+// in the data: the parts shop or a mechanic finds the exact part from the car's VIN, never AI. Pure TS.
 import { z } from 'zod';
 
 import { POWERTRAINS } from '../types';
@@ -25,7 +25,6 @@ export const PART_REGIONS = ['us', 'uk', 'ro', 'eu', 'other'] as const;
 /** Words we never use about parts (CLAUDE.md §2.1 spirit: no "best", "guaranteed", "certified", "safe", no %). */
 export const BANNED_PART_WORDS = /\b(best|guaranteed?|certified|safe|perfect|fits all)\b|%/i;
 
-const shopTerm = z.object({ en: text, ro: text }).strict();
 
 const note = z
   .object({
@@ -57,7 +56,6 @@ export const partPurposeSchema = z
     /** Narrower than the category, e.g. engine oil isn't for EVs but the cabin filter is. */
     fuels: z.array(z.enum(POWERTRAINS)).min(1).optional(),
     fitting: z.enum(PART_FITTINGS).optional(),
-    shop_term: shopTerm.optional(),
     notes: z.array(note).optional(),
     brands: z.array(partBrandSchema).min(1),
   })
@@ -78,11 +76,8 @@ export const partCategorySchema = z
     /** Shown as "Only if …" when the app can't know for sure (e.g. AdBlue on a diesel). */
     condition: z.string().min(1).optional(),
     fitting: z.enum(PART_FITTINGS),
-    /** The shop search includes the engine (filters, plugs, timing, clutch). */
-    by_engine: z.boolean(),
-    /** false: the part doesn't depend on the car model (tires go by size), so the search has no car in it. */
+    /** false: the part doesn't depend on the car model (tires go by size). */
     by_car: z.boolean().optional(),
-    shop_term: shopTerm,
     notes: z.array(note),
     purposes: z.array(partPurposeSchema).min(1),
   })
