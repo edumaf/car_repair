@@ -21,6 +21,7 @@ import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { CarHeader } from '@/design/components/CarHeader';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
+import { FLAG_COLOR, flagTagLabel } from '@/features/car/listingFlagStyle';
 import { ProblemAreaBar } from '@/design/components/ProblemAreaBar';
 import { Divider } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
@@ -201,8 +202,6 @@ const OVERALL = {
   ask_questions: { label: 'Ask questions', color: 'caution', icon: 'help-circle' },
   possible_scam: { label: 'Possible scam', color: 'stop', icon: 'warning' },
 } as const;
-const FLAG_COLOR: Record<string, SignalColor> = { scam: 'stop', critical: 'stop', major: 'warn', caution: 'caution' };
-const FLAG_LABEL: Record<string, string> = { scam: 'Scam pattern', critical: 'Serious', major: 'Needs proof', caution: 'Worth asking' };
 
 /** Listing check, pasted text (CLAUDE.md §6.6): instant, on-device matching against our red-flag list. */
 function ListingCard({
@@ -319,7 +318,7 @@ function ListingCard({
             matches.map((m) => (
               <View key={m.flag.id} style={{ gap: space.xs }}>
                 <Divider />
-                <Tag label={FLAG_LABEL[m.flag.severity]} color={FLAG_COLOR[m.flag.severity]} />
+                <Tag label={flagTagLabel(m)} color={FLAG_COLOR[m.flag.severity]} />
                 {m.matched.length ? <AppText variant="bodyStrong">“{m.matched.join('”, “')}”</AppText> : null}
                 <AppText variant="label">{m.flag.explanation}</AppText>
                 <AppText variant="label" tone="brand">

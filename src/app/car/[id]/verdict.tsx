@@ -24,6 +24,7 @@ import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { TextField, parseNumber } from '@/design/components/TextField';
 import { VerdictSignal } from '@/design/components/VerdictSignal';
+import { FLAG_COLOR, flagTagLabel } from '@/features/car/listingFlagStyle';
 import { radius, space, useTheme } from '@/design/tokens';
 import { useUpdateCar } from '@/hooks/useCars';
 import { useInspection } from '@/hooks/useInspection';
@@ -146,6 +147,21 @@ export default function VerdictScreen() {
         {result.reasons.map((r, i) => (
           <Bullet key={i}>{r}</Bullet>
         ))}
+        {listingMatches.length ? (
+          <View style={styles.flags}>
+            <Divider />
+            <AppText variant="overline" tone="muted">
+              Warning signs in the listing
+            </AppText>
+            {listingMatches.map((m) => (
+              <View key={m.flag.id} style={styles.flag}>
+                <Tag label={flagTagLabel(m)} color={FLAG_COLOR[m.flag.severity]} icon="alert-circle" />
+                {m.matched.length ? <AppText variant="bodyStrong">“{m.matched.join('”, “')}”</AppText> : null}
+                <AppText variant="label">{m.flag.explanation}</AppText>
+              </View>
+            ))}
+          </View>
+        ) : null}
         {result.knownIssueOverlap.length ? (
           <View style={styles.tags}>
             {result.knownIssueOverlap.map((g) => (
@@ -309,6 +325,8 @@ const styles = StyleSheet.create({
   content: { padding: space.xl, gap: space.lg, paddingBottom: space.xxxl },
   bullet: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xs },
+  flags: { gap: space.sm, marginTop: space.xs },
+  flag: { gap: space.xs, alignItems: 'flex-start' },
   repairRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   cardHead: { flexDirection: 'row', alignItems: 'center' },
   script: { borderRadius: radius.md, padding: space.lg },
