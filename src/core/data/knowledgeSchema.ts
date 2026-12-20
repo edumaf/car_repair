@@ -17,6 +17,8 @@ export const engineSchema = z.object({
   name: text,
   fuel: z.enum(FUELS),
   notes: z.string().optional(),
+  /** Model years this engine was fitted, when not the whole generation (e.g. the 1.5 TSI from 2017). */
+  years: yearRange.optional(),
 });
 
 export const modelProblemSchema = z.object({
@@ -157,6 +159,11 @@ export function validateKnowledge(
       const where = `models.json ${model.id}`;
       if (model.years[0] > model.years[1]) problems.push(`${where}: years out of order`);
       const engineIds = new Set(model.engines.map((e) => e.id));
+      for (const e of model.engines) {
+        if (e.years && (e.years[0] > e.years[1] || e.years[0] < model.years[0] || e.years[1] > model.years[1])) {
+          problems.push(`${where}.${e.id}: engine years outside the model's years`);
+        }
+      }
       for (const d of dupes(model.engines.map((e) => e.id))) problems.push(`${where}: duplicate engine id ${d}`);
       for (const d of dupes(model.problems.map((p) => p.id))) problems.push(`${where}: duplicate problem id ${d}`);
       for (const p of model.problems) {

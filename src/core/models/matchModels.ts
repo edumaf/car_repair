@@ -1,7 +1,9 @@
 // Finding our model-database entries (CLAUDE.md §20) for a car: from a VIN, or from make/model/year text.
 // Pure TS. VIN hints only pre-fill; the user always confirms the model.
+import { CATALOG, catalogModel, type CatalogMake, type CatalogModel } from '../data/catalog';
 import { MODELS } from '../data/knowledge';
-import type { CarModel, ModelProblem } from '../data/knowledgeSchema';
+import type { CarModel, Engine, ModelProblem } from '../data/knowledgeSchema';
+import { tr } from '../i18n/i18n';
 import type { Powertrain } from '../types';
 
 const YEAR_CODES = 'ABCDEFGHJKLMNPRSTVWXY123456789';
@@ -35,6 +37,100 @@ export function listMakes(models: readonly CarModel[] = MODELS): string[] {
 export function modelsForMake(make: string, models: readonly CarModel[] = MODELS): CarModel[] {
   return models.filter((m) => m.make === make).sort((a, b) => a.model.localeCompare(b.model) || a.years[0] - b.years[0]);
 }
+
+/** Every make we offer when picking a car: the catalog plus any make that has full model pages. */
+export function listAllMakes(catalog: readonly CatalogMake[] = CATALOG, models: readonly CarModel[] = MODELS): string[] {
+  const out = new Map<string, string>();
+  for (const c of catalog) out.set(norm(c.make), c.make);
+  // Model pages may group makes ("Opel / Vauxhall"): each name is already in the catalog; add any that isn't.
+  for (const m of models) if (!names(m.make).some((n) => out.has(n))) out.set(norm(m.make), m.make);
+  return [...out.values()].sort((a, b) => a.localeCompare(b));
+}
+
+/** Model generations with a full page for this make (also when the page groups makes: "Hyundai / Kia" for Kia). */
+export function modelPagesForMake(make: string, models: readonly CarModel[] = MODELS): CarModel[] {
+  const wanted = names(make);
+  return models
+    .filter((m) => names(m.make).some((n) => wanted.includes(n)))
+    .sort((a, b) => a.model.localeCompare(b.model) || a.years[0] - b.years[0]);
+}
+
+/** Model-name key for the catalog: keeps "+" ("Ka" vs "Ka+") and folds accents ("Citroën" = "citroen"). */
+const modelKey = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9+]/g, '');
+
+/** The make's other models (name + body types, from the catalog): those without any full model page. */
+export function otherModelsForMake(
+  make: string,
+  catalog: readonly CatalogMake[] = CATALOG,
+  models: readonly CarModel[] = MODELS,
+): CatalogModel[] {
+  const wanted = names(make);
+  const withPage = new Set(modelPagesForMake(make, models).flatMap((m) => m.model.split('/').map(modelKey)));
+  const seen = new Set<string>();
+  const out: CatalogModel[] = [];
+  for (const c of catalog) {
+    // (Catalog makes can be grouped too: "KGM / SsangYong".)
+    if (!names(c.make).some((n) => wanted.includes(n))) continue;
+    for (const entry of c.models) {
+      const m = catalogModel(entry);
+      const key = modelKey(m.name);
+      if (withPage.has(key) || seen.has(key)) continue;
+      seen.add(key);
+      out.push(m);
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+}
+
+const CATALOG_ID = 'catalog:';
+
+/**
+ * A model from the car list (name, years, engines, bodies) shaped like a model page with no known problems, so
+ * picking it goes through the same screens as a model page: engine → year → save (owner, 2026-12-08).
+ */
+export function catalogAsModel(make: string, m: CatalogModel, thisYear: number = new Date().getFullYear()): CarModel {
+  return {
+    id: `${CATALOG_ID}${norm(make)}:${modelKey(m.name)}`,
+    make,
+    model: m.name,
+    generation: '',
+    years: [m.years[0], m.years[1] ?? thisYear],
+    markets: ['global'],
+    body: m.bodies,
+    engines: m.engines.map((e, i) => ({
+      id: `e${i + 1}`,
+      name: e.name,
+      fuel: e.fuel,
+      ...(e.years ? { years: [e.years[0], e.years[1] ?? m.years[1] ?? thisYear] as [number, number] } : {}),
+    })),
+    strengths: [],
+    problems: [],
+    buying_tips: [],
+  };
+}
+
+/** True for a car-list model shaped by catalogAsModel (it has no model page: never store its id). */
+export const isCatalogModel = (m: CarModel) => m.id.startsWith(CATALOG_ID);
+
+/** Years to offer once an engine is picked: the engine's own years when it wasn't fitted for the whole model. */
+export function yearsFor(m: CarModel, e: Engine | null): [number, number] {
+  if (!e?.years) return m.years;
+  return [Math.max(m.years[0], e.years[0]), Math.min(m.years[1], e.years[1])];
+}
+
+/** "2017–2020", or "from 2024" when the engine runs to the model's last (or current) year. */
+export function engineYearsLabel(e: [number, number], model: [number, number], thisYear: number = new Date().getFullYear()): string {
+  if (e[1] >= model[1] && model[1] >= thisYear) return tr('from {year}', { year: e[0] });
+  return e[0] === e[1] ? String(e[0]) : `${e[0]}–${e[1]}`;
+}
+
+/** "Volkswagen Golf · Mk7", or "Chery Tiggo 4" for a car-list model (no generation). */
+export const modelTitle = (m: CarModel) => `${m.make} ${m.model}${m.generation ? ` · ${m.generation}` : ''}`;
 
 export interface VinMatch {
   /** Make guessed from the manufacturer code (first 3 characters), if we know it. */
@@ -88,6 +184,29 @@ export function findModelsByName(
 /** Engines of the model that fit a powertrain (used to pre-select or narrow the engine choice). */
 export function enginesForPowertrain(model: CarModel, powertrain: Powertrain | null): CarModel['engines'] {
   return powertrain ? model.engines.filter((e) => e.fuel === powertrain) : model.engines;
+}
+
+/**
+ * The engine that fits what NHTSA decoded from the VIN (fuel + displacement, e.g. "2.5L 4-cyl"), when exactly one
+ * engine of the generation fits. Engine names can list several sizes ("1.4/1.6 TDCi"); any of them counts.
+ */
+export function engineFromDecode(
+  model: CarModel,
+  powertrain: Powertrain | null,
+  engineDesc: string | null,
+): CarModel['engines'][number] | null {
+  const pool = enginesForPowertrain(model, powertrain);
+  if (pool.length === 1) return pool[0];
+  const m = engineDesc?.match(/(\d+(?:\.\d+)?)\s*L\b/i);
+  if (!m) return null;
+  const liters = Number(m[1]);
+  const hits = pool.filter((e) => (e.name.match(/\d\.\d+/g) ?? []).some((x) => Math.abs(Number(x) - liters) < 0.06));
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/** True when the generation's problems differ by engine, i.e. choosing the engine changes what we show. */
+export function engineChangesProblems(model: CarModel): boolean {
+  return model.problems.some((p) => !p.engines.includes('all'));
 }
 
 export interface ProblemsForCar {

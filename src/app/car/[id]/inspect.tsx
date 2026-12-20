@@ -3,8 +3,22 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Fragment, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  useWindowDimensions,
+  View,
+  type ListViewToken,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { progress, type ChecklistEntry } from '@/core/checklist/buildChecklist';
@@ -16,7 +30,9 @@ import { checkVin } from '@/core/vin/vin';
 import { confirmedAnswers, type AnswerRecord, type PhotoCheckRecord } from '@/db/answersRepository';
 import { AnswerBar } from '@/design/components/AnswerBar';
 import { AppText } from '@/design/components/AppText';
+import { SECTION_ZONE, WalkaroundMap } from '@/design/components/WalkaroundMap';
 import { Button } from '@/design/components/Button';
+import { MiniSignal } from '@/design/components/MiniSignal';
 import { PhotoFindingChip } from '@/design/components/PhotoFindingChip';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { SeverityTag, Tag } from '@/design/components/Tag';
@@ -25,9 +41,13 @@ import { type } from '@/design/typography';
 import { ApiError } from '@/core/api/types';
 import { canRunPhotoCheck } from '@/core/limits';
 import { useInspection } from '@/hooks/useInspection';
+import { useKeyboardShown } from '@/hooks/useKeyboardShown';
+import { AllChecksSheet } from '@/features/inspection/AllChecksSheet';
 import { usePremium } from '@/hooks/usePremium';
 import { capturePhoto, PhotoPermissionError, type PhotoSource } from '@/media/photos';
 import { tr } from '@/core/i18n/i18n';
+import { formatNumber } from '@/core/region';
+import { centerOffset } from '@/core/ui/centerOffset';
 
 type Inspection = ReturnType<typeof useInspection>;
 
@@ -43,8 +63,35 @@ function SectionChips({
   onJump: (sectionId: string) => void;
 }) {
   const t = useTheme();
+  // The strip scrolls by itself so the current section's chip is always in view (owner, phone test 2026-11-25:
+  // in "Test drive" the lit chip was off screen). Layouts are measured as the chips render.
+  const strip = useRef<ComponentRef<typeof ScrollView>>(null);
+  const chipBoxes = useRef(new Map<string, { x: number; width: number }>());
+  const size = useRef({ viewport: 0, content: 0 });
+  const showChip = (sectionId: string, animated: boolean) => {
+    // Needs the chip, the strip and its content measured; whichever arrives last does the scroll.
+    const box = chipBoxes.current.get(sectionId);
+    if (box && size.current.viewport && size.current.content) {
+      strip.current?.scrollTo({ x: centerOffset(box, size.current.viewport, size.current.content), animated });
+    }
+  };
+  useEffect(() => {
+    showChip(currentSection, true);
+  }, [currentSection]);
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+    <ScrollView
+      ref={strip}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.chips}
+      onLayout={(e) => {
+        size.current.viewport = e.nativeEvent.layout.width;
+        showChip(currentSection, false);
+      }}
+      onContentSizeChange={(w) => {
+        size.current.content = w;
+        showChip(currentSection, false);
+      }}>
       {inspection.sections.map((s) => {
         const p = progress(s.entries, answers);
         const on = s.section.id === currentSection;
@@ -56,6 +103,10 @@ function SectionChips({
             accessibilityState={{ selected: on }}
             accessibilityLabel={tr('{section}, {done} of {total} done', { section: tr(s.section.title), done: p.touched, total: p.total })}
             onPress={() => onJump(s.section.id)}
+            onLayout={(e) => {
+              chipBoxes.current.set(s.section.id, { x: e.nativeEvent.layout.x, width: e.nativeEvent.layout.width });
+              if (on) showChip(s.section.id, false); // opening the inspection in a later section
+            }}
             style={[styles.chip, { backgroundColor: on ? t.ink : t.surface, borderColor: on ? t.ink : t.border }]}>
             {done ? <Ionicons name="checkmark-circle" size={14} color={on ? t.bg : t.go} /> : null}
             <AppText variant="label" style={{ color: on ? t.bg : t.ink }}>
@@ -71,16 +122,28 @@ function SectionChips({
   );
 }
 
-function OverallBar({ checked, total }: { checked: number; total: number }) {
+/** Overall progress, and the way into the "All checks" list (tap it). */
+function OverallBar({ checked, total, onOpenList }: { checked: number; total: number; onOpenList: () => void }) {
   const t = useTheme();
   return (
-    <View style={styles.overall} accessible accessibilityLabel={tr('{checked} of {total} items checked', { checked, total })}>
+    <View style={styles.overall}>
       <View style={[styles.track, { backgroundColor: t.sunken }]}>
         <View style={[styles.fill, { width: `${total ? (checked / total) * 100 : 0}%`, backgroundColor: t.brand }]} />
       </View>
-      <AppText variant="caption" tone="muted" style={{ fontVariant: ['tabular-nums'] }}>
-        {checked}/{total} checked
-      </AppText>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={tr('All checks, {checked} of {total} checked', { checked, total })}
+        onPress={onOpenList}
+        hitSlop={6}
+        style={({ pressed }) => [styles.allBtn, { borderColor: t.border, backgroundColor: t.surface }, pressed && { opacity: 0.6 }]}>
+        <Ionicons name="list" size={18} color={t.brand} />
+        <AppText variant="label" tone="brand">
+          All checks
+        </AppText>
+        <AppText variant="caption" tone="muted" style={{ fontVariant: ['tabular-nums'] }}>
+          {checked}/{total}
+        </AppText>
+      </Pressable>
     </View>
   );
 }
@@ -164,7 +227,7 @@ function PhotoResults({
             ) : null}
             {trx.odometer_value != null ? (
               <AppText variant="label">
-                AI read the odometer: {trx.odometer_value.toLocaleString('en-US')} {trx.odometer_unit ?? ''}
+                AI read the odometer: {formatNumber(trx.odometer_value)} {trx.odometer_unit ?? ''}
               </AppText>
             ) : null}
             {trx.dot_code ? <AppText variant="label">AI read the tire date code: {trx.dot_code}</AppText> : null}
@@ -210,6 +273,16 @@ function ItemCard({
   const { item } = entry;
   const [noteOpen, setNoteOpen] = useState(!!record?.note);
   const [noteText, setNoteText] = useState(record?.note ?? '');
+  // Save the note when leaving the item too: tapping Next/Back with the keyboard still open doesn't always blur
+  // the field first, and the card is replaced right away.
+  const unsavedNote = useRef<string | null>(null);
+  const saveNote = inspection.note.mutate;
+  useEffect(
+    () => () => {
+      if (unsavedNote.current !== null) saveNote({ itemId: item.id, text: unsavedNote.current });
+    },
+    [item.id, saveNote],
+  );
   const busy = inspection.photo.isPending && inspection.photo.variables?.itemId === item.id;
   const premium = usePremium();
   const applicable = useMemo(() => new Set(inspection.entries.map((e) => e.item.id)), [inspection.entries]);
@@ -235,25 +308,30 @@ function ItemCard({
     } catch (e) {
       Alert.alert(
         e instanceof PhotoPermissionError ? 'Permission needed' : 'Couldn’t add the photo',
-        e instanceof PhotoPermissionError ? `${e.message} Turn it on in the iPhone Settings app.` : (e as Error).message,
+        e instanceof PhotoPermissionError
+          ? tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) })
+          : tr((e as Error).message),
       );
     }
   };
 
   return (
     <View style={styles.card}>
-      <View style={styles.tags}>
-        <AppText variant="overline" tone="muted">
-          {sectionTitle} · {position}
-        </AppText>
+      <View style={styles.head}>
+        <View style={styles.headText}>
+          <AppText variant="overline" tone="muted">
+            {sectionTitle} · {position}
+          </AppText>
+          <View style={styles.tags}>
+            <SeverityTag severity={item.severity} />
+          </View>
+          <AppText variant="title" accessibilityRole="header">
+            {item.title}
+          </AppText>
+        </View>
+        <WalkaroundMap zone={SECTION_ZONE[item.section]} />
       </View>
-      <View style={styles.tags}>
-        <SeverityTag severity={item.severity} />
-        {entry.knownProblemArea ? <Tag label="Known problem area for this model" color="brand" icon="flag" /> : null}
-      </View>
-      <AppText variant="title" accessibilityRole="header">
-        {item.title}
-      </AppText>
+      {entry.knownProblemArea ? <Tag label="Known problem area for this model" color="brand" icon="flag" /> : null}
 
       <AppText variant="overline" tone="muted">
         How to check
@@ -360,11 +438,19 @@ function ItemCard({
       {noteOpen ? (
         <TextInput
           value={noteText}
-          onChangeText={setNoteText}
-          onBlur={() => inspection.note.mutate({ itemId: item.id, text: noteText })}
+          onChangeText={(v) => {
+            setNoteText(v);
+            unsavedNote.current = v;
+          }}
+          onBlur={() => {
+            inspection.note.mutate({ itemId: item.id, text: noteText });
+            unsavedNote.current = null;
+          }}
           placeholder={tr('What did you notice?')}
           placeholderTextColor={t.faint}
           multiline
+          returnKeyType="done"
+          submitBehavior="blurAndSubmit"
           accessibilityLabel={tr('Note')}
           style={[type.body, styles.note, { color: t.ink, borderColor: t.border, backgroundColor: t.surface }]}
         />
@@ -380,6 +466,22 @@ function ItemCard({
   );
 }
 
+/** One check's page in the pager: scrolls on its own; while typing a note, the open page brings it above the keyboard. */
+function ItemPage({ width, active, children }: { width: number; active: boolean; children: ReactNode }) {
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useKeyboardShown(active ? () => scroll.current?.scrollToEnd({ animated: true }) : undefined);
+  return (
+    <ScrollView
+      ref={scroll}
+      style={{ width }}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag">
+      {children}
+    </ScrollView>
+  );
+}
+
 export default function Inspect() {
   const t = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -388,11 +490,39 @@ export default function Inspect() {
   const records = inspection.answers.data ?? {};
   const answers = confirmedAnswers(records);
   const [chosen, setChosen] = useState<number | null>(null);
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  // Each check is a page of a sideways-paging list: swipe left/right moves between checks (owner, phone test
+  // 2026-11-25). Native iOS paging, so it plays well with scrolling inside a check and with edge-swipe back.
+  const pager = useRef<FlatList<ChecklistEntry>>(null);
+  const { width } = useWindowDimensions();
+  // While typing a note: hide the answer bar (it would cover the note); the page brings the note up itself.
+  const typing = useKeyboardShown();
 
   // Until the user moves, show the first unanswered item.
   const firstOpen = entries.findIndex((e) => !answers[e.item.id]);
   const index = chosen ?? (inspection.answers.isSuccess && entries.length ? (firstOpen === -1 ? 0 : firstOpen) : null);
+  const [listOpen, setListOpen] = useState(false);
+  // The check on screen after a swipe settles (more than half visible for a moment) becomes the current one, so
+  // the answer bar always answers the check you see. Must stay the same object for the list's lifetime.
+  const [pageWatch] = useState(() => ({
+    viewabilityConfig: { itemVisiblePercentThreshold: 60, minimumViewTime: 120 },
+    onViewableItemsChanged: ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
+      const shown = viewableItems.find((v) => v.isViewable && v.index != null);
+      if (shown?.index != null) setChosen(shown.index);
+    },
+  }));
+
+  // A far jump (All checks, section chips) restarts the pager at the target page: scrolling a virtualized list far
+  // in one go can leave the new page undrawn (seen in the browser check), while opening at an index is reliable.
+  const [pagerKey, setPagerKey] = useState(0);
+
+  const goTo = (i: number) => {
+    const next = Math.max(0, Math.min(entries.length - 1, i));
+    if (index !== null && next === index) return;
+    Keyboard.dismiss(); // saves an open note (on blur) before the page moves away
+    setChosen(next);
+    if (index !== null && Math.abs(next - index) === 1) pager.current?.scrollToIndex({ index: next, animated: true });
+    else setPagerKey((k) => k + 1);
+  };
 
   if (inspection.car.isPending || inspection.answers.isPending) return <LoadingState label="Building your checklist…" />;
   if (!inspection.car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
@@ -400,23 +530,20 @@ export default function Inspect() {
 
   const entry = entries[index];
   const section = sections.find((s) => s.entries.some((e) => e.item.id === entry.item.id))!;
-  const inSection = section.entries.findIndex((e) => e.item.id === entry.item.id);
   const p = progress(entries, answers);
   const isLast = index === entries.length - 1;
+  const current = answers[entry.item.id] ?? null;
+  const answeredHere = current === 'ok' || current === 'problem' || current === 'not_sure';
 
-  const goTo = (i: number) => {
-    setChosen(Math.max(0, Math.min(entries.length - 1, i)));
-    scroll.current?.scrollTo({ y: 0, animated: false });
-  };
   const toVerdict = () => router.push({ pathname: '/car/[id]/verdict', params: { id } });
 
   const onAnswer = (a: Answer) => {
     const same = answers[entry.item.id] === a;
     setChosen(index); // stay on this item even though it's no longer the first unanswered one
     inspection.answer.mutate({ itemId: entry.item.id, value: same ? null : a });
-    // Tapping the selected answer again clears it. "Looks OK" and "Skip" move on after a short beat; after
-    // "Problem" or "Not sure" we stay, so the user can add a note or a photo.
-    if (!same && !isLast && (a === 'ok' || a === 'skip')) setTimeout(() => goTo(index + 1), 220);
+    // Tapping the selected answer again clears it. Only "Skip" moves on by itself; after any other answer we stay,
+    // so the user can still add a note or a photo (owner, phone test 2026-11-19), and Next item is the way on.
+    if (!same && !isLast && a === 'skip') setTimeout(() => goTo(index + 1), 220);
   };
 
   return (
@@ -427,7 +554,14 @@ export default function Inspect() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <Pressable accessibilityRole="button" onPress={toVerdict} hitSlop={10}>
+            // A small traffic light makes the way to the verdict easy to spot (owner, phone test 2026-11-19).
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tr('See the verdict')}
+              onPress={toVerdict}
+              hitSlop={10}
+              style={styles.verdictBtn}>
+              <MiniSignal />
               <AppText variant="bodyStrong" tone="brand">
                 Verdict
               </AppText>
@@ -442,53 +576,106 @@ export default function Inspect() {
           currentSection={section.section.id}
           onJump={(sid) => goTo(entries.findIndex((e) => e.item.section === sid))}
         />
-        <OverallBar checked={p.checked} total={p.total} />
+        <OverallBar checked={p.checked} total={p.total} onOpenList={() => setListOpen(true)} />
       </View>
-      <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Fragment key={entry.item.id}>
-          <ItemCard
-            entry={entry}
-            record={records[entry.item.id]}
-            checks={(inspection.photoChecks.data ?? []).filter((c) => c.itemId === entry.item.id)}
-            inspection={inspection}
-            sectionTitle={section.section.title}
-            position={tr('{n} of {total}', { n: inSection + 1, total: section.entries.length })}
-          />
-        </Fragment>
-      </ScrollView>
-      <SafeAreaView edges={['bottom']} style={[styles.bottom, { backgroundColor: t.surface, borderTopColor: t.border }]}>
-        <AnswerBar value={answers[entry.item.id] ?? null} onChange={onAnswer} />
-        <View style={styles.nav}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr('Previous item')}
-            disabled={index === 0}
-            onPress={() => goTo(index - 1)}
-            style={[styles.navBtn, { opacity: index === 0 ? 0.3 : 1 }]}>
-            <Ionicons name="chevron-back" size={22} color={t.ink} />
-            <AppText variant="label">Back</AppText>
-          </Pressable>
-          {isLast || p.checked === p.total ? (
-            <View style={{ flex: 1 }}>
-              <Button label="See the verdict" icon="arrow-forward" onPress={toVerdict} />
-            </View>
-          ) : (
+      <FlatList
+        key={pagerKey}
+        ref={pager}
+        style={{ flex: 1 }}
+        data={entries}
+        keyExtractor={(e) => e.item.id}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        initialScrollIndex={index}
+        getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
+        initialNumToRender={1}
+        windowSize={3}
+        maxToRenderPerBatch={2}
+        // Pages show answers, notes and photo checks: redraw the visible ones when those change.
+        extraData={[index, records, inspection.photoChecks.data, inspection.photo.status]}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        viewabilityConfig={pageWatch.viewabilityConfig}
+        onViewableItemsChanged={pageWatch.onViewableItemsChanged}
+        onScrollToIndexFailed={() => {}}
+        renderItem={({ item: e, index: i }) => {
+          const s = sections.find((x) => x.entries.some((y) => y.item.id === e.item.id))!;
+          return (
+            <ItemPage width={width} active={i === index}>
+              <ItemCard
+                entry={e}
+                record={records[e.item.id]}
+                checks={(inspection.photoChecks.data ?? []).filter((c) => c.itemId === e.item.id)}
+                inspection={inspection}
+                sectionTitle={s.section.title}
+                position={tr('{n} of {total}', { n: s.entries.findIndex((y) => y.item.id === e.item.id) + 1, total: s.entries.length })}
+              />
+            </ItemPage>
+          );
+        }}
+      />
+      <AllChecksSheet
+        visible={listOpen}
+        sections={sections}
+        answers={answers}
+        currentItemId={entry.item.id}
+        onPick={(itemId) => {
+          setListOpen(false);
+          goTo(entries.findIndex((e) => e.item.id === itemId));
+        }}
+        onClose={() => setListOpen(false)}
+      />
+      {typing ? null : (
+        <SafeAreaView edges={['bottom']} style={[styles.bottom, { backgroundColor: t.surface, borderTopColor: t.border }]}>
+          {answeredHere ? (
+            <AppText variant="caption" tone="muted" align="center">
+              {current === 'problem'
+                ? 'Saved as a problem. Add a photo or a note above if you like, then go on.'
+                : current === 'not_sure'
+                  ? 'Saved as not sure. Add a note if you like, then go on.'
+                  : 'Saved as OK. Add a note if you like, then go on.'}
+            </AppText>
+          ) : null}
+          <AnswerBar value={current} onChange={onAnswer} />
+          <View style={styles.nav}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={tr('Next item')}
-              onPress={() => goTo(index + 1)}
-              style={styles.navBtn}>
-              <AppText variant="label">Next</AppText>
-              <Ionicons name="chevron-forward" size={22} color={t.ink} />
+              accessibilityLabel={tr('Previous item')}
+              disabled={index === 0}
+              onPress={() => goTo(index - 1)}
+              style={[styles.navBtn, { opacity: index === 0 ? 0.3 : 1 }]}>
+              <Ionicons name="chevron-back" size={22} color={t.ink} />
+              <AppText variant="label">Back</AppText>
             </Pressable>
-          )}
-        </View>
-      </SafeAreaView>
+            {isLast || p.checked === p.total ? (
+              <View style={{ flex: 1 }}>
+                <Button label="See the verdict" icon="arrow-forward" onPress={toVerdict} />
+              </View>
+            ) : answeredHere ? (
+              // We stay on this item after an answer (for a photo or note): make the way on unmissable.
+              <View style={{ flex: 1 }}>
+                <Button label="Next item" icon="arrow-forward" onPress={() => goTo(index + 1)} />
+              </View>
+            ) : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr('Next item')}
+                onPress={() => goTo(index + 1)}
+                style={styles.navBtn}>
+                <AppText variant="label">Next</AppText>
+                <Ionicons name="chevron-forward" size={22} color={t.ink} />
+              </Pressable>
+            )}
+          </View>
+        </SafeAreaView>
+      )}
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  verdictBtn: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: minTouch, paddingHorizontal: space.xs },
   top: { borderBottomWidth: hairline, paddingBottom: space.sm },
   chips: { paddingHorizontal: space.lg, paddingVertical: space.sm, gap: space.sm },
   chip: {
@@ -496,15 +683,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.xs,
     paddingHorizontal: space.md,
-    minHeight: 36,
+    minHeight: minTouch,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
   overall: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg },
+  allBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    minHeight: minTouch,
+    paddingHorizontal: space.md,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
   track: { flex: 1, height: 6, borderRadius: radius.pill, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: radius.pill },
   content: { padding: space.xl, paddingBottom: space.xxxl },
   card: { gap: space.md },
+  head: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
+  headText: { flex: 1, gap: space.sm },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   step: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   stepNum: { width: 18, textAlign: 'center' },

@@ -5,15 +5,16 @@ import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
-import { matchListingFlags } from '@/core/listing/matchListingFlags';
+import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { complaintGroupLabel } from '@/core/vehicle/labels';
 import { negotiationScript, sellerQuestions, suggestedOffer, type Tone } from '@/core/verdict/negotiation';
 import { REPAIR_COST_DISCLAIMER, SELF_CHECK_DISCLAIMER } from '@/core/verdict/strings';
-import { computeVerdict } from '@/core/verdict/verdict';
+import { computeVerdict, INCOMPLETE_COVERAGE } from '@/core/verdict/verdict';
 import { confirmedAnswers } from '@/db/answersRepository';
 import { AppText } from '@/design/components/AppText';
+import { FormScroll } from '@/design/components/FormScroll';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
@@ -30,6 +31,8 @@ import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
 import { showRepairCosts } from '@/core/region';
 import { tr } from '@/core/i18n/i18n';
+import { track } from '@/analytics/analytics';
+import { coverageBucket } from '@/core/analyticsEvents';
 
 const TONES = [
   { value: 'friendly', label: 'Friendly' },
@@ -59,7 +62,8 @@ export default function VerdictScreen() {
 
   const car = inspection.car.data;
   const answers = useMemo(() => confirmedAnswers(inspection.answers.data ?? {}), [inspection.answers.data]);
-  const listingMatches = useMemo(() => matchListingFlags(car?.listingText ?? ''), [car?.listingText]);
+  // Same warning signs as the listing card: phrases in the listing text + price far below similar listings, etc.
+  const listingMatches = useMemo(() => (car ? listingFlagsForCar(car, priceResult) : []), [car, priceResult]);
   const result = useMemo(() => {
     if (!car) return null;
     return computeVerdict({
@@ -78,6 +82,7 @@ export default function VerdictScreen() {
     if (!car || !result || inspection.answers.isPending) return;
     const saved = car.verdictJson ? (JSON.parse(car.verdictJson) as { signature?: string }).signature : null;
     if (saved !== signature) {
+      track('verdict_shown', { verdict: result.verdict, coverage: coverageBucket(result.coverage) });
       update.mutate({
         verdict: result.verdict,
         verdictJson: JSON.stringify({
@@ -106,7 +111,7 @@ export default function VerdictScreen() {
     recalls: car.report?.recalls ?? [],
   });
   const offer = costs ? suggestedOffer(car.askingPrice, result.repairEstimate, priceResult?.fairRange?.low ?? null) : null;
-  const issueNames = result.repairs.map((r) => r.cost.name);
+  const issueNames = result.repairs.map((r) => tr(r.cost.name));
   const script = negotiationScript(tone, {
     issues: issueNames.length ? issueNames : result.problemItems.map((i) => i.title),
     estimate: costs ? result.repairEstimate : null,
@@ -114,161 +119,189 @@ export default function VerdictScreen() {
   });
   const checked = Math.round(result.coverage * inspection.entries.length);
   const showScript = result.problemItems.length > 0 && result.verdict !== 'INCOMPLETE';
+  const scriptNeeds = Math.ceil(INCOMPLETE_COVERAGE * inspection.entries.length);
 
-  const copy = async (text: string, what: string) => {
+  const copy = async (text: string, what: 'questions' | 'script') => {
     await Clipboard.setStringAsync(text);
     Haptics.selectionAsync().catch(() => {});
-    Alert.alert('Copied', `${what} copied. Paste it into a message to the seller.`);
+    Alert.alert(
+      'Copied',
+      what === 'script'
+        ? 'Script copied. Paste it into a message to the seller.'
+        : 'Questions copied. Paste them into a message to the seller.',
+    );
   };
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: t.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <VerdictSignal verdict={result.verdict} possibleScam={result.possibleScam} />
-        <AppText variant="label" tone="muted">
-          Based on {checked} of {inspection.entries.length} checks{car.listingText ? ' and the listing text' : ''}.
-        </AppText>
+    <FormScroll contentContainerStyle={styles.content}>
+      <VerdictSignal key={signature ?? ''} verdict={result.verdict} possibleScam={result.possibleScam} reveal />
+      <AppText variant="label" tone="muted">
+        Based on {checked} of {inspection.entries.length} checks{car.listingText ? ' and the listing text' : ''}.
+      </AppText>
 
+      <Card>
+        <AppText variant="overline" tone="muted">
+          Why
+        </AppText>
+        {result.reasons.map((r, i) => (
+          <Bullet key={i}>{r}</Bullet>
+        ))}
+        {result.knownIssueOverlap.length ? (
+          <View style={styles.tags}>
+            {result.knownIssueOverlap.map((g) => (
+              <Tag
+                key={g}
+                label={tr('Known issue for this model: {area}', { area: tr(complaintGroupLabel(g)) })}
+                color="brand"
+                icon="flag"
+              />
+            ))}
+          </View>
+        ) : null}
+      </Card>
+
+      {result.repairEstimate && costs ? (
         <Card>
           <AppText variant="overline" tone="muted">
-            Why
+            Estimated repairs
           </AppText>
-          {result.reasons.map((r, i) => (
-            <Bullet key={i}>{r}</Bullet>
-          ))}
-          {result.knownIssueOverlap.length ? (
-            <View style={styles.tags}>
-              {result.knownIssueOverlap.map((g) => (
-                <Tag
-                  key={g}
-                  label={tr('Known issue for this model: {area}', { area: tr(complaintGroupLabel(g)) })}
-                  color="brand"
-                  icon="flag"
-                />
-              ))}
-            </View>
-          ) : null}
-        </Card>
-
-        {result.repairEstimate && costs ? (
-          <Card>
-            <AppText variant="overline" tone="muted">
-              Estimated repairs
-            </AppText>
-            <CostRangeBar range={result.repairEstimate} scaleMax={Math.max(result.repairEstimate.high * 1.2, 1000)} />
-            {result.repairs.map((r) => (
-              <View key={r.cost.id} style={styles.repairRow}>
-                <AppText style={{ flex: 1 }}>{r.cost.name}</AppText>
-                <AppText variant="label" tone="muted" style={{ fontVariant: ['tabular-nums'] }}>
-                  {usd(r.cost.low)}–{usd(r.cost.high)}
-                </AppText>
-              </View>
-            ))}
-            <AppText variant="caption" tone="muted">
-              {REPAIR_COST_DISCLAIMER}
-            </AppText>
-          </Card>
-        ) : null}
-
-        <Card>
-          <View style={styles.cardHead}>
-            <AppText variant="overline" tone="muted" style={{ flex: 1 }}>
-              Questions to ask the seller
-            </AppText>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={tr('Copy all questions')}
-              onPress={() => copy(questions.join('\n'), 'Questions')}
-              hitSlop={8}>
-              <Ionicons name="copy-outline" size={20} color={t.brand} />
-            </Pressable>
-          </View>
-          {questions.map((q, i) => (
-            <Bullet key={i} icon="help-circle-outline" color={t.brand}>
-              {q}
-            </Bullet>
-          ))}
-        </Card>
-
-        {showScript ? (
-          <Card>
-            <AppText variant="overline" tone="muted">
-              Negotiation script
-            </AppText>
-            <ChoiceChips choices={TONES} value={tone} onChange={setTone} />
-            {costs && car.askingPrice == null ? (
-              <View style={{ gap: space.sm }}>
-                <TextField
-                  label="Asking price (for a suggested offer)"
-                  prefix="$"
-                  keyboardType="number-pad"
-                  value={price}
-                  onChangeText={setPrice}
-                  placeholder="15,900"
-                />
-                <Button
-                  label="Save price"
-                  kind="secondary"
-                  disabled={parseNumber(price) == null}
-                  onPress={() => update.mutate({ askingPrice: parseNumber(price) })}
-                />
-              </View>
-            ) : offer != null ? (
-              <AppText variant="label">
-                Suggested offer: <AppText variant="bodyStrong">{usd(offer)}</AppText> (asking {usd(car.askingPrice ?? 0)} minus the middle
-                of the repair range)
+          <CostRangeBar range={result.repairEstimate} scaleMax={Math.max(result.repairEstimate.high * 1.2, 1000)} />
+          {result.repairs.map((r) => (
+            <View key={r.cost.id} style={styles.repairRow}>
+              <AppText style={{ flex: 1 }}>{r.cost.name}</AppText>
+              <AppText variant="label" tone="muted" style={{ fontVariant: ['tabular-nums'] }}>
+                {usd(r.cost.low)}–{usd(r.cost.high)}
               </AppText>
-            ) : null}
-            <View style={[styles.script, { backgroundColor: t.sunken }]}>
-              <AppText>“{script}”</AppText>
             </View>
-            <Button label="Copy the script" icon="copy-outline" kind="secondary" onPress={() => copy(script, 'Script')} />
-          </Card>
-        ) : null}
-
-        <View style={[styles.disclaimer, { borderColor: t.border }]}>
-          <Ionicons name="shield-checkmark-outline" size={20} color={t.muted} />
-          <AppText variant="label" tone="muted" style={{ flex: 1 }}>
-            {SELF_CHECK_DISCLAIMER}
+          ))}
+          <AppText variant="caption" tone="muted">
+            {REPAIR_COST_DISCLAIMER}
           </AppText>
-        </View>
+        </Card>
+      ) : null}
 
-        {result.verdict !== 'INCOMPLETE' ? (
-          <Button
-            label="Share card"
-            icon="share-outline"
-            kind="secondary"
-            onPress={() => router.push({ pathname: '/car/[id]/share', params: { id } })}
-          />
-        ) : null}
-        <Button
-          label={result.verdict === 'INCOMPLETE' ? 'Keep checking' : 'Back to the checklist'}
-          icon="clipboard-outline"
-          kind="secondary"
-          onPress={() => router.back()}
-        />
-        <Divider />
-        <AppText variant="label" tone="muted" align="center">
-          Decided?
-        </AppText>
-        <View style={styles.decide}>
-          <View style={{ flex: 1 }}>
-            <Button
-              label={car.status === 'bought' ? 'Bought ✓' : 'I bought it'}
-              kind="ghost"
-              onPress={() => update.mutate({ status: car.status === 'bought' ? 'considering' : 'bought' })}
-            />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Button
-              label={car.status === 'passed' ? 'Passed ✓' : 'I passed'}
-              kind="ghost"
-              onPress={() => update.mutate({ status: car.status === 'passed' ? 'considering' : 'passed' })}
-            />
-          </View>
+      <Card>
+        <View style={styles.cardHead}>
+          <AppText variant="overline" tone="muted" style={{ flex: 1 }}>
+            Questions to ask the seller
+          </AppText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr('Copy all questions')}
+            onPress={() => copy(questions.join('\n'), 'questions')}
+            hitSlop={8}>
+            <Ionicons name="copy-outline" size={20} color={t.brand} />
+          </Pressable>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        {questions.map((q, i) => (
+          <Bullet key={i} icon="help-circle-outline" color={t.brand}>
+            {q}
+          </Bullet>
+        ))}
+      </Card>
+
+      {showScript ? (
+        <Card>
+          <AppText variant="overline" tone="muted">
+            Negotiation script
+          </AppText>
+          <ChoiceChips choices={TONES} value={tone} onChange={setTone} />
+          {costs && car.askingPrice == null ? (
+            <View style={{ gap: space.sm }}>
+              <TextField
+                label="Asking price (for a suggested offer)"
+                prefix="$"
+                keyboardType="number-pad"
+                value={price}
+                onChangeText={setPrice}
+                placeholder="15,900"
+              />
+              <Button
+                label="Save price"
+                kind="secondary"
+                disabled={parseNumber(price) == null}
+                onPress={() => update.mutate({ askingPrice: parseNumber(price) })}
+              />
+            </View>
+          ) : offer != null ? (
+            <AppText variant="label">
+              Suggested offer: <AppText variant="bodyStrong">{usd(offer)}</AppText> (asking {usd(car.askingPrice ?? 0)} minus the middle
+              of the repair range)
+            </AppText>
+          ) : null}
+          <View style={[styles.script, { backgroundColor: t.sunken }]}>
+            <AppText>“{script}”</AppText>
+          </View>
+          <Button
+            label="Copy the script"
+            icon="copy-outline"
+            kind="secondary"
+            onPress={() => {
+              track('script_copied', { tone });
+              copy(script, 'script');
+            }}
+          />
+        </Card>
+      ) : null}
+
+      {result.verdict === 'INCOMPLETE' && result.problemItems.length > 0 ? (
+        // Say when the script comes, so it isn't a mystery (owner looked for it at 14 of 54 checks).
+        <Card>
+          <AppText variant="overline" tone="muted">
+            Negotiation script
+          </AppText>
+          <AppText tone="muted">
+            {tr('It appears once you’ve done {need} of the {total} checks ({left} to go).', {
+              need: scriptNeeds,
+              total: inspection.entries.length,
+              left: Math.max(1, scriptNeeds - checked),
+            })}
+          </AppText>
+        </Card>
+      ) : null}
+
+      <View style={[styles.disclaimer, { borderColor: t.border }]}>
+        <Ionicons name="shield-checkmark-outline" size={20} color={t.muted} />
+        <AppText variant="label" tone="muted" style={{ flex: 1 }}>
+          {SELF_CHECK_DISCLAIMER}
+        </AppText>
+      </View>
+
+      {result.verdict !== 'INCOMPLETE' ? (
+        <Button
+          label="Share card"
+          icon="share-outline"
+          kind="secondary"
+          onPress={() => router.push({ pathname: '/car/[id]/share', params: { id } })}
+        />
+      ) : null}
+      <Button
+        label={result.verdict === 'INCOMPLETE' ? 'Keep checking' : 'Back to the checklist'}
+        icon="clipboard-outline"
+        kind="secondary"
+        onPress={() => router.back()}
+      />
+      <Divider />
+      <AppText variant="label" tone="muted" align="center">
+        Decided?
+      </AppText>
+      <View style={styles.decide}>
+        <View style={{ flex: 1 }}>
+          <Button
+            label={car.status === 'bought' ? 'Bought ✓' : 'I bought it'}
+            kind="ghost"
+            onPress={() => update.mutate({ status: car.status === 'bought' ? 'considering' : 'bought' })}
+          />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Button
+            label={car.status === 'passed' ? 'Passed ✓' : 'I passed'}
+            kind="ghost"
+            onPress={() => update.mutate({ status: car.status === 'passed' ? 'considering' : 'passed' })}
+          />
+        </View>
+      </View>
+    </FormScroll>
   );
 }
 

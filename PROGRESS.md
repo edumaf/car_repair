@@ -23,24 +23,120 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-11-16, end of session** (backend code ready to deploy, English + Romanian, app icon; **owner to test**).
+Last updated: **2026-12-08, end of session** (phone test round 2 with fixes 1–13, every car pickable with body
+types, years and engines per model, engine years, redrawn car art). Before that, 2026-11-17: phone-test fixes,
+listing/VIN photo features, data eval, analytics, full Romanian, release prep, bug hunt, design round 2.
 
 ## ▶ NEXT CHAT: START HERE
 
-**State:** everything is on branch `claude/fervent-bohr-s8o6sg`, open as PR edumaf/car_repair#2 (not merged).
-Nothing has been tested on the iPhone since the M0 test. **The owner must test it now** using the step-by-step list in
-"How to test on the phone" below (tests A–L). Walk the owner through it **one step at a time**, wait for "done" or a
-description/screenshot of the problem, write down every failure, then fix them in the same PR before merging.
+**State (2026-12-08):**
+- PR edumaf/car_repair#2 (branch `claude/fervent-bohr-s8o6sg`): everything up to 2026-11-16. Not merged.
+- PR edumaf/car_repair#3 (branch `claude/vibrant-cori-kyx5fo`) is **built on top of #2**: merge #2 first, then #3.
+  It now also has all of this session's work (see the round-2 list below). Quality gates at the end of the session:
+  `tsc` clean · **395 Jest tests** pass · `expo lint` 10 old React Compiler errors, nothing new · iOS bundle exports.
+- **Test from branch `claude/vibrant-cori-kyx5fo`**.
+- **Next work, in a new chat: "Parts for each car"** (owner decision 2026-12-07, before launch). The owner has the
+  prompt; the plan must be shown to the owner before building.
+- Still open from the phone test: **K–Q** (Learn, icon + delete data, VIN photo, listing screenshots, price far
+  below, looks, design round 2). Then merge #2 → #3. Then the **interface pass** the owner asked for (car report
+  page looks "too AI-made").
+- **Schedule:** Dec 20 submission depends on the owner's accounts (Supabase + AI key, RevenueCat + App Store Connect
+  products, Expo account, app name, privacy/terms URLs). None exist yet. If not ready by ~Dec 14 → early January.
 
-What's new since the last phone test (all needs testing):
-1. Price check, compare cars, onboarding, paywall (simulated) + free limits, share card, Learn guides.
-2. Worldwide add-car (European VINs → pick model/engine), model pages, Diagnose tab (error codes + symptom flows).
-3. **English + Romanian**: phone language picks it; Settings → Language switches.
-4. App icon + splash.
-5. Backend code (`supabase/`) is written and unit-tested but **not deployed**: it can't be tested on the phone until the
-   owner creates the Supabase project (owner action 2). Until then the app uses "Real NHTSA (dev)" or "Sample cars".
+**Full phone test, second round (2026-11-18 → 11-25, branch `claude/vibrant-cori-kyx5fo`):**
+- ✅ A onboarding · ✅ B language · ✅ C region · ✅ D US car by VIN · ✅ E European VIN · ✅ F pick make and model.
+- ✅ **G inspection** (all 8 steps, incl. the verdict script after ≥ 40% of the checks).
+- ✅ H listing check · ✅ I Diagnose · ✅ J Premium features (price check, compare, share card) · ✅ every car
+  pickable (catalog, body types, years, engines, engine years). ⏳ **K–Q** not done yet.
+- **Fixes from this round (all pushed to PR #3):**
+  1. Screen headers stayed in the starting language after switching (React Compiler cached `tr()` in the root
+     layout) → root layout opts out (`'use no memo'`), regression test `core/i18n/compilerSafety.test.ts`. ✅ re-tested
+  2. Price/mileage hidden behind the number pad on Add a car → `FormScroll` (ScrollView with
+     `automaticallyAdjustKeyboardInsets`) on add car, price check, verdict. ✅ re-tested
+  3. "Looks OK" jumped to the next item → only Skip moves on; OK shows a hint + **Next item** (owner wants to add
+     notes after OK). ✅ re-tested
+  4. Verdict button in the inspection was easy to miss → small traffic light next to it (`MiniSignal`). ✅
+  5. No way back to the car report from the inspection → Garage opens inspection/verdict **on top of the report**
+     (`features/car/openCar.ts`, router test), back button says "Report". ✅ re-tested
+  6. Owner couldn't find Friendly/Firm on a "Keep checking" verdict → card says when the script appears
+     ("once you've done 22 of the 54 checks"). ✅ re-tested.
+  7. Going through 54 checks with only Back/Next was slow → **All checks** list (tap "All checks 14/54" under the
+     section chips): every check by section with its answer icon, search (accents ignored, RO + EN), "Only
+     unanswered", tap to jump (`features/inspection/AllChecksSheet.tsx`, `core/checklist/checksList.ts`, tested).
+     **Swipe left/right** between checks: the first try (plain touch events) didn't work on the iPhone (the scroll
+     view takes the touch). Now each check is a page of a native **horizontal paging list** (like Photos); the
+     visible page becomes the current check (`onViewableItemsChanged`), so answers go to the check on screen.
+     Checked in a browser (touch swipe, Next, All checks jump, answer after swipe). ✅ re-tested on the phone.
+     Far jumps (All checks, section chips) restart the pager at the target (`key`), because scrolling the
+     virtualized list far in one go left the page blank in the browser check.
+  8. The section chip strip didn't follow the current check (in "Test drive" the lit chip was off screen) → the
+     strip centers the current chip by itself (`core/ui/centerOffset.ts`, tested). Checked in a browser. Needs a
+     phone check.
+  9. Price and mileage of a saved car couldn't be changed, so the price check never showed a fair range (it needs
+     both) → **Edit price and mileage** card on the car report and the price check (`features/car/CarDetailsEditor`).
+     ✅ re-tested.
+  10. Tapping the new price field on the car report scrolled the page far down (every keyboard jumped to the
+     listing card) → only the listing box jumps there now. ✅ re-tested.
+- **Every car pickable (owner request, 2026-12-07):** `data/catalog.json` = 85 makes, 1,043 model names sold in Europe
+  and the US since ~1995 (incl. Chery, MG, BYD, Omoda, Leapmotor, Lada, Daewoo, ARO). The picker lists every make;
+  per make: models with a full page first, then all others by name (→ year + fuel, no typing). Cars without a page
+  say "We don't have known problems for this model yet" (no more "choose the exact model" when none exists).
+  Tested (`catalog.test.ts`) and clicked through in a browser. **Owner: skim the names list.**
+- Fixes from that test (owner, 2026-12-07): 11. year is **tapped from a grid** (newest first, "Older…" to type);
+  12. **body type known per model** (catalog v2: `[name, ...bodies]`, 174 models with several) → the body is
+  asked only when there are several (also on model pages, e.g. Golf hatchback/estate); a Tiggo 4 showed as a
+  sedan before; 13. **car drawings redrawn** so front and back differ (side mirror, almond headlight, tail-light
+  block; sedan with a short boot and long bonnet) + a new **estate** drawing (`assets/source/cars/*.svg` → PNG
+  1x/2x/3x, white on transparent). All checked in a browser. ✅ re-tested.
+- **Catalog v3 (2026-12-08, owner: Tiggo 4 showed years back to 1990 and no engines; "all models must have engines,
+  years and everything"):** every model has **production years** (year grid shows only those) and, batch by batch,
+  its **engines as sold** [name, fuel]; picking an engine sets the fuel; "Not sure" → fuel + engine size. Models
+  without a list yet ask fuel + size. Sources: `scripts/catalog/` (bodies.py, years.py, engines*.py →
+  `python3 scripts/catalog/build.py data/catalog.json`). **All models now have years and engines**: 888 from the
+  car list (4 batches: Chinese brands + VW group + Dacia/Renault; mainstream EU/Asian; premium; US/Eastern Europe/
+  exotics) + 155 with full model pages; a test fails if any name-only model lacks engines. Fixed: KGM / SsangYong
+  listed no models. **Owner/mechanic: the engine lists are AI-drafted from general knowledge — skim them.**
+  Owner: car-list models must use the same steps as a model page (Golf Mk7) → `catalogAsModel` shapes them like a
+  model page without problems: **model → engine → year → save** (one question per screen; one engine → no engine
+  screen; "Not sure" + several fuels → fuel question on the save screen). The car never stores a fake model id.
+  The typed-in form is only for "My car isn't listed".
+  Owner: after picking an engine, show only the years that engine was fitted → engines can carry `years`:
+  model pages 152 engines (`scripts/catalog/model_page_engine_years.py`, applied to data/models), car list 782 of
+  2,812 engines (`engine_years.py` + "(2024)"-style hints in names). The engine list shows them ("Hybrid · from
+  2024", "2015–2020"); the year screen offers only those years. Build/schema/tests reject years outside the model's.
+- **Owner decisions this round:** carVertical-style history reports → **after launch**, as an affiliate link
+  ("Check the car's history", clear commission note; owner signs up). **Interface pass after all tests:** the owner
+  finds the car report page "too AI-made" — redesign it (and review the other screens) once A–Q pass.
+  **2026-12-07:** owner wants **every car** pickable and **aftermarket parts per car** (e.g. sport vs comfort
+  suspension brands) **now, before launch**; per-model photos postponed (stock photos = copyright/logo risk; the
+  idea of the owner's own photo of the car stays on the list). Plan: (a) names list of all makes/models sold in
+  Europe (US already covered by NHTSA lists), (b) ~100 more full model pages incl. Chery Tiggo, MG, BYD,
+  (c) parts guide: brands by part category and purpose, fitment checked via a parts shop's catalogue link (not AI),
+  RAR approval note for suspension changes in Romania. Told the owner Dec 20 is at risk until the accounts exist.
+- Known, not urgent: `expo lint` shows 11 React Compiler errors (refs read during render in the car report,
+  VerdictSignal, useKeyboardShown; setState in an effect). They predate this round; the compiler skips those
+  components, so they work — clean up during the interface pass. Region change doesn't redraw already-open screens
+  until they reopen (compiler caching, same cause as fix 1).
+- Merge plan (owner asked): **test first, then merge #2, then #3** (PR #3 contains #2).
 
-After the test passes: owner merges PR #2 → next work is in "Next steps" below.
+**The 4 fixes from the phone test are done** (offline fallback, 44 pt engine buttons, engine picked from the VIN,
+clear VIN model match).
+
+**New since the last phone test (needs a phone check):**
+1. Check tab → **Take a photo of the VIN** (camera or photo library; sample VIN until the server is live).
+2. Car report → Listing check → **Read it from screenshots** (Premium; sample text until the server is live).
+3. Price check → **Fill in from a screenshot**; asking price far below similar listings → **"Far below typical"**
+   warning, also in the verdict and compare.
+4. Night look on the **paywall, Diagnose, Learn, share card**; car drawings by body type in the garage and report.
+5. **Everything in Romanian**, including Diagnose codes, symptom flows and model pages; Romanian numbers ("118.000 km",
+   "8.500 €").
+6. Diagnose search finds **symptoms by words** ("shakes", "nu pornește").
+7. Settings → **Share anonymous usage stats** switch (analytics stay off until a PostHog key exists).
+8. **Design round 2** (owner asked for "very cool, very intuitive"): night onboarding where your progress is a car
+   driving along a road; Garage cards with one clear next step (Start / Continue / See the verdict) and a
+   **"Continue: <car>"** button; report **tiles** (recalls, complaints, known problems, crash rating) that jump to
+   their section; inspection **walk-around map** (the part of the car you're checking lights up); verdict reveal
+   (the traffic light sweeps, then lands on the verdict).
 
 ## ⚠️ Scope change (owner decision, 2026-11-16) — read CLAUDE.md "Scope change" first
 
@@ -52,16 +148,52 @@ cut. **New submission target: ~Dec 20** (early January if it slips past Dec 22).
 | Milestone | Status |
 |---|---|
 | M0 — Skeleton, data, design | ✅ Done, tested on the owner's iPhone (edumaf/car_repair#1) |
-| M1 — Add a car + vehicle report | 🟡 App + backend code built (`supabase/functions/vehicle`). **Waits for the Supabase project to deploy** |
+| M1 — Add a car + vehicle report | 🟡 App + backend code built and **evaluated on 41 US models** (docs/eval-vehicle.md). **Waits for the Supabase project to deploy** |
 | M2 — Guided inspection + photo checks | 🟡 Built, `/photo-check` written + tested. **Real AI waits for deploy + an AI key** |
 | M3 — Verdict, repairs, questions, script | ✅ Built + tested |
-| **M-D — Model database + Diagnose (new)** | 🟡 Data + screens built. Romanian: UI, checklist, listing signs, guides done; **left: OBD codes, symptoms, models**; mechanic review |
-| M4 — Listing check + price check | 🟡 Pasted-text check + **price check** done. Left (backend): screenshots, VIN photo |
-| M5 — Garage/compare, onboarding, paywall, quotas, dev build | 🟡 Filters, **compare**, **onboarding**, **paywall (simulated)**, local free limits done. Left: RevenueCat, server quotas, pass-expiry reminder, dev build |
-| M6 — Share, Learn, analytics, settings, polish, store assets | 🟡 **Share card**, **Learn guides**, Settings (Premium, restore, delete my data) done. Left: analytics, store assets, eval light |
+| M-D — Model database + Diagnose | ✅ Data + screens + **full Romanian**. Left: mechanic review of the data |
+| M4 — Listing check + price check | ✅ App side done (paste, screenshots, VIN photo, comps by screenshot, field flags). Real AI waits for deploy |
+| M5 — Garage/compare, onboarding, paywall, quotas, dev build | 🟡 All app screens done; `eas.json` ready. Left: **RevenueCat** (owner account), server quotas live (deploy), pass-expiry reminder, dev build |
+| M6 — Share, Learn, analytics, settings, polish, store assets | 🟡 Share card, Learn, Settings, **analytics (§14 events)**, eval §16.1, **store listing draft**, **privacy/terms drafts** done. Left: PostHog key, eval photos §16.2 (owner), screenshots |
 | M7 — Submit | **~Dec 20** |
 
-**Critical path:** Supabase project from the owner (deploy the ready backend), Romanian data translation, RevenueCat, dev build.
+**Critical path (all need the owner):** Supabase project → deploy backend + AI key; RevenueCat + App Store Connect
+products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms URLs.
+
+### Session 2026-11-17 (this session)
+- **Phone-test fixes 1–4** done (see above). Network errors are friendly and translated (were "Failed to fetch").
+- **Listing check from screenshots, VIN from a photo, similar listings from a screenshot** (mock until the server is
+  live). Temporary images go to a cache folder and are deleted after reading.
+- **Field-based warning signs** (`data/listing_red_flags.json` → `field_flags`): asking price far below the similar
+  listings (< 75% of the fitted price), mileage not stated. Listing card, verdict and compare share
+  `listingFlagsForCar`.
+- **Eval light §16.1** (`npm run eval:vehicle` → `docs/eval-vehicle.md`): 41 popular US models by VIN, **41/41 OK**.
+  Fixed: Silverado/Sierra 1500 lost 10 of 12 recalls and all 800 complaints (load class now in the model name);
+  Mercedes ("C-Class" + "C300") and Lexus ("ES" + "350") recalls are now found. 20 Deno function tests pass.
+- **Analytics**: typed §14 events, PostHog (EU, no autocapture/replay/person profiles), off without a key,
+  console-only in dev, user switch in Settings, reset on "Delete all my data".
+- **Night look** extended to paywall, Diagnose, Learn, share card (our own line-art car by body type).
+- **Romanian complete**: 1,090 Diagnose texts, 1,264 model-page texts, 76 repair-cost names, error messages; tests
+  fail on any missing string. Romanian number/price format.
+- **Release prep**: `eas.json` (development/preview/production), export-compliance flag, `docs/store-listing.md`
+  (name/subtitle/description/keywords/privacy label/review notes/screenshot plan, Romanian page),
+  `docs/legal/privacy-policy.md` and `docs/legal/terms-of-use.md` drafts (owner fills brackets, has them checked,
+  hosts them).
+- **Design round 2**: `RoadProgress`, `VinScanDemo`, `WalkaroundMap` (top view built from plain shapes, no SVG),
+  `GlanceTiles`, garage `NextStep` + `answerSummaries`/`checklistProgress` (tested), `VerdictSignal reveal`.
+  Also fixed "12 rechemares" (recall plural) and an untranslated photo-permission message.
+- **Phone-test fixes (2026-11-18)**: colored answer bar, Next item after Problem/Not sure, keyboards close on Enter
+  everywhere (`TextField` defaults, `KeyboardDone` bar for number pads, `keyboardDismissMode="on-drag"`),
+  `useKeyboardShown` hides bottom bars while typing and scrolls the field into view (inspection, car report).
+- **Bug hunt** (browser click-through of every flow, EN + RO, light + dark, iPhone SE size; code review):
+  - **Crash**: picking a year in "US car not in our list?" crashed (FlatList numColumns change). Fixed.
+  - Notes typed in the inspection were lost when tapping Next with the keyboard open. Fixed.
+  - Section chips 36 pt → 44 pt; filter chips fit on one line; engine chips 44 pt.
+  - Low-coverage reason said "finish more checks for a verdict" next to a "Possible scam" verdict. Fixed.
+  - Garage counted "Keep checking" as a verdict; compare said "Below typical" for "Far below". Fixed.
+  - Untranslated bits in Romanian (asking price, seller type, recall counts, copy alerts, "now"). Fixed.
+  - Huge headlines capped at 1.3× system text size so large text can't break layouts.
+  - Checked: iOS bundle exports, `tsc`, 370 Jest + 20 Deno tests, lint (0 errors), expo-doctor 20/20.
 
 ### Session 2026-11-16 (later)
 - **Backend written, ready to deploy** (`supabase/`, README "Backend"): migration (usage counters, cache, RLS),
@@ -77,6 +209,19 @@ cut. **New submission target: ~Dec 20** (early January if it slips past Dec 22).
 - App icon + splash (white car with a green check on blue).
 
 ## What exists today
+
+**"Night road" look (2026-11-17, owner asked for a more distinctive, attractive design)**
+- Our own **line-art car drawings** (sedan, hatchback, SUV, pickup, coupe, van): `assets/source/cars/*.svg`, rendered to
+  PNG (1x/2x/3x) and tinted at runtime (`CarArt`). Body type from vPIC body class or our model database (`bodyKind`,
+  tested). Also the planned silhouette for the share card (§13).
+- **Night panels** (`NightPanel`, tokens `night`, `onNight`, `lane` = road-paint yellow) for hero areas only: welcome
+  screen, Garage, Check tab, car report header. `RoadScene`: animated road (oncoming traffic, lane marks); still when
+  Reduce Motion is on. Yellow `road` button only on night panels. Signal colors unchanged.
+- Welcome: huge headline with the last word in yellow (works in Romanian too). Garage empty state: "How it works" in 3
+  steps. Check tab: VIN-first hero with the two VIN spots marked on the drawing. Tab bar: night Check button.
+- Browser preview fixed (web only: SQLite worker warm-up, no exclusive transactions on web).
+- Not restyled yet: inspection, verdict, paywall, Diagnose, Learn, Settings (next, after the owner likes the direction).
+
 
 **From the earlier sessions (edumaf/car_repair#1, #2):** Expo SDK 58 app; VIN scan/typing; NHTSA lookup (dev-only
 direct mode); report; guided inspection with notes, photos and AI-suggestion chips (samples); verdict engine (§8) with
@@ -143,22 +288,42 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 - VIN model codes and years are only hints: the user always confirms.
 - Repair costs are US ranges: shown only when the region is the US. Romanian (RON) costs need a reviewed price list.
 - `ProgressRing` (§12) still waits for `react-native-svg` (not in §3). **Owner: OK to add it? (works in Expo Go)**
+- **Night-road look** (owner liked it): line-art cars are our own SVGs rendered to PNG and tinted (no new dependency);
+  night panels only in hero areas; signal colors unchanged.
+- **Field-based listing flags** live in `data/listing_red_flags.json` (`field_flags`), so texts stay in reviewed data.
+- **Analytics** is opt-out (Settings switch), anonymous, never identifies a person; off until the key exists.
+  Owner/lawyer to confirm opt-out vs opt-in for EU users when writing the privacy policy.
+- RevenueCat wiring and the pass-expiry reminder wait for the owner's RevenueCat project (can't be tested without it);
+  Crystal Check's working RevenueCat module should be reused then.
+- `expo-dev-client` is **not** installed yet: installing it makes `npx expo start` default to dev-build mode instead of
+  Expo Go. Install it in the dev-build session and use `npx expo start --go` for Expo Go after that.
 
 ## Things learned about NHTSA
 
 - "No results" comes back as HTTP 400 with a normal body (handled). 2015 F-150 has 0 complaints in the API.
 - vPIC decodes European VINs to the make at most (Dacia/Skoda: "manufacturer not registered"), so non-US cars use our
   model list.
+- vPIC puts the pickup load class in `Series` ("Silverado" + "1500"); NHTSA records say "SILVERADO 1500". Mercedes
+  decodes as "C-Class" + trim "C300-4M" but recalls are filed under "C300"; Lexus as "ES" + "350" vs "ES350"/"ES 350".
+  All handled; re-run `npm run eval:vehicle` after any change to the lookup.
 
 ## Owner actions (open)
 
-1. **Test this PR on the iPhone** (steps below).
-2. **By Nov 20: Supabase project** for this app (separate from Crystal Check). Steps come at the start of that session.
-3. **Find a mechanic to review the data** before launch: `data/models/*.json` (start with the most common models in
-   Romania: Logan, Golf, Octavia, Astra, Focus, Passat, Duster), `obd_codes.json`, `symptoms.json`, repair costs.
-4. Final app name; employment-contract check; eval photos by Dec 6 (unchanged).
-5. **Review the Romanian texts:** `src/core/i18n/ro.json` and `data/i18n/ro.json` (English → Romanian, one per line).
-6. Provide **terms of use + privacy policy URLs** and a **support email** (paywall and Settings need them).
+1. **Finish the phone test: K–Q** (list below), then merge PR #2 → PR #3. Skim the new car data:
+   `data/catalog.json` names and `scripts/catalog/engines*.py` / `engine_years.py` (engines and years are AI-drafted).
+2. **Supabase project** for this app (separate from Crystal Check) → then I deploy the backend step by step. Needs an
+   **AI key** (Anthropic or Gemini) as a Supabase secret. Never paste keys in the chat.
+3. **RevenueCat + App Store Connect**: products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99),
+   trial yes/no; Apple Developer account in good standing.
+4. **Expo account** (for EAS builds) → dev build on the iPhone.
+5. **App name + bundle ID** (§18.1); check the name is free on the App Store. Draft options in `docs/store-listing.md`.
+6. **Privacy policy + terms**: fill in the [brackets] in `docs/legal/*.md`, have them checked, publish them (e.g. GitHub
+   Pages), send me the URLs + a **support email**.
+7. **PostHog** (optional): EU project key, if you want analytics at launch.
+8. **Mechanic review** of `data/models/*.json`, `obd_codes.json`, `symptoms.json`, `repair_costs.json`,
+   `listing_red_flags.json` (start with Logan, Golf, Octavia, Astra, Focus, Passat, Duster).
+9. **Review the Romanian texts**: `src/core/i18n/ro.json` (UI) and `data/i18n/ro.json` (data, now ~2,900 lines).
+10. Employment-contract check; **eval photos by Dec 6** (§16.2).
 
 ## How to test on the phone
 
@@ -166,7 +331,7 @@ Setup (once, on the Windows PC):
 ```
 cd F:\projects\car_repair
 git fetch
-git checkout claude/fervent-bohr-s8o6sg
+git checkout claude/vibrant-cori-kyx5fo
 git pull
 npm install
 npx expo start --clear
@@ -209,7 +374,7 @@ note, take a photo of a tire (AI result is a **sample** until the backend is liv
 
 **I. Diagnose tab** — search `P0301` → causes, "Try yourself", urgency banner. Search `P1234` → "manufacturer-specific".
 Pick **Engine shakes or runs rough at idle** → answer the questions → an outcome with likely causes.
-(Code/symptom texts are still English: Romanian data translation is next.)
+Type a word (`shakes`) → matching symptoms appear above the codes. In Romanian everything is Romanian (try `rateu`).
 
 **J. Premium features** — Settings → Developer → **Simulate Premium** on. Then: car → **Price check** (add 3 similar
 listings with price + mileage → fair range), Garage → **Compare cars** (pick 2), verdict → **Share card**
@@ -220,11 +385,33 @@ listings with price + mileage → fair range), Garage → **Compare cars** (pick
 **L. App icon + delete data** — home screen icon is Expo Go's (the real icon shows only in a dev/store build: OK).
 Settings → **Delete all my data** → confirm → back to onboarding, garage empty.
 
+**M. VIN photo** — Check → **Take a photo of the VIN** → Take a photo (or Choose from photos) → the VIN screen opens
+pre-filled with an orange "Sample VIN" note (real reading needs the server) → Look it up.
+
+**N. Listing screenshots** — Settings → Developer → Simulate Premium on → car report → Listing check → **Read it from
+screenshots** → pick 1–3 screenshots → sample text appears for review → Check the listing.
+
+**O. Price far below** — Price check on a car asking much less than 3 similar listings (e.g. asking 6,500 vs listings
+9,800 / 10,400 / 9,200 with mileage) → orange **"Far below typical"** with a question to ask; the verdict and Compare
+show it too.
+
+**P. Looks** — welcome, Garage, Check, car report header, paywall, Diagnose, Learn, share card: night panels with
+line-art cars and moving road (still when iPhone Settings → Accessibility → Reduce Motion is on). Try dark mode.
+
+**Q. Design round 2** — Settings → Developer → Show onboarding again: the 4 questions show a little car driving along a
+road as you answer; the camera screen shows a scanner. Garage: each car has one action at the bottom (Start /
+Continue with a progress bar / See the verdict); the yellow **Continue** button reopens the inspection you were doing.
+Car report: tap a tile (e.g. **Known problems**) → it scrolls to that section. Inspection: the small car top-right
+lights up the part you're checking (papers, body, wheels, bonnet, cabin…). Verdict: the lamps sweep, then stop on
+the verdict.
+
 ## Next steps
 
-1. Owner tests → merge PR edumaf/car_repair#2.
-2. **Deploy the backend** once the owner creates the Supabase project (README "Backend"); free-text symptom →
-   symptom id (AI) for Diagnose.
-3. **Romanian data:** OBD codes, symptom flows, model pages (same dictionary approach), then owner review.
-4. Listing screenshot + VIN photo buttons in the app (backend + clients are ready).
-5. RevenueCat + dev build (real purchases), analytics, store assets, eval light.
+1. Owner finishes the phone test (E → P) → fixes → merge #2, then #3.
+2. **Deploy the backend** once the Supabase project + AI key exist (README "Backend"); switch the app to Live; check
+   real AI photo checks, screenshot reading and VIN photos; tune the prompt with the eval photos (§16.2).
+3. **RevenueCat** (reuse Crystal Check's module): real purchases behind `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, entitlement
+   drives Premium, restore, pass-expiry local reminder (expo-notifications) 2 days before the end.
+4. **Dev build** (install `expo-dev-client`, EAS development profile) → sandbox purchase test.
+5. Paywall terms/privacy links once the URLs exist; App Store screenshots (plan in `docs/store-listing.md`).
+6. Optional: AI free-text symptom → symptom id (backend); `react-native-svg` for `ProgressRing` if the owner agrees.

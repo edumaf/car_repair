@@ -1,4 +1,5 @@
-import { lookupCode, normalizeCode, searchCodes, sortCauses } from './codes';
+import { setLang } from '../i18n/i18n';
+import { lookupCode, normalizeCode, searchCodes, searchSymptoms, sortCauses } from './codes';
 
 describe('normalizeCode', () => {
   it.each([
@@ -36,6 +37,18 @@ describe('searchCodes', () => {
     expect(searchCodes('oil pressure').some((c) => c.code === 'P0524')).toBe(true);
     expect(searchCodes('')).toEqual([]);
   });
+
+  it('in Romanian, also finds codes by Romanian words, with or without diacritics', () => {
+    setLang('ro');
+    try {
+      expect(searchCodes('rateuri').some((c) => c.code === 'P0301')).toBe(true);
+      expect(searchCodes('catalizatorului').map((c) => c.code)).toEqual(expect.arrayContaining(['P0420']));
+      expect(searchCodes('presiunea uleiului').some((c) => c.code === 'P0524')).toBe(true);
+      expect(searchCodes('supraincalzeste').some((c) => c.code === 'P0217')).toBe(true);
+    } finally {
+      setLang('en');
+    }
+  });
 });
 
 it('sorts causes by likelihood', () => {
@@ -44,4 +57,22 @@ it('sorts causes by likelihood', () => {
       (c) => c.likelihood,
     ),
   ).toEqual(['common', 'possible', 'rare']);
+});
+
+describe('searchSymptoms', () => {
+  it('finds symptom flows by words', () => {
+    expect(searchSymptoms('shakes idle').map((s) => s.id)).toContain('shakes_idle');
+    expect(searchSymptoms('noise braking').length).toBeGreaterThan(0);
+    expect(searchSymptoms('P0')).toEqual([]);
+    expect(searchSymptoms('')).toEqual([]);
+  });
+  it('in Romanian, by Romanian words without diacritics', () => {
+    setLang('ro');
+    try {
+      expect(searchSymptoms('nu porneste').length).toBeGreaterThan(0);
+      expect(searchSymptoms('zgomot franare').length).toBeGreaterThan(0);
+    } finally {
+      setLang('en');
+    }
+  });
 });

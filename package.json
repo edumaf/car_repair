@@ -33,6 +33,7 @@
     "expo-symbols": "~58.0.5",
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.0.8",
+    "posthog-react-native": "^4.87.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -69,7 +70,8 @@
     "fixtures": "tsx scripts/build-mock-fixtures.ts",
     "sync-functions": "tsx scripts/sync-functions.ts",
     "test:functions": "deno test --allow-env --allow-read --no-check=remote supabase/functions",
-    "i18n": "tsx scripts/i18n-extract.ts --where"
+    "i18n": "tsx scripts/i18n-extract.ts --where",
+    "eval:vehicle": "tsx scripts/eval-vehicle.ts"
   },
   "private": true
 }

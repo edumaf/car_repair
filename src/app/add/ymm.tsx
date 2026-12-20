@@ -51,6 +51,8 @@ function SearchBox({ value, onChange, placeholder }: { value: string; onChange: 
     <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.border }]}>
       <Ionicons name="search" size={18} color={t.muted} />
       <TextInput
+        returnKeyType="search"
+        submitBehavior="blurAndSubmit"
         value={value}
         onChangeText={onChange}
         placeholder={tr(placeholder)}
@@ -120,7 +122,9 @@ export default function PickYmm() {
 
   if (step === 'year') {
     return (
+      // Distinct keys: FlatList can't change numColumns (3 here, 1 below) on the same instance.
       <FlatList
+        key="years"
         style={{ backgroundColor: t.bg }}
         contentContainerStyle={styles.list}
         ListHeaderComponent={header}
@@ -167,9 +171,11 @@ export default function PickYmm() {
   const rows = step === 'make' ? makeRows : modelRows;
   return (
     <FlatList
+      key={`list-${step}`}
       style={{ backgroundColor: t.bg }}
       contentContainerStyle={styles.list}
       keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
       ListHeaderComponent={
         <View style={{ gap: space.md }}>
           {header}
@@ -183,7 +189,11 @@ export default function PickYmm() {
         q.isPending ? (
           <LoadingState label={step === 'make' ? 'Loading makes from NHTSA…' : 'Loading models from NHTSA…'} />
         ) : q.isError ? (
-          <ErrorState title="Couldn’t load the list" message={(q.error as Error).message} onRetry={() => q.refetch()} />
+          <View>
+            <ErrorState title="Couldn’t load the list" message={(q.error as Error).message} onRetry={() => q.refetch()} />
+            {/* NHTSA's list needs the internet; ours doesn't. */}
+            <Button label="Pick make and model instead" kind="ghost" icon="list-outline" onPress={() => router.replace('/add/model')} />
+          </View>
         ) : (
           <AppText tone="muted" align="center" style={{ padding: space.xl }}>
             {search ? 'No match. Try a shorter search.' : 'NHTSA has no records for this year.'}
