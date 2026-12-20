@@ -36,16 +36,28 @@ export function PartLamp({
   size = 48,
   fallbackIcon,
   style,
+  bare,
 }: {
   id: string;
   size?: number;
   fallbackIcon?: string;
   style?: StyleProp<ViewStyle>;
+  /** Only the glowing symbol, `size` wide, for a lamp square drawn by the caller. */
+  bare?: boolean;
 }) {
   const t = useTheme();
   const color = id === 'adblue' ? LAMP_BLUE : t.lane;
   const art = PART_ART[id];
-  const glyph = Math.round(size * 0.66);
+  const glyph = bare ? size : Math.round(size * 0.66);
+  if (bare && art)
+    return (
+      <Image
+        source={art}
+        resizeMode="contain"
+        accessible={false}
+        style={[{ width: glyph, height: glyph, tintColor: color }, Platform.OS === 'ios' && { shadowColor: color, ...styles.glow }]}
+      />
+    );
   return (
     <View
       accessible={false}

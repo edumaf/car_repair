@@ -2,7 +2,7 @@
 // Everything shown here comes from NHTSA responses stored with the car.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState, type ComponentProps, type ComponentRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Alert, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -13,13 +13,12 @@ import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
 import { formatNumber, historyLinks } from '@/core/region';
-import { complaintGroupLabel, recallComponentLabel } from '@/core/vehicle/labels';
+import { complaintGroupLabel, fuelLabel, recallComponentLabel } from '@/core/vehicle/labels';
 import type { ComplaintGroupStat, Recall, VehicleReport } from '@/core/vehicle/types';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
-import { CarHeader } from '@/design/components/CarHeader';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
 import { FLAG_COLOR, flagTagLabel } from '@/features/car/listingFlagStyle';
 import { ProblemAreaBar } from '@/design/components/ProblemAreaBar';
@@ -27,7 +26,7 @@ import { Divider } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { TextField } from '@/design/components/TextField';
-import { radius, space, useTheme, type SignalColor } from '@/design/tokens';
+import { space, useTheme } from '@/design/tokens';
 import { canInspectFree } from '@/core/limits';
 import { META, getMeta, setMeta } from '@/db/appMeta';
 import { getDb, saveFlag } from '@/db/db';
@@ -39,13 +38,19 @@ import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media
 import { getFlags } from '@/state/appFlags';
 import { useCar, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { plural, tr } from '@/core/i18n/i18n';
+import { tr } from '@/core/i18n/i18n';
 import { getModel } from '@/core/data/knowledge';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
-import { PartsEntryCard } from '@/features/parts/PartsUi';
 import { recallsBucket } from '@/core/analyticsEvents';
+import { checklistProgress } from '@/core/checklist/buildChecklist';
+import { reportLamps, type LampId } from '@/core/report/lamps';
+import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
+import { PartLamp } from '@/design/components/PartLamp';
+import { ReportCluster, SectionHead, ToolLamp } from '@/features/car/ReportCluster';
+import { inspectionKeys } from '@/hooks/useInspection';
+import { useQuery } from '@tanstack/react-query';
 
 function RecallItem({ recall }: { recall: Recall }) {
   const [open, setOpen] = useState(false);
@@ -94,22 +99,15 @@ function RecallsCard({ recalls }: { recalls: Recall[] | null }) {
   const [all, setAll] = useState(false);
   return (
     <Card>
-      <AppText variant="overline" tone="muted">
-        Safety recalls
-      </AppText>
       {recalls === null ? (
         <AppText tone="muted">Recalls couldn’t be loaded right now. Pull down to try again.</AppText>
       ) : recalls.length === 0 ? (
         <AppText>No recalls found for this model year.</AppText>
       ) : (
         <>
-          <AppText variant="title">{plural(recalls.length, '{n} recall', '{n} recalls', '{n} de rechemări')}</AppText>
-          <AppText variant="label" tone="muted">
-            Ask the seller for proof each recall was completed. Recall repairs are free at dealers.
-          </AppText>
-          {(all ? recalls : recalls.slice(0, RECALLS_SHOWN)).map((r) => (
+          {(all ? recalls : recalls.slice(0, RECALLS_SHOWN)).map((r, i) => (
             <View key={r.campaign} style={{ gap: space.sm }}>
-              <Divider />
+              {i > 0 ? <Divider /> : null}
               <RecallItem recall={r} />
             </View>
           ))}
@@ -132,9 +130,6 @@ function ProblemAreasCard({ report }: { report: VehicleReport }) {
   const top: ComplaintGroupStat[] = c?.groups.slice(0, 5) ?? [];
   return (
     <Card>
-      <AppText variant="overline" tone="muted">
-        Owner-complaint problem areas
-      </AppText>
       {c === null ? (
         <AppText tone="muted">Complaints couldn’t be loaded right now. Pull down to try again.</AppText>
       ) : c.total === 0 ? (
@@ -177,9 +172,6 @@ function SafetyCard({ report }: { report: VehicleReport }) {
   const s = report.safety;
   return (
     <Card>
-      <AppText variant="overline" tone="muted">
-        NHTSA crash-test rating
-      </AppText>
       {s?.overall ? (
         <View style={styles.stars} accessible accessibilityLabel={tr('Overall rating {n} out of 5 stars', { n: s.overall })}>
           {[1, 2, 3, 4, 5].map((n) => (
@@ -261,9 +253,6 @@ function ListingCard({
 
   return (
     <Card>
-      <AppText variant="overline" tone="muted">
-        Listing check
-      </AppText>
       {editing ? (
         <>
           <Button
@@ -337,125 +326,41 @@ function ListingCard({
   );
 }
 
-/** For cars outside NHTSA's coverage: say so plainly and link to official history checks for the region. */
-function OtherMarketCard() {
+/** For cars outside NHTSA's coverage: official history checks for the region, and why the US lamps are off. */
+function HistoryCard() {
+  const t = useTheme();
   const region = useRegion();
   const links = historyLinks(region);
   return (
     <Card>
-      <AppText variant="overline" tone="muted">
-        Recalls and owner complaints
-      </AppText>
-      <AppText variant="label">
-        Official recall and complaint data isn’t available for cars sold outside the US yet. The model’s known problems above come from our
-        own database.
-      </AppText>
-      {links.map((l) => (
-        <View key={l.url} style={{ gap: space.xs }}>
-          <Button label={l.label} kind="secondary" icon="open-outline" onPress={() => Linking.openURL(l.url)} />
-          <AppText variant="caption" tone="muted">
-            {l.note}
-          </AppText>
+      {links.map((l, i) => (
+        <View key={l.url} style={{ gap: space.sm }}>
+          {i > 0 ? <Divider /> : null}
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={`${tr(l.label)}. ${tr(l.note)}`}
+            onPress={() => Linking.openURL(l.url)}
+            style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.7 }]}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <AppText variant="bodyStrong">{l.label}</AppText>
+              <AppText variant="caption" tone="muted">
+                {l.note}
+              </AppText>
+            </View>
+            <Ionicons name="open-outline" size={18} color={t.brand} />
+          </Pressable>
         </View>
       ))}
+      <AppText variant="caption" tone="muted">
+        Recalls, owner complaints and crash-test ratings come from US government data (NHTSA), so they aren’t shown for cars sold
+        outside the US.
+      </AppText>
     </Card>
   );
 }
 
-type Anchor = 'recalls' | 'complaints' | 'model' | 'safety' | 'listing';
-
-/** The four numbers people look for first, as tiles; each one jumps to its section. */
-function GlanceTiles({ car, report, onJump }: { car: CarRecord; report: VehicleReport | null; onJump: (a: Anchor) => void }) {
-  const t = useTheme();
-  const us = report?.coverage !== 'none';
-  const recalls = report?.recalls ?? null;
-  const complaints = report?.complaints ?? null;
-  const model = car.modelId ? getModel(car.modelId) : undefined;
-  const engine =
-    model?.engines.find((e) => e.id === car.engineId) ?? (model ? engineFromDecode(model, car.powertrain, car.engineDesc) : null);
-  const known = model ? problemsFor(model, engine?.id ?? null, car.year).relevant : null;
-  const topGroup = complaints?.groups[0]?.group;
-  const tiles: {
-    anchor: Anchor;
-    icon: ComponentProps<typeof Ionicons>['name'];
-    label: string;
-    value: string;
-    sub: string;
-    color: SignalColor;
-  }[] = [
-    {
-      anchor: 'recalls',
-      icon: 'alert-circle-outline',
-      label: 'Recalls',
-      value: us && recalls ? String(recalls.length) : '—',
-      sub: !us
-        ? tr('Not available here')
-        : recalls === null
-          ? tr('Couldn’t load')
-          : recalls.length
-            ? tr('Ask for proof')
-            : tr('None found'),
-      color: !us || recalls === null ? 'slate' : recalls.some((r) => r.parkIt || r.parkOutside) ? 'stop' : recalls.length ? 'warn' : 'go',
-    },
-    {
-      anchor: 'complaints',
-      icon: 'chatbubbles-outline',
-      label: 'Complaints',
-      value: us && complaints ? formatNumber(complaints.total) : '—',
-      sub: !us ? tr('Not available here') : topGroup ? tr('Most: {area}', { area: tr(complaintGroupLabel(topGroup)) }) : tr('None on file'),
-      color: 'slate',
-    },
-    {
-      anchor: 'model',
-      icon: 'construct-outline',
-      label: 'Known problems',
-      value: known ? String(known.length) : '—',
-      sub: known
-        ? engine
-          ? tr('For this engine')
-          : tr('For this model')
-        : findModelsByName(car.make, car.model, car.year).length
-          ? tr('Choose the model')
-          : tr('Not in our data yet'),
-      color: known && known.some((p) => p.severity === 'critical' || p.severity === 'major') ? 'warn' : 'slate',
-    },
-    {
-      anchor: 'safety',
-      icon: 'star-outline',
-      label: 'Crash rating',
-      value: us && report?.safety?.overall ? `${report.safety.overall}/5` : '—',
-      sub: !us ? tr('Not available here') : report?.safety?.overall ? tr('NHTSA overall') : tr('Not rated'),
-      color: 'slate',
-    },
-  ];
-  return (
-    <View style={styles.tiles}>
-      {tiles.map((x) => (
-        <Pressable
-          key={x.anchor}
-          accessibilityRole="button"
-          accessibilityLabel={`${tr(x.label)}: ${x.value}. ${x.sub}`}
-          onPress={() => onJump(x.anchor)}
-          style={({ pressed }) => [styles.tile, { backgroundColor: t.surface, borderColor: t.border, opacity: pressed ? 0.75 : 1 }]}>
-          <View style={styles.tileHead}>
-            <Ionicons name={x.icon} size={16} color={x.color === 'slate' ? t.muted : t[x.color]} />
-            <AppText variant="overline" tone="muted" numberOfLines={1} style={{ flex: 1 }}>
-              {x.label}
-            </AppText>
-          </View>
-          <AppText
-            variant="number"
-            style={{ color: x.color === 'slate' ? t.ink : x.color === 'caution' && t.scheme === 'light' ? '#B45309' : t[x.color] }}>
-            {x.value}
-          </AppText>
-          <AppText variant="caption" tone="muted" numberOfLines={1}>
-            {x.sub}
-          </AppText>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
+const ANCHORS = ['recalls', 'complaints', 'model', 'safety', 'listing', 'history'] as const;
+type Anchor = (typeof ANCHORS)[number];
 
 export default function CarReport() {
   const t = useTheme();
@@ -466,11 +371,19 @@ export default function CarReport() {
   const [refreshing, setRefreshing] = useState(false);
   const premium = usePremium();
   const priceResult = usePriceCheck(id).result;
+  const region = useRegion();
+  const answers = useQuery({ queryKey: inspectionKeys.answers(id), queryFn: () => getAnswers(getDb(), id) });
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const anchors = useRef<Partial<Record<Anchor, number>>>({});
-  const mark = (a: Anchor) => (e: LayoutChangeEvent) => {
-    anchors.current[a] = e.nativeEvent.layout.y;
-  };
+  // One onLayout handler per section, made once (only called on layout, never during render).
+  const mark = useMemo(() => {
+    const handlers = {} as Record<Anchor, (e: LayoutChangeEvent) => void>;
+    for (const a of ANCHORS)
+      handlers[a] = (e) => {
+        anchors.current[a] = e.nativeEvent.layout.y;
+      };
+    return handlers;
+  }, []);
   // While typing: hide the bottom button. Only the listing box jumps the report to the listing card (a big multi-line
   // box); other fields (price, mileage) are kept above the keyboard by the ScrollView itself. Jumping on every
   // keyboard threw the price field off screen (phone test 2026-12-07).
@@ -536,6 +449,67 @@ export default function CarReport() {
       },
     ]);
 
+  const startInspection = async () => {
+    // Free tier: one inspected car (lifetime); others need Premium (CLAUDE.md §9).
+    const freeId = await getMeta(getDb(), META.freeInspectionCarId);
+    if (!premium && !canInspectFree(freeId, c.id)) {
+      // Say which car has the free inspection, so the paywall isn't a surprise.
+      const freeCar = freeId ? await getCar(getDb(), freeId) : null;
+      router.push({
+        pathname: '/paywall',
+        params: { placement: 'second_inspection', freeCar: freeCar ? carTitle(freeCar) : '' },
+      });
+      return;
+    }
+    if (!freeId && !premium) await setMeta(getDb(), META.freeInspectionCarId, c.id);
+    if (!c.verdict) track('inspection_started', {});
+    router.push({ pathname: '/car/[id]/inspect', params: { id: c.id } });
+  };
+
+  // Instrument cluster (design B): the model's known problems for this engine/year + NHTSA's recalls, complaints, rating.
+  const model = c.modelId ? getModel(c.modelId) : undefined;
+  const engine =
+    model?.engines.find((e) => e.id === c.engineId) ?? (model ? engineFromDecode(model, c.powertrain, c.engineDesc) : null);
+  const known = model ? problemsFor(model, engine?.id ?? null, c.year).relevant : null;
+  const lamps = reportLamps({
+    report: report ?? null,
+    knownProblems: known ? known.length : null,
+    modelPageMayFit: findModelsByName(c.make, c.model, c.year).length > 0,
+    decimal: region === 'ro' || region === 'eu' ? ',' : '.',
+  });
+  const us = !!report && report.coverage !== 'none';
+  const onLamp = (id: LampId) =>
+    jump(id === 'problems' ? 'model' : !us ? 'history' : id === 'crash' ? 'safety' : id);
+  const progress = checklistProgress(c.powertrain, confirmedAnswers(answers.data ?? {}));
+  const spec = [
+    model ? model.generation : c.trim,
+    engine?.name ?? c.engineDesc,
+    c.drive,
+    fuelLabel(c.powertrain, region),
+  ]
+    .filter(Boolean)
+    .map((x) => tr(String(x)))
+    .join(' · ');
+  const recallColor = lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? (t.scheme === 'light' ? '#B45309' : t.lane) : t.faint;
+  const listing = (
+    <View onLayout={mark.listing} style={styles.section}>
+      <SectionHead
+        icon="newspaper-outline"
+        color={t.lane}
+        title="Listing check"
+        sub="Paste the ad or read it from screenshots: common warning signs, checked on your phone."
+      />
+      <ListingCard
+        car={c}
+        priceResult={priceResult}
+        premium={premium}
+        onSave={(text) => update.mutate({ listingText: text })}
+        onFill={(fields) => update.mutate(fields)}
+        onTyping={() => setTimeout(() => jump('listing'), 250)}
+      />
+    </View>
+  );
+
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stack.Screen options={{ title: '' }} />
@@ -546,86 +520,92 @@ export default function CarReport() {
         keyboardDismissMode="on-drag"
         automaticallyAdjustKeyboardInsets
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}>
-        <CarHeader
-          overline="Vehicle report"
+        <ReportCluster
           title={carTitle(c)}
-          trim={c.trim}
-          engineDesc={c.engineDesc}
-          drive={c.drive}
-          powertrain={c.powertrain}
+          spec={spec}
           vin={c.vin}
-          kind={bodyKind(c.body, c.modelId ? getModel(c.modelId)?.body[0] : null)}
+          kind={bodyKind(c.body, model?.body[0] ?? null)}
+          lamps={lamps}
+          checked={progress.checked}
+          total={progress.total}
+          onLamp={onLamp}
+          onInspect={startInspection}
         />
-        <CarDetailsEditor car={c} />
-        <GlanceTiles car={c} report={report ?? null} onJump={jump} />
-        <Button
-          label={premium ? 'Price check' : 'Price check (Premium)'}
-          icon="pricetag-outline"
-          kind="secondary"
-          onPress={() =>
-            premium
-              ? router.push({ pathname: '/car/[id]/price', params: { id: c.id } })
-              : router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } })
-          }
-        />
-        {c.make && c.model ? (
-          <PartsEntryCard
-            title="Parts for this car"
-            subtitle="Brakes, battery, filters and more: well-known brands, from budget to premium."
+        <CarDetailsEditor car={c} variant="chips" />
+        <View style={styles.tools}>
+          <ToolLamp
+            label="Price"
+            icon="pricetag-outline"
+            locked={!premium}
+            hint="Compares the asking price with similar listings"
+            onPress={() =>
+              premium
+                ? router.push({ pathname: '/car/[id]/price', params: { id: c.id } })
+                : router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } })
+            }
+          />
+          <ToolLamp
+            label="Parts"
+            art={<PartLamp id="brakes" size={30} bare />}
+            hint="Well-known brands for this car, from budget to premium"
+            disabled={!c.make || !c.model}
             onPress={() => router.push({ pathname: '/parts', params: { carId: c.id } })}
           />
-        ) : null}
-        {c.verdict ? (
-          <Button
-            label="See the verdict"
+          <ToolLamp label="Listing" icon="newspaper-outline" hint="Checks the ad for warning signs" onPress={() => jump('listing')} />
+          <ToolLamp
+            label="Verdict"
             icon="speedometer-outline"
-            kind="secondary"
+            disabled={!c.verdict}
+            hint={c.verdict ? 'Opens the verdict' : 'Appears once you start the inspection'}
             onPress={() => router.push({ pathname: '/car/[id]/verdict', params: { id: c.id } })}
           />
-        ) : null}
+        </View>
+
         {report && report.coverage === 'none' ? (
           <>
-            <View onLayout={mark('model')}>
+            <View onLayout={mark.model}>
               <ModelCard car={c} />
             </View>
-            <View onLayout={mark('recalls')}>
-              <OtherMarketCard />
+            <View onLayout={mark.history} style={styles.section}>
+              <SectionHead icon="document-text-outline" color={t.brand} title="History" />
+              <HistoryCard />
             </View>
-            <View onLayout={mark('listing')}>
-              <ListingCard
-                car={c}
-                priceResult={priceResult}
-                premium={premium}
-                onSave={(text) => update.mutate({ listingText: text })}
-                onFill={(fields) => update.mutate(fields)}
-                onTyping={() => setTimeout(() => jump('listing'), 250)}
-              />
-            </View>
+            {listing}
           </>
         ) : report ? (
           <>
-            <View onLayout={mark('recalls')}>
+            <View onLayout={mark.recalls} style={styles.section}>
+              <SectionHead
+                icon="alert-circle-outline"
+                color={recallColor}
+                title="Safety recalls"
+                sub={
+                  report.recalls?.length
+                    ? tr('{n} for this model year. Ask for proof each was fixed: recall repairs are free at dealers.', {
+                        n: report.recalls.length,
+                      })
+                    : undefined
+                }
+              />
               <RecallsCard recalls={report.recalls} />
             </View>
-            <View onLayout={mark('complaints')}>
+            <View onLayout={mark.complaints} style={styles.section}>
+              <SectionHead
+                icon="chatbubbles-outline"
+                color={report.complaints?.total ? (t.scheme === 'light' ? '#B45309' : t.lane) : t.faint}
+                title="Owner complaints"
+                sub="Problem areas owners reported to NHTSA. Tap a bar to read what they wrote."
+              />
               <ProblemAreasCard report={report} />
             </View>
-            <View onLayout={mark('model')}>
+            <View onLayout={mark.model}>
               <ModelCard car={c} />
             </View>
-            <View onLayout={mark('safety')}>
+            <View onLayout={mark.safety} style={styles.section}>
+              <SectionHead icon="star-outline" color={lamps[3].state === 'good' ? t.go : t.faint} title="Crash test" />
               <SafetyCard report={report} />
             </View>
-            <View onLayout={mark('listing')}>
-              <ListingCard
-                car={c}
-                priceResult={priceResult}
-                premium={premium}
-                onSave={(text) => update.mutate({ listingText: text })}
-                onFill={(fields) => update.mutate(fields)}
-                onTyping={() => setTimeout(() => jump('listing'), 250)}
-              />
-            </View>
+            {listing}
             <AppText variant="caption" tone="muted">
               Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA), as of{' '}
               {new Date(report.fetchedAt).toLocaleDateString('en-US')}. Not a vehicle history report. Not affiliated with NHTSA or any
@@ -635,29 +615,23 @@ export default function CarReport() {
         ) : (
           <AppText tone="muted">No report saved yet. Pull down to load it.</AppText>
         )}
-        <Button label="Remove from garage" kind="ghost" onPress={confirmDelete} />
+        <Pressable accessibilityRole="button" onPress={confirmDelete} style={({ pressed }) => [styles.remove, pressed && { opacity: 0.6 }]}>
+          <Ionicons name="trash-outline" size={16} color={t.faint} />
+          <AppText variant="label" tone="faint">
+            Remove from garage
+          </AppText>
+        </Pressable>
       </ScrollView>
       {typing ? null : (
         <SafeAreaView edges={['bottom']} style={[styles.cta, { backgroundColor: t.surface, borderTopColor: t.border }]}>
           <Button
-            label={c.verdict ? 'Continue the inspection' : 'Start the inspection'}
+            label={
+              progress.checked
+                ? tr('Continue the inspection · {checked}/{total}', { checked: progress.checked, total: progress.total })
+                : 'Start the inspection'
+            }
             icon="clipboard-outline"
-            onPress={async () => {
-              // Free tier: one inspected car (lifetime); others need Premium (CLAUDE.md §9).
-              const freeId = await getMeta(getDb(), META.freeInspectionCarId);
-              if (!premium && !canInspectFree(freeId, c.id)) {
-                // Say which car has the free inspection, so the paywall isn't a surprise.
-                const freeCar = freeId ? await getCar(getDb(), freeId) : null;
-                router.push({
-                  pathname: '/paywall',
-                  params: { placement: 'second_inspection', freeCar: freeCar ? carTitle(freeCar) : '' },
-                });
-                return;
-              }
-              if (!freeId && !premium) await setMeta(getDb(), META.freeInspectionCarId, c.id);
-              if (!c.verdict) track('inspection_started', {});
-              router.push({ pathname: '/car/[id]/inspect', params: { id: c.id } });
-            }}
+            onPress={startInspection}
           />
         </SafeAreaView>
       )}
@@ -666,14 +640,14 @@ export default function CarReport() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: space.xl, gap: space.lg, paddingBottom: space.xxxl },
-  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  tile: { flexBasis: '48%', flexGrow: 1, borderWidth: 1, borderRadius: radius.md, padding: space.md, gap: 2 },
-  tileHead: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  content: { padding: space.lg, gap: space.xl, paddingBottom: space.xxxl },
+  section: { gap: space.md },
+  tools: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: space.xs },
   recall: { gap: space.sm },
   recallHead: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
   quote: { fontStyle: 'italic', paddingLeft: space.md },
   stars: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  details: { marginTop: -space.sm },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 44 },
+  remove: { flexDirection: 'row', alignItems: 'center', gap: space.sm, alignSelf: 'flex-start', minHeight: 44 },
   cta: { paddingHorizontal: space.xl, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth },
 });

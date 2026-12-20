@@ -1,7 +1,8 @@
 // The car's asking price, mileage and seller, with an Edit button: they were only settable while adding the car, so
 // a car saved without them could never get a fair price range (owner, phone test 2026-12-07).
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { tr } from '@/core/i18n/i18n';
 import { formatNumber, money } from '@/core/region';
@@ -10,7 +11,7 @@ import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { parseNumber } from '@/design/components/TextField';
-import { space } from '@/design/tokens';
+import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { CarDetailsForm, type CarDetails } from '@/features/add/CarDetailsForm';
 import { useUpdateCar } from '@/hooks/useCars';
 
@@ -22,12 +23,58 @@ const fromCar = (car: CarRecord): CarDetails => ({
   seller: car.sellerType,
 });
 
-/** `hint` explains why the details matter here (e.g. the price check needs both). */
-export function CarDetailsEditor({ car, hint }: { car: CarRecord; hint?: string }) {
+/** One fact as a chip: dashed "+ Asking price" while it's missing, the value once it's set. Tapping edits. */
+function DetailChip({ value, empty, onPress }: { value: string | null; empty: string; onPress: () => void }) {
+  const t = useTheme();
+  const set = value !== null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={set ? tr('{value}. Edit', { value }) : tr('Add {what}', { what: tr(empty).toLowerCase() })}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.chip,
+        set
+          ? { backgroundColor: t.surface, borderColor: t.border, borderStyle: 'solid' }
+          : { borderColor: t.borderStrong, borderStyle: 'dashed' },
+        pressed && { opacity: 0.7 },
+      ]}>
+      {set ? null : <Ionicons name="add" size={16} color={t.brand} />}
+      <AppText variant="label" tone={set ? 'ink' : 'muted'} raw={set}>
+        {set ? value : empty}
+      </AppText>
+    </Pressable>
+  );
+}
+
+/** `hint` explains why the details matter here (e.g. the price check needs both). `variant="chips"`: the car report's
+ *  compact row of chips under the dashboard instead of a card. */
+export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarRecord; hint?: string; variant?: 'card' | 'chips' }) {
+  const t = useTheme();
   const update = useUpdateCar(car.id);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<CarDetails>(() => fromCar(car));
   const missing = car.askingPrice == null || car.mileage == null;
+  const edit = () => {
+    setForm(fromCar(car));
+    setEditing(true);
+  };
+
+  if (!editing && variant === 'chips') {
+    const anySet = car.askingPrice != null || car.mileage != null || car.sellerType !== 'unknown';
+    return (
+      <View style={styles.chips}>
+        <DetailChip value={car.askingPrice != null ? money(car.askingPrice) : null} empty="Asking price" onPress={edit} />
+        <DetailChip value={car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null} empty="Mileage" onPress={edit} />
+        <DetailChip value={car.sellerType !== 'unknown' ? tr(SELLER_LABELS[car.sellerType]) : null} empty="Seller" onPress={edit} />
+        {anySet ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={tr('Edit price and mileage')} onPress={edit} style={styles.pencil} hitSlop={6}>
+            <Ionicons name="create-outline" size={18} color={t.brand} />
+          </Pressable>
+        ) : null}
+      </View>
+    );
+  }
 
   if (!editing) {
     return (
@@ -46,10 +93,7 @@ export function CarDetailsEditor({ car, hint }: { car: CarRecord; hint?: string 
           label={missing ? 'Add price and mileage' : 'Edit price and mileage'}
           icon="create-outline"
           kind={missing ? 'primary' : 'secondary'}
-          onPress={() => {
-            setForm(fromCar(car));
-            setEditing(true);
-          }}
+          onPress={edit}
         />
       </Card>
     );
@@ -76,4 +120,15 @@ export function CarDetailsEditor({ car, hint }: { car: CarRecord; hint?: string 
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, alignItems: 'center' },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minHeight: 40,
+    paddingHorizontal: space.md,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  pencil: { minHeight: minTouch, minWidth: minTouch, alignItems: 'center', justifyContent: 'center' },
 });
