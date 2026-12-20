@@ -40,8 +40,12 @@ car pickable. Before that, 2026-11-17: listing/VIN photos, data eval, analytics,
 - **Next, after the owner's OK (don't start without it):**
   1. **Interface pass**: the owner finds the car report page "too AI-made" → redesign it, then review the other screens
      (also clean up the old React Compiler lint errors in the car report, `VerdictSignal`, `useKeyboardShown`).
-  2. **expo-doctor update**: newer Expo SDK 58 patch versions are out (expo-doctor 19/20) → `npx expo install --fix`,
-     re-run the gates, phone smoke test.
+  2. ~~expo-doctor update~~ ✅ **done 2026-12-20** (PR edumaf/car_repair#6, owner chose it first): `npx expo install
+     --fix` → 18 packages to the latest SDK 58 versions (expo 58.1.4, expo-router 58.1.1, React Native 0.88.2,
+     react-native-screens 4.31, worklets 0.13.3, jest-expo 58.0.17 …); it also added the expo-image, expo-status-bar
+     and expo-web-browser config plugins to `app.json`. Gates: `expo-doctor` **20/20** · `tsc` clean · 446 Jest tests
+     · `expo lint` same old 10 errors + 1 warning · iOS bundle exports · ✅ phone smoke test passed (onboarding, pick
+     a car, report, inspection, verdict, parts, VIN camera).
   3. **Share card**: make it nicer and put the **app name** on it, once the owner has chosen the name.
 - **Schedule:** the Dec 20 submission target has passed. None of the owner's accounts exist yet (Supabase + AI key,
   RevenueCat + App Store Connect products, Expo account, app name + bundle ID, privacy/terms URLs + support email).
@@ -488,7 +492,7 @@ the verdict.
 1. Owner OKs and merges PR #5 (this session).
 2. **Interface pass** (owner OK first): car report redesign ("too AI-made"), then the other screens; clean up the old
    React Compiler lint errors on the way.
-3. **expo-doctor update** to the latest SDK 58 patch versions (`npx expo install --fix`), gates + phone smoke test.
+3. ~~expo-doctor update~~ ✅ done (PR #6, phone smoke test passed). Owner: `npm install` after pulling `main`.
 4. **Deploy the backend** once the Supabase project + AI key exist (README "Backend"); switch the app to Live; check
    real AI photo checks, screenshot reading and VIN photos; tune the prompt with the eval photos (§16.2).
 5. **RevenueCat** (reuse Crystal Check's module): real purchases behind `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, entitlement
