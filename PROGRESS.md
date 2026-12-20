@@ -23,41 +23,36 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-08, end of parts session** (Parts for each car, PR edumaf/car_repair#4, phone test R
-passed; owner switches to a new chat). Before that, 2026-12-08:
-phone test round 2 with fixes 1–13, every car pickable with body types, years and engines per model, engine years,
-redrawn car art. Before that, 2026-11-17: phone-test fixes,
-listing/VIN photo features, data eval, analytics, full Romanian, release prep, bug hunt, design round 2.
+Last updated: **2026-12-20** (phone test finished: K–Q, R3, L passed, R6 Romanian skipped by the owner; fixes for the
+verdict and the paywall; dashboard-lamp pictures for parts; PRs #2 → #3 → #4 merged into `main`; this session's work in
+PR edumaf/car_repair#5). Before that, 2026-12-08: parts for each car (PR #4), phone test round 2 with fixes 1–13, every
+car pickable. Before that, 2026-11-17: listing/VIN photos, data eval, analytics, full Romanian, release prep, design round 2.
 
 ## ▶ NEXT CHAT: START HERE
 
-**State (2026-12-08):**
-- PR edumaf/car_repair#2 (branch `claude/fervent-bohr-s8o6sg`): everything up to 2026-11-16. Not merged.
-- PR edumaf/car_repair#3 (branch `claude/vibrant-cori-kyx5fo`) is **built on top of #2**: merge #2 first, then #3.
-  It now also has all of this session's work (see the round-2 list below). Quality gates at the end of the session:
-  `tsc` clean · **395 Jest tests** pass · `expo lint` 10 old React Compiler errors, nothing new · iOS bundle exports.
-- PR edumaf/car_repair#4 (branch `claude/inspiring-ride-lbv5hj`) is **built on top of #3**: **Parts for each car**
-  (see "Session 2026-12-08, parts" below). Merge order: **#2 → #3 → #4**. Quality gates: `tsc` clean · **442 Jest
-  tests** pass · `expo lint` the same 10 old errors · iOS bundle exports · browser click-through (EN + RO, light +
-  dark, iPhone SE) · `expo-doctor` 19/20 (newer Expo patch versions are out; not from this PR, upgrade separately).
-- **Test from branch `claude/inspiring-ride-lbv5hj`** (it has everything from #2 and #3 too).
-- ✅ **R parts** passed on the phone (2026-12-08): picker → Golf 6 1.6 TDI 2011, Manual/Automatic hides the clutch,
-  suspension Sport + RAR note, "Getting the exact part" box, EV (Tesla) shows only what applies, saved car → "Parts
-  for this car" keeps the gearbox answer. Not checked on purpose: R3 (oil & filters, tires box) and R6 (Romanian +
-  dark) — quick, do them with K–Q. During the test the owner dropped the shop links (eMAG showed parts for other
-  cars) and declined "known weak point for your engine" marks on parts (already on the report).
-- Still open from the phone test: **K–Q** (Learn, icon + delete data, VIN photo, listing screenshots, price far
-  below, looks, design round 2) + R3/R6. Then **merge #2 → #3 → #4** (after #3 merges, #4's base must be `main`:
-  GitHub switches it by itself if #3's branch is deleted on merge, else change the base on the PR page). Then the
-  **interface pass** the owner asked for (car report page looks "too AI-made").
-- **Schedule:** Dec 20 submission depends on the owner's accounts (Supabase + AI key, RevenueCat + App Store Connect
-  products, Expo account, app name, privacy/terms URLs). None exist yet. If not ready by ~Dec 14 → early January.
+**State (2026-12-20):**
+- PRs edumaf/car_repair#2, #3 and #4 are **merged into `main`** (merge commits, in that order).
+- PR edumaf/car_repair#5 (branch `claude/happy-carson-cytxx9`): this session (see "Session 2026-12-20" below).
+  Merge it after the owner OKs it; then `main` has everything. Quality gates: `tsc` clean · **446 Jest tests** pass ·
+  `expo lint` the same old React Compiler errors, nothing new · browser check of the changed screens.
+- **The full phone test (A–R) has passed** on the owner's iPhone in Expo Go. Only R6 (parts in Romanian + dark mode)
+  was skipped: the owner isn't focused on Romanian right now (Romanian review stays an owner action).
+- **Next, after the owner's OK (don't start without it):**
+  1. **Interface pass**: the owner finds the car report page "too AI-made" → redesign it, then review the other screens
+     (also clean up the old React Compiler lint errors in the car report, `VerdictSignal`, `useKeyboardShown`).
+  2. **expo-doctor update**: newer Expo SDK 58 patch versions are out (expo-doctor 19/20) → `npx expo install --fix`,
+     re-run the gates, phone smoke test.
+  3. **Share card**: make it nicer and put the **app name** on it, once the owner has chosen the name.
+- **Schedule:** the Dec 20 submission target has passed. None of the owner's accounts exist yet (Supabase + AI key,
+  RevenueCat + App Store Connect products, Expo account, app name + bundle ID, privacy/terms URLs + support email).
+  **New target: early January**, as soon as the accounts exist (then: deploy backend → RevenueCat → dev build →
+  sandbox purchase → TestFlight → submit).
 
-**Full phone test, second round (2026-11-18 → 11-25, branch `claude/vibrant-cori-kyx5fo`):**
+**Full phone test, second round (2026-11-18 → 12-20) — ✅ all passed:**
 - ✅ A onboarding · ✅ B language · ✅ C region · ✅ D US car by VIN · ✅ E European VIN · ✅ F pick make and model.
 - ✅ **G inspection** (all 8 steps, incl. the verdict script after ≥ 40% of the checks).
 - ✅ H listing check · ✅ I Diagnose · ✅ J Premium features (price check, compare, share card) · ✅ every car
-  pickable (catalog, body types, years, engines, engine years). ⏳ **K–Q** not done yet.
+  pickable (catalog, body types, years, engines, engine years). ✅ K–Q, R1–R5 (R6 skipped) on 2026-12-20.
 - **Fixes from this round (all pushed to PR #3):**
   1. Screen headers stayed in the starting language after switching (React Compiler cached `tr()` in the root
      layout) → root layout opts out (`'use no memo'`), regression test `core/i18n/compilerSafety.test.ts`. ✅ re-tested
@@ -132,7 +127,7 @@ listing/VIN photo features, data eval, analytics, full Romanian, release prep, b
 **The 4 fixes from the phone test are done** (offline fallback, 44 pt engine buttons, engine picked from the VIN,
 clear VIN model match).
 
-**New since the last phone test (needs a phone check):**
+**New in the 2026-11-17 session (✅ checked on the phone 2026-12-20, tests M–Q):**
 1. Check tab → **Take a photo of the VIN** (camera or photo library; sample VIN until the server is live).
 2. Car report → Listing check → **Read it from screenshots** (Premium; sample text until the server is live).
 3. Price check → **Fill in from a screenshot**; asking price far below similar listings → **"Far below typical"**
@@ -165,10 +160,35 @@ cut. **New submission target: ~Dec 20** (early January if it slips past Dec 22).
 | M4 — Listing check + price check | ✅ App side done (paste, screenshots, VIN photo, comps by screenshot, field flags). Real AI waits for deploy |
 | M5 — Garage/compare, onboarding, paywall, quotas, dev build | 🟡 All app screens done; `eas.json` ready. Left: **RevenueCat** (owner account), server quotas live (deploy), pass-expiry reminder, dev build |
 | M6 — Share, Learn, analytics, settings, polish, store assets | 🟡 Share card, Learn, Settings, **analytics (§14 events)**, eval §16.1, **store listing draft**, **privacy/terms drafts** done. Left: PostHog key, eval photos §16.2 (owner), screenshots |
-| M7 — Submit | **~Dec 20** |
+| M7 — Submit | **Early January 2027** (waits for the owner's accounts; Dec 20 passed) |
 
 **Critical path (all need the owner):** Supabase project → deploy backend + AI key; RevenueCat + App Store Connect
 products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms URLs.
+
+### Session 2026-12-20 (PR edumaf/car_repair#5)
+- **Phone test finished** (K Learn, L delete data, M VIN photo, N listing screenshots, O price far below, P looks,
+  Q design round 2, R3 oil & filters + tires). R6 (Romanian + dark) skipped by the owner. Then **#2 → #3 → #4 merged**.
+- **Parts: a dashboard-lamp picture for every part** (owner: "a small picture next to each part that catches the eye,
+  like the symbols on the dashboard"): our own pictograms for the 13 categories (shock absorber, brake disc + caliper,
+  steering wheel, tire, battery, oil can, timing belt, clutch disc, spark plug, glow-plug coil, AdBlue can, wiper,
+  headlight) in `assets/source/parts/*.svg` → PNG 1x/2x/3x (64 px base), tinted at runtime. `PartLamp`: yellow symbol
+  glowing on a small night square (AdBlue blue, like its cap; glow only on iOS). Used on the part tiles, the top of
+  each part page and the "Parts for this car" card. Test: every category in `data/parts.json` has a drawing.
+- **Fix (test O): the verdict now names the listing warning signs.** It only said "The listing has a warning sign
+  that needs proof from the seller". The Why card now lists each sign with its tag ("Far below typical" for the price,
+  like the price check and compare) and its explanation (`features/car/listingFlagStyle.ts`, shared with the listing
+  card, tested).
+- **Paywall fits on one screen without scrolling** (owner, test P, "like in Crystal Check"; the look stays our own,
+  guideline 4.3): compact night hero (headline up to 3 lines, shrinks to fit, short road strip; no road on small
+  phones), 4 one-line benefits, plan rows with the price next to the title and the **full renewal terms always
+  visible**, "Most popular" badge on the border, buy block together at the bottom; "prices are examples" note only in
+  dev builds. Browser-checked at SE / 15 / Pro Max, EN + RO (fits; RO on an SE scrolls a little in dev only because of
+  the dev note). Romanian: pass renamed "Permis de 30 de zile", two shorter benefit lines (owner to review).
+- Owner feedback for later: the **share card** could be nicer and should carry the **app name** (after the name exists).
+- Dev notes: the browser preview needs a **temporary `metro.config.js`** (not committed): `config.resolver.assetExts.push
+  ('wasm')` + response headers `Cross-Origin-Embedder-Policy: credentialless` and `Cross-Origin-Opener-Policy:
+  same-origin` (expo-sqlite web). In the cloud container Metro's file watcher misses edits: restart the web server (and
+  use a fresh browser profile) before each check.
 
 ### Session 2026-12-08, parts (PR edumaf/car_repair#4)
 - **Parts for each car** (owner decision 2026-12-07; plan approved: free for everyone, stacked PR on #3).
@@ -348,8 +368,8 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 
 ## Owner actions (open)
 
-1. **Finish the phone test: K–Q** (list below), then merge PR #2 → PR #3. Skim the new car data:
-   `data/catalog.json` names and `scripts/catalog/engines*.py` / `engine_years.py` (engines and years are AI-drafted).
+1. **OK the next step** (interface pass / expo-doctor update, see START HERE) and merge PR #5. Skim the car data when you
+   can: `data/catalog.json` names and `scripts/catalog/engines*.py` / `engine_years.py` (AI-drafted engines and years).
 2. **Supabase project** for this app (separate from Crystal Check) → then I deploy the backend step by step. Needs an
    **AI key** (Anthropic or Gemini) as a Supabase secret. Never paste keys in the chat.
 3. **RevenueCat + App Store Connect**: products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99),
@@ -362,8 +382,10 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 8. **Mechanic review** of `data/models/*.json`, `obd_codes.json`, `symptoms.json`, `repair_costs.json`,
    `listing_red_flags.json`, **`parts.json`** (brands, tiers, "fitted by a mechanic" advice, RAR note) (start with
    Logan, Golf, Octavia, Astra, Focus, Passat, Duster).
-9. **Review the Romanian texts**: `src/core/i18n/ro.json` (UI) and `data/i18n/ro.json` (data, now ~2,900 lines).
-10. Employment-contract check; **eval photos by Dec 6** (§16.2).
+9. **Review the Romanian texts** (when Romanian matters again): `src/core/i18n/ro.json` (UI) and `data/i18n/ro.json`
+   (data, ~2,900 lines); also phone test R6 (parts in Romanian + dark mode).
+11. **App name** also goes on the share card (owner wants it nicer, with the name).
+10. Employment-contract check; **eval photos** (§16.2, overdue: needed before tuning the AI photo prompt).
 
 ## How to test on the phone
 
@@ -371,12 +393,14 @@ Setup (once, on the Windows PC):
 ```
 cd F:\projects\car_repair
 git fetch
-git checkout claude/vibrant-cori-kyx5fo
+git checkout main
 git pull
 npm install
 npx expo start --clear
 ```
 Scan the QR code with the iPhone camera → opens in **Expo Go**. If the app was open before, shake the phone → Reload.
+
+All tests A–R below passed on 2026-12-20 (R6 skipped). Keep them as a regression list after big changes.
 
 Each test: what to do → what you should see. Report anything different (a screenshot helps).
 
@@ -461,11 +485,15 @@ the verdict.
 
 ## Next steps
 
-1. Owner finishes the phone test (K → R) → fixes → merge #2, then #3, then #4.
-2. **Deploy the backend** once the Supabase project + AI key exist (README "Backend"); switch the app to Live; check
+1. Owner OKs and merges PR #5 (this session).
+2. **Interface pass** (owner OK first): car report redesign ("too AI-made"), then the other screens; clean up the old
+   React Compiler lint errors on the way.
+3. **expo-doctor update** to the latest SDK 58 patch versions (`npx expo install --fix`), gates + phone smoke test.
+4. **Deploy the backend** once the Supabase project + AI key exist (README "Backend"); switch the app to Live; check
    real AI photo checks, screenshot reading and VIN photos; tune the prompt with the eval photos (§16.2).
-3. **RevenueCat** (reuse Crystal Check's module): real purchases behind `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, entitlement
+5. **RevenueCat** (reuse Crystal Check's module): real purchases behind `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, entitlement
    drives Premium, restore, pass-expiry local reminder (expo-notifications) 2 days before the end.
-4. **Dev build** (install `expo-dev-client`, EAS development profile) → sandbox purchase test.
-5. Paywall terms/privacy links once the URLs exist; App Store screenshots (plan in `docs/store-listing.md`).
-6. Optional: AI free-text symptom → symptom id (backend); `react-native-svg` for `ProgressRing` if the owner agrees.
+6. **Dev build** (install `expo-dev-client`, EAS development profile) → sandbox purchase test.
+7. Paywall terms/privacy links once the URLs exist; share card with the app name; App Store screenshots (plan in
+   `docs/store-listing.md`).
+8. Optional: AI free-text symptom → symptom id (backend); `react-native-svg` for `ProgressRing` if the owner agrees.
