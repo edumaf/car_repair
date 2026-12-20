@@ -4,8 +4,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Alert, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { paywallHeadline, type PaywallPlacement } from '@/core/limits';
@@ -14,7 +14,6 @@ import { getDb, saveFlag } from '@/db/db';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { RoadScene } from '@/design/components/RoadScene';
-import { Tag } from '@/design/components/Tag';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
@@ -38,10 +37,10 @@ const PLANS = [
   },
 ] as const;
 
+// Short enough for one line each, so the whole paywall fits on one screen without scrolling (owner, 2026-12-20).
 const BENEFITS = [
   { icon: 'clipboard-outline', text: 'Unlimited inspections and AI photo checks' },
-  { icon: 'pricetag-outline', text: 'Price check against similar listings' },
-  { icon: 'git-compare-outline', text: 'Compare cars side by side' },
+  { icon: 'pricetag-outline', text: 'Price check and side-by-side compare' },
   { icon: 'images-outline', text: 'Listing screenshots checked for red flags' },
   { icon: 'share-outline', text: 'Share cards without the "Free check" mark' },
 ] as const;
@@ -61,6 +60,10 @@ export default function Paywall() {
       ? tr('Your free inspection is on the {car}.', { car: freeCar })
       : REASON[placement as PaywallPlacement];
   const [plan, setPlan] = useState<(typeof PLANS)[number]['id']>('car_hunt_pass_30d');
+  const insets = useSafeAreaInsets();
+  const { height, fontScale } = useWindowDimensions();
+  // iPhone SE / mini size or big text: no road, tighter spacing, so it still fits without scrolling.
+  const compact = height < 760 || fontScale > 1.2;
   const answers = useQuery({
     queryKey: ['meta', 'onboarding'],
     queryFn: async () => JSON.parse((await getMeta(getDb(), META.onboardingAnswers)) ?? '{}') as Record<string, string>,
@@ -94,9 +97,13 @@ export default function Paywall() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <StatusBar style="light" />
-      <ScrollView contentContainerStyle={styles.scroll} bounces={false}>
-        <View style={[styles.hero, { backgroundColor: t.night }]}>
-          <SafeAreaView edges={['top']}>
+      {/* Fits on one screen at normal text sizes (small phones drop the road); scrolls only with very large text. */}
+      <ScrollView contentContainerStyle={styles.scroll} bounces={false} showsVerticalScrollIndicator={false}>
+        <View style={[styles.hero, { backgroundColor: t.night, paddingTop: Math.max(insets.top, space.sm) }]}>
+          <View style={styles.heroTop}>
+            <AppText variant="overline" tone="lane" style={{ flex: 1 }} numberOfLines={2}>
+              {reason ?? 'Used Car Check Premium'}
+            </AppText>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={tr('Close')}
@@ -105,61 +112,93 @@ export default function Paywall() {
               hitSlop={10}>
               <Ionicons name="close" size={28} color={t.onNight} />
             </Pressable>
-          </SafeAreaView>
-          <View style={styles.heroText}>
-            <AppText variant="overline" tone="lane">
-              {reason ?? 'Used Car Check Premium'}
-            </AppText>
-            <AppText variant="hero" tone="onNight" accessibilityRole="header" style={styles.headline}>
-              {paywallHeadline(answers.data?.worry)}
-            </AppText>
           </View>
-          <RoadScene hero="suv" heroWidth={150} height={110} />
+          <AppText
+            variant="hero"
+            tone="onNight"
+            accessibilityRole="header"
+            numberOfLines={3}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+            style={[styles.headline, compact && styles.headlineCompact]}>
+            {paywallHeadline(answers.data?.worry)}
+          </AppText>
+          {compact ? null : <RoadScene hero="suv" heroWidth={88} height={52} />}
         </View>
-        <View style={styles.content}>
-          <View style={{ gap: space.sm }}>
+        <View style={[styles.content, compact && styles.contentCompact, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
+          <View style={compact ? styles.benefitsCompact : styles.benefits}>
             {BENEFITS.map((b) => (
               <View key={b.text} style={styles.benefit}>
-                <View style={[styles.benefitIcon, { backgroundColor: t.night }]}>
-                  <Ionicons name={b.icon} size={18} color={t.lane} />
+                <View style={[styles.benefitIcon, compact && styles.benefitIconCompact, { backgroundColor: t.night }]}>
+                  <Ionicons name={b.icon} size={15} color={t.lane} />
                 </View>
-                <AppText style={{ flex: 1 }}>{b.text}</AppText>
+                <AppText variant="label" style={{ flex: 1 }}>
+                  {b.text}
+                </AppText>
               </View>
             ))}
           </View>
-          {PLANS.map((p) => {
-            const on = plan === p.id;
-            return (
+          <View style={compact ? styles.buyCompact : styles.buy}>
+            <View style={styles.plans}>
+              {PLANS.map((p) => {
+                const on = plan === p.id;
+                return (
+                  <Pressable
+                    key={p.id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: on }}
+                    accessibilityLabel={`${tr(p.title)}, ${p.price}. ${tr(p.detail)}`}
+                    onPress={() => setPlan(p.id)}
+                    style={[
+                      styles.plan,
+                      compact && styles.planCompact,
+                      { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : t.surface },
+                    ]}>
+                    <Ionicons name={on ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={on ? t.brand : t.faint} />
+                  <View style={{ flex: 1, gap: 1 }}>
+                    <View style={styles.planHead}>
+                      <AppText variant="heading" style={{ flex: 1 }}>
+                        {p.title}
+                      </AppText>
+                      <AppText variant="bodyStrong">{p.price}</AppText>
+                    </View>
+                    {/* Never cut: the renewal terms must be readable in full. */}
+                    <AppText variant="caption" tone="muted">
+                      {p.detail}
+                    </AppText>
+                  </View>
+                  {p.badge ? (
+                      <View style={[styles.badge, { backgroundColor: t.brand }]}>
+                        <AppText variant="overline" style={{ color: t.onBrand }}>
+                          {p.badge}
+                        </AppText>
+                      </View>
+                    ) : null}
+                  </Pressable>
+                );
+              })}
+            </View>
+            <View style={styles.bottom}>
+              <AppText variant="caption" tone="muted" align="center">
+                No subscription on the pass. It simply ends after 30 days.
+              </AppText>
+              <Button label="Continue" icon="arrow-forward" onPress={buy} />
               <Pressable
-                key={p.id}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: on }}
-                accessibilityLabel={`${tr(p.title)}, ${p.price}. ${tr(p.detail)}`}
-                onPress={() => setPlan(p.id)}
-                style={[styles.plan, { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : t.surface }]}>
-                <View style={{ flex: 1, gap: 2 }}>
-                  {p.badge ? <Tag label={p.badge} color="brand" /> : null}
-                  <AppText variant="heading">{p.title}</AppText>
-                  <AppText variant="label" tone="muted">
-                    {p.detail}
-                  </AppText>
-                </View>
-                <AppText variant="bodyStrong">{p.price}</AppText>
+                accessibilityRole="button"
+                onPress={() => Alert.alert('Nothing to restore yet', 'Purchases arrive with the test build.')}
+                style={styles.restore}
+                hitSlop={6}>
+                <AppText variant="label" tone="brand">
+                  Restore purchases
+                </AppText>
               </Pressable>
-            );
-          })}
-          <AppText variant="label" tone="muted" align="center">
-            No subscription on the pass. It simply ends after 30 days.
-          </AppText>
-          <Button label="Continue" icon="arrow-forward" onPress={buy} />
-          <Button
-            label="Restore purchases"
-            kind="ghost"
-            onPress={() => Alert.alert('Nothing to restore yet', 'Purchases arrive with the test build.')}
-          />
-          <AppText variant="caption" tone="faint" align="center">
-            Prices are examples until the store products exist. Terms of use and privacy policy links will be added before launch.
-          </AppText>
+              {__DEV__ ? (
+                <AppText variant="caption" tone="faint" align="center">
+                  Prices are examples until the store products exist.
+                </AppText>
+              ) : null}
+            </View>
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -168,12 +207,33 @@ export default function Paywall() {
 
 const styles = StyleSheet.create({
   scroll: { flexGrow: 1 },
-  hero: { borderBottomLeftRadius: radius.lg, borderBottomRightRadius: radius.lg, overflow: 'hidden', paddingBottom: space.sm },
-  heroText: { paddingHorizontal: space.xl, gap: space.sm },
-  headline: { fontSize: 46, lineHeight: 46 },
-  close: { alignSelf: 'flex-end', padding: space.lg, minHeight: minTouch, minWidth: minTouch },
-  content: { padding: space.xl, gap: space.lg, paddingBottom: space.xxxl },
+  hero: { borderBottomLeftRadius: radius.lg, borderBottomRightRadius: radius.lg, overflow: 'hidden', paddingBottom: space.xs },
+  heroTop: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingLeft: space.xl },
+  close: { padding: space.md, minHeight: minTouch, minWidth: minTouch, alignItems: 'center', justifyContent: 'center' },
+  headline: { fontSize: 34, lineHeight: 36, paddingHorizontal: space.xl, paddingBottom: space.sm },
+  headlineCompact: { fontSize: 28, lineHeight: 30, paddingBottom: space.md },
+  content: { flex: 1, paddingHorizontal: space.xl, paddingTop: space.md, gap: space.lg, justifyContent: 'space-between' },
+  contentCompact: { paddingTop: space.md, gap: space.md },
+  benefits: { gap: 6 },
+  benefitsCompact: { gap: space.xxs },
   benefit: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  benefitIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  plan: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, borderRadius: radius.md, borderWidth: 2 },
+  benefitIcon: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  benefitIconCompact: { width: 24, height: 24, borderRadius: 12 },
+  plans: { gap: space.md, paddingTop: space.sm },
+  plan: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
+    borderRadius: radius.md,
+    borderWidth: 2,
+  },
+  planCompact: { paddingVertical: space.sm },
+  planHead: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },
+  badge: { position: 'absolute', top: -10, right: space.lg, paddingHorizontal: space.sm, paddingVertical: 2, borderRadius: radius.pill },
+  buy: { gap: space.lg },
+  buyCompact: { gap: space.sm },
+  bottom: { gap: space.sm },
+  restore: { alignSelf: 'center', minHeight: minTouch, justifyContent: 'center', paddingHorizontal: space.lg },
 });

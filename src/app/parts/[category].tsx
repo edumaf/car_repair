@@ -3,7 +3,7 @@
 // No shop links (owner, 2026-12-08: people buy wherever they want).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { type ComponentProps, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { track } from '@/analytics/analytics';
@@ -14,13 +14,12 @@ import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
+import { PartLamp } from '@/design/components/PartLamp';
 import { LoadingState } from '@/design/components/States';
 import { radius, space, useTheme } from '@/design/tokens';
 import { BrandCard, ExactPartNote, FittingNote, NoteBox, PARTS_DISCLAIMER } from '@/features/parts/PartsUi';
 import { usePartsCar, type PartsRouteParams } from '@/features/parts/usePartsCar';
 import { useRegion } from '@/hooks/useRegion';
-
-type IconName = ComponentProps<typeof Ionicons>['name'];
 
 export default function PartsCategory() {
   const t = useTheme();
@@ -60,9 +59,7 @@ export default function PartsCategory() {
       <Stack.Screen options={{ title: tr(shown.title) }} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.head}>
-          <View style={[styles.icon, { backgroundColor: t.tint.brand }]}>
-            <Ionicons name={shown.icon as IconName} size={30} color={t.brand} />
-          </View>
+          <PartLamp id={shown.id} size={64} fallbackIcon={shown.icon} />
           <View style={{ flex: 1, gap: 2 }}>
             <AppText variant="display" accessibilityRole="header">
               {shown.title}
@@ -144,7 +141,6 @@ export default function PartsCategory() {
 const styles = StyleSheet.create({
   content: { padding: space.xl, gap: space.lg, paddingBottom: space.xxxl },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  icon: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
   purpose: { borderWidth: 1, borderRadius: radius.md, padding: space.lg, gap: space.xs },
   brandsHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: space.sm },
   bullet: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },

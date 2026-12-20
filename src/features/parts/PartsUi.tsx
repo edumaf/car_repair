@@ -13,6 +13,7 @@ import { AppText } from '@/design/components/AppText';
 import { CarArt } from '@/design/components/CarArt';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { NightPanel } from '@/design/components/NightPanel';
+import { PartLamp } from '@/design/components/PartLamp';
 import { minTouch, radius, space, useTheme, type SignalColor } from '@/design/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -127,9 +128,7 @@ export function CategoryTile({ category, onPress }: { category: ShownCategory; o
         pressed && { transform: [{ scale: 0.98 }] },
       ]}>
       <View style={styles.tileHead}>
-        <View style={[styles.tileIcon, { backgroundColor: t.tint.brand }]}>
-          <Ionicons name={category.icon as IconName} size={24} color={t.brand} />
-        </View>
+        <PartLamp id={category.id} fallbackIcon={category.icon} />
         <AppText variant="caption" tone="faint">
           {plural(n, '1 type', '{n} types')}
         </AppText>
@@ -273,9 +272,10 @@ export function ExactPartNote({ byCar }: { byCar: boolean }) {
   );
 }
 
-const ENTRY_ICONS: IconName[] = ['disc-outline', 'battery-charging-outline', 'water-outline', 'radio-button-on-outline', 'bulb-outline'];
+/** The lamps on the entry card: a few common jobs, drawn like the part tiles inside. */
+const ENTRY_PARTS = ['brakes', 'suspension', 'oil_filters', 'tires', 'battery'];
 
-/** The way in from the car report and the Diagnose tab: a bright card with a row of part icons. */
+/** The way in from the car report and the Diagnose tab: a bright card with a row of part lamps. */
 export function PartsEntryCard({ title, subtitle, onPress }: { title: string; subtitle: string; onPress: () => void }) {
   const t = useTheme();
   return (
@@ -289,10 +289,8 @@ export function PartsEntryCard({ title, subtitle, onPress }: { title: string; su
         pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] },
       ]}>
       <View style={styles.entryIcons}>
-        {ENTRY_ICONS.map((icon) => (
-          <View key={icon} style={[styles.entryIcon, { backgroundColor: t.surface }]}>
-            <Ionicons name={icon} size={18} color={t.brand} />
-          </View>
+        {ENTRY_PARTS.map((id) => (
+          <PartLamp key={id} id={id} size={38} />
         ))}
       </View>
       <View style={styles.entryText}>
@@ -331,7 +329,6 @@ const styles = StyleSheet.create({
     gap: space.xs,
   },
   tileHead: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: space.xs },
-  tileIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   tileTags: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
   miniTag: {
     flexDirection: 'row',
@@ -350,6 +347,5 @@ const styles = StyleSheet.create({
   note: { flexDirection: 'row', gap: space.sm, borderRadius: radius.md, borderLeftWidth: 4, padding: space.md },
   entry: { borderWidth: 1.5, borderRadius: radius.md, padding: space.lg, gap: space.md },
   entryIcons: { flexDirection: 'row', gap: space.xs },
-  entryIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   entryText: { flexDirection: 'row', alignItems: 'center', gap: space.md },
 });

@@ -13,7 +13,7 @@
   "1 full inspection, 10 AI photo checks, unlimited reports": "1 inspecție completă, 10 verificări foto AI, rapoarte nelimitate",
   "1 recall for this model: ask for proof it was fixed.": "1 rechemare pentru acest model: cere dovada că a fost făcută.",
   "17 letters and numbers": "17 litere și cifre",
-  "30-day Car Hunt Pass": "Permis de căutare 30 de zile",
+  "30-day Car Hunt Pass": "Permis de 30 de zile",
   "A VIN has 17 characters. This one has {n}.": "Un VIN are 17 caractere. Acesta are {n}.",
   "A VIN only has letters and numbers.": "Un VIN are doar litere și cifre.",
   "A guided self-check, not a professional inspection or vehicle history report. Not affiliated with NHTSA or any manufacturer.": "O autoverificare ghidată, nu o inspecție profesională sau un raport de istoric. Nu suntem afiliați cu NHTSA sau cu vreun producător.",
@@ -273,7 +273,7 @@
   "Likely causes from general automotive knowledge, not a diagnosis of your car. Only check things you’re comfortable with, with the engine off and cool. Brakes, steering, airbags, fuel leaks and hybrid/EV high-voltage parts are always a job for a mechanic.": "Cauze probabile din cunoștințe auto generale, nu un diagnostic al mașinii tale. Verifică doar ce te simți în stare, cu motorul oprit și rece. Frânele, direcția, airbagurile, scurgerile de combustibil și piesele de înaltă tensiune hibrid/EV sunt mereu treaba unui mecanic.",
   "Likely repairs": "Reparații probabile",
   "Listing check": "Verificarea anunțului",
-  "Listing screenshots checked for red flags": "Capturi de anunțuri verificate pentru semnale de alarmă",
+  "Listing screenshots checked for red flags": "Anunțuri din capturi, verificate de semne de alarmă",
   "Live backend": "Backend live",
   "Loading": "Se încarcă",
   "Loading makes from NHTSA…": "Încărcăm mărcile de la NHTSA…",
@@ -460,7 +460,7 @@
   "Settings": "Setări",
   "Share": "Distribuie",
   "Share card": "Card de distribuit",
-  "Share cards without the \"Free check\" mark": "Carduri de distribuit fără marcajul „Verificare gratuită”",
+  "Share cards without the \"Free check\" mark": "Carduri fără marcajul „Verificare gratuită”",
   "Share your check": "Distribuie verificarea",
   "Short guides you can read before you go. They work offline.": "Ghiduri scurte de citit înainte să mergi. Merg și fără internet.",
   "Short, gentle trips only, and watch for warning lights.": "Doar drumuri scurte și liniștite, și fii atent la martori.",
@@ -829,5 +829,8 @@
   "Getting the exact part": "Cum iei piesa exactă",
   "Give the parts shop or your mechanic your VIN (it’s on the registration document) and they’ll find the exact part number. Buy from any shop you trust.": "Dă magazinului de piese sau mecanicului VIN-ul (seria de șasiu, e în talon) și îți găsesc codul exact al piesei. Cumpără de la orice magazin în care ai încredere.",
   "Getting the right size": "Cum iei dimensiunea potrivită",
-  "Tires go by size: copy it from the side of your tire (e.g. 205/55 R16 91V) and buy from any shop you trust.": "Anvelopele se aleg după dimensiune: copiaz-o de pe flancul anvelopei (ex. 205/55 R16 91V) și cumpără de la orice magazin în care ai încredere."
+  "Tires go by size: copy it from the side of your tire (e.g. 205/55 R16 91V) and buy from any shop you trust.": "Anvelopele se aleg după dimensiune: copiaz-o de pe flancul anvelopei (ex. 205/55 R16 91V) și cumpără de la orice magazin în care ai încredere.",
+  "Warning signs in the listing": "Semnale de alarmă din anunț",
+  "Price check and side-by-side compare": "Verificare preț și comparare una lângă alta",
+  "Prices are examples until the store products exist.": "Prețurile sunt exemple până apar produsele în magazin."
 }
