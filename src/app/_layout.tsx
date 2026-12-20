@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
 import { rawSeed } from '@/core/data/seed';
+import { rawParts } from '@/core/data/parts';
+import { validateParts } from '@/core/data/partsSchema';
 import { validateSeed } from '@/core/data/seedSchema';
 import { initDatabase, restoreSettings } from '@/db/db';
 import { AppText } from '@/design/components/AppText';
@@ -22,7 +24,7 @@ SplashScreen.setOptions({ fade: true, duration: 300 });
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
 
 // CLAUDE.md §3: seed data is validated with zod at startup in dev builds.
-const seedProblems = __DEV__ ? validateSeed(rawSeed) : [];
+const seedProblems = __DEV__ ? [...validateSeed(rawSeed), ...validateParts(rawParts).map((x) => `parts.json: ${x}`)] : [];
 
 export default function RootLayout() {
   // The React Compiler would cache tr('Back'), tr('Inspection')… from the first render forever (it can't see that
@@ -111,6 +113,8 @@ export default function RootLayout() {
           <Stack.Screen name="compare" options={{ ...pushedHeader, title: tr('Compare') }} />
           <Stack.Screen name="car/[id]/share" options={{ ...pushedHeader, title: tr('Share') }} />
           <Stack.Screen name="learn/[id]" options={{ ...pushedHeader, title: tr('Learn') }} />
+          <Stack.Screen name="parts/index" options={{ ...pushedHeader, title: tr('Parts for your car') }} />
+          <Stack.Screen name="parts/[category]" options={{ ...pushedHeader, title: tr('Parts') }} />
         </Stack>
       </ThemeProvider>
     </QueryClientProvider>

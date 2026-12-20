@@ -14,6 +14,10 @@ import { Screen } from '@/design/components/Screen';
 import { radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
 import { tr } from '@/core/i18n/i18n';
+import { partsCarToParams } from '@/core/parts/params';
+import { partsCarTitle } from '@/core/parts/parts';
+import { PartsEntryCard } from '@/features/parts/PartsUi';
+import { useLastPartsCar } from '@/features/parts/usePartsCar';
 
 const CATEGORY_ICON: Record<
   string,
@@ -45,6 +49,8 @@ export default function DiagnoseScreen() {
   const symptomHits = useMemo(() => searchSymptoms(query), [query]);
   const exact = normalizeCode(query);
   const categories = useMemo(() => [...new Set(SYMPTOMS.map((s) => s.category))], []);
+
+  const lastParts = useLastPartsCar();
 
   const openCode = (code: string) => router.push({ pathname: '/diagnose/code/[code]', params: { code } });
 
@@ -109,6 +115,20 @@ export default function DiagnoseScreen() {
         Check-engine light on? You need the code first: plug a cheap OBD2 reader (about $20 / 100 lei) into the socket under the
         dashboard, or ask a parts store or mechanic to read it.
       </AppText>
+
+      <PartsEntryCard
+        title="Parts for my car"
+        subtitle={
+          lastParts.data
+            ? tr('{car}: brakes, battery, filters and more, from budget to premium.', { car: partsCarTitle(lastParts.data) })
+            : 'Brakes, battery, filters and more: well-known brands, from budget to premium.'
+        }
+        onPress={() =>
+          lastParts.data
+            ? router.push({ pathname: '/parts', params: partsCarToParams(lastParts.data) })
+            : router.push({ pathname: '/add/model', params: { for: 'parts' } })
+        }
+      />
 
       <AppText variant="heading">Or describe what’s happening</AppText>
       {categories.map((cat) => (

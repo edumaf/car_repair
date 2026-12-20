@@ -23,8 +23,10 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-08, end of session** (phone test round 2 with fixes 1–13, every car pickable with body
-types, years and engines per model, engine years, redrawn car art). Before that, 2026-11-17: phone-test fixes,
+Last updated: **2026-12-08, end of parts session** (Parts for each car, PR edumaf/car_repair#4, phone test R
+passed; owner switches to a new chat). Before that, 2026-12-08:
+phone test round 2 with fixes 1–13, every car pickable with body types, years and engines per model, engine years,
+redrawn car art. Before that, 2026-11-17: phone-test fixes,
 listing/VIN photo features, data eval, analytics, full Romanian, release prep, bug hunt, design round 2.
 
 ## ▶ NEXT CHAT: START HERE
@@ -34,12 +36,20 @@ listing/VIN photo features, data eval, analytics, full Romanian, release prep, b
 - PR edumaf/car_repair#3 (branch `claude/vibrant-cori-kyx5fo`) is **built on top of #2**: merge #2 first, then #3.
   It now also has all of this session's work (see the round-2 list below). Quality gates at the end of the session:
   `tsc` clean · **395 Jest tests** pass · `expo lint` 10 old React Compiler errors, nothing new · iOS bundle exports.
-- **Test from branch `claude/vibrant-cori-kyx5fo`**.
-- **Next work, in a new chat: "Parts for each car"** (owner decision 2026-12-07, before launch). The owner has the
-  prompt; the plan must be shown to the owner before building.
+- PR edumaf/car_repair#4 (branch `claude/inspiring-ride-lbv5hj`) is **built on top of #3**: **Parts for each car**
+  (see "Session 2026-12-08, parts" below). Merge order: **#2 → #3 → #4**. Quality gates: `tsc` clean · **442 Jest
+  tests** pass · `expo lint` the same 10 old errors · iOS bundle exports · browser click-through (EN + RO, light +
+  dark, iPhone SE) · `expo-doctor` 19/20 (newer Expo patch versions are out; not from this PR, upgrade separately).
+- **Test from branch `claude/inspiring-ride-lbv5hj`** (it has everything from #2 and #3 too).
+- ✅ **R parts** passed on the phone (2026-12-08): picker → Golf 6 1.6 TDI 2011, Manual/Automatic hides the clutch,
+  suspension Sport + RAR note, "Getting the exact part" box, EV (Tesla) shows only what applies, saved car → "Parts
+  for this car" keeps the gearbox answer. Not checked on purpose: R3 (oil & filters, tires box) and R6 (Romanian +
+  dark) — quick, do them with K–Q. During the test the owner dropped the shop links (eMAG showed parts for other
+  cars) and declined "known weak point for your engine" marks on parts (already on the report).
 - Still open from the phone test: **K–Q** (Learn, icon + delete data, VIN photo, listing screenshots, price far
-  below, looks, design round 2). Then merge #2 → #3. Then the **interface pass** the owner asked for (car report
-  page looks "too AI-made").
+  below, looks, design round 2) + R3/R6. Then **merge #2 → #3 → #4** (after #3 merges, #4's base must be `main`:
+  GitHub switches it by itself if #3's branch is deleted on merge, else change the base on the PR page). Then the
+  **interface pass** the owner asked for (car report page looks "too AI-made").
 - **Schedule:** Dec 20 submission depends on the owner's accounts (Supabase + AI key, RevenueCat + App Store Connect
   products, Expo account, app name, privacy/terms URLs). None exist yet. If not ready by ~Dec 14 → early January.
 
@@ -111,7 +121,7 @@ listing/VIN photo features, data eval, analytics, full Romanian, release prep, b
   suspension brands) **now, before launch**; per-model photos postponed (stock photos = copyright/logo risk; the
   idea of the owner's own photo of the car stays on the list). Plan: (a) names list of all makes/models sold in
   Europe (US already covered by NHTSA lists), (b) ~100 more full model pages incl. Chery Tiggo, MG, BYD,
-  (c) parts guide: brands by part category and purpose, fitment checked via a parts shop's catalogue link (not AI),
+  (c) parts guide: brands by part category and purpose, exact part via the VIN at any shop (never AI),
   RAR approval note for suspension changes in Romania. Told the owner Dec 20 is at risk until the accounts exist.
 - Known, not urgent: `expo lint` shows 11 React Compiler errors (refs read during render in the car report,
   VerdictSignal, useKeyboardShown; setState in an effect). They predate this round; the compiler skips those
@@ -160,7 +170,36 @@ cut. **New submission target: ~Dec 20** (early January if it slips past Dec 22).
 **Critical path (all need the owner):** Supabase project → deploy backend + AI key; RevenueCat + App Store Connect
 products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms URLs.
 
-### Session 2026-11-17 (this session)
+### Session 2026-12-08, parts (PR edumaf/car_repair#4)
+- **Parts for each car** (owner decision 2026-12-07; plan approved: free for everyone, stacked PR on #3).
+  - `data/parts.json` (**AI-drafted Dec 2026 from public tests and buying guides → mechanic review**): 13 categories
+    (brakes, suspension, steering joints, tires, battery, oil & filters, timing kit, clutch, spark plugs, glow plugs,
+    AdBlue, wipers, bulbs), each split by purpose (e.g. suspension: comfort / sport / coilovers / heavy loads) with
+    well-known brands and product lines, "known for" (one line) and a price tier (budget / mid / premium, shown as
+    $$$ / €€€ / ££, not a price). Brands by market (US / EU / RO / global); notes by region and fuel (RAR approval
+    for lowering springs and coilovers in Romania, TÜV in the EU, insurer in the UK, M+S winter tires in Romania…).
+    Validated (`partsSchema.ts`: zod, ids, fuels, no links, no "best/guaranteed/certified/safe/%", brakes/steering/
+    suspension always "fitted by a mechanic") in Jest and at dev startup. Fully Romanian (`data/i18n/ro.json`).
+  - Rules (`core/parts/parts.ts`, tested): no clutch on automatics/EVs (Manual / Automatic chips, remembered per
+    car; not sure → "Manual only" tag; hybrids default to automatic), EVs get only brakes, suspension, steering,
+    tires, the 12 V battery, the cabin filter, wipers, bulbs; glow plugs only on diesels; AdBlue only on diesels
+    from 2010 with "only if your car has a blue AdBlue filler cap". Tiles list only the types that apply.
+  - **Fitment is never decided by the app or AI**, and there are **no shop links** (owner, 2026-12-08, after the
+    eMAG search showed parts for other cars: "we'll do it without a site, people buy wherever they want"). Each part
+    page has a **Getting the exact part** box: give the parts shop or mechanic your VIN (on the registration
+    document) for the exact part number, buy from any shop you trust; tires: copy the size from the sidewall. We say
+    we sell nothing and earn nothing from these brands. (The first version opened RockAuto / eMAG / Autodoc
+    searches: removed, see git history of `src/core/parts/shops.ts` if ever wanted again.)
+  - Screens: `/parts` (car hero, gearbox chips, 2-column category grid, trust card), `/parts/[category]` (purpose
+    chips, brands budget → premium, fitting advice, "getting the exact part", notes). Picker reuse: `/add/model?for=parts`
+    (garage cars + last car as quick picks; "Not sure" engine on a petrol/diesel model → fuel question; nothing is
+    saved to the garage). Entry points: car report **Parts for this car**, Diagnose **Parts for my car** (opens the
+    last car, or the picker). `AppText raw` keeps brand names untranslated.
+  - Analytics: `parts_viewed` (category only).
+  - Checked in a browser: EV (Tesla), hybrid (Prius: no "Not sure" gearbox), diesel (Golf, Logan), saved car, RO + EN,
+    light + dark, iPhone SE width.
+
+### Session 2026-11-17
 - **Phone-test fixes 1–4** done (see above). Network errors are friendly and translated (were "Failed to fetch").
 - **Listing check from screenshots, VIN from a photo, similar listings from a screenshot** (mock until the server is
   live). Temporary images go to a cache folder and are deleted after reading.
@@ -321,7 +360,8 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
    Pages), send me the URLs + a **support email**.
 7. **PostHog** (optional): EU project key, if you want analytics at launch.
 8. **Mechanic review** of `data/models/*.json`, `obd_codes.json`, `symptoms.json`, `repair_costs.json`,
-   `listing_red_flags.json` (start with Logan, Golf, Octavia, Astra, Focus, Passat, Duster).
+   `listing_red_flags.json`, **`parts.json`** (brands, tiers, "fitted by a mechanic" advice, RAR note) (start with
+   Logan, Golf, Octavia, Astra, Focus, Passat, Duster).
 9. **Review the Romanian texts**: `src/core/i18n/ro.json` (UI) and `data/i18n/ro.json` (data, now ~2,900 lines).
 10. Employment-contract check; **eval photos by Dec 6** (§16.2).
 
@@ -405,9 +445,23 @@ Car report: tap a tile (e.g. **Known problems**) → it scrolls to that section.
 lights up the part you're checking (papers, body, wheels, bonnet, cabin…). Verdict: the lamps sweep, then stop on
 the verdict.
 
+**R. Parts for each car** (PR #4)
+1. Diagnose tab → **Parts for my car** → pick Volkswagen → Golf (Mk6) → 1.6 TDI → 2011 → the parts screen: car at the
+   top, Manual / Automatic, a grid of parts. Glow plugs and AdBlue are there (diesel); tap **Manual**: Clutch stays;
+   **Automatic**: Clutch disappears.
+2. Tap **Suspension** → pick **Sport**: brands from budget to premium; in region Romania an orange **RAR** note.
+   Under the brands: a blue **Getting the exact part** box (give your VIN to any parts shop or mechanic). No shop
+   button.
+3. Tap **Oil & filters**, **Tires** (the box says to copy the tire size from the sidewall). Prices show as €€€ / $$$
+   levels, never a price.
+4. Back to Diagnose: the card now names the Golf and opens it straight away. On the parts screen, **Change car** →
+   pick a Tesla Model 3 → no oil, plugs, timing or clutch; Battery = 12 V only; Oil & filters = cabin filter only.
+5. Garage → a saved car → report → **Parts for this car** → its parts. The Manual/Automatic answer is kept.
+6. Romanian: everything in Romanian, brand names unchanged. Dark mode looks right.
+
 ## Next steps
 
-1. Owner finishes the phone test (E → P) → fixes → merge #2, then #3.
+1. Owner finishes the phone test (K → R) → fixes → merge #2, then #3, then #4.
 2. **Deploy the backend** once the Supabase project + AI key exist (README "Backend"); switch the app to Live; check
    real AI photo checks, screenshot reading and VIN photos; tune the prompt with the eval photos (§16.2).
 3. **RevenueCat** (reuse Crystal Check's module): real purchases behind `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, entitlement
