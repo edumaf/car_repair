@@ -1,6 +1,6 @@
 import { trGen } from './i18n';
 
-describe('trGen (generation names in Romanian)', () => {
+describe('trGen (generation and engine names in Romanian)', () => {
   it.each([
     ['2nd gen', 'generația a 2-a'],
     ['1st gen (incl. MCV)', 'generația 1 (incl. MCV)'],
@@ -8,8 +8,20 @@ describe('trGen (generation names in Romanian)', () => {
     ['2nd and 3rd gen', 'generațiile 2 și 3'],
     ['BK/BL (1st/2nd gen)', 'BK/BL (generațiile 1/2)'],
     ['9th gen (US)', 'generația a 9-a (SUA)'],
-    ['13th gen (aluminium body)', 'generația a 13-a (caroserie din aluminiu)'],
-    ['electric', 'electrică'],
+    ['13th gen', 'generația a 13-a'],
+    ['', ''],
+    // Engine names go through here too.
+    ['320i-328i six-cylinder (150-193 hp)', '320i-328i 6 cilindri (150-193 CP)'],
+    ['2.5 five-cylinder (US, 150-170 hp)', '2.5 5 cilindri (SUA, 150-170 CP)'],
+    ['1.0 (90-100 hp, also LPG)', '1.0 (90-100 CP, și GPL)'],
+    ['1.6 plug-in hybrid (225 hp)', '1.6 hibrid plug-in (225 CP)'],
+    ['1.6 hybrid (140 hp)', '1.6 hibrid (140 CP)'],
+    ['hybrid / plug-in hybrid', 'hibrid / hibrid plug-in'],
+    ['1.0 mild hybrid (125 hp)', '1.0 mild hybrid (125 CP)'],
+    ['2.0 diesel (N47, to 2015)', '2.0 diesel (N47, până în 2015)'],
+    ['electric, all-wheel drive (235 hp)', 'electric, tracțiune integrală (235 CP)'],
+    ['3.0 twin-turbo V6', '3.0 biturbo V6'],
+    ['C 200 D-C 250 TD (older diesels)', 'C 200 D-C 250 TD (diesel mai vechi)'],
     ['Mk6', 'Mk6'],
     ['169 and 312/319', '169 și 312/319'],
     ['2.5L 4-cyl', '2.5L 4 cil.'],

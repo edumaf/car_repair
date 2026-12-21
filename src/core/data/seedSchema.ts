@@ -126,7 +126,8 @@ export function validateSeed(raw: { checklist: unknown; repairCosts: unknown; li
   for (const d of duplicates(c.sections.map((s) => String(s.order)))) problems.push(`duplicate section order: ${d}`);
   for (const d of duplicates(c.items.map((i) => i.id))) problems.push(`duplicate checklist item id: ${d}`);
   for (const d of duplicates(costs.data.costs.map((x) => x.id))) problems.push(`duplicate repair cost id: ${d}`);
-  for (const d of duplicates([...flags.data.flags, ...flags.data.field_flags].map((f) => f.id))) problems.push(`duplicate listing flag id: ${d}`);
+  for (const d of duplicates([...flags.data.flags, ...flags.data.field_flags].map((f) => f.id)))
+    problems.push(`duplicate listing flag id: ${d}`);
 
   for (const item of c.items) {
     if (!sectionIds.has(item.section)) problems.push(`item ${item.id}: unknown section "${item.section}"`);

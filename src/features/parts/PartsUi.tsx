@@ -28,7 +28,7 @@ const PT_ICON = { gas: 'flame', diesel: 'water', hybrid: 'leaf', ev: 'flash' } a
 /** Night panel with the car drawing: whose parts these are, with a way to pick another car. */
 export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: () => void }) {
   const t = useTheme();
-  const details = [car.generation ? trGen(car.generation) : null, car.engine].filter(Boolean).join(' · ');
+  const details = [car.generation ? trGen(car.generation) : null, car.engine ? trGen(car.engine) : null].filter(Boolean).join(' · ');
   const small = useWindowDimensions().width < 400;
   return (
     <NightPanel style={styles.hero}>
@@ -84,24 +84,13 @@ export function GearboxChips({
   allowUnsure?: boolean;
 }) {
   const choices = allowUnsure ? GEARBOX_CHOICES : GEARBOX_CHOICES.filter((c) => c.value !== 'unsure');
-  return (
-    <ChoiceChips
-      label="Gearbox"
-      choices={choices}
-      value={value ?? 'unsure'}
-      onChange={(v) => onChange(v === 'unsure' ? null : v)}
-    />
-  );
+  return <ChoiceChips label="Gearbox" choices={choices} value={value ?? 'unsure'} onChange={(v) => onChange(v === 'unsure' ? null : v)} />;
 }
 
 /** The tile line: the category blurb, or only the types that apply when some were left out, without their
  *  "(…)" details so they fit ("Standard · EFB · AGM", "Cabin filter"). */
 export const categoryBlurb = (c: ShownCategory): string =>
-  c.partial
-    ? c.purposes
-        .map((p) => tr(p.title).replace(/\s*\(.*?\)/g, ''))
-        .join(' · ')
-    : tr(c.blurb);
+  c.partial ? c.purposes.map((p) => tr(p.title).replace(/\s*\(.*?\)/g, '')).join(' · ') : tr(c.blurb);
 
 const FITTING_TAG: Record<PartFitting, { label: string; icon: IconName; color: SignalColor } | null> = {
   mechanic: { label: 'Mechanic fits', icon: 'construct', color: 'warn' },

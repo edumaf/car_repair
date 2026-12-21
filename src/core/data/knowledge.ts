@@ -3,6 +3,7 @@
 import obdJson from '../../../data/obd_codes.json';
 import symptomsJson from '../../../data/symptoms.json';
 import asiaUs from '../../../data/models/asia_us.json';
+import classic from '../../../data/models/classic.json';
 import fordGerman from '../../../data/models/ford_german.json';
 import frenchOpel from '../../../data/models/french_opel.json';
 import vwGroup from '../../../data/models/vw_group.json';
@@ -14,6 +15,7 @@ export const MODEL_FILES: Record<string, unknown> = {
   french_opel: frenchOpel,
   ford_german: fordGerman,
   asia_us: asiaUs,
+  classic,
 };
 
 const modelFiles = Object.values(MODEL_FILES) as ModelsFile[];

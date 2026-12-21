@@ -56,9 +56,11 @@ describe('catalog of makes and models (pick any car)', () => {
       .filter((m) => !m.partial)
       .map((m) => m.name);
     expect(vw).not.toContain('Golf'); // has full pages (only years no page covers come back, as `partial`)
-    expect(vw).toEqual(expect.arrayContaining(['Arteon', 'ID.3', 'Scirocco']));
+    expect(vw).toEqual(expect.arrayContaining(['Atlas', 'ID.3', 'Taos']));
     expect(otherModelsForMake('Chery').map((m) => m.name)).toEqual(expect.arrayContaining(['Tiggo 7 Pro']));
-    expect(otherModelsForMake('Ford').map((m) => m.name)).toEqual(expect.arrayContaining(['Ka', 'Ka+']));
+    // "Ka" has pages now; "Ka+" is a car of its own and must not be swallowed by it.
+    expect(modelPagesForMake('Ford').map((m) => m.model)).toContain('Ka');
+    expect(otherModelsForMake('Ford').map((m) => m.name)).toContain('Ka+');
   });
 
   it('knows each model’s body type, and lists several only where the model came in several', () => {

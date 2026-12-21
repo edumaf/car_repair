@@ -301,7 +301,10 @@ export default function PickModel() {
           <Row
             pos={posOf(0, garage.length + 1)}
             title={partsCarTitle(last)}
-            subtitle={[last.generation ? trGen(last.generation) : null, last.engine].filter(Boolean).join(' · ') || undefined}
+            subtitle={
+              [last.generation ? trGen(last.generation) : null, last.engine ? trGen(last.engine) : null].filter(Boolean).join(' · ') ||
+              undefined
+            }
             highlight
             onPress={() => router.replace({ pathname: '/parts', params: partsCarToParams(last) })}
           />
@@ -311,7 +314,7 @@ export default function PickModel() {
             key={c.id}
             pos={posOf(i + (last && !lastIsSaved ? 1 : 0), garage.length + (last && !lastIsSaved ? 1 : 0))}
             title={carTitle({ year: c.year, make: c.make, model: c.model })}
-            subtitle={[c.trim ? trGen(c.trim) : null, c.engineDesc].filter(Boolean).join(' · ') || undefined}
+            subtitle={[c.trim ? trGen(c.trim) : null, c.engineDesc ? trGen(c.engineDesc) : null].filter(Boolean).join(' · ') || undefined}
             onPress={() => router.replace({ pathname: '/parts', params: { carId: c.id } })}
           />
         ))}
@@ -411,7 +414,9 @@ export default function PickModel() {
             <Row
               pos={pos}
               title={x.model.model}
-              subtitle={`${trGen(x.model.generation)} · ${yearsLabel(x.model)}${vinCandidates.has(x.model.id) ? ` · ${tr('fits your VIN')}` : ''}`}
+              subtitle={[trGen(x.model.generation), yearsLabel(x.model), vinCandidates.has(x.model.id) ? tr('fits your VIN') : null]
+                .filter(Boolean)
+                .join(' · ')}
               highlight={vinCandidates.has(x.model.id)}
               onPress={() => {
                 setModel(x.model);
@@ -475,7 +480,7 @@ export default function PickModel() {
             <AppText variant="overline" tone="brand">
               From your VIN
             </AppText>
-            <AppText variant="title">{`${model.make} ${model.model} ${trGen(model.generation)}`}</AppText>
+            <AppText variant="title">{`${model.make} ${model.model} ${trGen(model.generation)}`.trim()}</AppText>
             <AppText variant="label" tone="muted">
               {vinMatch?.year
                 ? tr('Built {years} · probably {year}', { years: yearsLabel(model), year: vinMatch.year })
@@ -501,7 +506,7 @@ export default function PickModel() {
             <Row
               key={e.id}
               pos={posOf(i, model.engines.length + 1)}
-              title={isFuelOnlyEngine(e.name) ? fuelLabel(e.fuel, region) : e.name}
+              title={isFuelOnlyEngine(e.name) ? fuelLabel(e.fuel, region) : trGen(e.name)}
               subtitle={[
                 isFuelOnlyEngine(e.name) ? null : tr(fuelLabel(e.fuel, region)),
                 e.years ? engineYearsLabel(e.years, model.years) : null,

@@ -24,9 +24,7 @@ describe('Romanian data translations', () => {
   });
 
   it('Diagnose: OBD codes', () => {
-    expect(
-      missing(OBD_CODES.flatMap((c) => [c.title, c.system, c.notes, ...c.causes.flatMap((x) => [x.text, x.diy_check])])),
-    ).toEqual([]);
+    expect(missing(OBD_CODES.flatMap((c) => [c.title, c.system, c.notes, ...c.causes.flatMap((x) => [x.text, x.diy_check])]))).toEqual([]);
   });
 
   it('Diagnose: symptom flows', () => {

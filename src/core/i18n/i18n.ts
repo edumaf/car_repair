@@ -69,19 +69,42 @@ export const tk = <T extends string>(source: T): T => source;
 export function trGen(text: string, to: Lang = lang): string {
   if (to !== 'ro' || !text) return text;
   const nth = (n: string) => (n === '1' ? 'generația 1' : `generația a ${n}-a`);
-  return text
-    .replace(/\b(\d+)(?:st|nd|rd|th)\/(\d+)(?:st|nd|rd|th) gen\b/g, 'generațiile $1/$2')
-    .replace(/\b(\d+)(?:st|nd|rd|th) and (\d+)(?:st|nd|rd|th) gen\b/g, 'generațiile $1 și $2')
-    .replace(/\b(\d+)(?:st|nd|rd|th) gen\b/g, (_m, n: string) => nth(n))
-    .replace(/\bUS\b/g, 'SUA')
-    .replace(/\bEU\b/g, 'UE')
-    .replace(/ and /g, ' și ')
-    .replace(/\balso\b/g, 'și')
-    .replace(/aluminium body/g, 'caroserie din aluminiu')
-    .replace(/ sibling\b/g, '')
-    .replace(/\belectric\b/g, 'electrică')
-    // NHTSA engine text ("2.5L 4-cyl") goes through here too.
-    .replace(/\b(\d+)-cyl\b/g, '$1 cil.');
+  return (
+    text
+      .replace(/\b(\d+)(?:st|nd|rd|th)\/(\d+)(?:st|nd|rd|th) gen\b/g, 'generațiile $1/$2')
+      .replace(/\b(\d+)(?:st|nd|rd|th) and (\d+)(?:st|nd|rd|th) gen\b/g, 'generațiile $1 și $2')
+      .replace(/\b(\d+)(?:st|nd|rd|th) gen\b/g, (_m, n: string) => nth(n))
+      .replace(/\bUS\b/g, 'SUA')
+      .replace(/\bEU\b/g, 'UE')
+      // Engine names: "3.0 six-cylinder turbo (US, 306 hp)", "2.0 plug-in hybrid", "electric, all-wheel drive".
+      .replace(/\bhp\b/g, 'CP')
+      .replace(/\bLPG\b/g, 'GPL')
+      .replace(/\bCNG\b/g, 'GNC')
+      .replace(/\bplug-in hybrid\b/g, 'hibrid plug-in')
+      .replace(/(^|[^-\w] ?|\d )hybrid\b/g, (m: string, before: string, at: number, all: string) =>
+        /(mild|full) $/.test(all.slice(0, at + before.length)) ? m : `${before}hibrid`,
+      )
+      .replace(/\bflat-six\b/g, '6 cilindri boxer')
+      .replace(/\b(three|four|five|six)-cylinder\b/g, (_m, w: string) => `${{ three: 3, four: 4, five: 5, six: 6 }[w]} cilindri`)
+      .replace(/\btwin[- ]turbo\b/g, 'biturbo')
+      .replace(/\bsupercharged\b/g, 'cu compresor')
+      .replace(/\brotary\b/g, 'rotativ')
+      .replace(/\bolder diesels\b/g, 'diesel mai vechi')
+      .replace(/\bpetrol\b/g, 'benzină')
+      .replace(/\ball-wheel drive\b/g, 'tracțiune integrală')
+      .replace(/\brear-wheel drive\b/g, 'tracțiune spate')
+      .replace(/\brange extender\b/gi, 'generator pe benzină')
+      .replace(/\b[Hh]ydrogen fuel cell\b/g, 'Pilă de combustie cu hidrogen')
+      .replace(/\bdual \/ quad motor\b/g, 'cu 2 / 4 motoare')
+      .replace(/\bdual motor\b/g, 'cu 2 motoare')
+      .replace(/\bsingle motor\b/g, 'cu un motor')
+      .replace(/, to (~?\d{4})\b/g, ', până în $1')
+      .replace(/ with /g, ' cu ')
+      .replace(/ and /g, ' și ')
+      .replace(/\balso\b/g, 'și')
+      // NHTSA engine text ("2.5L 4-cyl") goes through here too.
+      .replace(/\b(\d+)-cyl\b/g, '$1 cil.')
+  );
 }
 
 /** Picks the right plural form: plural(n, '{n} recall', '{n} recalls'). Romanian uses "de" from 20 up. */

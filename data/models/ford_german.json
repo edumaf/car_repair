@@ -684,13 +684,33 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Fiesta",
+     "generation": "Mk6",
+     "years": [
+      2002,
+      2008
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Fusion",
+     "generation": "1st gen (EU)",
+     "years": [
+      2002,
+      2012
+     ]
+    }
+   ]
   },
   {
    "id": "ford_fiesta_7",
    "make": "Ford",
    "model": "Fiesta",
-   "generation": "Mk7 (incl. US Fiesta)",
+   "generation": "Mk7",
    "years": [
     2008,
     2017
@@ -1658,7 +1678,7 @@
    "id": "ford_f150_13",
    "make": "Ford",
    "model": "F-150",
-   "generation": "13th gen (aluminium body)",
+   "generation": "13th gen",
    "years": [
     2015,
     2020
@@ -5824,7 +5844,7 @@
    "id": "mb_sprinter_906",
    "make": "Mercedes-Benz",
    "model": "Sprinter",
-   "generation": "W906 (incl. VW Crafter 2006-2016)",
+   "generation": "W906",
    "years": [
     2006,
     2018
@@ -6136,6 +6156,24 @@
       2009,
       2024
      ]
+    },
+    {
+     "make": "Ford",
+     "model": "Ka",
+     "generation": "Mk2",
+     "years": [
+      2008,
+      2016
+     ]
+    },
+    {
+     "make": "Lancia",
+     "model": "Ypsilon",
+     "generation": "846",
+     "years": [
+      2011,
+      2024
+     ]
     }
    ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -6144,7 +6182,7 @@
    "id": "fiat_punto",
    "make": "Fiat",
    "model": "Punto",
-   "generation": "Grande Punto / Punto Evo / Punto (199)",
+   "generation": "199",
    "years": [
     2005,
     2018
@@ -6278,13 +6316,42 @@
      "ZFA",
      "ZFB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "Punto",
+     "generation": "199",
+     "years": [
+      2005,
+      2018
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "Grande Punto",
+     "generation": "199",
+     "years": [
+      2005,
+      2009
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "Punto Evo",
+     "generation": "199",
+     "years": [
+      2009,
+      2012
+     ]
+    }
+   ]
   },
   {
    "id": "fiat_panda",
    "make": "Fiat",
    "model": "Panda",
-   "generation": "169 and 312/319",
+   "generation": "169 / 312 / 319",
    "years": [
     2003,
     2026
@@ -8338,7 +8405,27 @@
     "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "500",
+     "generation": "Hybrid",
+     "years": [
+      2025,
+      2026
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "500C",
+     "generation": "Hybrid",
+     "years": [
+      2025,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "ford_puma_2",

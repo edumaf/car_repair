@@ -48,7 +48,8 @@ function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) return name === 'node_modules' || name === 'mocks' ? [] : files(p);
-    return /\.(tsx?|ts)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [p] : [];
+    // (i18n.ts holds the Romanian engine and generation words themselves.)
+    return /\.(tsx?|ts)$/.test(name) && !/\.test\.tsx?$/.test(name) && name !== 'i18n.ts' ? [p] : [];
   });
 }
 

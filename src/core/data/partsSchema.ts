@@ -25,7 +25,6 @@ export const PART_REGIONS = ['us', 'uk', 'ro', 'eu', 'other'] as const;
 /** Words we never use about parts (CLAUDE.md §2.1 spirit: no "best", "guaranteed", "certified", "safe", no %). */
 export const BANNED_PART_WORDS = /\b(best|guaranteed?|certified|safe|perfect|fits all)\b|%/i;
 
-
 const note = z
   .object({
     text,
@@ -121,7 +120,8 @@ export function validateParts(raw: unknown): string[] {
     for (const d of duplicates(c.purposes.map((p) => p.id))) problems.push(`parts.json: ${c.id}: duplicate purpose id ${d}`);
     for (const p of c.purposes) {
       const where = `${c.id}.${p.id}`;
-      for (const d of duplicates(p.brands.map((b) => `${b.name}|${b.line ?? ''}`))) problems.push(`parts.json: ${where}: duplicate brand ${d}`);
+      for (const d of duplicates(p.brands.map((b) => `${b.name}|${b.line ?? ''}`)))
+        problems.push(`parts.json: ${where}: duplicate brand ${d}`);
       if (p.fuels && p.fuels.some((f) => !c.fuels.includes(f))) problems.push(`parts.json: ${where}: purpose fuels outside the category's`);
     }
   }

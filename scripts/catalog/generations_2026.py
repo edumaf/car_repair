@@ -21,7 +21,8 @@ import glob
 import json
 
 REVIEW = "2026-12 sweep: AI-drafted, needs the mechanic review"
-MODEL_FILES = sorted(glob.glob("data/models/*.json"))
+# (classic.json belongs to generations_classic.py, which runs after this one.)
+MODEL_FILES = [f for f in sorted(glob.glob("data/models/*.json")) if not f.endswith("classic.json")]
 TOO_NEW_TIP = "Ask for the service history and the warranty papers: it may still be under the factory warranty"
 RECALL_TIP = "Ask a dealer to check the VIN for open recalls: the repair is free"
 
@@ -1017,7 +1018,7 @@ NAMES = {
     "hyundai_tucson_nx4": [("Hyundai", "Tucson", "NX4", 2021, 2026), ("Kia", "Sportage", "NQ5", 2021, 2026)],
     "hyundai_sonata_yf": [("Hyundai", "Sonata", "YF", 2010, 2015), ("Kia", "Optima", "TF", 2010, 2015)],
     "hyundai_sonata_lf": [("Hyundai", "Sonata", "LF", 2015, 2019), ("Kia", "Optima", "JF", 2015, 2020)],
-    "hyundai_santa_fe_dm": [("Hyundai", "Santa Fe", "DM", 2009, 2018), ("Kia", "Sorento", "XM / UM", 2009, 2020)],
+    "hyundai_santa_fe_dm": [("Hyundai", "Santa Fe", "DM", 2012, 2018), ("Kia", "Sorento", "XM / UM", 2009, 2020)],
     "hyundai_santafe_tm": [("Hyundai", "Santa Fe", "TM", 2018, 2023), ("Kia", "Sorento", "MQ4", 2020, 2026)],
     "kia_rio_picanto": [("Kia", "Rio", "UB", 2011, 2017), ("Kia", "Picanto", "TA", 2011, 2017)],
     "kia_rio_picanto_2017": [("Kia", "Rio", "YB", 2017, 2023), ("Kia", "Picanto", "JA", 2017, 2026)],
@@ -1110,7 +1111,7 @@ NAMES = {
     "audi_a6_c6": [("Audi", "A6", "C6", 2004, 2011), ("Audi", "A6 allroad", "C6", 2006, 2011)],
     "audi_a6_c7": [("Audi", "A6", "C7", 2011, 2018), ("Audi", "A6 allroad", "C7", 2012, 2018)],
     "audi_a6_c8": [("Audi", "A6", "C8", 2018, 2025), ("Audi", "A6 allroad", "C8", 2019, 2025)],
-    "fiat_500": [("Fiat", "500", "312", 2007, 2024), ("Fiat", "500C", "312", 2009, 2024)],
+    "fiat_500": [("Fiat", "500", "312", 2007, 2024), ("Fiat", "500C", "312", 2009, 2024), ("Ford", "Ka", "Mk2", 2008, 2016)],
 }
 
 # VW-group type codes (VIN positions 7-8) for the pages added here: a hint that pre-fills the model, always confirmed.

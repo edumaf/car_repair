@@ -485,7 +485,7 @@ export default function CarReport() {
   const progress = checklistProgress(c.powertrain, confirmedAnswers(answers.data ?? {}));
   const spec = [
     model ? trGen(model.generation) : c.trim ? trGen(c.trim) : null,
-    engine?.name ?? (c.engineDesc ? trGen(c.engineDesc) : null),
+    engine ? trGen(engine.name) : c.engineDesc ? trGen(c.engineDesc) : null,
     c.drive,
     fuelLabel(c.powertrain, region),
   ]

@@ -1835,7 +1835,7 @@
    "id": "vw_passat_b7",
    "make": "Volkswagen",
    "model": "Passat",
-   "generation": "B7 / US NMS",
+   "generation": "B7",
    "years": [
     2010,
     2015
@@ -10486,7 +10486,27 @@
     "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Transporter",
+     "generation": "T7",
+     "years": [
+      2024,
+      2026
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Caravelle",
+     "generation": "T7",
+     "years": [
+      2024,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "vw_caddy_5",

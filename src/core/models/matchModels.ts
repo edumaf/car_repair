@@ -160,6 +160,7 @@ export function otherModelsForMake(
       const sold = m.engines.length && m.engines.every((e) => e.years) ? new Set<number>() : null;
       if (sold) for (const e of m.engines) for (let y = e.years![0]; y <= (e.years![1] ?? to); y++) sold.add(y);
       const notOffered = new Set(pageYears);
+      if (m.notSold) for (let y = m.notSold[0]; y <= m.notSold[1]; y++) notOffered.add(y);
       if (sold) for (let y = m.years[0]; y <= to; y++) if (!sold.has(y)) notOffered.add(y);
       for (const [a, b] of uncoveredYears(m.years[0], to, notOffered)) {
         const engines = m.engines.filter((e) => !e.years || (e.years[0] <= b && (e.years[1] ?? to) >= a));

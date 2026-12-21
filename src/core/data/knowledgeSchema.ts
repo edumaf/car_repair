@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { SEVERITIES } from '../types';
 
 const id = z.string().regex(/^[a-z0-9_]+$/, 'ids are lowercase snake_case');
-const yearRange = z.tuple([z.number().int().min(1980).max(2035), z.number().int().min(1980).max(2035)]);
+const yearRange = z.tuple([z.number().int().min(1960).max(2035), z.number().int().min(1960).max(2035)]);
 const text = z.string().min(1);
 
 export const FUELS = ['gas', 'diesel', 'hybrid', 'ev'] as const;
@@ -40,7 +40,8 @@ export const modelSchema = z
     id,
     make: text,
     model: text,
-    generation: text,
+    /** Empty when the car has no code or number worth showing (Volvo 850): the years say it all. */
+    generation: z.string(),
     years: yearRange,
     markets: z.array(z.enum(MARKETS)).min(1),
     body: z.array(text).min(1),
@@ -63,7 +64,7 @@ export const modelSchema = z
      * its own make, name, generation code and years, spelled as in data/catalog.json; `engines` when only some apply.
      */
     names: z
-      .array(z.object({ make: text, model: text, generation: text, years: yearRange, engines: z.array(id).min(1).optional() }))
+      .array(z.object({ make: text, model: text, generation: z.string(), years: yearRange, engines: z.array(id).min(1).optional() }))
       .min(1)
       .optional(),
     /** Added or changed after the first data round: shown in the mechanic review list (e.g. "2026-12 sweep"). */

@@ -134,7 +134,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
             icon="construct-outline"
             color={t.faint}
             title="Known problems"
-            sub={`${model.make} ${model.model} ${trGen(model.generation)}`}
+            sub={`${model.make} ${model.model} ${trGen(model.generation)}`.trim()}
           />
           <Card>
             <AppText variant="bodyStrong">Too new for known problems</AppText>
@@ -172,7 +172,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
           color={relevant.length ? amber : t.faint}
           title={engine ? 'Known for this engine' : 'Known for this model'}
           sub={tr('{model}: commonly reported, not a diagnosis of this car', {
-            model: `${model.make} ${model.model} ${trGen(model.generation)}`,
+            model: `${model.make} ${model.model} ${trGen(model.generation)}`.trim(),
           })}
         />
         <Card>
@@ -193,7 +193,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
             <View style={styles.engineRow}>
               <Ionicons name="cog-outline" size={16} color={t.muted} />
               <AppText variant="label" tone="muted" style={{ flex: 1 }}>
-                {fromVin ? tr('{name} (from the VIN)', { name: engine.name }) : engine.name}
+                {fromVin ? tr('{name} (from the VIN)', { name: trGen(engine.name) }) : trGen(engine.name)}
               </AppText>
               <Pressable
                 accessibilityRole="button"
