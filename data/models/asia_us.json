@@ -575,7 +575,30 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "generation": "E210",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "Swace",
+     "generation": "",
+     "years": [
+      2020,
+      2026
+     ],
+     "engines": [
+      "hybrid"
+     ]
+    }
+   ]
   },
   {
    "id": "toyota_yaris_xp90",
@@ -1133,7 +1156,10 @@
      "what_to_check": [
       "Ask if the tank was replaced"
      ],
-     "complaint_group": "fuel"
+     "complaint_group": "fuel",
+     "cars": [
+      "RAV4"
+     ]
     },
     {
      "id": "rav4_hv_cable",
@@ -1195,7 +1221,30 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "RAV4",
+     "generation": "XA50",
+     "years": [
+      2018,
+      2025
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "Across",
+     "generation": "",
+     "years": [
+      2020,
+      2026
+     ],
+     "engines": [
+      "hybrid"
+     ]
+    }
+   ]
   },
   {
    "id": "toyota_prius_xw20",
@@ -7554,6 +7603,18 @@
      "years": [
       2005,
       2008
+     ],
+     "engines": [
+      "petrol"
+     ]
+    },
+    {
+     "make": "Daewoo",
+     "model": "Kalos",
+     "generation": "T200",
+     "years": [
+      2002,
+      2004
      ],
      "engines": [
       "petrol"

@@ -273,6 +273,13 @@ describe('every generation since 1992 (owner, 2026-12-21)', () => {
     ['Mini', 'Countryman', [2023, 2017, 2010]],
   ])('%s %s', (make, model, years) => expect(generations(make, model)).toEqual(years));
 
+  it('keeps the two Ford Fusions apart, and gives badge twins only their own engines', () => {
+    expect(generations('Ford', 'Fusion')).toEqual([2013, 2005, 2002]);
+    const across = MODELS.flatMap(carsOnPage).find((c) => c.model === 'Across');
+    expect(across?.engines.map((e) => e.fuel)).toEqual(['hybrid']);
+    expect(across?.problems.map((p) => p.id)).not.toContain('rav4_fuel_tank'); // US cars only
+  });
+
   it('leaves no year since 1992 without a page on a model that has one', () => {
     const gaps = listAllMakes().flatMap((make) =>
       modelGroupsForMake(make, false, 2026)

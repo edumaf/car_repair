@@ -7458,7 +7458,31 @@
      "KH",
      "5F"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Seat",
+     "model": "Ateca",
+     "generation": "1st gen",
+     "years": [
+      2016,
+      2026
+     ]
+    },
+    {
+     "make": "Cupra",
+     "model": "Ateca",
+     "generation": "",
+     "years": [
+      2018,
+      2026
+     ],
+     "engines": [
+      "tsi15",
+      "tsi20"
+     ]
+    }
+   ]
   },
   {
    "id": "seat_alhambra_2",

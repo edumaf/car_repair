@@ -117,6 +117,7 @@ ONLY = {
 
 # (page, fault) -> the cars it belongs to, when not every car on the page.
 CARS = {
+    ("toyota_rav4_xa50", "rav4_fuel_tank"): ["RAV4"],
     ("toyota_hilux_7", "frame_rust_tacoma"): ["Tacoma"],
     ("toyota_hilux_7", "hilux_leaf"): ["Hilux"],
     ("nissan_rogue_t32", "rogue_brake_aeb"): ["Rogue"],

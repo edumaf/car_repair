@@ -23,7 +23,7 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-21, later** (final sweep: every screen polished, newer cars up to 2026; PR
+Last updated: **2026-12-21, evening** (final sweep, 4 rounds: every screen polished, cars from 1992 to 2026; PR
 edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). Earlier on 2026-12-21: interface pass
 (dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). Earli
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 and 3). Quality gates: `tsc` clean · **494 Jest tests** ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 4). Quality gates: `tsc` clean · **540 Jest tests** ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -229,7 +229,8 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
     Toyota Venza 2024, Kia Rio 2023, Forte 2024. Totals: **119 sweep pages** (75 with problems, 44 too new, 23 not
     listed); the generator rebuilds `docs/mechanic-review-newer-cars.md`.
 - **Round 3** (owner: "fix everything you can, today we do the accounts"):
-  - **No gaps since 2015:** every model sold since 2015 has a page for every year. New sister generations (S-Max/Galaxy
+  - ~~No gaps since 2015~~ **Correction (round 4): this was wrong.** Many models had no page at all (7 Series, Mini, Range
+    Rover, Lexus, Mustang…) and only the models that already had one were checked. Round 4 closed it. New sister generations (S-Max/Galaxy
     Mk2, Scenic IV, S60/V60 2018-, Prius+, GL/GLS X166, GLS X167, 2 Series Active Tourer U06); documented problems added
     to pages that had none (Nissan **VC-Turbo bearing recall** on Rogue/X-Trail T33 and Altima L34, Hyundai/Kia **Theta
     II** on Sonata LF / Optima JF, CVT on Sentra/Rogue, DCT on Juke F16, EA211 coolant housing on Jetta Mk7, EDC/AdBlue on
@@ -247,6 +248,30 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
   - **Bug:** NHTSA model names matched pages by their first letters (a US GLE/GLC/GLK 2016–2019 would have linked to
     the new GL / GLS page); short page names now need an exact match, a number after them or "class" (tested).
   - Compare: year + make small, model bold (3 cars fit an iPhone SE without breaking words). Lint 0 warnings.
+- **Round 4** (owner: "review the full app once more" and "more cars, like the E36, at least from '92 for every model"):
+  - **Every generation since 1992:** a model that has a page now has one for every year it was sold (tested: "leaves no
+    year since 1992 without a page"). **1,223 pages, 1,832 car generations, 1,269 models, 94 makes.** 108 pages are "too
+    new" and 63 "not listed" (no problems on purpose). **274 models have no page** (exotics, most Chinese brands, very new
+    EVs, rare ones): they can be picked with years and most with engines, and the report says "We don't have known
+    problems for this model yet". 1,082 pages carry `review`: AI-drafted, **the mechanic must check them**.
+  - **Pick the model, then the generation** (BMW → 3 Series → 1990–2000 · E36). Search finds "e36", "golf 6", "w124",
+    "3 series 2004".
+  - **One row per car:** a page can cover several cars (`names`), each with its own name, years, engines and faults. No
+    more "3008 / 5008" row or "Which model?" question when picking from the list.
+  - **Facts checked:** recalls named on the pages were looked up at NHTSA (campaign numbers in the generators' comments);
+    wrong years and claims were corrected. Faults from years a car wasn't sold are never shown.
+  - **US Fusion ≠ EU Fusion:** two different Fords with one name; the US one (2005–2012) and its Mercury Milan twin were
+    missing. Badge twins (Tourneo Custom, Infiniti Q30, Abarth, Suzuki Across/Swace, BMW i5/i7/iX1…) use the page of the
+    car they are built on.
+  - **Seller questions:** each check has a real question ("When was the timing belt last replaced…"), EN + RO.
+  - **Bugs fixed:** adding a car with "Not sure" as engine showed "Gas" and could save the wrong fuel (now "Pick the fuel
+    first"); "(from the VIN)" on cars without a VIN; strengths and tips about engines the car doesn't have (`adviceFor`);
+    no way back from the year step; tab labels and the bottom button cut on phones without a home bar (iPhone SE);
+    American date in the Romanian report; "hp" in Romanian engine buttons; US users who pick a car from the list are now
+    told to check the VIN for recalls.
+  - **Generators** (edit these, never the JSON; run from the repo root, in this order, twice gives the same result):
+    `python3 scripts/catalog/generations_2026.py && python3 scripts/catalog/generations_classic.py && python3
+    scripts/catalog/engines_per_car.py`. `generations_more.py` holds the second list and is imported by the classic one.
 - Not changed on purpose: share card (waits for the app name), onboarding flow, paywall layout.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
@@ -585,25 +610,25 @@ Expo Go fully on the phone and scan the QR code.
    "Continue". With Premium off, **Compare cars** shows a lock.
 2. **Check tab:** "Start with the VIN"; under the yellow Scan button, **Type it** and **Take a photo** side by side.
    "No VIN yet?" lists Pick make and model and the US list.
-3. **Newer cars:** Pick make and model → Dacia: one list, not separate boxes; **Duster · 3rd gen · 2024–now** → Hybrid →
-   2025 → Save. Report: the Problems lamp says **Too new**; "Too new for known problems"; one line "Recalls, complaints
-   and crash test: US cars only". Also try Honda → Civic 11th gen, Peugeot → 2008 2nd gen (problems listed), and
-   Peugeot → **3008 / 5008** 2nd gen → Not sure → 2019: the save screen asks **Which model?** → 5008 → the car is
-   saved as "2019 Peugeot 5008".
+3. **Cars:** Pick make and model → **BMW** → type `e36` → 3 Series · E36 → engines → Not sure → 1996: the panel shows no
+   fuel, the button says **Pick the fuel first** → Gas → Save. Then BMW → **7 Series** → a list of generations by year.
+   Dacia → **Duster** → 2024–now → Hybrid → 2025: the report says **Too new for known problems**. Peugeot → **5008** is
+   its own row. Skoda → **Citigo**: only 1.0 petrol and electric. Look up your own car and a few you know well: right
+   years, right engines?
 4. **Car report** (sample Altima `1N4AL3AP4DC900001`, test S): the 4 lamps flash on at opening, then only the ones with
    something stay lit; tap a lamp → its section. VIN on one line. Chips **+ Asking price / + Mileage / + Seller**, then
    Price, Parts, Listing, Verdict. Recalls say what is wrong (not "Nissan is recalling…").
 5. **Inspection + verdict:** answer a few checks (one Problem). Above each check only "3 of 7". **Verdict** lamp button
-   on the report works now. Verdict: traffic light on a dark panel with the gauge; "Why" reads "Problem that can be
-   costly: …"; the blue "Known issue" tag stays inside its card; the script has no "(…)" notes; **Decided?** has 3
+   on the report works now. Verdict: traffic light on a dark panel with the gauge; "Why" reads "…: problem found, can be
+   costly"; each problem has a real question for the seller; the blue "Known issue" tag stays inside its card; the script has no "(…)" notes; **Decided?** has 3
    chips; Share card; "Back to the checklist" as a link.
 6. **Diagnose:** a grid of 9 lamps; tap **Noises** → the list below changes. Warning lights shows the code-reader tip.
    Search `P0301` → causes with the small "Most likely" gauge; "Try yourself" in black text with a tool icon.
 7. **Premium tools:** Settings → Developer → Simulate Premium on. Garage → Compare cars → pick 2 → both fit, no sideways
    scrolling. A car → Price → sections Fair price, Find similar cars, Similar listings.
 8. **Parts:** Diagnose → Parts for my car: tags in normal letters ("Mechanic fits", "Garage job"), title fits.
-9. **Romanian + dark:** Settings → Română, iPhone in dark mode: garage, Duster report ("generația a 2-a"), Diagnose,
-   verdict all Romanian; panels have a faint edge; section icons visible. Back to English + light.
+9. **Romanian + dark:** Settings → Română, iPhone in dark mode: garage, Duster report ("generația a 2-a", power in
+   "CP"), Diagnose, verdict all Romanian; Settings → Developer → Show onboarding again says "Pasul 1 din 4"; panels have a faint edge; section icons visible. Back to English + light.
 10. **Large text:** iPhone Settings → Display & Brightness → Text Size bigger: report lamps and Compare still readable.
 
 **S. Interface pass** (PR #7, 2026-12-21)
@@ -646,5 +671,5 @@ Expo Go fully on the phone and scan the QR code.
 5. **Expo account** → `eas login` → install `expo-dev-client` → development build on the iPhone → sandbox purchase.
 6. Privacy/terms pages + support email → paywall links; share card with the app name; App Store screenshots.
 
-Later: mechanic review (`docs/mechanic-review-newer-cars.md` first), PostHog key (optional), problems for the 15
-`not_listed` generations once a mechanic can confirm them.
+Later: mechanic review (`docs/mechanic-review-newer-cars.md` first), PostHog key (optional), problems for the 63
+`not_listed` pages once a mechanic can confirm them, and pages for the 274 models without one, by demand.

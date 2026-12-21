@@ -3,11 +3,12 @@
  "makes": [
   {"make": "Abarth", "models": [
    {"name": "500", "body": ["hatchback"], "years": [2008, 2024], "engines": [["1.4 T-Jet (135-180 hp)", "gas"], ["Electric", "ev", 2023, null]]},
-   {"name": "595", "body": ["hatchback", "convertible"], "years": [2016, 2024], "engines": [["1.4 T-Jet (145-180 hp)", "gas"]]},
-   {"name": "695", "body": ["hatchback"], "years": [2016, 2024], "engines": [["1.4 T-Jet (180 hp)", "gas"]]},
+   {"name": "595", "body": ["hatchback", "convertible"], "years": [2012, 2024], "engines": [["1.4 T-Jet (145-180 hp)", "gas"]]},
+   {"name": "695", "body": ["hatchback"], "years": [2010, 2024], "engines": [["1.4 T-Jet (180 hp)", "gas"]]},
    {"name": "124 Spider", "body": ["convertible"], "years": [2016, 2019], "engines": [["1.4 MultiAir Turbo (170 hp)", "gas"]]},
    {"name": "Punto", "body": ["hatchback"], "years": [2008, 2015], "engines": [["1.4 T-Jet (155-180 hp)", "gas"]]},
-   {"name": "600e", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]}
+   {"name": "600e", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
+   {"name": "500e", "body": ["hatchback", "convertible"], "years": [2023, 2026], "engines": [["Electric Abarth (155 hp)", "ev"]]}
   ]},
   {"make": "Acura", "models": [
    {"name": "ILX", "body": ["sedan"], "years": [2013, 2022], "engines": [["2.0", "gas"], ["2.4", "gas"], ["1.5 hybrid", "hybrid", 2013, 2014]]},
@@ -883,7 +884,7 @@
    {"name": "Grand Marquis", "body": ["sedan"], "years": [1983, 2011], "engines": [["4.6 V8", "gas"]]},
    {"name": "Mountaineer", "body": ["suv"], "years": [1997, 2010], "engines": [["4.0 V6", "gas"], ["4.6/5.0 V8", "gas"]]},
    {"name": "Villager", "body": ["mpv"], "years": [1993, 2002], "engines": [["3.0/3.3 V6", "gas"]]},
-   {"name": "Milan", "body": ["sedan"], "years": [2006, 2011], "engines": [["2.3/2.5", "gas"], ["3.0 V6", "gas"], ["2.5 hybrid", "hybrid"]]},
+   {"name": "Milan", "body": ["sedan"], "years": [2005, 2011], "engines": [["2.3/2.5", "gas"], ["3.0 V6", "gas"], ["2.5 hybrid", "hybrid"]]},
    {"name": "Mariner", "body": ["suv"], "years": [2005, 2011], "engines": [["2.3/2.5", "gas"], ["3.0 V6", "gas"], ["2.3/2.5 hybrid", "hybrid"]]}
   ]},
   {"make": "MG", "models": [

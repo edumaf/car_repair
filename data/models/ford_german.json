@@ -1598,7 +1598,27 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Transit Custom",
+     "generation": "1st gen",
+     "years": [
+      2012,
+      2023
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Tourneo Custom",
+     "generation": "1st gen",
+     "years": [
+      2012,
+      2023
+     ]
+    }
+   ]
   },
   {
    "id": "ford_f150_12",
@@ -4705,6 +4725,28 @@
       2013,
       2019
      ]
+    },
+    {
+     "make": "Infiniti",
+     "model": "Q30",
+     "generation": "H15",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "make": "Infiniti",
+     "model": "QX30",
+     "generation": "H15",
+     "years": [
+      2016,
+      2019
+     ],
+     "engines": [
+      "m270",
+      "om651"
+     ]
     }
    ]
   },
@@ -6301,6 +6343,42 @@
       "fire10",
       "mj13"
      ]
+    },
+    {
+     "make": "Abarth",
+     "model": "500",
+     "generation": "312",
+     "years": [
+      2008,
+      2024
+     ],
+     "engines": [
+      "fire14"
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "595",
+     "generation": "312",
+     "years": [
+      2012,
+      2024
+     ],
+     "engines": [
+      "fire14"
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "695",
+     "generation": "312",
+     "years": [
+      2010,
+      2024
+     ],
+     "engines": [
+      "fire14"
+     ]
     }
    ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -6470,6 +6548,18 @@
      "years": [
       2009,
       2012
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "Punto",
+     "generation": "199",
+     "years": [
+      2008,
+      2015
+     ],
+     "engines": [
+      "tjet"
      ]
     }
    ]
@@ -7275,7 +7365,30 @@
     "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "BMW",
+     "model": "5 Series",
+     "generation": "G60/G61",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "i5",
+     "generation": "G60/G61",
+     "years": [
+      2023,
+      2026
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
   },
   {
    "id": "bmw_x1_u11",
@@ -7327,7 +7440,30 @@
     "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "BMW",
+     "model": "X1",
+     "generation": "U11",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "iX1",
+     "generation": "U11",
+     "years": [
+      2022,
+      2026
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
   },
   {
    "id": "bmw_x3_g45",
@@ -8384,7 +8520,27 @@
     "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Transit Custom",
+     "generation": "2nd gen",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Tourneo Custom",
+     "generation": "2nd gen",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "volvo_xc60_2",

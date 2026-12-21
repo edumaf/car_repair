@@ -6310,6 +6310,15 @@
       2000,
       2011
      ]
+    },
+    {
+     "make": "Mercury",
+     "model": "Mariner",
+     "generation": "",
+     "years": [
+      2005,
+      2011
+     ]
     }
    ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
@@ -6385,6 +6394,26 @@
    "buying_tips": [
     "At this age, condition matters more than the engine: look hard for rust and service history"
    ],
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Explorer",
+     "generation": "1st / 2nd gen",
+     "years": [
+      1990,
+      2001
+     ]
+    },
+    {
+     "make": "Mercury",
+     "model": "Mountaineer",
+     "generation": "1st gen",
+     "years": [
+      1997,
+      2001
+     ]
+    }
+   ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -6457,6 +6486,26 @@
    ],
    "buying_tips": [
     "At this age, condition matters more than the engine: look hard for rust and service history"
+   ],
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Explorer",
+     "generation": "3rd / 4th gen",
+     "years": [
+      2002,
+      2010
+     ]
+    },
+    {
+     "make": "Mercury",
+     "model": "Mountaineer",
+     "generation": "2nd / 3rd gen",
+     "years": [
+      2002,
+      2010
+     ]
+    }
    ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
@@ -28995,6 +29044,29 @@
    "buying_tips": [
     "At this age, condition matters more than the engine: look hard for rust and service history"
    ],
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "Pajero",
+     "generation": "V20",
+     "years": [
+      1990,
+      1999
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Montero",
+     "generation": "V20",
+     "years": [
+      1992,
+      1999
+     ],
+     "engines": [
+      "e1"
+     ]
+    }
+   ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -29073,6 +29145,29 @@
     }
    ],
    "buying_tips": [],
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "Pajero",
+     "generation": "V60 / V80",
+     "years": [
+      1999,
+      2021
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Montero",
+     "generation": "V60",
+     "years": [
+      2000,
+      2006
+     ],
+     "engines": [
+      "e1"
+     ]
+    }
+   ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -42859,6 +42954,29 @@
     }
    ],
    "buying_tips": [],
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "500e",
+     "generation": "",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "500e",
+     "generation": "",
+     "years": [
+      2023,
+      2026
+     ],
+     "engines": [
+      "e2"
+     ]
+    }
+   ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -43267,6 +43385,26 @@
     }
    ],
    "buying_tips": [],
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "124 Spider",
+     "generation": "348",
+     "years": [
+      2016,
+      2019
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "124 Spider",
+     "generation": "348",
+     "years": [
+      2016,
+      2019
+     ]
+    }
+   ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -46134,15 +46272,16 @@
    ],
    "problems": [
     {
-     "id": "xc90_sensus",
-     "title": "Infotainment (Sensus) freezes and electrical glitches",
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Screen freezes, warnings"
+      "Screen freezes, controls not responding"
      ],
      "what_to_check": [
-      "Test the screen and all functions"
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "infotainment",
@@ -46169,6 +46308,18 @@
      "years": [
       2021,
       2025
+     ],
+     "engines": [
+      "e4"
+     ]
+    },
+    {
+     "make": "Volvo",
+     "model": "EX40",
+     "generation": "",
+     "years": [
+      2024,
+      2026
      ],
      "engines": [
       "e4"
@@ -61394,6 +61545,147 @@
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
+   "id": "ford_fusion_1st_gen_us_c",
+   "make": "Ford",
+   "model": "Fusion",
+   "generation": "1st gen (US)",
+   "years": [
+    2005,
+    2012
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "e1",
+     "name": "2.3/2.5 (160-175 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "e2",
+     "name": "3.0 V6 (221-240 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "e3",
+     "name": "3.5 V6 Sport (263 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "e4",
+     "name": "2.5 hybrid (191 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car"
+   ],
+   "problems": [
+    {
+     "id": "ford_fusion_eps",
+     "title": "Power steering assist can cut out (part of the 2011-2012 cars were recalled)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Steering suddenly heavy",
+      "Power steering warning on the dashboard"
+     ],
+     "what_to_check": [
+      "Turn the wheel fully both ways at a standstill: it should stay light",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "steering",
+     "repair_cost_id": "power_steering",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2010,
+      2012
+     ]
+    },
+    {
+     "id": "ford_fusion_throttle",
+     "title": "Throttle body failure: the engine drops to low power (2010-2011)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Sudden loss of power",
+      "Check-engine light"
+     ],
+     "what_to_check": [
+      "Ask whether the throttle body was replaced",
+      "Start it cold and watch for a check-engine light"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "throttle_body",
+     "engines": [
+      "e1",
+      "e2"
+     ],
+     "years": [
+      2010,
+      2011
+     ]
+    },
+    {
+     "id": "ford_fusion_abs",
+     "title": "ABS recall: the brake pedal can sink further than normal",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Soft or low brake pedal"
+     ],
+     "what_to_check": [
+      "Press the brake firmly for 10 seconds: the pedal must not sink",
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "brakes",
+     "repair_cost_id": "abs_module",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2006,
+      2010
+     ]
+    }
+   ],
+   "buying_tips": [],
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Fusion",
+     "generation": "1st gen (US)",
+     "years": [
+      2005,
+      2012
+     ]
+    },
+    {
+     "make": "Mercury",
+     "model": "Milan",
+     "generation": "",
+     "years": [
+      2005,
+      2011
+     ],
+     "engines": [
+      "e1",
+      "e2",
+      "e4"
+     ]
+    }
+   ],
+   "review": "2026-12 classics: AI-drafted, needs the mechanic review"
+  },
+  {
    "id": "smart_fortwo_c451_c",
    "make": "Smart",
    "model": "Fortwo",
@@ -63196,6 +63488,29 @@
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
     "Ask a dealer to check the VIN for open recalls: the repair is free"
+   ],
+   "names": [
+    {
+     "make": "BMW",
+     "model": "7 Series",
+     "generation": "G70",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "i7",
+     "generation": "G70",
+     "years": [
+      2022,
+      2026
+     ],
+     "engines": [
+      "e5"
+     ]
+    }
    ],
    "too_new": true,
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"

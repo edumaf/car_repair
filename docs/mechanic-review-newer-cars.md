@@ -983,14 +983,14 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
   - Rust (sills, arches)
 - **Ford Sierra ·  (1982–1993)**
   - Rust (sills, arches)
-- **Ford Escape · 1st / 2nd gen (2000–2012); Ford Maverick · 2nd gen (2000–2007); Mazda Tribute · EP (2000–2011)**
+- **Ford Escape · 1st / 2nd gen (2000–2012); Ford Maverick · 2nd gen (2000–2007); Mazda Tribute · EP (2000–2011); Mercury Mariner ·  (2005–2011)**
   - Rust (sills, arches)
   - Automatic gearbox failure (slipping, harsh shifts)
   - Ignition coil failures
-- **Ford Explorer · 1st / 2nd gen (1990–2001)**
+- **Ford Explorer · 1st / 2nd gen (1990–2001); Mercury Mountaineer · 1st gen (1997–2001)**
   - Rust on cab corners, rocker panels and frame
   - Timing chain guide wear (4.0 V6)
-- **Ford Explorer · 3rd / 4th gen (2002–2010)**
+- **Ford Explorer · 3rd / 4th gen (2002–2010); Mercury Mountaineer · 2nd / 3rd gen (2002–2010)**
   - Timing chain guide wear (4.0 V6)
   - Automatic gearbox failure (slipping, harsh shifts)
 - **Ford F-150 · 9th / 10th gen (1992–2003)**
@@ -1808,10 +1808,10 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
 - **Mazda Premacy · CP (1999–2005)**
   - Timing belt replacement due
   - Rust (sills, arches)
-- **Mitsubishi Pajero · V20 (1990–1999)**
+- **Mitsubishi Pajero · V20 (1990–1999); Mitsubishi Montero · V20 (1992–1999)**
   - Frame and body rust
   - Timing belt replacement due
-- **Mitsubishi Pajero · V60 / V80 (1999–2021)**
+- **Mitsubishi Pajero · V60 / V80 (1999–2021); Mitsubishi Montero · V60 (2000–2006)**
   - Frame and body rust
   - Timing chain stretch
 - **Mitsubishi L200 · 3rd gen (1996–2006); Mitsubishi Pajero Sport · 1st gen (1998–2008)**
@@ -2299,7 +2299,7 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
   - Soft-top drains blocking (wet carpets)
   - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
   - Timing belt replacement due
-- **Fiat 500e ·  (2020–2026)**
+- **Fiat 500e ·  (2020–2026); Abarth 500e ·  (2023–2026)**
   - Infotainment and touch controls freezing or rebooting
   - 12V battery failure
 - **Fiat Sedici ·  (2006–2014); Suzuki SX4 · 1st gen (2006–2014)**
@@ -2315,7 +2315,7 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
 - **Fiat Palio ·  (1996–2012); Fiat Siena ·  (1996–2012)**
   - Timing belt replacement due
   - Rust (sills, arches)
-- **Fiat 124 Spider · 348 (2016–2019)**
+- **Fiat 124 Spider · 348 (2016–2019); Abarth 124 Spider · 348 (2016–2019)**
   - MultiAir valve actuator faults (1.4)
   - Soft-top drains blocking (wet carpets)
 - **Alfa Romeo 155 · 167 (1992–1998); Lancia Dedra · 835 (1989–1999)**
@@ -2424,8 +2424,8 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
 - **Land Rover Defender · L663 (2020–2026)**
   - Air suspension faults
   - 48 V mild-hybrid system faults (warnings, stalling or no-start)
-- **Volvo XC40 · 1st gen (2017–2026); Volvo C40 ·  (2021–2025)**
-  - Infotainment (Sensus) freezes and electrical glitches
+- **Volvo XC40 · 1st gen (2017–2026); Volvo C40 ·  (2021–2025); Volvo EX40 ·  (2024–2026)**
+  - Infotainment and touch controls freezing or rebooting
 - **Volvo 960 ·  (1990–1997)**
   - Timing belt replacement due
   - Rust (sills, arches)
@@ -2971,6 +2971,10 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
   - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
 - **Lincoln Corsair ·  (2019–2026)**
   - Engine recall (2.5 hybrid): leaking oil can catch fire if the engine fails
+- **Ford Fusion · 1st gen (US) (2005–2012); Mercury Milan ·  (2005–2011)**
+  - Power steering assist can cut out (part of the 2011-2012 cars were recalled)
+  - Throttle body failure: the engine drops to low power (2010-2011)
+  - ABS recall: the brake pedal can sink further than normal
 - **Smart Fortwo · C451 (2007–2014)**
   - Automated gearbox: slow, jerky shifts and clutch actuator faults
 - **Saab 9-5 · 2nd gen (2010–2011)** (problems not drafted)
@@ -3026,7 +3030,7 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
 - **Toyota Venza · 2nd gen (2020–2024)** (problems not drafted)
 - **Chevrolet Trax · 2nd gen (2023–2026)** (too new)
 - **GMC Terrain · 3rd gen (2025–2026)** (too new)
-- **BMW 7 Series · G70 (2022–2026)** (too new)
+- **BMW 7 Series · G70 (2022–2026); BMW i7 · G70 (2022–2026)** (too new)
 - **BMW 2 Series · G42 (2021–2026)** (too new)
 - **Mini Cooper (Hatch) · F66 (2024–2026); Mini Cooper Convertible · F67 (2024–2026); Mini Cooper Electric · J01 (2024–2026); Mini Aceman · J05 (2024–2026)** (too new)
 - **Mini Countryman · U25 (2023–2026)** (too new)
@@ -3108,6 +3112,7 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
 - Subaru XV 2017–2023: 1.6 boxer (114 hp); 2.0 boxer (152 hp); 2.0 e-Boxer mild hybrid (150 hp)
 - Subaru Crosstrek 2018–2023: 2.0 boxer (152 hp); 2.5 boxer (US, 182 hp); 2.0 plug-in hybrid (US, 148 hp)
 - Chevrolet Kalos 2005–2008: 1.2/1.4/1.6 petrol
+- Daewoo Kalos 2002–2004: 1.2/1.4/1.6 petrol
 - Fiat 500X 2014–2024: 1.4 MultiAir / 1.3 turbo; 2.4 Tigershark (US); 1.6/2.0 MultiJet
 - Ford C-Max 2003–2010: 1.4/1.6 Ti-VCT petrol (80-115 hp); 1.8/2.0 Duratec (125-145 hp); 1.6 TDCi (90-109 hp); 1.8 TDCi (115 hp); 2.0 TDCi (136 hp)
 - Ford Focus 2010–2018: 1.0 EcoBoost (100-125 hp); 1.5/1.6 EcoBoost (150-182 hp); 1.6 Ti-VCT (85-125 hp); 2.0 GDI (US, 160 hp); 1.5/1.6 TDCi (95-120 hp); 2.0 TDCi (115-185 hp); Focus Electric
@@ -3125,6 +3130,9 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
 - Mercedes-Benz GL 2006–2012: 280/320/350 CDI V6; 450/500/550 V8
 - Ford Ka 2008–2016: 1.2 8v (69 hp); 1.3 Multijet (75-95 hp)
 - Lancia Ypsilon 2011–2024: 1.2 8v (69 hp); 0.9 TwinAir (80-105 hp); 1.0 mild hybrid (70 hp); 1.3 Multijet (75-95 hp)
+- Abarth 500 2008–2024: 1.4 16v / Abarth 1.4 T-Jet
+- Abarth 595 2012–2024: 1.4 16v / Abarth 1.4 T-Jet
+- Abarth 695 2010–2024: 1.4 16v / Abarth 1.4 T-Jet
 - Volvo XC60 2008–2017: D3/D4/D5 2.4 five-cylinder diesel; D3/D4 2.0 Drive-E diesel (2014+); T5/T6 petrol
 - Volvo S60 2018–2026: T4/T5/B4/B5 2.0 petrol (190-250 hp); T6/T8 plug-in hybrid (340-455 hp)
 - Renault Fluence 2010–2016: 1.6 16v (110 hp); 1.5 dCi (86-110 hp); 1.6 dCi (130 hp)

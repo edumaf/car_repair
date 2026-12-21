@@ -25,6 +25,17 @@ NEW_MORE = {
     "sliding_door_recall": fault("Power sliding door recall", "occasional", "major",
                                  ["A door doesn't latch, or doesn't stop when something is in the way"],
                                  ["Open and close both sliding doors with the button", PROOF], "structure", "door_lock_actuator"),
+    # 15V340000 (2011-2012); NHTSA complaints about the 2010-2012 Fusion's steering: about 4,000
+    "ford_fusion_eps": fault("Power steering assist can cut out (part of the 2011-2012 cars were recalled)", "common", "major",
+                             ["Steering suddenly heavy", "Power steering warning on the dashboard"],
+                             ["Turn the wheel fully both ways at a standstill: it should stay light", DEALER], "steering", "power_steering"),
+    # NHTSA complaints that name the throttle body: 947 for 2010, 279 for 2011
+    "ford_fusion_throttle": fault("Throttle body failure: the engine drops to low power (2010-2011)", "common", "major",
+                                  ["Sudden loss of power", "Check-engine light"],
+                                  ["Ask whether the throttle body was replaced", "Start it cold and watch for a check-engine light"], "engine", "throttle_body"),
+    # 19V904000
+    "ford_fusion_abs": fault("ABS recall: the brake pedal can sink further than normal", "common", "critical",
+                             ["Soft or low brake pedal"], ["Press the brake firmly for 10 seconds: the pedal must not sink", PROOF, DEALER], "brakes", "abs_module"),
     # 18V601000, 19V807000
     "nissan_abs_leak": fault("ABS unit recall: leaking brake fluid can cause a fire", "occasional", "critical",
                              ["ABS warning light stays on"], [PROOF, DEALER], "brakes", "abs_module"),
@@ -120,6 +131,7 @@ NEW_MORE = {
 }
 
 P_MORE = {
+    "fusioneps": "ford_fusion_eps", "fusionthrottle": "ford_fusion_throttle", "fusionabs": "ford_fusion_abs",
     "crank35": "honda_rod_bearing", "debris": "toyota_v35a_debris", "rings": "nu_piston_rings", "doorrecall": "sliding_door_recall",
     "absnissan": "nissan_abs_leak", "egrbmw": "bmw_egr_recall", "ford25h": "ford_25h_fire", "toyoil": "toyota_oil_line",
     "airpump": "toyota_air_pump", "camtower": "toyota_cam_tower", "fuelpump": "toyota_fuel_pump", "shiftpark": "gm_shift_to_park",
@@ -212,12 +224,12 @@ Citroën | AX~1986-1998~1986-1998 | hatchback | 1.0-1.4 (45-95 hp)~g; 1.4/1.5 D 
 Citroën | BX~1982-1994~1982-1994 | hatchback,estate | 1.4-1.9 (62-160 hp)~g; 1.7/1.9 D/TD (61-90 hp)~d | rust,belt | comf
 Citroën | C15~1984-2005~1984-2005 | van | 1.0-1.4 (45-75 hp)~g; 1.8/1.9 D (60-71 hp)~d | rust,belt | simple,cheap
 Citroën | C3 Pluriel~2003-2010~2003-2010 | convertible | 1.4/1.6 (73-109 hp)~g; 1.4 HDi (68 hp)~d | drains,etg@1,belt | drive
-Fiat | 500e~2020-2026~2020-2026 | hatchback,convertible | Electric (95-118 hp)~e; Electric Abarth (155 hp)~e | infot,twelvev | drive,eco
+Fiat | 500e~2020-2026~2020-2026, Abarth:500e~~2023-2026^2 | hatchback,convertible | Electric (95-118 hp)~e; Electric Abarth (155 hp)~e | infot,twelvev | drive,eco
 Fiat | Sedici~2006-2014~2006-2014, Suzuki:SX4~1st gen~2006-2014 | hatchback,suv | 1.5/1.6 (99-120 hp)~g; 2.0 (US, 143-150 hp)~g; 1.6/1.9/2.0 diesel (90-135 hp)~d | clutch,rust2,egr@3 | prac,4x4
 Fiat | Coupe~1993-2000~1993-2000 | coupe | 1.8/2.0 (130-155 hp)~g; 2.0 turbo (190-220 hp)~g | belt,rust2 | drive
 Fiat | Barchetta~1995-2005~1995-2005 | convertible | 1.8 (130 hp)~g | belt,drains | fun
 Fiat | Palio~1996-2012~1996-2012, Siena~1996-2012~1996-2012 | hatchback,estate,sedan | 1.2-1.6 (68-101 hp)~g; 1.7 TD/1.9 D/JTD (63-80 hp)~d | belt,rust2 | cheap,simple
-Fiat | 124 Spider~348~2016-2019 | convertible | 1.4 MultiAir turbo (140-170 hp)~g | multiair,drains | fun
+Fiat | 124 Spider~348~2016-2019, Abarth:124 Spider~348~2016-2019 | convertible | 1.4 MultiAir turbo (140-170 hp)~g | multiair,drains | fun
 Alfa Romeo | 155~167~1992-1998, Lancia:Dedra~835~1989-1999 | sedan,estate | 1.6-2.0 (75-205 hp)~g; 2.5 V6 (163-166 hp)~g; 1.9/2.0/2.5 TD (90-125 hp)~d | belt,rust2 | drive
 Alfa Romeo | 164~1987-1998~1987-1998, Lancia:Thema~834~1984-1994 | sedan,estate | 2.0 (117-205 hp)~g; 2.8-3.2 V6-V8 (150-232 hp)~g; 2.4/2.5 TD (100-125 hp)~d | belt,rust2 | comf
 Alfa Romeo | Spider~916~1995-2005, GTV~916~1995-2005 | convertible,coupe | 1.8/2.0 Twin Spark/JTS (144-165 hp)~g; 2.0 V6 turbo/3.0/3.2 V6 (190-240 hp)~g | belt,rust2 | drive
@@ -255,7 +267,7 @@ Land Rover | Range Rover~L405~2012-2021, Range Rover Sport~L494~2013-2022 | suv 
 Land Rover | Range Rover Evoque~L551~2018-2026, Discovery Sport~L550 (2019 update)~2019-2026 | suv | 2.0 petrol (200-300 hp)~g; 2.0 diesel (150-240 hp)~d; 1.5 P300e/P270e plug-in hybrid (269-309 hp)~h | ingenium@2,mhev@1,2 | comf,4x4
 Land Rover | Discovery~5 (L462)~2017-2026 | suv | 2.0/3.0 petrol (300-360 hp)~g; 2.0 SD4 (240 hp)~d; 3.0 V6 diesel (258-306 hp)~d; 3.0 D250-D350 six (249-350 hp)~d | ingenium@2,tdv6@3,airtesla | 4x4,roomy
 Land Rover | Defender~L663~2020-2026 | suv | 2.0/3.0 petrol (300-400 hp)~g; 5.0 V8 (425-525 hp)~g; 2.0/3.0 diesel (200-350 hp)~d; P400e/P300e plug-in hybrid (300-404 hp)~h | airtesla,mhev@1,3 | 4x4,tough
-Volvo | XC40~1st gen~2017-2026, C40~2021-2025~2021-2025^4 | suv | 1.5/2.0 petrol (129-250 hp)~g; 2.0 D3/D4 (150-190 hp)~d; 1.5 plug-in hybrid (211-262 hp)~h; Electric (231-408 hp)~e | sensus | safe,comf
+Volvo | XC40~1st gen~2017-2026, C40~2021-2025~2021-2025^4, EX40~~2024-2026^4 | suv | 1.5/2.0 petrol (129-250 hp)~g; 2.0 D3/D4 (150-190 hp)~d; 1.5 plug-in hybrid (211-262 hp)~h; Electric (231-408 hp)~e | infot | safe,comf
 Volvo | 960~1990-1997~1990-1997 | sedan,estate | 2.5/2.9 six-cylinder (170-204 hp)~g; 2.4 TD (122 hp)~d | belt,rust2 | safe,comf
 # ---- Japan, Korea ----
 Toyota | 4Runner~2nd gen~1989-1995 | suv | 2.4 (116 hp)~g; 3.0 V6 (143-150 hp)~g; 2.4/3.0 TD (90-125 hp)~d | rustframe,vzhg@2 | tough,4x4
@@ -475,7 +487,7 @@ Lincoln | Corsair~2019-2026~2019-2026 | suv | 2.0/2.3 EcoBoost (250-295 hp)~g; 2
 """
 
 TOO_NEW_MORE = """
-BMW | 7 Series~G70~2022-2026 | sedan | 735i/740i (286-381 hp)~g; 760i V8 (536-544 hp)~g; 740d (286-299 hp)~d; 750e/M760e plug-in hybrid (489-571 hp)~h; Electric (i7) (449-650 hp)~e
+BMW | 7 Series~G70~2022-2026, i7~G70~2022-2026^5 | sedan | 735i/740i (286-381 hp)~g; 760i V8 (536-544 hp)~g; 740d (286-299 hp)~d; 750e/M760e plug-in hybrid (489-571 hp)~h; Electric (i7) (449-650 hp)~e
 BMW | 2 Series~G42~2021-2026 | coupe | 218i/220i/230i (156-255 hp)~g; M240i/M2 (374-480 hp)~g; 220d (190 hp)~d
 Mini | Cooper (Hatch)~F66~2024-2026^12, Cooper Convertible~F67~2024-2026^1, Cooper Electric~J01~2024-2026^2, Aceman~J05~2024-2026^2 | hatchback,convertible,suv | C / S / John Cooper Works (156-231 hp)~g; Electric E / SE (184-258 hp)~e
 Mini | Countryman~U25~2023-2026 | suv | C / S / John Cooper Works (170-317 hp)~g; D (150-163 hp)~d; Electric E / SE (204-313 hp)~e
@@ -526,6 +538,16 @@ Toyota | bZ4X~2022-2026~2022-2026, Subaru:Solterra~2022-2026~2022-2026 | suv | E
 
 # Lines of the first list that needed another car or other years: old text -> new text.
 CHANGED = {
+    "Mitsubishi | Pajero~V20~1990-1999 | ":
+        "Mitsubishi | Pajero~V20~1990-1999, Montero~V20~1992-1999^1 | ",
+    "Mitsubishi | Pajero~V60 / V80~1999-2021 | ":
+        "Mitsubishi | Pajero~V60 / V80~1999-2021, Montero~V60~2000-2006^1 | ",
+    "Ford | Escape~1st / 2nd gen~2000-2012, Maverick~2nd gen~2000-2007^12, Mazda:Tribute~EP~2000-2011 | ":
+        "Ford | Escape~1st / 2nd gen~2000-2012, Maverick~2nd gen~2000-2007^12, Mazda:Tribute~EP~2000-2011, Mercury:Mariner~~2005-2011 | ",
+    "Ford | Explorer~1st / 2nd gen~1990-2001 | ":
+        "Ford | Explorer~1st / 2nd gen~1990-2001, Mercury:Mountaineer~1st gen~1997-2001 | ",
+    "Ford | Explorer~3rd / 4th gen~2002-2010 | ":
+        "Ford | Explorer~3rd / 4th gen~2002-2010, Mercury:Mountaineer~2nd / 3rd gen~2002-2010 | ",
     "Integra~DC2~1993-2001 |": "Integra~DC2~1993-2001, Acura:Integra~DC2~1994-2001 |",
     "Toyota | Land Cruiser~J90~1996-2002 |": "Toyota | Land Cruiser~J90~1996-2002, Land Cruiser Prado~J90~1996-2002 |",
     "Toyota | Land Cruiser~J120~2002-2009 |": "Toyota | Land Cruiser~J120~2002-2009, Land Cruiser Prado~J120~2002-2009 |",
@@ -546,6 +568,8 @@ CHANGED = {
     "Toyota | Celica~T230~1999-2005 |": "Toyota | Celica~T230~1999-2006 |",
 }
 # A line that follows one of the first list.
+LINES_MORE += """Ford | Fusion~1st gen (US)~2005-2012, Mercury:Milan~~2005-2011^124 | sedan | 2.3/2.5 (160-175 hp)~g; 3.0 V6 (221-240 hp)~g; 3.5 V6 Sport (263 hp)~g; 2.5 hybrid (191 hp)~h | fusioneps:2010-2012,fusionthrottle@1,2:2010-2011,fusionabs:2006-2010 | comf
+"""
 LINES_MORE += """Smart | Fortwo~C451~2007-2014 | hatchback,convertible | 1.0 (61-102 hp)~g; 0.8 cdi (45-54 hp)~d; Electric (41-75 hp)~e | smartbox@1,2 | eco,cheap
 Saab | 9-5~2nd gen~2010-2011 | sedan | 1.6/2.0 turbo/2.8 V6 (180-300 hp)~g; 2.0 TiD/TTiD (160-190 hp)~d | |
 """
@@ -598,6 +622,19 @@ Porsche | Panamera~972~2023-2026 | hatchback | 2.9 V6 (353 hp)~g; 4.0 V8 (500 hp
 ALSO = {
     "vw_caddy_5": [("Ford", "Tourneo Connect", "3rd gen", 2022, 2026, None), ("Ford", "Transit Connect", "3rd gen", 2024, 2026, None)],
     "citroen_berlingo_3": [("Fiat", "Doblò", "3rd gen", 2022, 2026, None)],
+    # The same car under another badge, with only the engines it had.
+    "ford_transit_custom": [("Ford", "Tourneo Custom", "1st gen", 2012, 2023, None)],
+    "ford_transit_custom_2": [("Ford", "Tourneo Custom", "2nd gen", 2023, 2026, None)],
+    "toyota_corolla_e210": [("Suzuki", "Swace", "", 2020, 2026, ["hybrid"])],
+    "toyota_rav4_xa50": [("Suzuki", "Across", "", 2020, 2026, ["hybrid"])],
+    "seat_ateca": [("Cupra", "Ateca", "", 2018, 2026, ["tsi15", "tsi20"])],
+    "bmw_x1_u11": [("BMW", "iX1", "U11", 2022, 2026, ["ev"])],
+    "bmw_5_g60": [("BMW", "i5", "G60/G61", 2023, 2026, ["ev"])],
+    "mb_a_w176": [("Infiniti", "Q30", "H15", 2015, 2019, None), ("Infiniti", "QX30", "H15", 2016, 2019, ["m270", "om651"])],
+    "fiat_500": [("Abarth", "500", "312", 2008, 2024, ["fire14"]), ("Abarth", "595", "312", 2012, 2024, ["fire14"]),
+                 ("Abarth", "695", "312", 2010, 2024, ["fire14"])],
+    "fiat_punto": [("Abarth", "Punto", "199", 2008, 2015, ["tjet"])],
+    "chevrolet_aveo": [("Daewoo", "Kalos", "T200", 2002, 2004, ["petrol"])],
 }
 
 # Names that were in the car list twice.
@@ -605,6 +642,7 @@ DOUBLE = [("Mitsubishi", "Space Star (1998)")]
 
 # Last (or first and last) year sold.
 YEARS_MORE = {
+    ("Abarth", "595"): [2012, 2024], ("Abarth", "695"): [2010, 2024], ("Mercury", "Milan"): [2005, 2011],
     ("Daewoo", "Lanos"): 2008, ("Daewoo", "Nexia"): 2008, ("Fiat", "Fiorino"): 2024, ("Seat", "Tarraco"): 2025, ("Hyundai", "Accent"): 2023,
     ("Renault", "Koleos"): 2024, ("Chrysler", "Grand Voyager"): 2015, ("Nissan", "Interstar"): [2002, None], ("Suzuki", "Wagon R+"): 2007,
     ("Lancia", "Ypsilon"): [2003, None], ("BMW", "8 Series"): 2025, ("BMW", "X4"): 2025, ("Chevrolet", "Blazer"): 2025, ("Dodge", "Hornet"): 2025,
