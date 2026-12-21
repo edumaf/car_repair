@@ -33,8 +33,8 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). Earli
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. round 2). Quality gates: `tsc` clean · **492 Jest tests** · `expo lint` **0 errors**
-  + 1 old warning · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 and 3). Quality gates: `tsc` clean · **494 Jest tests** ·
+  `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
 - After the sweep: **share card** (nicer + the app name, once the owner has chosen the name), then the owner's accounts.
@@ -228,6 +228,25 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
     list only years an engine was sold (no "Puma 1997–2018"). End years: Audi e-tron 2025, Ford Edge 2024, Escape 2025,
     Toyota Venza 2024, Kia Rio 2023, Forte 2024. Totals: **119 sweep pages** (75 with problems, 44 too new, 23 not
     listed); the generator rebuilds `docs/mechanic-review-newer-cars.md`.
+- **Round 3** (owner: "fix everything you can, today we do the accounts"):
+  - **No gaps since 2015:** every model sold since 2015 has a page for every year. New sister generations (S-Max/Galaxy
+    Mk2, Scenic IV, S60/V60 2018-, Prius+, GL/GLS X166, GLS X167, 2 Series Active Tourer U06); documented problems added
+    to pages that had none (Nissan **VC-Turbo bearing recall** on Rogue/X-Trail T33 and Altima L34, Hyundai/Kia **Theta
+    II** on Sonata LF / Optima JF, CVT on Sentra/Rogue, DCT on Juke F16, EA211 coolant housing on Jetta Mk7, EDC/AdBlue on
+    Kangoo 3, Subaru windshield on Forester SK, DPF on Mazda2 diesel). 15 generations stay `not_listed` on purpose (no
+    well-documented problems: Yaris XP210, Jazz 4, i20 BC3, Picanto/Rio, Qashqai J12, Elantra, Santa Fe TM, Model S
+    2021, Micra, C-HR 1, Equinox 3, Impreza GT, Sonata DN8).
+  - **18 older generations common in Romania** (average car ~17 years old): BMW E46/E39, Audi A4 B5/B6, A6 C5, A3 8L,
+    Opel Astra G, Corsa C, Ford Focus Mk1, Mondeo Mk3, Kuga Mk1, Renault Clio II, Laguna II, Skoda Fabia I, VW Polo 9N,
+    Mercedes W210, Honda Civic 7; the Logan 1st gen page also covers the Sandero I. 8 new well-documented problems
+    (plastic cooling parts, VANOS, E46 subframe, Multitronic, broken springs, Twinport chain, older dCi injectors/turbo,
+    slipping automatics). Older years still without a page (mostly 1990s, US-only or rare in RO) are pickable with
+    their engines through the fallback.
+  - **Totals:** 143 sweep pages (107 with problems, 45 too new, 15 not listed) → `docs/mechanic-review-newer-cars.md`.
+  - **Text:** no long dashes in user-facing text (10 texts, EN + RO); a scan for filler/AI phrases found none.
+  - **Bug:** NHTSA model names matched pages by their first letters (a US GLE/GLC/GLK 2016–2019 would have linked to
+    the new GL / GLS page); short page names now need an exact match, a number after them or "class" (tested).
+  - Compare: year + make small, model bold (3 cars fit an iPhone SE without breaking words). Lint 0 warnings.
 - Not changed on purpose: share card (waits for the app name), onboarding flow, paywall layout.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
@@ -614,13 +633,18 @@ Expo Go fully on the phone and scan the QR code.
 
 ## Next steps
 
-1. Owner: phone test T → merge PR #7, then PR #8 (base changed to `main`).
-2. **Share card**: nicer, with the app name (needs the name).
-3. **Deploy the backend** once the Supabase project + AI key exist (README "Backend"); switch the app to Live; check
-   real AI photo checks, screenshot reading and VIN photos; tune the prompt with the eval photos (§16.2).
-4. **RevenueCat** (reuse Crystal Check's module): real purchases behind `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, entitlement
-   drives Premium, restore, pass-expiry local reminder (expo-notifications) 2 days before the end.
-5. **Dev build** (install `expo-dev-client`, EAS development profile) → sandbox purchase test.
-6. Paywall terms/privacy links once the URLs exist; App Store screenshots (plan in `docs/store-listing.md`).
-7. Optional: AI free-text symptom → symptom id (backend); `react-native-svg` for `ProgressRing` if the owner agrees;
-   draft problems for the 22 `not_listed` generations once a mechanic can check them.
+**Today with the owner (2026-12-21/22), in this order, one step at a time:**
+1. **Phone test T** (PROGRESS above) → merge PR #7, then PR #8 (base changed to `main`).
+2. **Supabase:** owner creates the project (supabase.com, region EU) → README "Backend": `supabase login`, `link`,
+   `db push`, Anonymous sign-ins on, secret `ANTHROPIC_API_KEY` (owner pastes it in the dashboard, never in chat),
+   `functions deploy`, `.env.local` with URL + anon key → app switches to Live → check a real VIN photo, a photo check,
+   listing screenshots.
+3. **App name + bundle ID** (needed by App Store Connect and RevenueCat).
+4. **App Store Connect + RevenueCat:** products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99,
+   trial yes/no) → reuse Crystal Check's RevenueCat module (attach `edumaf/crystal_app` read-only) → real purchases,
+   restore, pass-expiry reminder; `REVENUECAT_SECRET_KEY` as a Supabase secret.
+5. **Expo account** → `eas login` → install `expo-dev-client` → development build on the iPhone → sandbox purchase.
+6. Privacy/terms pages + support email → paywall links; share card with the app name; App Store screenshots.
+
+Later: mechanic review (`docs/mechanic-review-newer-cars.md` first), PostHog key (optional), problems for the 15
+`not_listed` generations once a mechanic can confirm them.
