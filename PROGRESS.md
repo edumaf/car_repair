@@ -35,9 +35,11 @@ Before that, 2026-12-08: parts for each car, phone test round 2, every car picka
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
   Quality gates: `tsc` clean · **469 Jest tests** · `expo lint` **1 error + 1 warning** (were 10 + 1; the one left is
   `useKeyboardShown` setState-in-effect) · iOS bundle exports · browser check EN, light + dark, US + Romanian-market car.
-  **Next: owner does phone test S (below), then merges #7.**
-- **Next chat (owner request 2026-12-21): FINAL SWEEP** of the whole app before launch work, after #7 is tested and
-  merged: every screen in EN + RO, light + dark, iPhone SE + Pro Max; polish in the design language below; remove
+  **Next: the final sweep, stacked on #7 (owner skipped test S for now; it's folded into the sweep's phone test).**
+- **Next chat (owner request 2026-12-21): FINAL SWEEP** of the whole app before launch work, **built on top of PR #7**
+  (owner: no phone test S first, #7 not merged yet): start from branch `claude/happy-carson-cytxx9`, open a **stacked
+  PR with base `claude/happy-carson-cytxx9`**; merge order #7 → sweep PR (after #7 merges, the sweep PR's base must be
+  `main`). Phone test S is folded into the sweep's final phone test. Scope: every screen in EN + RO, light + dark, iPhone SE + Pro Max; polish in the design language below; remove
   anything template-like or AI-sounding (identical boxes, capitals, walls of text, repeated buttons, filler copy);
   everything reachable in 1–2 taps, no dead ends, clear empty states; same words for the same thing everywhere;
   accessibility; bugs found on the way. **Newer cars:** check `data/catalog.json` and `data/models/` for models and
