@@ -31,6 +31,8 @@ import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { BodyChoice } from '@/features/add/BodyChoice';
 import { YearChoice } from '@/features/add/YearChoice';
 import { EngineChoice, engineDescription, type EngineValue } from '@/features/add/EngineChoice';
+import { fuelLabel } from '@/core/vehicle/labels';
+import { useRegion } from '@/hooks/useRegion';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
 import { Button } from '@/design/components/Button';
@@ -53,7 +55,29 @@ const FUELS = [
   { value: 'ev', label: 'Electric' },
 ] as const;
 
-function Row({ title, subtitle, onPress, highlight }: { title: string; subtitle?: string; onPress: () => void; highlight?: boolean }) {
+/** Where a row sits in its group: rows of one group share borders, so a list reads as one list, not a pile of boxes. */
+type Pos = 'only' | 'first' | 'middle' | 'last';
+const posOf = (i: number, n: number): Pos => (n === 1 ? 'only' : i === 0 ? 'first' : i === n - 1 ? 'last' : 'middle');
+const POS_STYLE: Record<Pos, object> = {
+  only: {},
+  first: { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 },
+  middle: { borderRadius: 0, marginTop: -1 },
+  last: { borderTopLeftRadius: 0, borderTopRightRadius: 0, marginTop: -1 },
+};
+
+function Row({
+  title,
+  subtitle,
+  onPress,
+  highlight,
+  pos = 'only',
+}: {
+  title: string;
+  subtitle?: string;
+  onPress: () => void;
+  highlight?: boolean;
+  pos?: Pos;
+}) {
   const t = useTheme();
   return (
     <Pressable
@@ -65,7 +89,9 @@ function Row({ title, subtitle, onPress, highlight }: { title: string; subtitle?
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
+        POS_STYLE[pos],
         { borderColor: highlight ? t.brand : t.border, backgroundColor: pressed ? t.sunken : t.surface },
+        highlight && { zIndex: 1 },
       ]}>
       <View style={{ flex: 1, gap: 2 }}>
         <AppText variant="bodyStrong">{title}</AppText>
@@ -84,6 +110,7 @@ const yearsLabel = (m: CarModel) => `${m.years[0]}–${m.years[1] >= new Date().
 
 export default function PickModel() {
   const t = useTheme();
+  const region = useRegion();
   const p = useLocalSearchParams<{ vin?: string; carId?: string; for?: string }>();
   const attachCar = useCar(p.carId);
   const attaching = !!p.carId;
@@ -251,21 +278,23 @@ export default function PickModel() {
   const lastIsSaved = !!last && garage.some((c) => partsCarTitle(last) === carTitle({ year: c.year, make: c.make, model: c.model }));
   const partsQuickPicks =
     (last && !lastIsSaved) || garage.length ? (
-      <View style={{ gap: space.sm, marginBottom: space.sm }}>
-        <AppText variant="overline" tone="muted">
+      <View style={{ marginBottom: space.sm }}>
+        <AppText variant="overline" tone="muted" style={styles.labelGap}>
           Your cars
         </AppText>
         {last && !lastIsSaved ? (
           <Row
+            pos={posOf(0, garage.length + 1)}
             title={partsCarTitle(last)}
             subtitle={[last.generation ? trGen(last.generation) : null, last.engine].filter(Boolean).join(' · ') || undefined}
             highlight
             onPress={() => router.replace({ pathname: '/parts', params: partsCarToParams(last) })}
           />
         ) : null}
-        {garage.map((c) => (
+        {garage.map((c, i) => (
           <Row
             key={c.id}
+            pos={posOf(i + (last && !lastIsSaved ? 1 : 0), garage.length + (last && !lastIsSaved ? 1 : 0))}
             title={carTitle({ year: c.year, make: c.make, model: c.model })}
             subtitle={[c.trim ? trGen(c.trim) : null, c.engineDesc].filter(Boolean).join(' · ') || undefined}
             onPress={() => router.replace({ pathname: '/parts', params: { carId: c.id } })}
@@ -283,11 +312,11 @@ export default function PickModel() {
       <FlatList
         key="makes"
         style={{ backgroundColor: t.bg }}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={styles.flatList}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         ListHeaderComponent={
-          <View style={{ gap: space.md }}>
+          <View style={{ gap: space.md, marginBottom: space.md }}>
             {header('Which make?', forParts ? 'Pick your car' : attaching ? 'Choose the model' : 'Add a car')}
             {forParts && !s ? partsQuickPicks : null}
             {searchBox('Search makes')}
@@ -295,9 +324,9 @@ export default function PickModel() {
         }
         data={makes}
         keyExtractor={(x) => x}
-        ItemSeparatorComponent={() => <View style={{ height: space.sm }} />}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <Row
+            pos={posOf(index, makes.length)}
             title={item}
             onPress={() => {
               setMake(item);
@@ -331,7 +360,7 @@ export default function PickModel() {
       <FlatList
         key="models"
         style={{ backgroundColor: t.bg }}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={styles.flatList}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         ListHeaderComponent={
@@ -342,14 +371,24 @@ export default function PickModel() {
         }
         data={items}
         keyExtractor={(x) => (x.kind === 'page' ? x.model.id : x.kind === 'name' ? `name:${x.name.name}` : `label:${x.text}`)}
-        ItemSeparatorComponent={() => <View style={{ height: space.sm }} />}
-        renderItem={({ item: x }) =>
-          x.kind === 'label' ? (
+        renderItem={({ item: x, index }) => {
+          const prev = items[index - 1];
+          const next = items[index + 1];
+          const pos: Pos =
+            (!prev || prev.kind === 'label') && (!next || next.kind === 'label')
+              ? 'only'
+              : !prev || prev.kind === 'label'
+                ? 'first'
+                : !next || next.kind === 'label'
+                  ? 'last'
+                  : 'middle';
+          return x.kind === 'label' ? (
             <AppText variant="overline" tone="muted" style={styles.groupLabel}>
               {x.text}
             </AppText>
           ) : x.kind === 'page' ? (
             <Row
+              pos={pos}
               title={x.model.model}
               subtitle={`${trGen(x.model.generation)} · ${yearsLabel(x.model)}${vinCandidates.has(x.model.id) ? ` · ${tr('fits your VIN')}` : ''}`}
               highlight={vinCandidates.has(x.model.id)}
@@ -361,6 +400,7 @@ export default function PickModel() {
             />
           ) : (
             <Row
+              pos={pos}
               title={x.name.name}
               onPress={() => {
                 // Same screens as a model page (engine → year → save), just without known problems.
@@ -379,8 +419,8 @@ export default function PickModel() {
                 }
               }}
             />
-          )
-        }
+          );
+        }}
         ListFooterComponent={
           <View>
             <Button
@@ -410,7 +450,9 @@ export default function PickModel() {
             </AppText>
             <AppText variant="title">{`${model.make} ${model.model} ${trGen(model.generation)}`}</AppText>
             <AppText variant="label" tone="muted">
-              {vinMatch?.year ? tr('Built {years} · probably {year}', { years: yearsLabel(model), year: vinMatch.year }) : yearsLabel(model)}
+              {vinMatch?.year
+                ? tr('Built {years} · probably {year}', { years: yearsLabel(model), year: vinMatch.year })
+                : yearsLabel(model)}
             </AppText>
             <Button label="Not this car? Change the model" kind="ghost" onPress={() => setStep('model')} />
           </View>
@@ -427,30 +469,32 @@ export default function PickModel() {
             ? 'It’s on the registration document, the listing, or the back of the car.'
             : 'It’s on the registration document, the listing, or the back of the car. Not sure? Pick “Not sure”: you’ll see the problems for all engines.'}
         </AppText>
-        {model.engines.map((e) => (
+        <View>
+          {model.engines.map((e, i) => (
+            <Row
+              key={e.id}
+              pos={posOf(i, model.engines.length + 1)}
+              title={e.name}
+              subtitle={[tr(fuelLabel(e.fuel, region)), e.years ? engineYearsLabel(e.years, model.years) : null]
+                .filter(Boolean)
+                .join(' · ')}
+              onPress={() => {
+                setEngine(e);
+                pickYear(model, e);
+              }}
+            />
+          ))}
           <Row
-            key={e.id}
-            title={e.name}
-            subtitle={[
-              tr(FUELS.find((f) => f.value === e.fuel)?.label ?? ''),
-              e.years ? engineYearsLabel(e.years, model.years) : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
+            pos="last"
+            title="Not sure"
             onPress={() => {
-              setEngine(e);
-              pickYear(model, e);
+              setEngine(null);
+              pickYear(model, null);
             }}
           />
-        ))}
-        <Row
-          title="Not sure"
-          onPress={() => {
-            setEngine(null);
-            pickYear(model, null);
-          }}
-        />
-        <Button label="Change the model" kind="ghost" onPress={() => setStep(make ? 'model' : 'make')} />
+        </View>
+        {/* From the VIN, the box at the top already offers "Not this car? Change the model". */}
+        {fromVin ? null : <Button label="Change the model" kind="ghost" onPress={() => setStep(make ? 'model' : 'make')} />}
       </ScrollView>
     );
   }
@@ -494,9 +538,16 @@ export default function PickModel() {
         <AppText variant="label" tone="muted">
           The parts differ by fuel (glow plugs, spark plugs, AdBlue…).
         </AppText>
-        {FUELS.filter((f) => model.engines.some((e) => e.fuel === f.value)).map((f) => (
-          <Row key={f.value} title={f.label} onPress={() => showParts(pickedForParts(model, null, year, f.value))} />
-        ))}
+        <View>
+          {FUELS.filter((f) => model.engines.some((e) => e.fuel === f.value)).map((f, i, all) => (
+            <Row
+              key={f.value}
+              pos={posOf(i, all.length)}
+              title={f.label}
+              onPress={() => showParts(pickedForParts(model, null, year, f.value))}
+            />
+          ))}
+        </View>
         <Button label="Change the engine" kind="ghost" onPress={() => setStep('engine')} />
       </ScrollView>
     );
@@ -512,12 +563,7 @@ export default function PickModel() {
             ? 'We’ll show the parts for this kind of car. Your VIN gets you the exact part at any parts shop.'
             : 'You’ll still get the full inspection and verdict. We just won’t have model-specific problems for it yet.'}
         </AppText>
-        <TextField
-          label="Make"
-          value={manual.make}
-          onChangeText={(v) => setManual({ ...manual, make: v })}
-          placeholder={tr('e.g. Lada')}
-        />
+        <TextField label="Make" value={manual.make} onChangeText={(v) => setManual({ ...manual, make: v })} placeholder={tr('e.g. Lada')} />
         <TextField
           label="Model"
           value={manual.model}
@@ -602,8 +648,11 @@ export default function PickModel() {
 const styles = StyleSheet.create({
   vinPick: { borderWidth: 1.5, borderRadius: radius.md, padding: space.lg, gap: space.xs },
   list: { padding: space.xl, gap: space.sm, paddingBottom: space.xxxl },
+  /** Grouped rows touch each other: no gap between the list's cells. */
+  flatList: { padding: space.xl, paddingBottom: space.xxxl },
   header: { gap: space.xs, marginBottom: space.sm },
-  groupLabel: { marginTop: space.md },
+  groupLabel: { marginTop: space.lg, marginBottom: space.sm },
+  labelGap: { marginBottom: space.sm },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -615,6 +664,8 @@ const styles = StyleSheet.create({
   },
   yearCell: {
     flex: 1,
+    // A short last row keeps the same cell width as the rows above.
+    maxWidth: '32%',
     minHeight: minTouch + 8,
     borderRadius: radius.md,
     borderWidth: 1,

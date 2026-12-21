@@ -11,6 +11,7 @@ import { Card } from '@/design/components/Card';
 import { usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
 import { radius, space, useTheme, type SignalColor } from '@/design/tokens';
+import { fonts } from '@/design/typography';
 import { useRegion } from '@/hooks/useRegion';
 import { tr } from '@/core/i18n/i18n';
 import { SectionHead } from '@/design/components/SectionHead';
@@ -120,9 +121,16 @@ export function CauseList({ causes, title = 'Likely causes' }: { causes: readonl
               <LikelyMeter likelihood={c.likelihood} />
               <AppText variant="bodyStrong">{c.text}</AppText>
               {c.diy_check ? (
-                <AppText variant="label" tone="brand">
-                  Try yourself: {c.diy_check}
-                </AppText>
+                // Plain ink with a small tool, not link-blue (it isn't tappable).
+                <View style={styles.diy}>
+                  <Ionicons name="build-outline" size={15} color={t.muted} style={{ marginTop: 2 }} />
+                  <AppText variant="label" style={{ flex: 1 }}>
+                    <AppText variant="label" style={{ fontFamily: fonts.sansBold }}>
+                      Try yourself:
+                    </AppText>{' '}
+                    {c.diy_check}
+                  </AppText>
+                </View>
               ) : null}
               {costs && cost ? (
                 <AppText variant="caption" tone="muted">
@@ -141,6 +149,7 @@ export const DIAGNOSE_DISCLAIMER =
   'Likely causes from general automotive knowledge, not a diagnosis of your car. Only check things you’re comfortable with, with the engine off and cool. Brakes, steering, airbags, fuel leaks and hybrid/EV high-voltage parts are always a job for a mechanic.';
 
 const styles = StyleSheet.create({
+  diy: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   section: { gap: space.md },
   meter: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   segments: { flexDirection: 'row', gap: 2 },

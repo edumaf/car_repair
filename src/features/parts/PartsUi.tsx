@@ -1,7 +1,7 @@
 // Building blocks of the parts guide: car hero, gearbox question, category tiles, brand cards, tier meter, notes.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { PartBrand, PartFitting } from '@/core/data/partsSchema';
 import { plural, tr, trGen } from '@/core/i18n/i18n';
@@ -15,6 +15,7 @@ import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { NightPanel } from '@/design/components/NightPanel';
 import { PartLamp } from '@/design/components/PartLamp';
 import { minTouch, radius, space, useTheme, type SignalColor } from '@/design/tokens';
+import { fonts } from '@/design/typography';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -28,19 +29,17 @@ const PT_ICON = { gas: 'flame', diesel: 'water', hybrid: 'leaf', ev: 'flash' } a
 export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: () => void }) {
   const t = useTheme();
   const details = [car.generation ? trGen(car.generation) : null, car.engine].filter(Boolean).join(' · ');
+  const small = useWindowDimensions().width < 400;
   return (
     <NightPanel style={styles.hero}>
       <View style={styles.heroTop}>
         <View style={{ flex: 1, gap: space.xs }}>
-          <AppText variant="overline" tone="lane">
-            Your car
-          </AppText>
-          <AppText variant="display" tone="onNight" accessibilityRole="header">
+          <AppText variant={small ? 'title' : 'display'} tone="onNight" accessibilityRole="header">
             {partsCarTitle(car)}
           </AppText>
           {details ? <AppText tone="onNightMuted">{details}</AppText> : null}
         </View>
-        <CarArt kind={bodyKind(car.body)} width={110} color={t.onNight} style={{ marginTop: space.sm }} />
+        <CarArt kind={bodyKind(car.body)} width={small ? 84 : 110} color={t.onNight} style={{ marginTop: space.sm }} />
       </View>
       <View style={styles.heroBottom}>
         <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
@@ -154,7 +153,7 @@ function MiniTag({ label, icon, color }: { label: string; icon: IconName; color:
   return (
     <View style={[styles.miniTag, { backgroundColor: t.tint[color] }]}>
       <Ionicons name={icon} size={11} color={fg} />
-      <AppText variant="overline" style={{ color: fg, fontSize: 10, flexShrink: 1 }}>
+      <AppText variant="caption" style={{ color: fg, fontSize: 11, lineHeight: 14, fontFamily: fonts.sansBold, flexShrink: 1 }}>
         {label}
       </AppText>
     </View>

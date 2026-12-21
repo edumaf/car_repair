@@ -128,10 +128,7 @@ export default function PartsCategory() {
         ) : null}
 
         <AppText variant="caption" tone="muted">
-          We don’t sell parts and earn nothing from these brands.
-        </AppText>
-        <AppText variant="caption" tone="muted">
-          {PARTS_DISCLAIMER}
+          {`${tr('We don’t sell parts and earn nothing from these brands.')} ${tr(PARTS_DISCLAIMER)}`}
         </AppText>
       </ScrollView>
     </View>

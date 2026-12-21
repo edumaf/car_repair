@@ -16,10 +16,14 @@ import { POSSIBLE_SCAM_HEADLINE, VERDICT_HEADLINE } from '@/core/verdict/strings
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
 import { listComparables } from '@/db/comparablesRepository';
 import { getDb } from '@/db/db';
+import Ionicons from '@expo/vector-icons/Ionicons';
+
 import { AppText } from '@/design/components/AppText';
+import { Card } from '@/design/components/Card';
+import { Divider } from '@/design/components/Row';
 import { LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
-import { hairline, radius, space, useTheme, verdictColor } from '@/design/tokens';
+import { radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
@@ -131,40 +135,42 @@ export default function CompareScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.content}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View>
-          <View style={styles.row}>
-            <View style={styles.labelCell} />
-            {cols.map((c) => (
-              <Pressable
-                key={c.car.id}
-                accessibilityRole="button"
-                accessibilityLabel={tr('Open {car}', { car: carTitle(c.car) })}
-                onPress={() => router.push({ pathname: '/car/[id]', params: { id: c.car.id } })}
-                style={[styles.cell, styles.headCell, { backgroundColor: t.surface, borderColor: t.border }]}>
-                <AppText variant="heading">{carTitle(c.car)}</AppText>
-                <AppText variant="caption" tone="brand">
-                  Open
-                </AppText>
-              </Pressable>
-            ))}
-          </View>
-          {rows.map((r) => (
-            <View key={r.label} style={[styles.row, { borderBottomColor: t.border }]}>
-              <View style={styles.labelCell}>
-                <AppText variant="overline" tone="muted">
-                  {r.label}
-                </AppText>
-              </View>
+      {/* Equal columns that fit the screen (2 or 3 cars on an iPhone SE); each row's label sits above its values. */}
+      <View style={styles.cols}>
+        {cols.map((c) => (
+          <Pressable
+            key={c.car.id}
+            accessibilityRole="button"
+            accessibilityLabel={tr('Open {car}', { car: carTitle(c.car) })}
+            onPress={() => router.push({ pathname: '/car/[id]', params: { id: c.car.id } })}
+            style={({ pressed }) => [styles.head, { backgroundColor: t.surface, borderColor: t.border, opacity: pressed ? 0.8 : 1 }]}>
+            <AppText variant="heading">{carTitle(c.car)}</AppText>
+            <View style={styles.open}>
+              <AppText variant="label" tone="brand">
+                Open
+              </AppText>
+              <Ionicons name="chevron-forward" size={14} color={t.brand} />
+            </View>
+          </Pressable>
+        ))}
+      </View>
+      <Card>
+        {rows.map((r, i) => (
+          <View key={r.label} style={styles.row}>
+            {i > 0 ? <Divider /> : null}
+            <AppText variant="overline" tone="muted">
+              {r.label}
+            </AppText>
+            <View style={styles.cols}>
               {cols.map((c) => (
                 <View key={c.car.id} style={styles.cell}>
                   {r.render(c)}
                 </View>
               ))}
             </View>
-          ))}
-        </View>
-      </ScrollView>
+          </View>
+        ))}
+      </Card>
       <AppText variant="caption" tone="muted">
         Verdicts come from your own checks. Get a pre-purchase inspection on the car you choose before you pay.
       </AppText>
@@ -173,9 +179,10 @@ export default function CompareScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: space.lg, gap: space.lg, paddingBottom: space.xxxl },
-  row: { flexDirection: 'row', borderBottomWidth: hairline, borderBottomColor: 'transparent' },
-  labelCell: { width: 110, paddingVertical: space.md, paddingRight: space.sm, justifyContent: 'center' },
-  cell: { width: 170, paddingVertical: space.md, paddingHorizontal: space.sm, justifyContent: 'center' },
-  headCell: { borderRadius: radius.md, borderWidth: 1, marginHorizontal: space.xs, gap: 2 },
+  content: { padding: space.lg, gap: space.md, paddingBottom: space.xxxl },
+  cols: { flexDirection: 'row', gap: space.sm },
+  head: { flex: 1, borderRadius: radius.md, borderWidth: 1, padding: space.md, gap: space.xs, minHeight: 44 },
+  open: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  row: { gap: space.xs },
+  cell: { flex: 1, minWidth: 0 },
 });

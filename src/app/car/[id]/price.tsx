@@ -25,7 +25,8 @@ import { TextField, parseNumber } from '@/design/components/TextField';
 import { space, useTheme, type SignalColor } from '@/design/tokens';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
-import { tr } from '@/core/i18n/i18n';
+import { plural, tr } from '@/core/i18n/i18n';
+import { SectionHead } from '@/design/components/SectionHead';
 import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media/photos';
 import { track } from '@/analytics/analytics';
 
@@ -89,7 +90,8 @@ export default function PriceCheckScreen() {
       });
       setReadFrom(aiIsSample() ? 'sample' : 'ai');
     } catch (e) {
-      if (e instanceof PhotoPermissionError) Alert.alert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
+      if (e instanceof PhotoPermissionError)
+        Alert.alert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
       else Alert.alert('Couldn’t read the screenshot', tr((e as Error).message));
     } finally {
       deleteTempImages(uris);
@@ -115,25 +117,14 @@ export default function PriceCheckScreen() {
 
   return (
     <FormScroll contentContainerStyle={styles.content}>
-      <AppText variant="overline" tone="muted">
-        Price check
-      </AppText>
-      <AppText variant="title">{carTitle(c)}</AppText>
-      <AppText tone="muted">
-        {[
-          c.askingPrice != null ? tr('Asking {price}', { price: money(c.askingPrice, region) }) : null,
-          c.mileage != null ? `${formatNumber(c.mileage)} ${unit}` : null,
-        ]
-          .filter(Boolean)
-          .join(' · ') || 'Add the asking price and mileage to compare.'}
+      <AppText variant="title" accessibilityRole="header">
+        {carTitle(c)}
       </AppText>
 
       <CarDetailsEditor car={c} hint={tr('The fair range needs this car’s asking price and mileage.')} />
 
+      <SectionHead icon="speedometer-outline" color={t.lane} title="Fair price" />
       <Card>
-        <AppText variant="overline" tone="muted">
-          Result
-        </AppText>
         <Tag label={farBelow ? 'Far below typical' : pos.label} color={farBelow ? 'warn' : pos.color} />
         {result?.fairRange ? (
           <>
@@ -159,7 +150,7 @@ export default function PriceCheckScreen() {
           </>
         ) : (
           <AppText variant="label" tone="muted">
-            Find 3 to 6 similar cars for sale (same model, ±1 year) and add their price and mileage below.
+            Add at least 3 listings with mileage for a fair range.
           </AppText>
         )}
         {farBelow ? (
@@ -177,10 +168,41 @@ export default function PriceCheckScreen() {
         </AppText>
       </Card>
 
+      {SITES[region].length ? (
+        <>
+          <SectionHead
+            icon="search-outline"
+            color={t.lane}
+            title="Find similar cars"
+            sub="Same model, ±1 year. Open a site, then add 3 to 6 listings below."
+          />
+          <Card>
+            {SITES[region].map((x, i) => (
+              <View key={x.url}>
+                {i > 0 ? <Divider /> : null}
+                <Pressable
+                  accessibilityRole="link"
+                  accessibilityLabel={tr(x.label)}
+                  onPress={() => Linking.openURL(x.url)}
+                  style={({ pressed }) => [styles.site, pressed && { opacity: 0.7 }]}>
+                  <AppText variant="bodyStrong" style={{ flex: 1 }}>
+                    {x.label}
+                  </AppText>
+                  <Ionicons name="open-outline" size={18} color={t.brand} />
+                </Pressable>
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
+
+      <SectionHead
+        icon="list-outline"
+        color={t.lane}
+        title="Similar listings"
+        sub={comps.data?.length ? plural(comps.data.length, '1 added', '{n} added', '{n} adăugate') : undefined}
+      />
       <Card>
-        <AppText variant="overline" tone="muted">
-          Similar listings ({comps.data?.length ?? 0})
-        </AppText>
         {(comps.data ?? []).map((x, i) => (
           <View key={x.id} style={{ gap: space.xs }}>
             {i > 0 ? <Divider /> : null}
@@ -188,22 +210,20 @@ export default function PriceCheckScreen() {
               <View style={{ flex: 1 }}>
                 <AppText variant="bodyStrong">{money(x.price, region)}</AppText>
                 <AppText variant="caption" tone="muted">
-                  {[x.mileage != null ? `${formatNumber(x.mileage)} ${unit}` : tr('mileage ?'), x.year, x.note]
-                    .filter(Boolean)
-                    .join(' · ')}
+                  {[x.mileage != null ? `${formatNumber(x.mileage)} ${unit}` : tr('mileage ?'), x.year, x.note].filter(Boolean).join(' · ')}
                 </AppText>
               </View>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={tr('Remove this listing')}
                 onPress={() => remove.mutate(x.id)}
-                hitSlop={10}>
+                style={styles.trash}>
                 <Ionicons name="trash-outline" size={20} color={t.muted} />
               </Pressable>
             </View>
           </View>
         ))}
-        <Divider />
+        {comps.data?.length ? <Divider /> : null}
         <Button label="Fill in from a screenshot" icon="images-outline" kind="ghost" loading={reading} onPress={readScreenshot} />
         {readFrom ? (
           <AppText variant="caption" tone={readFrom === 'sample' ? 'caution' : 'muted'}>
@@ -241,17 +261,6 @@ export default function PriceCheckScreen() {
         />
         <Button label="Add listing" icon="add" kind="secondary" disabled={!price} onPress={addComp} />
       </Card>
-
-      {SITES[region].length ? (
-        <Card>
-          <AppText variant="overline" tone="muted">
-            Find similar cars
-          </AppText>
-          {SITES[region].map((s) => (
-            <Button key={s.url} label={s.label} kind="ghost" icon="open-outline" onPress={() => Linking.openURL(s.url)} />
-          ))}
-        </Card>
-      ) : null}
     </FormScroll>
   );
 }
@@ -260,4 +269,6 @@ const styles = StyleSheet.create({
   content: { padding: space.xl, gap: space.lg, paddingBottom: space.xxxl },
   compRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   twoCols: { flexDirection: 'row', gap: space.md },
+  site: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 44 },
+  trash: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

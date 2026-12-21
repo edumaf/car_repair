@@ -231,6 +231,8 @@ const styles = StyleSheet.create({
   },
   yearCell: {
     flex: 1,
+    // A short last row keeps the same cell width as the rows above.
+    maxWidth: '32%',
     minHeight: minTouch + 8,
     borderRadius: radius.md,
     borderWidth: 1,
