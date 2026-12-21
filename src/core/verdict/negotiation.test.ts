@@ -7,7 +7,7 @@ describe('sellerQuestions', () => {
     const item = CHECKLIST_ITEMS.find((i) => i.id === 'tire_tread')!;
     const q = sellerQuestions({ listingFlags: [flag, flag], problemItems: [item], recalls: [{ campaign: '20V314000' }] });
     expect(q[0]).toBe(flag.ask_seller);
-    expect(q[1]).toMatch(/I noticed .*\. Has that been looked at\?$/);
+    expect(q[1]).toBe(item.ask_seller);
     expect(q[2]).toBe('Has recall 20V314000 been completed? Can you show me the paperwork?');
     expect(q[q.length - 1]).toBe(PPI_QUESTION);
     expect(q).toHaveLength(4);
@@ -23,17 +23,16 @@ describe('sellerQuestions', () => {
     if (ppiFlag) expect(q).not.toContain(PPI_QUESTION);
   });
 
-  it('names the bad sign only when the check has just one, otherwise the check itself', () => {
-    const keys = CHECKLIST_ITEMS.find((i) => i.id === 'keys_count')!;
-    expect(keys.bad_signs).toHaveLength(1);
-    expect(sellerQuestions({ listingFlags: [], problemItems: [keys], recalls: [] })[0]).toBe(
-      `I noticed ${keys.bad_signs[0].charAt(0).toLowerCase()}${keys.bad_signs[0].slice(1)}. Has that been looked at?`,
-    );
-    const vin = CHECKLIST_ITEMS.find((i) => i.id === 'vin_match')!;
-    expect(vin.bad_signs.length).toBeGreaterThan(1);
-    expect(sellerQuestions({ listingFlags: [], problemItems: [vin], recalls: [] })[0]).toBe(
-      `${vin.title}: I noticed a problem there. Has that been looked at?`,
-    );
+  it('has a real question for every check, and asks about recalls once', () => {
+    for (const i of CHECKLIST_ITEMS) {
+      expect(i.ask_seller).toMatch(/\?$/);
+      expect(sellerQuestions({ listingFlags: [], problemItems: [i], recalls: [] })[0]).toBe(i.ask_seller);
+    }
+    const recallCheck = CHECKLIST_ITEMS.find((i) => i.id === 'open_recalls')!;
+    expect(sellerQuestions({ listingFlags: [], problemItems: [recallCheck], recalls: [{ campaign: '20V314000' }] })).toEqual([
+      'Has recall 20V314000 been completed? Can you show me the paperwork?',
+      PPI_QUESTION,
+    ]);
   });
 });
 

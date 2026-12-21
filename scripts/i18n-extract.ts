@@ -93,7 +93,15 @@ function shownPosition(node: ts.Node): boolean {
       n = p;
       continue;
     }
-    if (ts.isPropertyAssignment(p) && p.initializer === n) return TEXT_KEYS.has(p.name.getText());
+    if (ts.isPropertyAssignment(p) && p.initializer === n) {
+      // {{ year: 'Which year?', make: 'Which make?' }[step]}: a table read on the spot is shown where it is read.
+      const table = p.parent;
+      if (ts.isElementAccessExpression(table.parent) && table.parent.expression === table) {
+        n = table.parent;
+        continue;
+      }
+      return TEXT_KEYS.has(p.name.getText());
+    }
     return false;
   }
   return false;

@@ -7,11 +7,6 @@ import type { Recall } from '../vehicle/types';
 export const PPI_QUESTION = 'Can I take it to a mechanic for a pre-purchase inspection?';
 export const MAX_RECALL_QUESTIONS = 3;
 
-/** "Uneven gaps between panels" → "uneven gaps between panels"; keeps acronyms like "VINs don't match". */
-function lowerFirst(s: string): string {
-  return /^[A-Z]{2,}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
-}
-
 export function sellerQuestions(input: {
   listingFlags: readonly Pick<ListingFlag, 'ask_seller'>[];
   problemItems: readonly ChecklistItem[];
@@ -19,14 +14,8 @@ export function sellerQuestions(input: {
 }): string[] {
   const out: string[] = [];
   for (const f of input.listingFlags) out.push(tr(f.ask_seller));
-  // We only know the user marked the check as a problem, not which bad sign they saw: name the sign only when the
-  // check has just one, otherwise name the check (quoting the first sign could put words in the user's mouth).
-  for (const i of input.problemItems)
-    out.push(
-      i.bad_signs.length === 1
-        ? tr('I noticed {sign}. Has that been looked at?', { sign: lowerFirst(tr(i.bad_signs[0])).replace(/\.$/, '') })
-        : tr('{check}: I noticed a problem there. Has that been looked at?', { check: tr(i.title) }),
-    );
+  // One question per check (data/inspection_checklist.json). The recall list below asks about recalls more exactly.
+  for (const i of input.problemItems) if (!(i.id === 'open_recalls' && input.recalls.length)) out.push(tr(i.ask_seller));
   // A few recalls get one question each; many are combined so the list stays readable.
   if (input.recalls.length > MAX_RECALL_QUESTIONS) {
     out.push(

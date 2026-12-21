@@ -12,7 +12,7 @@ const missing = (strings: (string | undefined)[]) => [...new Set(strings.filter(
 describe('Romanian data translations', () => {
   it('inspection checklist', () => {
     expect(missing(SECTIONS.map((s) => s.title))).toEqual([]);
-    expect(missing(CHECKLIST_ITEMS.flatMap((i) => [i.title, ...i.how_to_check, ...i.bad_signs]))).toEqual([]);
+    expect(missing(CHECKLIST_ITEMS.flatMap((i) => [i.title, ...i.how_to_check, ...i.bad_signs, i.ask_seller]))).toEqual([]);
   });
 
   it('repair cost names', () => {

@@ -23,8 +23,9 @@ const PLANS = [
     id: 'car_hunt_pass_30d',
     title: '30-day Car Hunt Pass',
     price: '$14.99',
-    detail: 'One payment, no subscription',
-    badge: 'Most popular',
+    detail: 'Everything in Premium for 30 days',
+    // Never "most popular": nobody has bought anything yet.
+    badge: 'One payment, no subscription',
   },
   {
     id: 'pro_annual',
@@ -155,19 +156,19 @@ export default function Paywall() {
                       { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : t.surface },
                     ]}>
                     <Ionicons name={on ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={on ? t.brand : t.faint} />
-                  <View style={{ flex: 1, gap: 1 }}>
-                    <View style={styles.planHead}>
-                      <AppText variant="heading" style={{ flex: 1 }}>
-                        {p.title}
+                    <View style={{ flex: 1, gap: 1 }}>
+                      <View style={styles.planHead}>
+                        <AppText variant="heading" style={{ flex: 1 }}>
+                          {p.title}
+                        </AppText>
+                        <AppText variant="bodyStrong">{p.price}</AppText>
+                      </View>
+                      {/* Never cut: the renewal terms must be readable in full. */}
+                      <AppText variant="caption" tone="muted">
+                        {p.detail}
                       </AppText>
-                      <AppText variant="bodyStrong">{p.price}</AppText>
                     </View>
-                    {/* Never cut: the renewal terms must be readable in full. */}
-                    <AppText variant="caption" tone="muted">
-                      {p.detail}
-                    </AppText>
-                  </View>
-                  {p.badge ? (
+                    {p.badge ? (
                       <View style={[styles.badge, { backgroundColor: t.brand }]}>
                         <AppText variant="overline" style={{ color: t.onBrand }}>
                           {p.badge}

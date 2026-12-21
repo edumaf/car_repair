@@ -23,21 +23,27 @@ export const REPAIR_COST_DISCLAIMER = 'Typical US range at an independent shop. 
 export const REASON = {
   scamFlag: (n: number) =>
     n === 1 ? tr('The listing has a classic scam warning sign.') : tr('The listing has {n} classic scam warning signs.', { n }),
-  criticalProblem: (title: string) => tr('Serious problem: {title}.', { title: tr(title) }),
+  criticalProblem: (title: string) => tr('{title}: serious problem found.', { title: tr(title) }),
   criticalFlag: (n: number) =>
     n === 1
       ? tr('The listing has a serious warning sign (title, legal or structural).')
       : tr('The listing has {n} serious warning signs (title, legal or structural).', { n }),
-  lowCoverage: (pct: number) => tr('Only {pct}% of the checks are done. Finish more checks for a verdict.', { pct }),
+  lowCoverage: (pct: number) =>
+    pct === 0
+      ? tr('No checks done yet. Do a few for a verdict.')
+      : tr('Only {pct}% of the checks are done. Finish more checks for a verdict.', { pct }),
   /** Low coverage when a verdict was reached anyway (a scam sign or a serious problem). */
-  lowCoverageAnyway: (pct: number) => tr('Only {pct}% of the checks are done, so there may be more to find.', { pct }),
-  majorProblem: (title: string) => tr('Problem that can be costly: {title}.', { title: tr(title) }),
-  notSureCritical: (title: string) => tr('Not sure about an important check: {title}.', { title: tr(title) }),
+  lowCoverageAnyway: (pct: number) =>
+    pct === 0
+      ? tr('No checks done yet, so there may be more to find.')
+      : tr('Only {pct}% of the checks are done, so there may be more to find.', { pct }),
+  majorProblem: (title: string) => tr('{title}: problem found, can be costly.', { title: tr(title) }),
+  notSureCritical: (title: string) => tr('{title}: important, and you weren’t sure.', { title: tr(title) }),
   majorFlag: (n: number) =>
     n === 1
       ? tr('The listing has a warning sign that needs proof from the seller.')
       : tr('The listing has {n} warning signs that need proof from the seller.', { n }),
-  minorProblem: (title: string) => tr('Small problem: {title}.', { title: tr(title) }),
+  minorProblem: (title: string) => tr('{title}: small problem found.', { title: tr(title) }),
   get priceAbove() {
     return tr('The asking price is above similar cars you compared.');
   },

@@ -105,7 +105,7 @@ export default function PickYmm() {
   const header = (
     <View style={styles.header}>
       <AppText variant="overline" tone="muted">
-        {{ year: 'Step 1 of 4', make: 'Step 2 of 4', model: 'Step 3 of 4', powertrain: 'Step 4 of 4' }[step]}
+        {tr('Step {n} of {total}', { n: { year: 1, make: 2, model: 3, powertrain: 4 }[step], total: 4 })}
       </AppText>
       <AppText variant="title">
         {{ year: 'Which year?', make: 'Which make?', model: 'Which model?', powertrain: 'What powers it?' }[step]}
@@ -175,7 +175,7 @@ export default function PickYmm() {
       style={{ backgroundColor: t.bg }}
       contentContainerStyle={styles.list}
       keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
+      keyboardDismissMode="on-drag"
       ListHeaderComponent={
         <View style={{ gap: space.md }}>
           {header}

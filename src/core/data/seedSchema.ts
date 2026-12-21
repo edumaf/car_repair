@@ -19,6 +19,8 @@ export const checklistItemSchema = z.object({
   title: z.string().min(1),
   how_to_check: z.array(z.string().min(1)).min(1),
   bad_signs: z.array(z.string().min(1)).min(1),
+  /** What to ask the seller when this check is marked as a problem: a full sentence that never accuses them. */
+  ask_seller: z.string().min(1),
   severity: z.enum(SEVERITIES),
   complaint_group: id.nullable(),
   repair_cost_id: id.nullable(),
