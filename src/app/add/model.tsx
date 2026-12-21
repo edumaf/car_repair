@@ -19,6 +19,7 @@ import {
   listAllMakes,
   modelPagesForMake,
   modelTitle,
+  isFuelOnlyEngine,
   otherModelsForMake,
   yearsFor,
 } from '@/core/models/matchModels';
@@ -169,7 +170,7 @@ export default function PickModel() {
     generation: m.generation || null,
     year: y,
     powertrain: e?.fuel ?? fuel ?? m.engines[0].fuel,
-    engine: e?.name ?? null,
+    engine: e && !isFuelOnlyEngine(e.name) ? e.name : null,
     body: m.body[0] ?? null,
   });
   // "Not sure" of the engine on a model with petrol and diesel (etc.): the fuel decides which parts apply.
@@ -482,8 +483,11 @@ export default function PickModel() {
             <Row
               key={e.id}
               pos={posOf(i, model.engines.length + 1)}
-              title={e.name}
-              subtitle={[tr(fuelLabel(e.fuel, region)), e.years ? engineYearsLabel(e.years, model.years) : null]
+              title={isFuelOnlyEngine(e.name) ? fuelLabel(e.fuel, region) : e.name}
+              subtitle={[
+                isFuelOnlyEngine(e.name) ? null : tr(fuelLabel(e.fuel, region)),
+                e.years ? engineYearsLabel(e.years, model.years) : null,
+              ]
                 .filter(Boolean)
                 .join(' · ')}
               onPress={() => {
@@ -623,7 +627,7 @@ export default function PickModel() {
           overline="Your car"
           title={[year, model.make, model.model].filter(Boolean).join(' ')}
           trim={model.generation || null}
-          engineDesc={engine?.name ?? 'Engine not chosen'}
+          engineDesc={engine ? (isFuelOnlyEngine(engine.name) ? fuelLabel(engine.fuel, region) : engine.name) : 'Engine not chosen'}
           powertrain={engine?.fuel ?? unsureFuel ?? model.engines[0].fuel}
           vin={p.vin ?? null}
           kind={bodyKind(pageBody ?? model.body[0])}

@@ -64,6 +64,9 @@ const modelKey = (s: string) =>
     .replace(/[^a-z0-9+]/g, '');
 
 /** When the car list names no engines for some years: offer the fuels, so the year can still be picked. */
+export const FUEL_ONLY_ENGINES = ['Petrol / gas', 'Diesel', 'Hybrid', 'Electric'] as const;
+/** A "fuel only" engine: shown as the fuel's name and not saved as the engine (the fuel is saved already). */
+export const isFuelOnlyEngine = (name: string) => (FUEL_ONLY_ENGINES as readonly string[]).includes(name);
 const FUEL_ENGINES: CatalogModel['engines'] = [
   { name: 'Petrol / gas', fuel: 'gas' },
   { name: 'Diesel', fuel: 'diesel' },

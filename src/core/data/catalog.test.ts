@@ -3,12 +3,14 @@ import { CATALOG, catalogFileSchema, catalogModel, rawCatalog } from './catalog'
 import {
   catalogAsModel,
   isCatalogModel,
+  isFuelOnlyEngine,
   listAllMakes,
   modelPagesForMake,
   modelTitle,
   otherModelsForMake,
   yearsFor,
 } from '../models/matchModels';
+import { manualReport } from '../models/manualReport';
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const modelKey = (s: string) =>
@@ -131,6 +133,16 @@ describe('years no model page covers stay pickable (owner, 2026-12-21: no 2025 D
     // No engines in the car list for these years: the fuels, so the year can still be picked.
     expect(out[0].engines.map((e) => e.fuel)).toEqual(['gas', 'diesel', 'hybrid', 'ev']);
     expect(catalogAsModel('Dacia', out[0], 2026).years).toEqual([2025, 2026]);
+  });
+
+  it('a fuel-only choice is saved as the fuel, not as an engine', () => {
+    const out = otherModelsForMake('Dacia', catalog, [page([2010, 2017]), page([2017, 2024])], 2026);
+    const m = catalogAsModel('Dacia', out[0], 2026);
+    const diesel = m.engines.find((e) => e.fuel === 'diesel')!;
+    expect(isFuelOnlyEngine(diesel.name)).toBe(true);
+    const r = manualReport({ model: m, engine: diesel, year: 2025, vin: null });
+    expect(r.decode.powertrain).toBe('diesel');
+    expect(r.decode.engineDesc).toBeNull();
   });
 
   it('lists nothing when the pages cover every year', () => {

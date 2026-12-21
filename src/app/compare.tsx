@@ -35,7 +35,8 @@ interface Column {
   repairEstimate: CostRange | null;
   possibleScam: boolean;
   problemAreas: string[];
-  commonProblems: number;
+  /** Common problems for the engine and year; 'too_new' for a brand-new generation; null without a model page. */
+  commonProblems: number | 'too_new' | null;
 }
 
 async function loadColumn(id: string): Promise<Column | null> {
@@ -59,7 +60,11 @@ async function loadColumn(id: string): Promise<Column | null> {
     repairEstimate: saved.repairEstimate ?? null,
     possibleScam: !!saved.possibleScam,
     problemAreas: areas.slice(0, 3).map((g) => tr(complaintGroupLabel(g))),
-    commonProblems: modelProblems.filter((p) => p.frequency === 'common').length,
+    commonProblems: model?.too_new
+      ? 'too_new'
+      : model && !model.not_listed
+        ? modelProblems.filter((p) => p.frequency === 'common').length
+        : null,
   };
 }
 
@@ -130,7 +135,14 @@ export default function CompareScreen() {
       render: (c) => <AppText variant="label">{c.car.report?.recalls ? String(c.car.report.recalls.length) : '—'}</AppText>,
     },
     { label: 'Known problem areas', render: (c) => <AppText variant="label">{c.problemAreas.join(', ') || '—'}</AppText> },
-    { label: 'Common model problems', render: (c) => <AppText variant="label">{c.car.modelId ? String(c.commonProblems) : '—'}</AppText> },
+    {
+      label: 'Common model problems',
+      render: (c) => (
+        <AppText variant="label">
+          {c.commonProblems === 'too_new' ? 'Too new' : c.commonProblems == null ? '—' : String(c.commonProblems)}
+        </AppText>
+      ),
+    },
   ];
 
   return (
