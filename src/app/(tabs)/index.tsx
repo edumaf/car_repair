@@ -199,7 +199,8 @@ export default function GarageScreen() {
   const [selected, setSelected] = useState<string[]>([]);
 
   if (cars.isSuccess && list.length > 0) {
-    const activity = (c: CarRecord) => Math.max(summaries.data?.[c.id]?.lastAt ?? 0, c.updatedAt ?? 0, c.createdAt ?? 0);
+    // Answering checks or adding the car counts as activity; opening the verdict (which saves it) doesn't.
+    const activity = (c: CarRecord) => Math.max(summaries.data?.[c.id]?.lastAt ?? 0, c.createdAt ?? 0);
     const sorted = [...list].sort((a, b) => activity(b) - activity(a));
     const shown = filter === 'all' ? sorted : sorted.filter((c) => c.status === filter);
     const decided = list.filter((c) => c.verdict && c.verdict !== 'INCOMPLETE').length;

@@ -142,7 +142,9 @@ export function FuelGauge({
           {label}
         </AppText>
         <AppText variant="mono" style={{ color: t.onNightMuted, fontSize: 13 }}>
-          {checked ? tr('{checked} / {total} checks', { checked, total }) : tr('Not started · {total} checks', { total })}
+          {checked || label !== 'Inspection'
+            ? tr('{checked} / {total} checks', { checked, total })
+            : tr('Not started · {total} checks', { total })}
         </AppText>
       </View>
       <View style={styles.segments}>

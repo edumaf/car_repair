@@ -58,7 +58,7 @@ async function loadColumn(id: string): Promise<Column | null> {
     farBelow: priceFarBelowSimilar(car.askingPrice, price),
     repairEstimate: saved.repairEstimate ?? null,
     possibleScam: !!saved.possibleScam,
-    problemAreas: areas.slice(0, 3).map(complaintGroupLabel),
+    problemAreas: areas.slice(0, 3).map((g) => tr(complaintGroupLabel(g))),
     commonProblems: modelProblems.filter((p) => p.frequency === 'common').length,
   };
 }
