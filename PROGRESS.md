@@ -23,30 +23,20 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-21** (interface pass: car report redesigned as a "dashboard" (design B, owner's pick) and the
-dashboard language carried through the app; PR edumaf/car_repair#7, waiting for the owner's phone test S). Before that,
-2026-12-20: phone test finished, PRs #2 → #6 merged (parts pictures, verdict fix, one-screen paywall, Expo update).
-Before that, 2026-12-08: parts for each car, phone test round 2, every car pickable.
+Last updated: **2026-12-21, later** (final sweep: every screen polished, newer cars up to 2026; PR
+edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). Earlier on 2026-12-21: interface pass
+(dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
 ## ▶ NEXT CHAT: START HERE
 
-**State (2026-12-21):**
+**State (2026-12-21, later):**
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
-  Quality gates: `tsc` clean · **469 Jest tests** · `expo lint` **1 error + 1 warning** (were 10 + 1; the one left is
-  `useKeyboardShown` setState-in-effect) · iOS bundle exports · browser check EN, light + dark, US + Romanian-market car.
-  **Next: the final sweep, stacked on #7 (owner skipped test S for now; it's folded into the sweep's phone test).**
-- **Next chat (owner request 2026-12-21): FINAL SWEEP** of the whole app before launch work, **built on top of PR #7**
-  (owner: no phone test S first, #7 not merged yet): start from branch `claude/happy-carson-cytxx9`, open a **stacked
-  PR with base `claude/happy-carson-cytxx9`**; merge order #7 → sweep PR (after #7 merges, the sweep PR's base must be
-  `main`). Phone test S is folded into the sweep's final phone test. Scope: every screen in EN + RO, light + dark, iPhone SE + Pro Max; polish in the design language below; remove
-  anything template-like or AI-sounding (identical boxes, capitals, walls of text, repeated buttons, filler copy);
-  everything reachable in 1–2 taps, no dead ends, clear empty states; same words for the same thing everywhere;
-  accessibility; bugs found on the way. **Newer cars:** check `data/catalog.json` and `data/models/` for models and
-  generations sold up to 2026 (EU + US, incl. Romania), add what's missing, extend years of models still sold; never
-  invent problems for brand-new generations ("too new for known problems"); mark additions for the mechanic review.
-  Plan first (grouped by screen, screenshots of the worst spots), owner OK, then small commits with before/after
-  screenshots and a phone test. Share card stays as is until the app name exists.
+- PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
+  (see "Session 2026-12-21, final sweep" below). Quality gates: `tsc` clean · **488 Jest tests** · `expo lint` **0 errors**
+  + 1 old warning · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
+- **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
+  `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
 - After the sweep: **share card** (nicer + the app name, once the owner has chosen the name), then the owner's accounts.
 - **After any package update:** restart with `npx expo start --clear` and fully close Expo Go on the phone. On
   2026-12-20 all pictures vanished after the Expo update until the owner did that (stale cache, not an app bug).
@@ -176,6 +166,55 @@ cut. **New submission target: ~Dec 20** (early January if it slips past Dec 22).
 
 **Critical path (all need the owner):** Supabase project → deploy backend + AI key; RevenueCat + App Store Connect
 products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms URLs.
+
+### Session 2026-12-21, final sweep (PR edumaf/car_repair#8, stacked on #7)
+- Owner: "final sweep" of every screen (EN + RO, light + dark, iPhone SE + Pro Max): remove what looks AI-made or
+  template-like, everything reachable in 1–2 taps, plain text, newer cars up to 2026. Plan approved (A: capitals only on
+  the welcome screen).
+- **App-wide:** headlines and the small labels above them in sentence case (`type.hero`, `type.overline`); only the
+  welcome headline keeps capitals; the share card keeps its own `caps` style (unchanged until the app name exists).
+  Section lamps stay visible on their dark squares (dim grey / dark amber were invisible). Night panels get a faint
+  edge in dark mode. Long tags wrap inside their card. `Button compact` for two buttons side by side.
+- **Garage:** sorted by answered checks / date added; the banner's Continue car doesn't repeat "Continue" on its card;
+  "0 with a verdict" hidden; lock icon instead of "(Premium)"; clear empty text for Bought / Passed filters.
+- **Check:** "Type it" and "Take a photo" next to the Scan button (the VIN photo was under "No VIN yet?").
+- **Diagnose:** the 9 symptom groups are a 3×3 grid of lamps, one list open at a time (urgent ones get a red dot and an
+  "Urgent" tag); shorter search hint; the code-reader tip sits in Warning lights; "Try yourself" is plain text with a
+  tool icon (it looked like a link).
+- **Settings:** group labels outside the cards (Premium, Language and region, Your data, About, Developer).
+- **Car report:** VIN on its own line (one line on an iPhone SE); lamp names fit (RO "Crash-test"); one "Recalls,
+  complaints and crash test: US cars only" line instead of three; the Verdict tool works after the first answered
+  check; recalls show the defect (`recallGist` drops NHTSA's "X is recalling certain…" opening); strengths and
+  what-to-check as plain lists; one complaints caveat.
+- **Inspection:** no repeated section label above each check (the chip strip shows it), just "3 of 7".
+- **Verdict:** plainer reasons ("Problem that can be costly: Body rust."); notes in brackets left out of the negotiation
+  script; "Decided?" is one control (Still deciding / Bought it / Passed); "Back to the checklist" is a link; the panel
+  says "0 / 54 checks" instead of "Based on Not started".
+- **Compare:** equal columns that fit 2–3 cars on an iPhone SE, row names above the values; problem areas translated.
+- **Price check:** section heads (Fair price, Find similar cars, Similar listings), sites before the listing form.
+- **Parts:** no "Your car" label, title fits small phones, sentence-case tags, one note line on a part's page.
+- **Car picker:** makes, models, engines and fuels as one grouped list (not a pile of boxes); Petrol/Gas by region;
+  one "Change the model" under the VIN box; year buttons keep their width on the last row.
+- **Romanian:** generation names translated everywhere (`trGen`: "2nd gen" → "generația a 2-a").
+- **Lint:** `useKeyboardShown` writes its ref in an effect → `expo lint` 0 errors.
+- **Newer cars up to 2026** (`scripts/catalog/generations_2026.py`, idempotent; list for the mechanic in
+  `docs/mechanic-review-newer-cars.md`):
+  - **Bug fixed:** a model with a page hid the years no page covered (no 2025 Duster, no 2022+ Civic, ~70 models).
+    Those years now show as their own entry with the years under the name (`uncoveredYears`, tested). Only 2 small
+    gaps are left that way (Chevrolet Aveo 2016–2020 = US Sonic; Nissan Micra 2024, when none was sold).
+  - **105 generation pages added or extended**, all marked `review`: **51 with problems** (existing, already-translated
+    texts reused where the engine or gearbox is the same, e.g. the 1.2 PureTech belt, DSG DQ200, AdBlue; 12 new texts
+    for widely reported issues and recalls: 48 V mild-hybrid faults, Kuga PHEV and Jeep 4xe battery recalls, Civic
+    sticky steering, Mazda3 false emergency braking, Subaru windshield, Explorer axle bolt, GM 6.2 L87 recall, Hilux DPF,
+    Tacoma gearbox hunting, Volvo Drive-E oil use, early MX-5 gearbox); **40 too new** (launched 2022 or later, e.g.
+    Duster 3, Passat B9, Tiguan 3, 3008 III, C3 IV, Clio 6, CR-V 6, RAV4 2026, Model 3/Y facelifts): they list **no
+    problems on purpose** ("Too new for known problems", dim "Too new" lamp); **22 not listed yet** (e.g. Qashqai J12,
+    Yaris 2020, Juke F16, i20, Kangoo 3): pickable by name, years and engines, shown like a car without a page.
+  - Schema: `too_new` / `not_listed` pages list no problems; `review` marks sweep pages.
+  - `data/catalog.json`: 19 names sold up to 2026 added (Tayron, C-HR+, Grand Highlander, Lexus TX, Kia EV4/K4, Ioniq 9,
+    Tourneo Courier, A6 e-tron, ES90, Mazda 6e/CX-70, DS N°8, Equinox/Blazer/Silverado EV, Optiq, Envista, Smart #5);
+    end years for models that stopped (Audi A1/A4 2025, Subaru Legacy 2025, Chevrolet Aveo 2020).
+- Not changed on purpose: share card (waits for the app name), onboarding flow, paywall layout.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked
@@ -403,7 +442,9 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 
 ## Owner actions (open)
 
-1. **Phone test S** (interface pass, PR #7) and merge it. Skim the car data when you can: `data/catalog.json` names and `scripts/catalog/engines*.py` / `engine_years.py` (AI-drafted engines and years).
+1. **Phone test T** (PRs #7 + #8 together), then merge **#7 first**, then set #8's base to `main` and merge #8. Skim the
+   car data when you can: `data/catalog.json` names, `scripts/catalog/engines*.py` / `engine_years.py`, and the new
+   generations in `docs/mechanic-review-newer-cars.md` (AI-drafted engines, years and problems).
 2. **Supabase project** for this app (separate from Crystal Check) → then I deploy the backend step by step. Needs an
    **AI key** (Anthropic or Gemini) as a Supabase secret. Never paste keys in the chat.
 3. **RevenueCat + App Store Connect**: products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99),
@@ -413,7 +454,7 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 6. **Privacy policy + terms**: fill in the [brackets] in `docs/legal/*.md`, have them checked, publish them (e.g. GitHub
    Pages), send me the URLs + a **support email**.
 7. **PostHog** (optional): EU project key, if you want analytics at launch.
-8. **Mechanic review** of `data/models/*.json`, `obd_codes.json`, `symptoms.json`, `repair_costs.json`,
+8. **Mechanic review** of `data/models/*.json` (start with the sweep pages in `docs/mechanic-review-newer-cars.md`), `obd_codes.json`, `symptoms.json`, `repair_costs.json`,
    `listing_red_flags.json`, **`parts.json`** (brands, tiers, "fitted by a mechanic" advice, RAR note) (start with
    Logan, Golf, Octavia, Astra, Focus, Passat, Duster).
 9. **Review the Romanian texts** (when Romanian matters again): `src/core/i18n/ro.json` (UI) and `data/i18n/ro.json`
@@ -434,7 +475,7 @@ npx expo start --clear
 ```
 Scan the QR code with the iPhone camera → opens in **Expo Go**. If the app was open before, shake the phone → Reload.
 
-All tests A–R below passed on 2026-12-20 (R6 skipped). Keep them as a regression list after big changes.
+All tests A–R below passed on 2026-12-20 (R6 skipped). **T** (2026-12-21) is open; it covers S. Keep them as a regression list after big changes.
 
 Each test: what to do → what you should see. Report anything different (a screenshot helps).
 
@@ -503,6 +544,33 @@ Car report: tap a tile (e.g. **Known problems**) → it scrolls to that section.
 lights up the part you're checking (papers, body, wheels, bonnet, cabin…). Verdict: the lamps sweep, then stop on
 the verdict.
 
+**T. Interface pass + final sweep** (PRs #7 + #8, 2026-12-21; covers test S below). Setup on the PC:
+`git fetch`, `git checkout claude/nice-davinci-o4z8bu`, `git pull`, `npm install`, `npx expo start --clear`, then close
+Expo Go fully on the phone and scan the QR code.
+1. **Garage:** title "Your garage" in normal letters (no capitals anywhere except the welcome screen). The car you last
+   answered checks on is first. The yellow **Continue** button reopens it; its card shows the gauge without a second
+   "Continue". With Premium off, **Compare cars** shows a lock.
+2. **Check tab:** "Start with the VIN"; under the yellow Scan button, **Type it** and **Take a photo** side by side.
+   "No VIN yet?" lists Pick make and model and the US list.
+3. **Newer cars:** Pick make and model → Dacia: one list, not separate boxes; **Duster · 3rd gen · 2024–now** → Hybrid →
+   2025 → Save. Report: the Problems lamp says **Too new**; "Too new for known problems"; one line "Recalls, complaints
+   and crash test: US cars only". Also try Honda → Civic 11th gen, Peugeot → 2008 2nd gen (problems listed).
+4. **Car report** (sample Altima `1N4AL3AP4DC900001`, test S): the 4 lamps flash on at opening, then only the ones with
+   something stay lit; tap a lamp → its section. VIN on one line. Chips **+ Asking price / + Mileage / + Seller**, then
+   Price, Parts, Listing, Verdict. Recalls say what is wrong (not "Nissan is recalling…").
+5. **Inspection + verdict:** answer a few checks (one Problem). Above each check only "3 of 7". **Verdict** lamp button
+   on the report works now. Verdict: traffic light on a dark panel with the gauge; "Why" reads "Problem that can be
+   costly: …"; the blue "Known issue" tag stays inside its card; the script has no "(…)" notes; **Decided?** has 3
+   chips; Share card; "Back to the checklist" as a link.
+6. **Diagnose:** a grid of 9 lamps; tap **Noises** → the list below changes. Warning lights shows the code-reader tip.
+   Search `P0301` → causes with the small "Most likely" gauge; "Try yourself" in black text with a tool icon.
+7. **Premium tools:** Settings → Developer → Simulate Premium on. Garage → Compare cars → pick 2 → both fit, no sideways
+   scrolling. A car → Price → sections Fair price, Find similar cars, Similar listings.
+8. **Parts:** Diagnose → Parts for my car: tags in normal letters ("Mechanic fits", "Garage job"), title fits.
+9. **Romanian + dark:** Settings → Română, iPhone in dark mode: garage, Duster report ("generația a 2-a"), Diagnose,
+   verdict all Romanian; panels have a faint edge; section icons visible. Back to English + light.
+10. **Large text:** iPhone Settings → Display & Brightness → Text Size bigger: report lamps and Compare still readable.
+
 **S. Interface pass** (PR #7, 2026-12-21)
 1. Garage → a car → the **car report**: dark panel with 4 lamps that flash on for a moment when the page opens, then
    only the ones with something to show stay lit. Tap a lamp → the page scrolls to that section.
@@ -530,14 +598,13 @@ the verdict.
 
 ## Next steps
 
-1. Owner: phone test S → merge PR #7 (interface pass).
+1. Owner: phone test T → merge PR #7, then PR #8 (base changed to `main`).
 2. **Share card**: nicer, with the app name (needs the name).
 3. **Deploy the backend** once the Supabase project + AI key exist (README "Backend"); switch the app to Live; check
    real AI photo checks, screenshot reading and VIN photos; tune the prompt with the eval photos (§16.2).
 4. **RevenueCat** (reuse Crystal Check's module): real purchases behind `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, entitlement
    drives Premium, restore, pass-expiry local reminder (expo-notifications) 2 days before the end.
 5. **Dev build** (install `expo-dev-client`, EAS development profile) → sandbox purchase test.
-6. Paywall terms/privacy links once the URLs exist; App Store screenshots (plan in `docs/store-listing.md`), taken
-   after the interface pass.
+6. Paywall terms/privacy links once the URLs exist; App Store screenshots (plan in `docs/store-listing.md`).
 7. Optional: AI free-text symptom → symptom id (backend); `react-native-svg` for `ProgressRing` if the owner agrees;
-   fix the last lint error (`useKeyboardShown`).
+   draft problems for the 22 `not_listed` generations once a mechanic can check them.
