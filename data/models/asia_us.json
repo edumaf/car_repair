@@ -129,8 +129,8 @@
   {
    "id": "toyota_corolla_e150",
    "make": "Toyota",
-   "model": "Corolla / Auris",
-   "generation": "E150 (Auris 1st gen, US Corolla 2009-2013)",
+   "model": "Corolla",
+   "generation": "E150",
    "years": [
     2006,
     2013
@@ -285,13 +285,34 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "generation": "E150",
+     "years": [
+      2006,
+      2013
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Auris",
+     "generation": "E150",
+     "years": [
+      2006,
+      2012
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "toyota_corolla_e170",
    "make": "Toyota",
-   "model": "Corolla / Auris",
-   "generation": "E170/E180 (Auris 2nd gen, US Corolla 2014-2019)",
+   "model": "Corolla",
+   "generation": "E170/E180",
    "years": [
     2012,
     2019
@@ -420,7 +441,28 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "generation": "E170/E180",
+     "years": [
+      2012,
+      2019
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Auris",
+     "generation": "E180",
+     "years": [
+      2012,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "toyota_corolla_e210",
@@ -1914,8 +1956,8 @@
   {
    "id": "toyota_hilux_7",
    "make": "Toyota",
-   "model": "Hilux / Tacoma",
-   "generation": "7th gen Hilux / 2nd gen Tacoma",
+   "model": "Hilux",
+   "generation": "7th gen",
    "years": [
     2005,
     2015
@@ -2020,7 +2062,28 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Hilux",
+     "generation": "7th gen",
+     "years": [
+      2005,
+      2015
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Tacoma",
+     "generation": "2nd gen",
+     "years": [
+      2005,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "honda_civic_8",
@@ -2998,7 +3061,7 @@
   {
    "id": "honda_jazz_2_3",
    "make": "Honda",
-   "model": "Jazz / Fit",
+   "model": "Jazz",
    "generation": "2nd and 3rd gen",
    "years": [
     2008,
@@ -3103,7 +3166,28 @@
      "7FA",
      "JHL"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Honda",
+     "model": "Jazz",
+     "generation": "2nd and 3rd gen",
+     "years": [
+      2008,
+      2020
+     ]
+    },
+    {
+     "make": "Honda",
+     "model": "Fit",
+     "generation": "2nd and 3rd gen",
+     "years": [
+      2008,
+      2020
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "nissan_qashqai_j10",
@@ -3259,7 +3343,7 @@
    "id": "nissan_qashqai_j11",
    "make": "Nissan",
    "model": "Qashqai",
-   "generation": "J11 (incl. Rogue Sport)",
+   "generation": "J11",
    "years": [
     2013,
     2021
@@ -3402,7 +3486,28 @@
      "5N1",
      "JN3"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Nissan",
+     "model": "Qashqai",
+     "generation": "J11",
+     "years": [
+      2013,
+      2021
+     ]
+    },
+    {
+     "make": "Nissan",
+     "model": "Rogue Sport",
+     "generation": "J11",
+     "years": [
+      2017,
+      2022
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "nissan_juke_f15",
@@ -3761,7 +3866,7 @@
   {
    "id": "nissan_rogue_t32",
    "make": "Nissan",
-   "model": "X-Trail / Rogue",
+   "model": "X-Trail",
    "generation": "T32",
    "years": [
     2013,
@@ -3867,7 +3972,28 @@
      "5N1",
      "JN3"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Nissan",
+     "model": "X-Trail",
+     "generation": "T32",
+     "years": [
+      2013,
+      2021
+     ]
+    },
+    {
+     "make": "Nissan",
+     "model": "Rogue",
+     "generation": "T32",
+     "years": [
+      2013,
+      2020
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "nissan_altima_l32",
@@ -4948,8 +5074,8 @@
   {
    "id": "hyundai_i30_fd",
    "make": "Hyundai / Kia",
-   "model": "i30 / Ceed",
-   "generation": "i30 FD / Ceed ED",
+   "model": "i30",
+   "generation": "FD",
    "years": [
     2007,
     2012
@@ -5066,13 +5192,34 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "i30",
+     "generation": "FD",
+     "years": [
+      2007,
+      2012
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Ceed",
+     "generation": "ED",
+     "years": [
+      2006,
+      2012
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_i30_gd",
    "make": "Hyundai / Kia",
-   "model": "i30 / Ceed",
-   "generation": "i30 GD / Ceed JD (incl. Elantra GT)",
+   "model": "i30",
+   "generation": "GD",
    "years": [
     2012,
     2018
@@ -5191,13 +5338,34 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "i30",
+     "generation": "GD",
+     "years": [
+      2012,
+      2017
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Ceed",
+     "generation": "JD",
+     "years": [
+      2012,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_i30_pd",
    "make": "Hyundai / Kia",
-   "model": "i30 / Ceed",
-   "generation": "i30 PD / Ceed CD",
+   "model": "i30",
+   "generation": "PD",
    "years": [
     2017,
     2026
@@ -5297,7 +5465,46 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "i30",
+     "generation": "PD",
+     "years": [
+      2017,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Ceed",
+     "generation": "CD",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "ProCeed",
+     "generation": "CD",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "XCeed",
+     "generation": "CD",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_i20",
@@ -5392,8 +5599,8 @@
   {
    "id": "hyundai_tucson_lm",
    "make": "Hyundai / Kia",
-   "model": "ix35/Tucson / Sportage",
-   "generation": "LM / SL",
+   "model": "ix35",
+   "generation": "LM",
    "years": [
     2009,
     2015
@@ -5521,13 +5728,43 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "ix35",
+     "generation": "LM",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "generation": "LM",
+     "years": [
+      2009,
+      2015
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage",
+     "generation": "SL",
+     "years": [
+      2009,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_tucson_tl",
    "make": "Hyundai / Kia",
-   "model": "Tucson / Sportage",
-   "generation": "TL / QL",
+   "model": "Tucson",
+   "generation": "TL",
    "years": [
     2015,
     2021
@@ -5657,7 +5894,28 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "generation": "TL",
+     "years": [
+      2015,
+      2021
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage",
+     "generation": "QL",
+     "years": [
+      2015,
+      2021
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_elantra_md",
@@ -5738,8 +5996,8 @@
   {
    "id": "hyundai_sonata_yf",
    "make": "Hyundai / Kia",
-   "model": "Sonata / Optima",
-   "generation": "YF / TF",
+   "model": "Sonata",
+   "generation": "YF",
    "years": [
     2010,
     2015
@@ -5855,16 +6113,37 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Sonata",
+     "generation": "YF",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Optima",
+     "generation": "TF",
+     "years": [
+      2010,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_santa_fe_dm",
    "make": "Hyundai / Kia",
-   "model": "Santa Fe / Sorento",
-   "generation": "DM / XM-UM",
+   "model": "Santa Fe",
+   "generation": "DM",
    "years": [
     2009,
-    2018
+    2020
    ],
    "markets": [
     "eu",
@@ -5990,13 +6269,34 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe",
+     "generation": "DM",
+     "years": [
+      2009,
+      2018
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sorento",
+     "generation": "XM / UM",
+     "years": [
+      2009,
+      2020
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "kia_rio_picanto",
    "make": "Kia",
-   "model": "Rio / Picanto",
-   "generation": "Rio UB / Picanto TA",
+   "model": "Rio",
+   "generation": "UB",
    "years": [
     2011,
     2017
@@ -6073,13 +6373,34 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Kia",
+     "model": "Rio",
+     "generation": "UB",
+     "years": [
+      2011,
+      2017
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Picanto",
+     "generation": "TA",
+     "years": [
+      2011,
+      2017
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mitsubishi_outlander_3",
    "make": "Mitsubishi",
    "model": "Outlander",
-   "generation": "3rd gen (incl. PHEV)",
+   "generation": "3rd gen",
    "years": [
     2012,
     2021
@@ -6200,13 +6521,37 @@
      "JA3",
      "MMB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander",
+     "generation": "3rd gen",
+     "years": [
+      2012,
+      2021
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander PHEV",
+     "generation": "3rd gen",
+     "years": [
+      2013,
+      2021
+     ],
+     "engines": [
+      "phev"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mitsubishi_asx_lancer",
    "make": "Mitsubishi",
-   "model": "ASX / Lancer",
-   "generation": "ASX 1st gen / Lancer X",
+   "model": "ASX",
+   "generation": "1st gen",
    "years": [
     2007,
     2023
@@ -6302,7 +6647,37 @@
      "JA3",
      "MMB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "ASX",
+     "generation": "1st gen",
+     "years": [
+      2010,
+      2023
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander Sport",
+     "generation": "1st gen (US)",
+     "years": [
+      2011,
+      2024
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Lancer",
+     "generation": "X",
+     "years": [
+      2007,
+      2017
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "suzuki_swift",
@@ -6387,8 +6762,8 @@
   {
    "id": "suzuki_vitara_ly",
    "make": "Suzuki",
-   "model": "Vitara / S-Cross",
-   "generation": "LY / JY",
+   "model": "Vitara",
+   "generation": "LY",
    "years": [
     2013,
     2026
@@ -6473,13 +6848,42 @@
      "MA3"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Suzuki",
+     "model": "Vitara",
+     "generation": "LY",
+     "years": [
+      2013,
+      2026
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "SX4 S-Cross",
+     "generation": "JY",
+     "years": [
+      2013,
+      2021
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "S-Cross",
+     "generation": "2nd gen",
+     "years": [
+      2022,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "subaru_outback_forester",
    "make": "Subaru",
-   "model": "Outback / Forester / Legacy",
-   "generation": "2009-2019 (BR/BS, SH/SJ)",
+   "model": "Outback",
+   "generation": "BR / BS",
    "years": [
     2008,
     2019
@@ -6623,12 +7027,42 @@
      "4S3",
      "4S4"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "generation": "BR / BS",
+     "years": [
+      2008,
+      2019
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Legacy",
+     "generation": "BM / BN",
+     "years": [
+      2008,
+      2019
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Forester",
+     "generation": "SH / SJ",
+     "years": [
+      2008,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "subaru_impreza_gp",
    "make": "Subaru",
-   "model": "Impreza / XV (Crosstrek)",
+   "model": "Impreza",
    "generation": "GP/GJ",
    "years": [
     2011,
@@ -6722,7 +7156,37 @@
      "4S3",
      "4S4"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "generation": "GP/GJ",
+     "years": [
+      2011,
+      2016
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "XV",
+     "generation": "GP",
+     "years": [
+      2012,
+      2017
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "generation": "GP",
+     "years": [
+      2013,
+      2017
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_cruze_1",
@@ -6858,7 +7322,7 @@
   {
    "id": "chevrolet_aveo",
    "make": "Chevrolet",
-   "model": "Aveo / Kalos",
+   "model": "Aveo",
    "generation": "T250/T300",
    "years": [
     2006,
@@ -6954,12 +7418,33 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Aveo",
+     "generation": "T250/T300",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
+     "make": "Chevrolet",
+     "model": "Kalos",
+     "generation": "T200",
+     "years": [
+      2005,
+      2008
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_equinox_2",
    "make": "Chevrolet",
-   "model": "Equinox / GMC Terrain",
+   "model": "Equinox",
    "generation": "2nd gen",
    "years": [
     2010,
@@ -7040,12 +7525,33 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Equinox",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2017
+     ]
+    },
+    {
+     "make": "GMC",
+     "model": "Terrain",
+     "generation": "1st gen",
+     "years": [
+      2010,
+      2017
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_silverado_3",
    "make": "Chevrolet",
-   "model": "Silverado / GMC Sierra",
+   "model": "Silverado 1500",
    "generation": "K2XX",
    "years": [
     2014,
@@ -7150,7 +7656,28 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Silverado 1500",
+     "generation": "K2XX",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
+     "make": "GMC",
+     "model": "Sierra 1500",
+     "generation": "K2XX",
+     "years": [
+      2014,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_malibu_8",
@@ -7569,8 +8096,8 @@
   {
    "id": "jeep_renegade_compass",
    "make": "Jeep",
-   "model": "Renegade / Compass",
-   "generation": "BU / MP (incl. Fiat 500X)",
+   "model": "Renegade",
+   "generation": "BU",
    "years": [
     2014,
     2026
@@ -7692,7 +8219,37 @@
      "ZAC",
      "3C4"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Jeep",
+     "model": "Renegade",
+     "generation": "BU",
+     "years": [
+      2014,
+      2026
+     ]
+    },
+    {
+     "make": "Jeep",
+     "model": "Compass",
+     "generation": "MP",
+     "years": [
+      2016,
+      2025
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "500X",
+     "generation": "1st gen",
+     "years": [
+      2014,
+      2024
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "tesla_model_3",
@@ -8054,7 +8611,7 @@
    "problems": [
     {
      "id": "sticky_steering",
-     "title": "Steering that feels sticky at steady speed (investigated by NHTSA)",
+     "title": "Steering that sticks at steady speed (recall, 2022-2025 cars)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -8062,7 +8619,7 @@
      ],
      "what_to_check": [
       "On the test drive, make small steering corrections on a straight road",
-      "Ask whether the steering software or rack was updated"
+      "Ask for proof the steering recall was done"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "power_steering",
@@ -8071,7 +8628,7 @@
      ],
      "years": [
       2022,
-      2024
+      2025
      ]
     }
    ],
@@ -8116,7 +8673,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8228,7 +8786,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8236,8 +8795,8 @@
   {
    "id": "hyundai_tucson_nx4",
    "make": "Hyundai / Kia",
-   "model": "Tucson / Sportage",
-   "generation": "NX4 / NQ5",
+   "model": "Tucson",
+   "generation": "NX4",
    "years": [
     2021,
     2026
@@ -8321,12 +8880,32 @@
    "buying_tips": [
     "A diesel used mostly in the city is a DPF risk"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "generation": "NX4",
+     "years": [
+      2021,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage",
+     "generation": "NQ5",
+     "years": [
+      2021,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "mazda_3_bp",
    "make": "Mazda",
-   "model": "Mazda3 / CX-30",
+   "model": "Mazda3",
    "generation": "BP (4th gen)",
    "years": [
     2019,
@@ -8373,7 +8952,7 @@
    "problems": [
     {
      "id": "aeb_false_braking",
-     "title": "Emergency braking activating with nothing ahead (recall on early cars)",
+     "title": "Emergency braking with nothing ahead (recall, 2019-2020 cars)",
      "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
@@ -8389,7 +8968,7 @@
      ],
      "years": [
       2019,
-      2019
+      2020
      ]
     },
     {
@@ -8413,7 +8992,27 @@
    "buying_tips": [
     "Check both keys and all driver-assist features work"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mazda",
+     "model": "Mazda3",
+     "generation": "BP (4th gen)",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Mazda",
+     "model": "CX-30",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "mazda_mx5_nd",
@@ -8501,7 +9100,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8510,7 +9110,7 @@
    "id": "mitsubishi_asx_2",
    "make": "Mitsubishi",
    "model": "ASX",
-   "generation": "2nd gen (Renault Captur based)",
+   "generation": "2nd gen",
    "years": [
     2023,
     2026
@@ -8541,7 +9141,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8577,10 +9178,34 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander",
+     "generation": "4th gen",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander PHEV",
+     "generation": "4th gen",
+     "years": [
+      2022,
+      2026
+     ],
+     "engines": [
+      "phev"
+     ]
+    }
+   ]
   },
   {
    "id": "nissan_altima_l34",
@@ -8657,7 +9282,7 @@
      ],
      "years": [
       2019,
-      2022
+      2020
      ]
     }
    ],
@@ -8692,7 +9317,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8723,7 +9349,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8891,7 +9518,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8927,7 +9555,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8963,7 +9592,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -8972,7 +9602,7 @@
    "id": "tesla_model3_highland",
    "make": "Tesla",
    "model": "Model 3",
-   "generation": "2024 facelift (Highland)",
+   "generation": "Highland",
    "years": [
     2024,
     2026
@@ -9004,7 +9634,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9013,7 +9644,7 @@
    "id": "tesla_modely_juniper",
    "make": "Tesla",
    "model": "Model Y",
-   "generation": "2025 facelift (Juniper)",
+   "generation": "Juniper",
    "years": [
     2025,
     2026
@@ -9045,7 +9676,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9314,8 +9946,8 @@
   {
    "id": "chevrolet_silverado_t1",
    "make": "Chevrolet",
-   "model": "Silverado / GMC Sierra",
-   "generation": "T1 (4th gen)",
+   "model": "Silverado 1500",
+   "generation": "T1",
    "years": [
     2019,
     2026
@@ -9414,7 +10046,27 @@
    "buying_tips": [
     "Check how hard it worked: clutch, suspension and rust"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Silverado 1500",
+     "generation": "T1",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "GMC",
+     "model": "Sierra 1500",
+     "generation": "T1",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "chevrolet_equinox_4",
@@ -9441,7 +10093,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9449,8 +10102,8 @@
   {
    "id": "subaru_outback_bt",
    "make": "Subaru",
-   "model": "Outback / Legacy",
-   "generation": "BT / BW (2020-2025)",
+   "model": "Outback",
+   "generation": "BT",
    "years": [
     2020,
     2025
@@ -9496,6 +10149,10 @@
      "repair_cost_id": "windshield",
      "engines": [
       "all"
+     ],
+     "years": [
+      2020,
+      2022
      ]
     },
     {
@@ -9520,7 +10177,27 @@
    "buying_tips": [
     "CVT failures are the main risk: get fluid-change records"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "generation": "BT",
+     "years": [
+      2020,
+      2025
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Legacy",
+     "generation": "BW",
+     "years": [
+      2020,
+      2025
+     ]
+    }
+   ]
   },
   {
    "id": "suzuki_swift_5",
@@ -9547,7 +10224,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9592,7 +10270,7 @@
   {
    "id": "nissan_xtrail_t33",
    "make": "Nissan",
-   "model": "X-Trail / Rogue",
+   "model": "X-Trail",
    "generation": "T33",
    "years": [
     2021,
@@ -9609,11 +10287,7 @@
     {
      "id": "vc15",
      "name": "1.5 VC-Turbo (163-201 hp)",
-     "fuel": "gas",
-     "years": [
-      2022,
-      2026
-     ]
+     "fuel": "gas"
     },
     {
      "id": "epower",
@@ -9657,8 +10331,8 @@
       "vc15"
      ],
      "years": [
-      2022,
-      2024
+      2021,
+      2025
      ]
     },
     {
@@ -9686,7 +10360,27 @@
    "buying_tips": [
     "CVT failures are the main risk: get fluid-change records"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Nissan",
+     "model": "X-Trail",
+     "generation": "T33",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "Nissan",
+     "model": "Rogue",
+     "generation": "T33",
+     "years": [
+      2021,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "nissan_juke_f16",
@@ -9916,8 +10610,8 @@
   {
    "id": "honda_jazz_4",
    "make": "Honda",
-   "model": "Jazz / Fit",
-   "generation": "4th gen (hybrid)",
+   "model": "Jazz",
+   "generation": "4th gen",
    "years": [
     2020,
     2026
@@ -9939,7 +10633,18 @@
    "problems": [],
    "buying_tips": [],
    "not_listed": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Honda",
+     "model": "Jazz",
+     "generation": "4th gen",
+     "years": [
+      2020,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "hyundai_i20_bc3",
@@ -10068,8 +10773,8 @@
   {
    "id": "hyundai_santafe_tm",
    "make": "Hyundai / Kia",
-   "model": "Santa Fe / Sorento",
-   "generation": "TM / MQ4",
+   "model": "Santa Fe",
+   "generation": "TM",
    "years": [
     2018,
     2026
@@ -10107,13 +10812,33 @@
    "problems": [],
    "buying_tips": [],
    "not_listed": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe",
+     "generation": "TM",
+     "years": [
+      2018,
+      2023
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sorento",
+     "generation": "MQ4",
+     "years": [
+      2020,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "hyundai_sonata_lf",
    "make": "Hyundai / Kia",
-   "model": "Sonata / Optima",
-   "generation": "LF / JF",
+   "model": "Sonata",
+   "generation": "LF",
    "years": [
     2015,
     2020
@@ -10159,25 +10884,24 @@
    ],
    "problems": [
     {
-     "id": "theta2_engine",
-     "title": "Engine bearing failure / seizure (2.0T/2.4 Theta II; recall and extended warranty in the US)",
+     "id": "theta2_late",
+     "title": "Engine bearing failure (2.0T/2.4 Theta II; extended warranty in the US)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking that gets louder",
+      "Engine stalls"
+     ],
+     "what_to_check": [
+      "Listen for knocking when warm",
+      "Ask whether the knock-sensor update was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
      "engines": [
       "i24",
       "t20"
      ],
-     "frequency": "common",
-     "severity": "critical",
-     "symptoms": [
-      "Knocking that gets louder",
-      "Engine stalls",
-      "Oil use"
-     ],
-     "what_to_check": [
-      "Ask if the recall / knock-sensor update was done and whether the engine was replaced",
-      "Listen for knocking when warm"
-     ],
-     "complaint_group": "engine",
-     "repair_cost_id": "engine_replacement",
      "years": [
       2015,
       2019
@@ -10206,13 +10930,33 @@
    "buying_tips": [
     "Check every software update was done at the dealer"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Sonata",
+     "generation": "LF",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Optima",
+     "generation": "JF",
+     "years": [
+      2015,
+      2020
+     ]
+    }
+   ]
   },
   {
    "id": "kia_rio_picanto_2017",
    "make": "Kia",
-   "model": "Rio / Picanto",
-   "generation": "Rio YB / Picanto JA",
+   "model": "Rio",
+   "generation": "YB",
    "years": [
     2017,
     2026
@@ -10253,7 +10997,27 @@
    "problems": [],
    "buying_tips": [],
    "not_listed": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Kia",
+     "model": "Rio",
+     "generation": "YB",
+     "years": [
+      2017,
+      2023
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Picanto",
+     "generation": "JA",
+     "years": [
+      2017,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "mazda_2_dj",
@@ -10352,7 +11116,7 @@
     {
      "id": "eyesight_windshield",
      "title": "Windshield cracks easily (EyeSight cameras behind it)",
-     "frequency": "occasional",
+     "frequency": "common",
      "severity": "minor",
      "symptoms": [
       "Cracks without an obvious stone chip"
@@ -10365,6 +11129,10 @@
      "repair_cost_id": "windshield",
      "engines": [
       "all"
+     ],
+     "years": [
+      2019,
+      2022
      ]
     }
    ],
@@ -10376,8 +11144,8 @@
   {
    "id": "subaru_impreza_gt",
    "make": "Subaru",
-   "model": "Impreza / XV (Crosstrek)",
-   "generation": "GT / GT XV",
+   "model": "Impreza",
+   "generation": "GK / GT",
    "years": [
     2017,
     2023
@@ -10412,7 +11180,36 @@
    "problems": [],
    "buying_tips": [],
    "not_listed": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "generation": "GK / GT",
+     "years": [
+      2017,
+      2023
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "XV",
+     "generation": "GT",
+     "years": [
+      2017,
+      2023
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "generation": "GT",
+     "years": [
+      2018,
+      2023
+     ]
+    }
+   ]
   },
   {
    "id": "subaru_outback_7",
@@ -10444,7 +11241,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10499,7 +11297,7 @@
    "id": "tesla_model_s_2021",
    "make": "Tesla",
    "model": "Model S",
-   "generation": "2021 refresh",
+   "generation": "2021 facelift",
    "years": [
     2021,
     2026
@@ -10560,7 +11358,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10568,8 +11367,8 @@
   {
    "id": "subaru_impreza_6",
    "make": "Subaru",
-   "model": "Impreza / XV (Crosstrek)",
-   "generation": "6th gen (Crosstrek 3rd gen)",
+   "model": "Impreza",
+   "generation": "6th gen",
    "years": [
     2023,
     2026
@@ -10602,7 +11401,111 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "generation": "6th gen",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "generation": "3rd gen",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyundai_santafe_mx5",
+   "make": "Hyundai",
+   "model": "Santa Fe",
+   "generation": "MX5 (5th gen)",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "1.6 T-GDi hybrid (215-231 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 T-GDi plug-in hybrid (253 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "t25",
+     "name": "2.5 turbo (US, 277 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "jeep_compass_3",
+   "make": "Jeep",
+   "model": "Compass",
+   "generation": "3rd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hybrid48",
+     "name": "1.2 Hybrid (145 hp, 48 V)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 plug-in hybrid (195-225 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "Electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10649,7 +11552,7 @@
    "id": "nissan_micra_6",
    "make": "Nissan",
    "model": "Micra",
-   "generation": "6th gen (electric, Renault 5 based)",
+   "generation": "6th gen",
    "years": [
     2025,
     2026
@@ -10670,7 +11573,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10679,7 +11583,7 @@
    "id": "mazda_2_hybrid",
    "make": "Mazda",
    "model": "Mazda2",
-   "generation": "Mazda2 Hybrid (Toyota Yaris based)",
+   "generation": "Hybrid",
    "years": [
     2022,
     2026
@@ -10700,7 +11604,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10708,8 +11613,8 @@
   {
    "id": "hyundai_kona_os",
    "make": "Hyundai",
-   "model": "Kona / Kona Electric",
-   "generation": "1st gen (OS)",
+   "model": "Kona",
+   "generation": "OS",
    "years": [
     2017,
     2023
@@ -10813,13 +11718,36 @@
    "buying_tips": [
     "Check every software update was done at the dealer"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Kona",
+     "generation": "OS",
+     "years": [
+      2017,
+      2023
+     ]
+    },
+    {
+     "make": "Hyundai",
+     "model": "Kona Electric",
+     "generation": "OS",
+     "years": [
+      2018,
+      2023
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
   },
   {
    "id": "hyundai_kona_sx2",
    "make": "Hyundai",
-   "model": "Kona / Kona Electric",
-   "generation": "2nd gen (SX2)",
+   "model": "Kona",
+   "generation": "SX2",
    "years": [
     2023,
     2026
@@ -10856,10 +11784,34 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Kona",
+     "generation": "SX2",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "Hyundai",
+     "model": "Kona Electric",
+     "generation": "SX2",
+     "years": [
+      2023,
+      2026
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
   },
   {
    "id": "toyota_chr_1",
@@ -10944,7 +11896,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"

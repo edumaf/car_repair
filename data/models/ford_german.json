@@ -7,7 +7,7 @@
   {
    "id": "ford_focus_2",
    "make": "Ford",
-   "model": "Focus / C-Max",
+   "model": "Focus",
    "generation": "Mk2",
    "years": [
     2004,
@@ -192,13 +192,33 @@
      "WF1"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Focus",
+     "generation": "Mk2",
+     "years": [
+      2004,
+      2011
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "C-Max",
+     "generation": "1st gen",
+     "years": [
+      2003,
+      2010
+     ]
+    }
+   ]
   },
   {
    "id": "ford_focus_3",
    "make": "Ford",
-   "model": "Focus / C-Max",
-   "generation": "Mk3 (incl. US Focus)",
+   "model": "Focus",
+   "generation": "Mk3",
    "years": [
     2010,
     2019
@@ -419,7 +439,36 @@
      "1FD"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Focus",
+     "generation": "Mk3",
+     "years": [
+      2010,
+      2018
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "C-Max",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2019
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Grand C-Max",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2019
+     ]
+    }
+   ]
   },
   {
    "id": "ford_focus_4",
@@ -805,7 +854,7 @@
   {
    "id": "ford_mondeo_4",
    "make": "Ford",
-   "model": "Mondeo / S-Max / Galaxy",
+   "model": "Mondeo",
    "generation": "Mk4",
    "years": [
     2007,
@@ -950,13 +999,42 @@
      "WF1"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Mondeo",
+     "generation": "Mk4",
+     "years": [
+      2007,
+      2015
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "S-Max",
+     "generation": "1st gen",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Galaxy",
+     "generation": "3rd gen",
+     "years": [
+      2006,
+      2015
+     ]
+    }
+   ]
   },
   {
    "id": "ford_mondeo_5",
    "make": "Ford",
-   "model": "Mondeo / Fusion",
-   "generation": "Mk5 (US: Fusion 2013-2020)",
+   "model": "Mondeo",
+   "generation": "Mk5",
    "years": [
     2013,
     2022
@@ -1109,13 +1187,34 @@
      "2FM",
      "1FD"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Mondeo",
+     "generation": "Mk5",
+     "years": [
+      2013,
+      2022
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Fusion",
+     "generation": "2nd gen (US)",
+     "years": [
+      2013,
+      2020
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "ford_kuga_2",
    "make": "Ford",
-   "model": "Kuga / Escape",
-   "generation": "Mk2 (US: Escape 2013-2019)",
+   "model": "Kuga",
+   "generation": "Mk2",
    "years": [
     2012,
     2019
@@ -1242,7 +1341,28 @@
      "2FM",
      "1FD"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Kuga",
+     "generation": "Mk2",
+     "years": [
+      2012,
+      2019
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Escape",
+     "generation": "3rd gen",
+     "years": [
+      2012,
+      2019
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "ford_transit_custom",
@@ -3339,8 +3459,8 @@
   {
    "id": "bmw_x1_f48",
    "make": "BMW",
-   "model": "X1 / 2 Series Active Tourer",
-   "generation": "F48 / F45",
+   "model": "X1",
+   "generation": "F48",
    "years": [
     2015,
     2022
@@ -3465,7 +3585,27 @@
      "5YM"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "BMW",
+     "model": "X1",
+     "generation": "F48",
+     "years": [
+      2015,
+      2022
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "2 Series Active Tourer",
+     "generation": "F45",
+     "years": [
+      2014,
+      2021
+     ]
+    }
+   ]
   },
   {
    "id": "bmw_x3_e83",
@@ -4167,8 +4307,8 @@
   {
    "id": "mb_a_w169",
    "make": "Mercedes-Benz",
-   "model": "A-Class / B-Class",
-   "generation": "W169 / W245",
+   "model": "A-Class",
+   "generation": "W169",
    "years": [
     2004,
     2012
@@ -4261,13 +4401,33 @@
      "WDF"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "A-Class",
+     "generation": "W169",
+     "years": [
+      2004,
+      2012
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "B-Class",
+     "generation": "W245",
+     "years": [
+      2005,
+      2011
+     ]
+    }
+   ]
   },
   {
    "id": "mb_a_w176",
    "make": "Mercedes-Benz",
-   "model": "A-Class / B-Class / CLA / GLA",
-   "generation": "W176 / W246 / C117 / X156",
+   "model": "A-Class",
+   "generation": "W176",
    "years": [
     2012,
     2019
@@ -4389,7 +4549,45 @@
      "WDF"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "A-Class",
+     "generation": "W176",
+     "years": [
+      2012,
+      2018
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "B-Class",
+     "generation": "W246",
+     "years": [
+      2011,
+      2018
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "CLA",
+     "generation": "C117",
+     "years": [
+      2013,
+      2019
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLA",
+     "generation": "X156",
+     "years": [
+      2013,
+      2019
+     ]
+    }
+   ]
   },
   {
    "id": "mb_c_w203",
@@ -5197,8 +5395,8 @@
   {
    "id": "mb_ml_w164",
    "make": "Mercedes-Benz",
-   "model": "M-Class / GL",
-   "generation": "W164 / X164",
+   "model": "M-Class",
+   "generation": "W164",
    "years": [
     2005,
     2011
@@ -5313,12 +5511,32 @@
      "WDF"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "M-Class",
+     "generation": "W164",
+     "years": [
+      2005,
+      2011
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GL",
+     "generation": "X164",
+     "years": [
+      2006,
+      2012
+     ]
+    }
+   ]
   },
   {
    "id": "mb_ml_w166",
    "make": "Mercedes-Benz",
-   "model": "M-Class / GLE",
+   "model": "M-Class",
    "generation": "W166",
    "years": [
     2011,
@@ -5440,7 +5658,37 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "M-Class",
+     "generation": "W166",
+     "years": [
+      2011,
+      2015
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE",
+     "generation": "W166",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE Coupe",
+     "generation": "C292",
+     "years": [
+      2015,
+      2019
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mb_glc_x253",
@@ -5549,7 +5797,28 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC",
+     "generation": "X253",
+     "years": [
+      2015,
+      2022
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC Coupe",
+     "generation": "C253",
+     "years": [
+      2016,
+      2022
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mb_sprinter_906",
@@ -5698,7 +5967,7 @@
    "id": "fiat_500",
    "make": "Fiat",
    "model": "500",
-   "generation": "312 (incl. 500C)",
+   "generation": "312",
    "years": [
     2007,
     2024
@@ -5848,7 +6117,28 @@
      "ZFA",
      "ZFB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "500",
+     "generation": "312",
+     "years": [
+      2007,
+      2024
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "500C",
+     "generation": "312",
+     "years": [
+      2009,
+      2024
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "fiat_punto",
@@ -6220,8 +6510,8 @@
   {
    "id": "volvo_xc60_1",
    "make": "Volvo",
-   "model": "XC60 / S60 / V60",
-   "generation": "1st gen (S60/V60 2010-2018)",
+   "model": "XC60",
+   "generation": "1st gen",
    "years": [
     2008,
     2017
@@ -6363,7 +6653,36 @@
      "LYV"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volvo",
+     "model": "XC60",
+     "generation": "1st gen",
+     "years": [
+      2008,
+      2017
+     ]
+    },
+    {
+     "make": "Volvo",
+     "model": "S60",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2018
+     ]
+    },
+    {
+     "make": "Volvo",
+     "model": "V60",
+     "generation": "1st gen",
+     "years": [
+      2010,
+      2018
+     ]
+    }
+   ]
   },
   {
    "id": "volvo_xc90_2",
@@ -6700,7 +7019,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -6752,7 +7072,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -6803,7 +7124,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -6849,7 +7171,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -6941,8 +7264,8 @@
   {
    "id": "mb_a_w177",
    "make": "Mercedes-Benz",
-   "model": "A-Class / B-Class / CLA / GLA",
-   "generation": "W177 / W247 / C118 / H247",
+   "model": "A-Class",
+   "generation": "W177",
    "years": [
     2018,
     2026
@@ -7028,7 +7351,54 @@
    "buying_tips": [
     "Check every software update was done at the dealer"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "A-Class",
+     "generation": "W177",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "B-Class",
+     "generation": "W247",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "CLA",
+     "generation": "C118",
+     "years": [
+      2019,
+      2025
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLA",
+     "generation": "H247",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLB",
+     "generation": "X247",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "mb_c_w206",
@@ -7171,7 +7541,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -7212,10 +7583,31 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC",
+     "generation": "X254",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC Coupe",
+     "generation": "C254",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "mb_gle_w167",
@@ -7293,7 +7685,27 @@
    "buying_tips": [
     "Big, complex car: budget for expensive repairs"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE",
+     "generation": "W167",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE Coupe",
+     "generation": "C167",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "mb_sprinter_vs30",
@@ -7360,8 +7772,8 @@
   {
    "id": "ford_kuga_3",
    "make": "Ford",
-   "model": "Kuga / Escape",
-   "generation": "Mk3 (US: Escape 2020-)",
+   "model": "Kuga",
+   "generation": "Mk3",
    "years": [
     2019,
     2026
@@ -7407,7 +7819,7 @@
    "problems": [
     {
      "id": "kuga_phev_recall",
-     "title": "Plug-in hybrid battery recall (fire risk, Kuga PHEV 2020-2021)",
+     "title": "Plug-in hybrid battery recalls (fire risk, 2020-2024 cars)",
      "frequency": "common",
      "severity": "critical",
      "symptoms": [
@@ -7423,7 +7835,7 @@
      ],
      "years": [
       2020,
-      2021
+      2024
      ]
     },
     {
@@ -7464,7 +7876,27 @@
    "buying_tips": [
     "Check every software update was done at the dealer"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Kuga",
+     "generation": "Mk3",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Escape",
+     "generation": "4th gen",
+     "years": [
+      2020,
+      2025
+     ]
+    }
+   ]
   },
   {
    "id": "ford_explorer_6",
@@ -7673,24 +8105,22 @@
    ],
    "problems": [
     {
-     "id": "ecoboost10_coolant",
-     "title": "Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear",
-     "engines": [
-      "eb10"
-     ],
-     "frequency": "common",
+     "id": "ecoboost10_belts",
+     "title": "Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
-      "Coolant level drops",
-      "Overheating warning",
       "Low oil pressure warning (belt debris)"
      ],
      "what_to_check": [
-      "Check the coolant level and for leaks",
-      "Ask for coolant hose / belt replacement records"
+      "Ask a Ford dealer, with the VIN, whether the engine has a timing belt or a chain",
+      "Ask when the belts were changed and which oil was used"
      ],
      "complaint_group": "engine",
-     "repair_cost_id": "head_gasket"
+     "repair_cost_id": "timing_belt",
+     "engines": [
+      "eb10"
+     ]
     }
    ],
    "buying_tips": [
@@ -7733,7 +8163,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -7841,10 +8272,48 @@
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
+   "id": "mb_cla_c178",
+   "make": "Mercedes-Benz",
+   "model": "CLA",
+   "generation": "C178",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "ev",
+     "name": "Electric (CLA 200/250+/350)",
+     "fuel": "ev"
+    },
+    {
+     "id": "m252",
+     "name": "1.5 mild hybrid (136-190 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
    "id": "fiat_500_hybrid_2025",
    "make": "Fiat",
    "model": "500",
-   "generation": "500 Hybrid (2025, on the 500e body)",
+   "generation": "Hybrid",
    "years": [
     2025,
     2026
@@ -7865,7 +8334,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -7874,7 +8344,7 @@
    "id": "ford_puma_2",
    "make": "Ford",
    "model": "Puma",
-   "generation": "2nd gen (crossover)",
+   "generation": "2nd gen",
    "years": [
     2019,
     2026
@@ -7916,24 +8386,22 @@
    ],
    "problems": [
     {
-     "id": "ecoboost10_coolant",
-     "title": "Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear",
-     "engines": [
-      "eb10"
-     ],
-     "frequency": "common",
+     "id": "ecoboost10_belts",
+     "title": "Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
-      "Coolant level drops",
-      "Overheating warning",
       "Low oil pressure warning (belt debris)"
      ],
      "what_to_check": [
-      "Check the coolant level and for leaks",
-      "Ask for coolant hose / belt replacement records"
+      "Ask a Ford dealer, with the VIN, whether the engine has a timing belt or a chain",
+      "Ask when the belts were changed and which oil was used"
      ],
      "complaint_group": "engine",
-     "repair_cost_id": "head_gasket"
+     "repair_cost_id": "timing_belt",
+     "engines": [
+      "eb10"
+     ]
     }
    ],
    "buying_tips": [
@@ -7944,8 +8412,8 @@
   {
    "id": "ford_smax_galaxy_2",
    "make": "Ford",
-   "model": "S-Max / Galaxy",
-   "generation": "Mk2",
+   "model": "S-Max",
+   "generation": "2nd gen",
    "years": [
     2015,
     2023
@@ -8049,13 +8517,33 @@
    "buying_tips": [
     "Family cars: check the interior and rear seats for heavy wear"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "S-Max",
+     "generation": "2nd gen",
+     "years": [
+      2015,
+      2023
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Galaxy",
+     "generation": "4th gen",
+     "years": [
+      2015,
+      2023
+     ]
+    }
+   ]
   },
   {
    "id": "volvo_s60_v60_3",
    "make": "Volvo",
-   "model": "S60 / V60",
-   "generation": "3rd / 2nd gen (2018-)",
+   "model": "S60",
+   "generation": "3rd gen",
    "years": [
     2018,
     2026
@@ -8156,12 +8644,32 @@
    "buying_tips": [
     "A diesel used mostly in the city is a DPF risk"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volvo",
+     "model": "S60",
+     "generation": "3rd gen",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Volvo",
+     "model": "V60",
+     "generation": "2nd gen",
+     "years": [
+      2018,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "mb_gl_x166",
    "make": "Mercedes-Benz",
-   "model": "GL / GLS",
+   "model": "GL",
    "generation": "X166",
    "years": [
     2012,
@@ -8234,7 +8742,27 @@
    "buying_tips": [
     "Big, complex car: budget for expensive repairs"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GL",
+     "generation": "X166",
+     "years": [
+      2012,
+      2015
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLS",
+     "generation": "X166",
+     "years": [
+      2016,
+      2019
+     ]
+    }
+   ]
   },
   {
    "id": "mb_gls_x167",
@@ -8349,7 +8877,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"

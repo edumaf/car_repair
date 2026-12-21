@@ -50,7 +50,7 @@ describe('catalog of makes and models (pick any car)', () => {
   });
 
   it('full pages first, then the other names without duplicates', () => {
-    expect(modelPagesForMake('Kia').map((m) => m.make)).toEqual(expect.arrayContaining(['Hyundai / Kia', 'Kia']));
+    expect(modelPagesForMake('Kia').map((m) => m.model)).toEqual(expect.arrayContaining(['Sportage', 'Rio']));
     expect(modelPagesForMake('Vauxhall').length).toBeGreaterThan(0); // the "Opel / Vauxhall" pages
     const vw = otherModelsForMake('Volkswagen')
       .filter((m) => !m.partial)
@@ -162,17 +162,34 @@ describe('years no model page covers stay pickable (owner, 2026-12-21: no 2025 D
         ],
       },
     ];
-    const newPuma = { ...MODELS.find((m) => m.make === 'Ford')!, model: 'Puma', years: [2019, 2026] as [number, number] };
+    const newPuma = { ...MODELS.find((m) => m.make === 'Ford')!, names: undefined, model: 'Puma', years: [2019, 2026] as [number, number] };
     const out = otherModelsForMake('Ford', puma, [newPuma], 2026);
     expect(out.map((m) => m.years)).toEqual([[1997, 2002]]);
   });
 
-  it('a page covering several names saves the car under the one the user picked', () => {
-    const page3008 = MODELS.find((m) => m.model === '3008 / 5008')!;
-    const r = manualReport({ model: page3008, engine: null, year: 2019, vin: null, makeName: null, modelName: '5008' });
-    expect(r.decode.model).toBe('5008');
-    const kia = MODELS.find((m) => m.make === 'Hyundai / Kia')!;
-    expect(manualReport({ model: kia, engine: null, year: 2019, vin: null, makeName: 'Kia' }).decode.make).toBe('Kia');
+  it('a car that shares a page keeps its own name, years and engines (Skoda Citigo on the VW up! page)', () => {
+    const citigo = modelPagesForMake('Skoda').find((m) => m.model === 'Citigo')!;
+    expect(citigo).toMatchObject({ id: 'vw_up', make: 'Skoda', years: [2011, 2020] });
+    expect(citigo.problems.length).toBeGreaterThan(0);
+    const r = manualReport({ model: citigo, engine: null, year: 2015, vin: null });
+    expect([r.decode.make, r.decode.model]).toEqual(['Skoda', 'Citigo']);
+    // An electric-only name offers only the electric engine.
+    const e208 = modelPagesForMake('Peugeot').find((m) => m.model === 'e-208')!;
+    expect(e208.engines.map((e) => e.fuel)).toEqual(['ev']);
+    // Kia lists the Sportage, not "Hyundai / Kia Tucson / Sportage".
+    expect(modelPagesForMake('Kia').map((m) => m.model)).toEqual(expect.arrayContaining(['Sportage']));
+    expect(modelPagesForMake('Kia').map((m) => m.model)).not.toContain('Tucson');
+  });
+
+  it('every car a page covers is spelled as in the car list, so the list never shows it twice', () => {
+    const key = (s: string) => modelKey(s);
+    const unknown = MODELS.flatMap((m) => m.names ?? []).filter(
+      (n) => !CATALOG.some((c) => c.make === n.make && c.models.some((x) => key(x.name) === key(n.model))),
+    );
+    expect(unknown.map((n) => `${n.make} ${n.model}`)).toEqual([]);
+    // No joined names left in what the user sees.
+    const joined = listAllMakes().flatMap((make) => modelPagesForMake(make).filter((m) => / \/ /.test(m.make + m.model)));
+    expect(joined.map((m) => `${m.make} ${m.model}`)).toEqual([]);
   });
 
   it('lists nothing when the pages cover every year', () => {

@@ -47,12 +47,47 @@ export function listAllMakes(catalog: readonly CatalogMake[] = CATALOG, models: 
   return [...out.values()].sort((a, b) => a.localeCompare(b));
 }
 
-/** Model generations with a full page for this make (also when the page groups makes: "Hyundai / Kia" for Kia). */
+/**
+ * A page as one of the cars it covers: "Volkswagen up!" read as "Skoda Citigo", 2011-2020, with the engines that car
+ * had. Same page id, so its problems are found; the car keeps its own make, name and generation.
+ */
+function asNamed(page: CarModel, n: NonNullable<CarModel['names']>[number]): CarModel {
+  return {
+    ...page,
+    make: n.make,
+    model: n.model,
+    generation: n.generation,
+    years: n.years,
+    engines: n.engines ? page.engines.filter((e) => n.engines!.includes(e.id)) : page.engines,
+  };
+}
+
+/** Every car a page covers, one entry per name (and per make for "Opel / Vauxhall" pages). */
+export function carsOnPage(page: CarModel): CarModel[] {
+  if (page.names) return page.names.map((n) => asNamed(page, n));
+  return page.make.split(' / ').map((make) => (make === page.make ? page : { ...page, make }));
+}
+
+export const carsOnPageById = (id: string): CarModel[] | null => {
+  const page = MODELS.find((m) => m.id === id);
+  return page ? carsOnPage(page) : null;
+};
+/** Was this car sold that year (one year of slack: model years and registrations differ)? */
+export const yearFits = (m: CarModel, year: number) => inYears(m, year, 1);
+
+/** The name entry of a saved car on its page (its own generation code), or the page itself. */
+export function carOnPage(page: CarModel, make: string | null, model: string | null): CarModel {
+  const cars = carsOnPage(page);
+  return cars.find((c) => norm(c.make) === norm(make ?? '') && modelKey(c.model) === modelKey(model ?? '')) ?? page;
+}
+
+/** The generations of this make that have a page, each under the car's own name ("Citigo" for Skoda, "GLA"). */
 export function modelPagesForMake(make: string, models: readonly CarModel[] = MODELS): CarModel[] {
   const wanted = names(make);
   return models
-    .filter((m) => names(m.make).some((n) => wanted.includes(n)))
-    .sort((a, b) => a.model.localeCompare(b.model) || a.years[0] - b.years[0]);
+    .flatMap(carsOnPage)
+    .filter((m) => wanted.includes(norm(m.make)))
+    .sort((a, b) => a.model.localeCompare(b.model, undefined, { numeric: true }) || a.years[0] - b.years[0]);
 }
 
 /** Model-name key for the catalog: keeps "+" ("Ka" vs "Ka+") and folds accents ("Citroën" = "citroen"). */
@@ -64,7 +99,7 @@ const modelKey = (s: string) =>
     .replace(/[^a-z0-9+]/g, '');
 
 /** When the car list names no engines for some years: offer the fuels, so the year can still be picked. */
-export const FUEL_ONLY_ENGINES = ['Petrol / gas', 'Diesel', 'Hybrid', 'Electric'] as const;
+const FUEL_ONLY_ENGINES = ['Petrol / gas', 'Diesel', 'Hybrid', 'Electric'] as const;
 /** A "fuel only" engine: shown as the fuel's name and not saved as the engine (the fuel is saved already). */
 export const isFuelOnlyEngine = (name: string) => (FUEL_ONLY_ENGINES as readonly string[]).includes(name);
 const FUEL_ENGINES: CatalogModel['engines'] = [
@@ -99,12 +134,11 @@ export function otherModelsForMake(
 ): CatalogModel[] {
   const wanted = names(make);
   const covered = new Map<string, Set<number>>();
-  for (const pg of modelPagesForMake(make, models))
-    for (const k of pg.model.split('/').map(modelKey)) {
-      const years = covered.get(k) ?? new Set<number>();
-      for (let y = pg.years[0]; y <= pg.years[1]; y++) years.add(y);
-      covered.set(k, years);
-    }
+  for (const pg of modelPagesForMake(make, models)) {
+    const years = covered.get(modelKey(pg.model)) ?? new Set<number>();
+    for (let y = pg.years[0]; y <= pg.years[1]; y++) years.add(y);
+    covered.set(modelKey(pg.model), years);
+  }
   const seen = new Set<string>();
   const out: CatalogModel[] = [];
   for (const c of catalog) {
@@ -227,12 +261,14 @@ export function findModelsByName(
   if (!make || !model) return [];
   const mk = norm(make);
   const md = norm(model);
-  return models.filter((m) => {
-    if (!names(m.make).some((n) => n === mk || mk.startsWith(n) || n.startsWith(mk))) return false;
-    const modelNames = names(m.model);
-    if (!modelNames.some((n) => n === md || prefixMatch(md, n))) return false;
-    return inYears(m, year, 0);
-  });
+  const makeFits = (n: string) => n === mk || mk.startsWith(n) || n.startsWith(mk);
+  // "Corolla Cross", "Equinox EV" and "Rogue Sport" are models of their own, not a Corolla, Equinox or Rogue: when
+  // the exact name is known, only that name counts.
+  const known =
+    CATALOG.some((c) => names(c.make).some(makeFits) && c.models.some((m) => norm(m.name) === md)) ||
+    models.some((page) => carsOnPage(page).some((c) => makeFits(norm(c.make)) && norm(c.model) === md));
+  const nameFits = (n: string) => (known ? n === md : prefixMatch(md, n));
+  return models.filter((page) => carsOnPage(page).some((c) => makeFits(norm(c.make)) && nameFits(norm(c.model)) && inYears(c, year, 0)));
 }
 
 /**

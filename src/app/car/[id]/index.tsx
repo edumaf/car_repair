@@ -41,7 +41,7 @@ import { useRegion } from '@/hooks/useRegion';
 import { tr, trGen } from '@/core/i18n/i18n';
 import { getModel } from '@/core/data/knowledge';
 import { bodyKind } from '@/core/vehicle/bodyKind';
-import { engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
+import { carOnPage, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
 import { recallsBucket } from '@/core/analyticsEvents';
 import { checklistProgress } from '@/core/checklist/buildChecklist';
@@ -469,7 +469,8 @@ export default function CarReport() {
   };
 
   // Instrument cluster (design B): the model's known problems for this engine/year + NHTSA's recalls, complaints, rating.
-  const model = c.modelId ? getModel(c.modelId) : undefined;
+  const page = c.modelId ? getModel(c.modelId) : undefined;
+  const model = page ? carOnPage(page, c.make, c.model) : undefined;
   const engine = model?.engines.find((e) => e.id === c.engineId) ?? (model ? engineFromDecode(model, c.powertrain, c.engineDesc) : null);
   const known = model && !model.not_listed ? problemsFor(model, engine?.id ?? null, c.year).relevant : null;
   const lamps = reportLamps({

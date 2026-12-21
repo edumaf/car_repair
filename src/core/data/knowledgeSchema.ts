@@ -58,6 +58,14 @@ export const modelSchema = z
      * car without a model page ("we don't have known problems for this model yet"). Mechanic review.
      */
     not_listed: z.boolean().optional(),
+    /**
+     * Every car this page covers, when it's more than one (VW up! / Skoda Citigo / Seat Mii; Mercedes A-Class / GLA):
+     * its own make, name, generation code and years, spelled as in data/catalog.json; `engines` when only some apply.
+     */
+    names: z
+      .array(z.object({ make: text, model: text, generation: text, years: yearRange, engines: z.array(id).min(1).optional() }))
+      .min(1)
+      .optional(),
     /** Added or changed after the first data round: shown in the mechanic review list (e.g. "2026-12 sweep"). */
     review: z.string().optional(),
     vin: z
@@ -179,6 +187,10 @@ export function validateKnowledge(
         if (e.years && (e.years[0] > e.years[1] || e.years[0] < model.years[0] || e.years[1] > model.years[1])) {
           problems.push(`${where}.${e.id}: engine years outside the model's years`);
         }
+      }
+      for (const n of model.names ?? []) {
+        if (n.years[0] > n.years[1]) problems.push(`${where}: ${n.make} ${n.model}: years out of order`);
+        for (const e of n.engines ?? []) if (!engineIds.has(e)) problems.push(`${where}: ${n.make} ${n.model}: unknown engine "${e}"`);
       }
       for (const d of dupes(model.engines.map((e) => e.id))) problems.push(`${where}: duplicate engine id ${d}`);
       for (const d of dupes(model.problems.map((p) => p.id))) problems.push(`${where}: duplicate problem id ${d}`);

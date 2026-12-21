@@ -145,11 +145,28 @@ describe('engineChangesProblems', () => {
 describe('findModelsByName with short model names (Mercedes GL vs GLE/GLC/GLK)', () => {
   it('does not take a GLE, GLC or GLK for the GL / GLS page', () => {
     for (const model of ['GLE-Class', 'GLC-Class', 'GLK-Class'])
-      expect(findModelsByName('Mercedes-Benz', model, 2017).map((m) => m.model)).not.toContain('GL / GLS');
+      expect(findModelsByName('Mercedes-Benz', model, 2017).map((m) => m.id)).not.toContain('mb_gl_x166');
   });
   it('still finds the GL, the CLA and a Silverado 1500', () => {
-    expect(findModelsByName('Mercedes-Benz', 'GL-Class', 2014).map((m) => m.model)).toContain('GL / GLS');
-    expect(findModelsByName('Mercedes-Benz', 'CLA-Class', 2016).map((m) => m.model)).toContain('A-Class / B-Class / CLA / GLA');
+    expect(findModelsByName('Mercedes-Benz', 'GL-Class', 2014).map((m) => m.id)).toEqual(['mb_gl_x166']);
+    expect(findModelsByName('Mercedes-Benz', 'CLA-Class', 2016).map((m) => m.id)).toEqual(['mb_a_w176']);
     expect(findModelsByName('Chevrolet', 'Silverado 1500', 2017).length).toBeGreaterThan(0);
   });
+});
+
+describe('findModelsByName: models of their own are not the shorter-named car', () => {
+  it.each([
+    ['TOYOTA', 'Corolla Cross', 2023, 'toyota_corolla_e210'],
+    ['CHEVROLET', 'Equinox EV', 2025, 'chevrolet_equinox_4'],
+    ['NISSAN', 'Rogue Sport', 2019, 'nissan_rogue_t32'],
+    ['MITSUBISHI', 'Outlander Sport', 2018, 'mitsubishi_outlander_3'],
+  ])('%s %s %i is not %s', (make, model, year, id) => expect(findModelsByName(make, model, year).map((m) => m.id)).not.toContain(id));
+
+  it.each([
+    ['NISSAN', 'Rogue Sport', 2019, 'nissan_qashqai_j11'],
+    ['SUBARU', 'Crosstrek', 2020, 'subaru_impreza_gt'],
+    ['GMC', 'Sierra 1500', 2022, 'chevrolet_silverado_t1'],
+    ['BUICK', 'Encore', 2016, 'opel_mokka_1'],
+    ['TOYOTA', 'Corolla', 2022, 'toyota_corolla_e210'],
+  ])('%s %s %i finds %s', (make, model, year, id) => expect(findModelsByName(make, model, year).map((m) => m.id)).toContain(id));
 });

@@ -385,7 +385,7 @@
    {"name": "Ka", "body": ["hatchback"], "years": [1996, 2016], "engines": [["1.2", "gas", 2008, null], ["1.3", "gas", 1996, 2008], ["1.3 TDCi", "diesel", 2008, null]]},
    {"name": "Ka+", "body": ["hatchback"], "years": [2016, 2021], "engines": [["1.2", "gas"], ["1.5 TDCi", "diesel"]]},
    {"name": "Fiesta", "body": ["hatchback"], "years": [1990, 2023]},
-   {"name": "Fusion", "body": ["hatchback"], "years": [2002, 2012]},
+   {"name": "Fusion", "body": ["hatchback"], "years": [2002, 2020]},
    {"name": "B-Max", "body": ["mpv"], "years": [2012, 2017], "engines": [["1.0 EcoBoost", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.5 TDCi", "diesel"], ["1.6 TDCi", "diesel"]]},
    {"name": "Puma", "body": ["suv"], "years": [1997, null], "engines": [["1.0 EcoBoost (95-155 hp)", "gas", 2019, null], ["1.0 EcoBoost mild hybrid", "gas", 2019, null], ["1.5 EcoBoost (ST)", "gas", 2020, null], ["1.4", "gas", 1997, 2002], ["1.7", "gas", 1997, 2002], ["Electric (Gen-E)", "ev", 2024, null]]},
    {"name": "EcoSport", "body": ["suv"], "years": [2013, 2023], "engines": [["1.0 EcoBoost", "gas"], ["1.5", "gas"], ["1.5 TDCi", "diesel", 2014, 2018]]},
@@ -819,7 +819,8 @@
    {"name": "L200", "body": ["pickup"], "years": [1990, null], "engines": [["2.4", "gas"], ["2.5 DI-D", "diesel", 2005, 2015], ["2.4 DI-D", "diesel", 2015, null], ["2.2 DI-D", "diesel", 2019, null]]},
    {"name": "Grandis", "body": ["mpv"], "years": [2003, 2011], "engines": [["2.4", "gas"], ["2.0 DI-D", "diesel"]]},
    {"name": "i-MiEV", "body": ["hatchback"], "years": [2009, 2020], "engines": [["Electric", "ev"]]},
-   {"name": "Carisma", "body": ["sedan", "hatchback"], "years": [1995, 2004], "engines": [["1.3", "gas"], ["1.6", "gas"], ["1.8 GDI", "gas", 1997, null], ["1.9 TD", "diesel", 1995, 2000], ["1.9 DI-D", "diesel", 2000, null]]}
+   {"name": "Carisma", "body": ["sedan", "hatchback"], "years": [1995, 2004], "engines": [["1.3", "gas"], ["1.6", "gas"], ["1.8 GDI", "gas", 1997, null], ["1.9 TD", "diesel", 1995, 2000], ["1.9 DI-D", "diesel", 2000, null]]},
+   {"name": "Outlander Sport", "body": ["suv"], "years": [2011, 2024], "engines": [["2.0 (148 hp)", "gas"], ["2.4 (168 hp)", "gas"]]}
   ]},
   {"make": "NIO", "models": [
    {"name": "ET5", "body": ["sedan", "estate"], "years": [2022, null], "engines": [["Electric AWD", "ev"]]},
@@ -861,7 +862,8 @@
    {"name": "370Z", "body": ["coupe", "convertible"], "years": [2009, 2020], "engines": [["3.7 V6", "gas"]]},
    {"name": "350Z", "body": ["coupe", "convertible"], "years": [2003, 2009], "engines": [["3.5 V6", "gas"]]},
    {"name": "GT-R", "body": ["coupe"], "years": [2007, 2024], "engines": [["3.8 twin-turbo V6", "gas"]]},
-   {"name": "Z", "body": ["coupe"], "years": [2022, null], "engines": [["3.0 twin-turbo V6", "gas"]]}
+   {"name": "Z", "body": ["coupe"], "years": [2022, null], "engines": [["3.0 twin-turbo V6", "gas"]]},
+   {"name": "Rogue Sport", "body": ["suv"], "years": [2017, 2022], "engines": [["2.0 (141 hp)", "gas"]]}
   ]},
   {"make": "Omoda", "models": [
    {"name": "Omoda 5", "body": ["suv"], "years": [2023, null], "engines": [["1.6 TGDI (186 hp)", "gas"], ["1.5 turbo (147 hp)", "gas"], ["1.5 turbo hybrid", "hybrid", 2025, null]]},

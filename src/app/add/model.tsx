@@ -19,8 +19,10 @@ import {
   listAllMakes,
   modelPagesForMake,
   modelTitle,
+  carsOnPageById,
   isFuelOnlyEngine,
   otherModelsForMake,
+  yearFits,
   yearsFor,
 } from '@/core/models/matchModels';
 import { partsCarToParams } from '@/core/parts/params';
@@ -146,8 +148,6 @@ export default function PickModel() {
   });
   // Model-page cars: the body, asked only when the generation came in several (e.g. sedan and estate).
   const [pageBody, setPageBody] = useState<BodyType | null>(null);
-  // The name picked on the save screen, kept per page (another page starts with none).
-  const [namePick, setNamePick] = useState<{ id: string; name: string } | null>(null);
   // Engine "Not sure" on a model whose engines use different fuels: which fuel (decides the checks that apply).
   const [unsureFuel, setUnsureFuel] = useState<Powertrain | null>(null);
   const create = useCreateCar();
@@ -191,12 +191,10 @@ export default function PickModel() {
     } else setStep('year');
   };
 
-  // A page can cover several names ("Hyundai / Kia", "3008 / 5008"): the car is saved under the ones the user means.
-  const pageMakes = model ? model.make.split(' / ').map((x) => x.trim()) : [];
-  const pickedMake = make && pageMakes.length > 1 ? (pageMakes.find((m) => m === make.split(' / ')[0]) ?? null) : null;
-  const pageNames = model && !isCatalogModel(model) ? model.model.split(' / ').map((x) => x.trim()) : [];
-  const pageName = namePick && model && namePick.id === model.id ? namePick.name : null;
-  const setPageName = (name: string) => model && setNamePick({ id: model.id, name });
+  // From the VIN we know the page, not which of its cars it is (A-Class or GLA?): ask on the save screen. The list
+  // already has one row per car.
+  const sisters =
+    model && p.vin && !isCatalogModel(model) ? (carsOnPageById(model.id) ?? []).filter((c) => !year || yearFits(c, year)) : [];
 
   const save = async () => {
     if (!model) return;
@@ -208,8 +206,6 @@ export default function PickModel() {
       vin: p.vin ?? null,
       body: pageBody,
       powertrain: engine ? null : unsureFuel,
-      makeName: pickedMake,
-      modelName: pageNames.length > 1 ? pageName : null,
     });
     const id = await create.mutateAsync({
       report,
@@ -368,7 +364,7 @@ export default function PickModel() {
     const others = attaching ? [] : otherModelsForMake(make).filter((n) => !s || n.name.toLowerCase().includes(s));
     type Item = { kind: 'page'; model: CarModel } | { kind: 'label'; text: string } | { kind: 'name'; name: CatalogModel };
     const items: Item[] = [
-      ...(models.length ? [{ kind: 'label' as const, text: tr('With known problems and checks') }] : []),
+      ...(models.length ? [{ kind: 'label' as const, text: tr('Pick the generation') }] : []),
       ...models.map((m) => ({ kind: 'page' as const, model: m })),
       ...(others.length
         ? [{ kind: 'label' as const, text: models.length ? tr('Other {make} models', { make }) : tr('{make} models', { make }) }]
@@ -390,7 +386,11 @@ export default function PickModel() {
         }
         data={items}
         keyExtractor={(x) =>
-          x.kind === 'page' ? x.model.id : x.kind === 'name' ? `name:${x.name.name}:${x.name.years[0]}` : `label:${x.text}`
+          x.kind === 'page'
+            ? `${x.model.id}:${x.model.model}`
+            : x.kind === 'name'
+              ? `name:${x.name.name}:${x.name.years[0]}`
+              : `label:${x.text}`
         }
         renderItem={({ item: x, index }) => {
           const prev = items[index - 1];
@@ -643,7 +643,7 @@ export default function PickModel() {
       <FormScroll contentContainerStyle={styles.list}>
         <CarHeader
           overline="Your car"
-          title={[year, pickedMake ?? model.make, (pageNames.length > 1 && pageName) || model.model].filter(Boolean).join(' ')}
+          title={[year, model.make, model.model].filter(Boolean).join(' ')}
           trim={model.generation || null}
           engineDesc={engine ? (isFuelOnlyEngine(engine.name) ? fuelLabel(engine.fuel, region) : engine.name) : 'Engine not chosen'}
           powertrain={engine?.fuel ?? unsureFuel ?? model.engines[0].fuel}
@@ -651,12 +651,12 @@ export default function PickModel() {
           kind={bodyKind(pageBody ?? model.body[0])}
         />
         <Button label="Change" kind="ghost" onPress={() => setStep('engine')} />
-        {pageNames.length > 1 ? (
+        {sisters.length > 1 ? (
           <ChoiceChips
             label="Which model?"
-            choices={pageNames.map((n) => ({ value: n, label: n }))}
-            value={pageName}
-            onChange={setPageName}
+            choices={sisters.map((c) => ({ value: `${c.make} ${c.model}`, label: `${c.make} ${c.model}` }))}
+            value={`${model.make} ${model.model}`}
+            onChange={(v) => setModel(sisters.find((c) => `${c.make} ${c.model}` === v) ?? model)}
           />
         ) : null}
         {pageBodies.length > 1 ? <BodyChoice bodies={pageBodies} value={pageBody} onChange={setPageBody} /> : null}

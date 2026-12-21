@@ -145,7 +145,28 @@
     "model_codes": [
      "1J"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk4",
+     "years": [
+      1997,
+      2006
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk4",
+     "years": [
+      1999,
+      2006
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk5",
@@ -368,7 +389,28 @@
     "model_codes": [
      "1K"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk5",
+     "years": [
+      2003,
+      2009
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk5",
+     "years": [
+      2007,
+      2009
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk6",
@@ -637,7 +679,28 @@
      "5K",
      "AJ"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk6",
+     "years": [
+      2008,
+      2013
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk6",
+     "years": [
+      2009,
+      2013
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk7",
@@ -883,7 +946,37 @@
      "5G",
      "BA"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk7",
+     "years": [
+      2012,
+      2020
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk7",
+     "years": [
+      2013,
+      2020
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Sportsvan",
+     "generation": "1st gen",
+     "years": [
+      2014,
+      2020
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk8",
@@ -1003,7 +1096,28 @@
     "model_codes": [
      "CD"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk8",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk8",
+     "years": [
+      2020,
+      2026
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_polo_6r",
@@ -2699,7 +2813,28 @@
      "BW",
      "5N"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Tiguan",
+     "generation": "2nd gen (AD/BW)",
+     "years": [
+      2016,
+      2024
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Tiguan Allspace",
+     "generation": "1st gen",
+     "years": [
+      2017,
+      2024
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_touran_1",
@@ -3348,7 +3483,7 @@
    "id": "vw_up",
    "make": "Volkswagen",
    "model": "up!",
-   "generation": "1st gen (also Skoda Citigo, Seat Mii)",
+   "generation": "1st gen",
    "years": [
     2011,
     2023
@@ -3438,7 +3573,49 @@
      "AA",
      "12"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "up!",
+     "generation": "1st gen",
+     "years": [
+      2011,
+      2023
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "e-up!",
+     "generation": "1st gen",
+     "years": [
+      2013,
+      2023
+     ],
+     "engines": [
+      "eup"
+     ]
+    },
+    {
+     "make": "Skoda",
+     "model": "Citigo",
+     "generation": "1st gen",
+     "years": [
+      2011,
+      2020
+     ]
+    },
+    {
+     "make": "Seat",
+     "model": "Mii",
+     "generation": "1st gen",
+     "years": [
+      2011,
+      2021
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_t_roc",
@@ -3878,7 +4055,46 @@
      "7H",
      "7J"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Transporter",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Caravelle",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Multivan",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "California",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_transporter_t6",
@@ -3998,7 +4214,46 @@
      "7H",
      "7J"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Transporter",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2024
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Caravelle",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2024
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Multivan",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2021
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "California",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2024
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "skoda_octavia_1",
@@ -5506,7 +5761,7 @@
    "id": "skoda_rapid",
    "make": "Skoda",
    "model": "Rapid",
-   "generation": "NH (also Seat Toledo)",
+   "generation": "NH",
    "years": [
     2012,
     2019
@@ -5637,7 +5892,28 @@
     "model_codes": [
      "NH"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Skoda",
+     "model": "Rapid",
+     "generation": "NH",
+     "years": [
+      2012,
+      2019
+     ]
+    },
+    {
+     "make": "Seat",
+     "model": "Toledo",
+     "generation": "4th gen",
+     "years": [
+      2012,
+      2019
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "skoda_yeti",
@@ -8097,7 +8373,28 @@
      "8K",
      "8R"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A4",
+     "generation": "B8 / B8.5",
+     "years": [
+      2007,
+      2015
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A4 allroad",
+     "generation": "B8 / B8.5",
+     "years": [
+      2009,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "audi_a4_b9",
@@ -8227,7 +8524,27 @@
      "F4"
     ]
    },
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A4",
+     "generation": "B9",
+     "years": [
+      2015,
+      2025
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A4 allroad",
+     "generation": "B9",
+     "years": [
+      2016,
+      2024
+     ]
+    }
+   ]
   },
   {
    "id": "audi_a6_c6",
@@ -8380,7 +8697,28 @@
     "model_codes": [
      "4F"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C6",
+     "years": [
+      2004,
+      2011
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C6",
+     "years": [
+      2006,
+      2011
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "audi_a6_c7",
@@ -8556,7 +8894,28 @@
     "model_codes": [
      "4G"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C7",
+     "years": [
+      2011,
+      2018
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C7",
+     "years": [
+      2012,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "audi_q5_1",
@@ -9093,7 +9452,15 @@
    "buying_tips": [
     "Prefer cars with documented DSG and timing-chain history"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "GB"
+    ]
+   }
   },
   {
    "id": "audi_a3_8y",
@@ -9223,7 +9590,15 @@
    "buying_tips": [
     "Check every software update was done at the dealer"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "GY"
+    ]
+   }
   },
   {
    "id": "audi_a6_c8",
@@ -9333,7 +9708,35 @@
    "buying_tips": [
     "Big, complex car: budget for expensive repairs"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C8",
+     "years": [
+      2018,
+      2025
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C8",
+     "years": [
+      2019,
+      2025
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "F2"
+    ]
+   }
   },
   {
    "id": "audi_a6_c9",
@@ -9371,7 +9774,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9475,7 +9879,16 @@
    "buying_tips": [
     "A diesel used mostly in the city is a DPF risk"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU",
+     "TRU"
+    ],
+    "model_codes": [
+     "F3"
+    ]
+   }
   },
   {
    "id": "audi_q3_3",
@@ -9517,7 +9930,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9628,7 +10042,16 @@
    "buying_tips": [
     "A diesel used mostly in the city is a DPF risk"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU",
+     "WA1"
+    ],
+    "model_codes": [
+     "FY"
+    ]
+   }
   },
   {
    "id": "audi_q5_3",
@@ -9675,7 +10098,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9720,7 +10144,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9766,7 +10191,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9847,7 +10273,15 @@
    "buying_tips": [
     "Big, complex car: budget for expensive repairs"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WVG"
+    ],
+    "model_codes": [
+     "CR"
+    ]
+   }
   },
   {
    "id": "vw_touran_2",
@@ -9972,7 +10406,15 @@
    "buying_tips": [
     "Family cars: check the interior and rear seats for heavy wear"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WVG"
+    ],
+    "model_codes": [
+     "5T"
+    ]
+   }
   },
   {
    "id": "vw_t_roc_2",
@@ -9999,7 +10441,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10008,7 +10451,7 @@
    "id": "vw_transporter_t7",
    "make": "Volkswagen",
    "model": "Transporter",
-   "generation": "T7 (2024, Ford Transit Custom based)",
+   "generation": "T7",
    "years": [
     2024,
     2026
@@ -10039,7 +10482,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10125,13 +10569,22 @@
    "buying_tips": [
     "Many were work vans: check for overloading and high real mileage"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WV1",
+     "WV2"
+    ],
+    "model_codes": [
+     "SK"
+    ]
+   }
   },
   {
    "id": "seat_leon_4",
    "make": "Seat",
    "model": "Leon",
-   "generation": "4th gen (KL, incl. Cupra Leon)",
+   "generation": "4th gen (KL)",
    "years": [
     2020,
     2026
@@ -10255,7 +10708,35 @@
    "buying_tips": [
     "Check every software update was done at the dealer"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Seat",
+     "model": "Leon",
+     "generation": "4th gen (KL)",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "make": "Cupra",
+     "model": "Leon",
+     "generation": "KL",
+     "years": [
+      2020,
+      2026
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "VSS"
+    ],
+    "model_codes": [
+     "KL"
+    ]
+   }
   },
   {
    "id": "skoda_fabia_4",
@@ -10340,7 +10821,15 @@
    "buying_tips": [
     "Simple 1.0 MPI with manual gearbox is the cheapest to maintain"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "TMB"
+    ],
+    "model_codes": [
+     "PJ"
+    ]
+   }
   },
   {
    "id": "skoda_kodiaq_2",
@@ -10382,7 +10871,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10428,7 +10918,8 @@
    "strengths": [],
    "problems": [],
    "buying_tips": [
-    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10494,8 +10985,8 @@
   {
    "id": "skoda_kamiq_scala",
    "make": "Skoda",
-   "model": "Kamiq / Scala",
-   "generation": "1st gen (MQB A0)",
+   "model": "Kamiq",
+   "generation": "1st gen",
    "years": [
     2019,
     2026
@@ -10579,13 +11070,41 @@
    "buying_tips": [
     "A diesel used mostly in the city is a DPF risk"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Skoda",
+     "model": "Kamiq",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Skoda",
+     "model": "Scala",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "TMB"
+    ],
+    "model_codes": [
+     "NW"
+    ]
+   }
   },
   {
    "id": "vw_tcross_taigo",
    "make": "Volkswagen",
-   "model": "T-Cross / Taigo",
-   "generation": "1st gen (MQB A0)",
+   "model": "T-Cross",
+   "generation": "1st gen",
    "years": [
     2019,
     2026
@@ -10668,7 +11187,27 @@
    "buying_tips": [
     "A diesel used mostly in the city is a DPF risk"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "T-Cross",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Taigo",
+     "generation": "1st gen",
+     "years": [
+      2021,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "seat_arona_1",
@@ -10906,7 +11445,7 @@
      "engines": [
       "all"
      ],
-     "frequency": "occasional",
+     "frequency": "common",
      "severity": "major",
      "symptoms": [
       "Bubbling paint"
@@ -10921,7 +11460,15 @@
    "buying_tips": [
     "At this age, condition matters more than the engine: look hard for rust and service history"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "8D"
+    ]
+   }
   },
   {
    "id": "audi_a4_b6",
@@ -11079,7 +11626,15 @@
    "buying_tips": [
     "Avoid Multitronic (CVT) automatics without proof of repair"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "8E"
+    ]
+   }
   },
   {
    "id": "audi_a6_c5",
@@ -11219,7 +11774,35 @@
    "buying_tips": [
     "Avoid Multitronic (CVT) automatics without proof of repair"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C5",
+     "years": [
+      1997,
+      2004
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C5",
+     "years": [
+      2000,
+      2005
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "4B"
+    ]
+   }
   },
   {
    "id": "audi_a3_8l",
@@ -11349,7 +11932,15 @@
    "buying_tips": [
     "The 1.6 MPI and 1.9 TDI are the simplest, most durable choices"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "8L"
+    ]
+   }
   },
   {
    "id": "skoda_fabia_1",
@@ -11466,7 +12057,15 @@
    "buying_tips": [
     "Buy on condition: rust and service history matter most at this age"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "TMB"
+    ],
+    "model_codes": [
+     "6Y"
+    ]
+   }
   },
   {
    "id": "vw_polo_9n",
@@ -11565,7 +12164,15 @@
    "buying_tips": [
     "Buy on condition: rust and service history matter most at this age"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WVW"
+    ],
+    "model_codes": [
+     "9N"
+    ]
+   }
   }
  ]
 }
