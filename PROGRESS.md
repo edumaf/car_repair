@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). Earli
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below). Quality gates: `tsc` clean · **488 Jest tests** · `expo lint` **0 errors**
+  (see "Session 2026-12-21, final sweep" below, incl. round 2). Quality gates: `tsc` clean · **492 Jest tests** · `expo lint` **0 errors**
   + 1 old warning · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -214,6 +214,20 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
   - `data/catalog.json`: 19 names sold up to 2026 added (Tayron, C-HR+, Grand Highlander, Lexus TX, Kia EV4/K4, Ioniq 9,
     Tourneo Courier, A6 e-tron, ES90, Mazda 6e/CX-70, DS N°8, Equinox/Blazer/Silverado EV, Optiq, Envista, Smart #5);
     end years for models that stopped (Audi A1/A4 2025, Subaru Legacy 2025, Chevrolet Aveo 2020).
+- **Round 2** (owner, same day: "one more round"): reviewed my own changes and the screens not yet checked closely
+  (onboarding, symptom flows, Learn guide, VIN typing, confirm, All checks, paywall) in EN + RO, light + dark, SE.
+  - Fixes: Compare says "Too new" (was 0); fallback entries read "Petrol"/"Diesel" and save the fuel, not "Petrol /
+    gas" as an engine; "e.g. 8500" price hints in Romanian (the i18n check now catches short `tr()` texts too); NHTSA
+    engine text in Romanian ("2.5L 4 cil."); part names get 3 lines on small phones; fuel chips read Petrol/Gas by region.
+  - **More cars:** 14 pages for bestsellers sharing engines with pages we have (Kamiq/Scala, T-Cross/Taigo, Arona, Puma,
+    Kona + 2023 too new, Grandland X + 2024 too new, Crossland X, C5 Aircross + 2025 too new, Arkana, C-HR 1st (not
+    listed) + 2nd (too new)). Pages that already described a sister model are named for it (`3008 / 5008`,
+    `Mazda3 / CX-30`, `A-Class / B-Class / CLA / GLA`, `Focus / C-Max`, `Mondeo / S-Max / Galaxy`, `XC60 / S60 / V60`,
+    `C3 / C3 Aircross`, `C4 / C4 Picasso`, `Megane / Scenic`…): picking a 5008 or a CX-30 now finds its page, and the
+    save screen asks **"Which model?"** so the car keeps its own name (and "Kia", not "Hyundai / Kia"). Fallback entries
+    list only years an engine was sold (no "Puma 1997–2018"). End years: Audi e-tron 2025, Ford Edge 2024, Escape 2025,
+    Toyota Venza 2024, Kia Rio 2023, Forte 2024. Totals: **119 sweep pages** (75 with problems, 44 too new, 23 not
+    listed); the generator rebuilds `docs/mechanic-review-newer-cars.md`.
 - Not changed on purpose: share card (waits for the app name), onboarding flow, paywall layout.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
@@ -554,7 +568,9 @@ Expo Go fully on the phone and scan the QR code.
    "No VIN yet?" lists Pick make and model and the US list.
 3. **Newer cars:** Pick make and model → Dacia: one list, not separate boxes; **Duster · 3rd gen · 2024–now** → Hybrid →
    2025 → Save. Report: the Problems lamp says **Too new**; "Too new for known problems"; one line "Recalls, complaints
-   and crash test: US cars only". Also try Honda → Civic 11th gen, Peugeot → 2008 2nd gen (problems listed).
+   and crash test: US cars only". Also try Honda → Civic 11th gen, Peugeot → 2008 2nd gen (problems listed), and
+   Peugeot → **3008 / 5008** 2nd gen → Not sure → 2019: the save screen asks **Which model?** → 5008 → the car is
+   saved as "2019 Peugeot 5008".
 4. **Car report** (sample Altima `1N4AL3AP4DC900001`, test S): the 4 lamps flash on at opening, then only the ones with
    something stay lit; tap a lamp → its section. VIN on one line. Chips **+ Asking price / + Mileage / + Seller**, then
    Price, Parts, Listing, Verdict. Recalls say what is wrong (not "Nissan is recalling…").
