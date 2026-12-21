@@ -1266,8 +1266,8 @@
   {
    "id": "toyota_prius_xw30",
    "make": "Toyota",
-   "model": "Prius",
-   "generation": "XW30 (3rd gen, incl. Prius+)",
+   "model": "Prius / Prius+",
+   "generation": "XW30 (3rd gen)",
    "years": [
     2009,
     2015
@@ -1372,7 +1372,8 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "toyota_prius_xw50",
@@ -8325,8 +8326,8 @@
   {
    "id": "mazda_3_bp",
    "make": "Mazda",
-   "model": "Mazda3",
-   "generation": "BP (4th gen, incl. CX-30)",
+   "model": "Mazda3 / CX-30",
+   "generation": "BP (4th gen)",
    "years": [
     2019,
     2026
@@ -10476,6 +10477,250 @@
     {
      "id": "hev",
      "name": "1.5 hybrid (116-130 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_kona_os",
+   "make": "Hyundai",
+   "model": "Kona / Kona Electric",
+   "generation": "1st gen (OS)",
+   "years": [
+    2017,
+    2023
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tgdi10",
+     "name": "1.0 T-GDi (120 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi16",
+     "name": "1.6 T-GDi (177-198 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i20",
+     "name": "2.0 (147 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 hybrid (141 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2023
+     ]
+    },
+    {
+     "id": "crdi",
+     "name": "1.6 CRDi (115-136 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2021
+     ]
+    },
+    {
+     "id": "ev",
+     "name": "Kona Electric (39-64 kWh)",
+     "fuel": "ev",
+     "years": [
+      2018,
+      2023
+     ]
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Electric version available"
+   ],
+   "problems": [
+    {
+     "id": "kona_ev_recall",
+     "title": "Kona Electric battery recall (fire risk, 2018-2020): battery replaced",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Charging was limited to 90% until the fix"
+     ],
+     "what_to_check": [
+      "Ask for proof the battery recall was done"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "ev_battery",
+     "engines": [
+      "ev"
+     ],
+     "years": [
+      2018,
+      2020
+     ]
+    },
+    {
+     "id": "dct7",
+     "title": "7-speed dual-clutch (DCT) judder or jerky shifts",
+     "engines": [
+      "tgdi16",
+      "hev"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Jerky low-speed shifts"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_kona_sx2",
+   "make": "Hyundai",
+   "model": "Kona / Kona Electric",
+   "generation": "2nd gen (SX2)",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tgdi10",
+     "name": "1.0 T-GDi (120 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi16",
+     "name": "1.6 T-GDi (138-198 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 hybrid (141 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "Kona Electric (48-65 kWh)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_chr_1",
+   "make": "Toyota",
+   "model": "C-HR",
+   "generation": "1st gen",
+   "years": [
+    2016,
+    2023
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t12",
+     "name": "1.2 turbo (116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i20",
+     "name": "2.0 (144 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev18",
+     "name": "1.8 hybrid (122 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "hev20",
+     "name": "2.0 hybrid (184 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2023
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_chr_2",
+   "make": "Toyota",
+   "model": "C-HR",
+   "generation": "2nd gen",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hev18",
+     "name": "1.8 hybrid (140 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "hev20",
+     "name": "2.0 hybrid (197 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 plug-in hybrid (223 hp)",
      "fuel": "hybrid"
     }
    ],

@@ -10465,6 +10465,279 @@
    "buying_tips": [],
    "not_listed": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "skoda_kamiq_scala",
+   "make": "Skoda",
+   "model": "Kamiq / Scala",
+   "generation": "1st gen (MQB A0)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv",
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (95-116 hp)",
+     "fuel": "diesel",
+     "years": [
+      2019,
+      2021
+     ]
+    }
+   ],
+   "strengths": [
+    "Roomy for its size",
+    "Practical, efficient"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_tcross_taigo",
+   "make": "Volkswagen",
+   "model": "T-Cross / Taigo",
+   "generation": "1st gen (MQB A0)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (95 hp)",
+     "fuel": "diesel",
+     "years": [
+      2019,
+      2021
+     ]
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Modern safety equipment"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "seat_arona_1",
+   "make": "Seat",
+   "model": "Arona",
+   "generation": "1st gen",
+   "years": [
+    2017,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (95-115 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2021
+     ]
+    },
+    {
+     "id": "tgi",
+     "name": "1.0 TGI (CNG, 90 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Compact and practical"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]
 }

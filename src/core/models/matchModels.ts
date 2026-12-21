@@ -121,7 +121,13 @@ export function otherModelsForMake(
         continue;
       }
       const to = m.years[1] ?? thisYear;
-      for (const [a, b] of uncoveredYears(m.years[0], to, pageYears)) {
+      // When every engine in the car list says when it was sold, years with no engine weren't sold at all (the old
+      // Puma ended in 2002, the new one came in 2019): leave them out, so the entry's years are true.
+      const sold = m.engines.length && m.engines.every((e) => e.years) ? new Set<number>() : null;
+      if (sold) for (const e of m.engines) for (let y = e.years![0]; y <= (e.years![1] ?? to); y++) sold.add(y);
+      const notOffered = new Set(pageYears);
+      if (sold) for (let y = m.years[0]; y <= to; y++) if (!sold.has(y)) notOffered.add(y);
+      for (const [a, b] of uncoveredYears(m.years[0], to, notOffered)) {
         const engines = m.engines.filter((e) => !e.years || (e.years[0] <= b && (e.years[1] ?? to) >= a));
         out.push({
           ...m,

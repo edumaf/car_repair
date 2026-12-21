@@ -7,8 +7,8 @@
   {
    "id": "ford_focus_2",
    "make": "Ford",
-   "model": "Focus",
-   "generation": "Mk2 (incl. C-Max)",
+   "model": "Focus / C-Max",
+   "generation": "Mk2",
    "years": [
     2004,
     2011
@@ -191,13 +191,14 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "ford_focus_3",
    "make": "Ford",
-   "model": "Focus",
-   "generation": "Mk3 (incl. C-Max, US Focus)",
+   "model": "Focus / C-Max",
+   "generation": "Mk3 (incl. US Focus)",
    "years": [
     2010,
     2018
@@ -417,7 +418,8 @@
      "2FM",
      "1FD"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "ford_focus_4",
@@ -803,8 +805,8 @@
   {
    "id": "ford_mondeo_4",
    "make": "Ford",
-   "model": "Mondeo",
-   "generation": "Mk4 (incl. S-Max/Galaxy)",
+   "model": "Mondeo / S-Max / Galaxy",
+   "generation": "Mk4",
    "years": [
     2007,
     2015
@@ -947,7 +949,8 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "ford_mondeo_5",
@@ -3336,8 +3339,8 @@
   {
    "id": "bmw_x1_f48",
    "make": "BMW",
-   "model": "X1",
-   "generation": "F48 (incl. 2 Series Active Tourer)",
+   "model": "X1 / 2 Series Active Tourer",
+   "generation": "F48 / F45",
    "years": [
     2015,
     2022
@@ -3461,7 +3464,8 @@
      "5UX",
      "5YM"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "bmw_x3_e83",
@@ -4163,8 +4167,8 @@
   {
    "id": "mb_a_w169",
    "make": "Mercedes-Benz",
-   "model": "A-Class",
-   "generation": "W169 (incl. B-Class W245)",
+   "model": "A-Class / B-Class",
+   "generation": "W169 / W245",
    "years": [
     2004,
     2012
@@ -4256,13 +4260,14 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mb_a_w176",
    "make": "Mercedes-Benz",
-   "model": "A-Class",
-   "generation": "W176 (incl. B W246, CLA, GLA)",
+   "model": "A-Class / B-Class / CLA / GLA",
+   "generation": "W176 / W246 / C117 / X156",
    "years": [
     2012,
     2019
@@ -4383,7 +4388,8 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mb_c_w203",
@@ -5191,8 +5197,8 @@
   {
    "id": "mb_ml_w164",
    "make": "Mercedes-Benz",
-   "model": "M-Class",
-   "generation": "W164 (incl. GL X164)",
+   "model": "M-Class / GL",
+   "generation": "W164 / X164",
    "years": [
     2005,
     2011
@@ -5306,7 +5312,8 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mb_ml_w166",
@@ -6213,8 +6220,8 @@
   {
    "id": "volvo_xc60_1",
    "make": "Volvo",
-   "model": "XC60",
-   "generation": "1st gen (incl. S60/V60 2010-2018)",
+   "model": "XC60 / S60 / V60",
+   "generation": "1st gen (S60/V60 2010-2018)",
    "years": [
     2008,
     2017
@@ -6355,7 +6362,8 @@
      "YV4",
      "LYV"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "volvo_xc90_2",
@@ -6933,8 +6941,8 @@
   {
    "id": "mb_a_w177",
    "make": "Mercedes-Benz",
-   "model": "A-Class",
-   "generation": "W177 (incl. CLA C118, B W247, GLA H247)",
+   "model": "A-Class / B-Class / CLA / GLA",
+   "generation": "W177 / W247 / C118 / H247",
    "years": [
     2018,
     2026
@@ -7860,6 +7868,77 @@
     "Ask for the service history and the warranty papers: it may still be under the factory warranty"
    ],
    "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_puma_2",
+   "make": "Ford",
+   "model": "Puma",
+   "generation": "2nd gen (crossover)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "eb10",
+     "name": "1.0 EcoBoost / mild hybrid (95-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "st15",
+     "name": "1.5 EcoBoost ST (200 hp)",
+     "fuel": "gas",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "id": "ev",
+     "name": "Puma Gen-E electric",
+     "fuel": "ev",
+     "years": [
+      2025,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Great to drive",
+    "Practical"
+   ],
+   "problems": [
+    {
+     "id": "ecoboost10_coolant",
+     "title": "Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear",
+     "engines": [
+      "eb10"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Overheating warning",
+      "Low oil pressure warning (belt debris)"
+     ],
+     "what_to_check": [
+      "Check the coolant level and for leaks",
+      "Ask for coolant hose / belt replacement records"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "head_gasket"
+    }
+   ],
+   "buying_tips": [
+    "For the 1.0 EcoBoost, ask about the oil-bath timing belt condition and the oil used"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]

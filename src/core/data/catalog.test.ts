@@ -145,6 +145,36 @@ describe('years no model page covers stay pickable (owner, 2026-12-21: no 2025 D
     expect(r.decode.engineDesc).toBeNull();
   });
 
+  it('leaves out years in which no engine was sold (old Puma 1997-2002, new from 2019)', () => {
+    const puma = [
+      {
+        make: 'Ford',
+        models: [
+          {
+            name: 'Puma',
+            body: ['suv' as const],
+            years: [1997, null] as [number, null],
+            engines: [
+              ['1.7', 'gas', 1997, 2002],
+              ['1.0 EcoBoost', 'gas', 2019, null],
+            ] as [string, 'gas', number, number | null][],
+          },
+        ],
+      },
+    ];
+    const newPuma = { ...MODELS.find((m) => m.make === 'Ford')!, model: 'Puma', years: [2019, 2026] as [number, number] };
+    const out = otherModelsForMake('Ford', puma, [newPuma], 2026);
+    expect(out.map((m) => m.years)).toEqual([[1997, 2002]]);
+  });
+
+  it('a page covering several names saves the car under the one the user picked', () => {
+    const page3008 = MODELS.find((m) => m.model === '3008 / 5008')!;
+    const r = manualReport({ model: page3008, engine: null, year: 2019, vin: null, makeName: null, modelName: '5008' });
+    expect(r.decode.model).toBe('5008');
+    const kia = MODELS.find((m) => m.make === 'Hyundai / Kia')!;
+    expect(manualReport({ model: kia, engine: null, year: 2019, vin: null, makeName: 'Kia' }).decode.make).toBe('Kia');
+  });
+
   it('lists nothing when the pages cover every year', () => {
     expect(otherModelsForMake('Dacia', catalog, [page([2010, 2017]), page([2017, 2026])], 2026)).toEqual([]);
   });

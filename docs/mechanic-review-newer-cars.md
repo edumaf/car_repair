@@ -3,8 +3,12 @@
 Added or changed in `data/models/*.json` by `scripts/catalog/generations_2026.py` (every page carries `"review"`).
 AI-drafted from general knowledge. Please check the years, the engines and the problems below.
 
-## Pages with problems (please check each problem applies to this generation and engine)
+## Pages with problems (check each problem applies to this generation and engine)
 
+- **Toyota Prius / Prius+ · XW30 (3rd gen) (2009–2015)**
+  - Hybrid battery ageing (high mileage / older cars)
+  - EGR cooler clogging leading to head gasket failure
+  - Inverter faults (recall)
 - **Nissan Leaf · ZE0 / ZE1 (2010–2025)**
   - Battery capacity loss (no active battery cooling; worse in hot climates)
   - Onboard charger / charge port faults
@@ -22,7 +26,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Hyundai / Kia Tucson / Sportage · NX4 / NQ5 (2021–2026)**
   - 7-speed dual-clutch (DCT) judder or jerky shifts
   - EGR valve and DPF clogging (diesel, short trips)
-- **Mazda Mazda3 · BP (4th gen, incl. CX-30) (2019–2026)**
+- **Mazda Mazda3 / CX-30 · BP (4th gen) (2019–2026)**
   - Emergency braking activating with nothing ahead (recall on early cars)
   - Infotainment "ghost touch" / screen faults
 - **Mazda MX-5 · ND (2015–2026)**
@@ -51,6 +55,55 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Subaru Outback / Legacy · BT / BW (2020-2025) (2020–2025)**
   - Windshield cracks easily (EyeSight cameras behind it)
   - Infotainment and touch controls freezing or rebooting
+- **Hyundai Kona / Kona Electric · 1st gen (OS) (2017–2023)**
+  - Kona Electric battery recall (fire risk, 2018-2020): battery replaced
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Ford Focus / C-Max · Mk2 (2004–2011)**
+  - Timing belt replacement due
+  - Injector seal leaks and turbo oil-starvation failures (1.6 TDCi)
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Ignition coil and lock barrel faults
+  - Rust on rear wheel arches and sills (older cars)
+- **Ford Focus / C-Max · Mk3 (incl. US Focus) (2010–2018)**
+  - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
+  - Overheating / coolant problems (1.6 EcoBoost; recall for fire risk)
+  - PowerShift dual-clutch automatic: shudder, slipping, control module failure
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+  - Timing belt replacement due
+  - Door latch failures (door will not latch; recall)
+- **Ford Mondeo / S-Max / Galaxy · Mk4 (2007–2015)**
+  - Injector and fuel pump wear (1.8 TDCi)
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Timing belt replacement due
+  - PowerShift (wet clutch) gearbox: generally sound but needs oil changes
+- **BMW X1 / 2 Series Active Tourer · F48 / F45 (2015–2022)**
+  - Engine mount and vibration complaints (B38 3-cylinder)
+  - 7-speed dual-clutch (DCT) jerky at low speed
+  - AdBlue (DEF) system faults
+  - Oil leaks (oil filter housing and valve cover gaskets)
+- **Mercedes-Benz A-Class / B-Class · W169 / W245 (2004–2012)**
+  - Autotronic CVT failures
+  - Front suspension wear
+  - A/C condenser and compressor faults
+- **Mercedes-Benz A-Class / B-Class / CLA / GLA · W176 / W246 / C117 / X156 (2012–2019)**
+  - 7G-DCT dual-clutch: jerky shifts, mechatronic
+  - Camshaft adjuster rattle at cold start (M270)
+  - Crankshaft bearing / EGR issues (1.5 dCi diesel)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mercedes-Benz M-Class / GL · W164 / X164 (2005–2011)**
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - 7G-Tronic automatic: conductor plate / harsh shifts
+  - Airmatic leaks
+  - Rust (tailgate and around the rear number plate)
+- **Volvo XC60 / S60 / V60 · 1st gen (S60/V60 2010-2018) (2008–2017)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Automatic gearbox harsh shifts (old fluid)
+  - EGR and intake swirl flap issues (2.4 D5)
+  - AWD (Haldex) coupling not serviced
+  - Crankcase breather (PCV) blockage (5-cyl petrol)
 - **Volvo XC90 · 2nd gen (2015–2026)**
   - Infotainment (Sensus) freezes and electrical glitches
   - Air suspension faults (if fitted)
@@ -62,7 +115,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **BMW X5 · G05 (2018–2026)**
   - Air suspension leaks and compressor failure
   - AdBlue (DEF) system faults
-- **Mercedes-Benz A-Class · W177 (incl. CLA C118, B W247, GLA H247) (2018–2026)**
+- **Mercedes-Benz A-Class / B-Class / CLA / GLA · W177 / W247 / C118 / H247 (2018–2026)**
   - 7G-DCT dual-clutch: jerky shifts, mechatronic
   - AdBlue (DEF) system faults
 - **Mercedes-Benz C-Class · W206 (2021–2026)**
@@ -90,14 +143,61 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - High oil consumption (2.0 petrol, early cars)
   - Infotainment (Sensus) freezes and electrical glitches
   - EGR valve and DPF clogging (diesel, short trips)
+- **Ford Puma · 2nd gen (crossover) (2019–2026)**
+  - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
+- **Renault Megane / Scenic · 2nd gen (2002–2009)**
+  - Timing belt replacement due
+  - Ignition coil failures
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+  - Diesel injector wear
+  - Turbo failures (1.9 dCi)
+  - Keycard reader and electrical faults
+  - Rear axle bearing wear
+- **Renault Megane / Scenic / Fluence · 3rd gen (2008–2016)**
+  - Timing belt replacement due
+  - High oil use and timing chain wear (1.2 TCe 115-130 hp)
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+  - EGR valve and DPF clogging (diesel, short trips)
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - Keycard and electrical faults
 - **Renault Megane · 4th gen (2016–2024)**
   - EDC dual-clutch automatic: jerky pull-away or clutch wear
   - EGR valve and DPF clogging (diesel, short trips)
   - R-Link 2 infotainment glitches
-- **Citroën C3 · 3rd gen (incl. C3 Aircross) (2016–2024)**
+- **Peugeot 3008 / 5008 · 1st gen (2009–2016)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+- **Peugeot 3008 / 5008 · 2nd gen (2016–2024)**
   - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
   - High oil consumption (1.2 PureTech)
   - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Timing chain wear (1.5 BlueHDi, early)
+  - Screen / electrical glitches
+- **Citroën C3 / C3 Aircross · 3rd gen (2016–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+- **Citroën C4 / C4 Picasso · 1st gen (2004–2013)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - 4-speed automatic (AL4/DP0) failures
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - Timing belt replacement due
+- **Citroën C4 / C4 Picasso · 2nd gen (2010–2022)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
 - **Opel / Vauxhall Astra · L (2021–2026)**
   - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
   - High oil consumption (1.2 PureTech)
@@ -123,7 +223,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - High oil consumption (1.2 PureTech)
   - AdBlue (DEF) tank/pump failure (BlueHDi)
   - Screen / electrical glitches
-- **Citroën C4 · 3rd gen (incl. C4 X) (2020–2026)**
+- **Citroën C4 / C4 X · 3rd gen (2020–2026)**
   - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
   - High oil consumption (1.2 PureTech)
   - AdBlue (DEF) tank/pump failure (BlueHDi)
@@ -140,6 +240,24 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Opel / Vauxhall Zafira · C (Tourer) (2011–2019)**
   - PCV (breather) diaphragm failure and coolant leaks (1.4 Turbo)
   - EGR valve and DPF clogging (diesel, short trips)
+- **Opel / Vauxhall Grandland · X (1st gen) (2017–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Opel / Vauxhall Crossland · X (1st gen) (2017–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Citroën C5 Aircross · 1st gen (2018–2025)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Renault Arkana · 1st gen (2021–2026)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - Infotainment / electrical glitches
 - **Volkswagen T-Roc · 1st gen (2017–2025)**
   - 7-speed DSG (dry clutch) faults
   - Hesitation when cold (1.5 TSI, early cars)
@@ -188,6 +306,15 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Skoda Fabia · 4th gen (PJ) (2021–2026)**
   - 7-speed DSG (dry clutch) faults
   - Coolant leak from the plastic water pump / thermostat housing
+- **Skoda Kamiq / Scala · 1st gen (MQB A0) (2019–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Volkswagen T-Cross / Taigo · 1st gen (MQB A0) (2019–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Seat Arona · 1st gen (2017–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
 
 ## Too new for known problems (no problems on purpose; check years and engines only)
 
@@ -210,6 +337,8 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - Subaru Impreza / XV (Crosstrek) · 6th gen (Crosstrek 3rd gen) (2023–2026)
 - Nissan Micra · 6th gen (electric, Renault 5 based) (2025–2026)
 - Mazda Mazda2 · Mazda2 Hybrid (Toyota Yaris based) (2022–2026)
+- Hyundai Kona / Kona Electric · 2nd gen (SX2) (2023–2026)
+- Toyota C-HR · 2nd gen (2023–2026)
 - BMW 1 Series · F70 (2024–2026)
 - BMW 5 Series · G60/G61 (2023–2026)
 - BMW X1 · U11 (2022–2026)
@@ -218,10 +347,12 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - Mercedes-Benz GLC · X254 (2022–2026)
 - Ford Transit Custom · 2nd gen (2023–2026)
 - Fiat 500 · 500 Hybrid (2025, on the 500e body) (2025–2026)
-- Peugeot 3008 · 3rd gen (incl. 5008 III) (2024–2026)
-- Citroën C3 · 4th gen (incl. C3 Aircross II) (2024–2026)
+- Peugeot 3008 / 5008 · 3rd gen (2024–2026)
+- Citroën C3 / C3 Aircross · 4th gen (2024–2026)
 - Renault Clio · 6th gen (2026–2026)
 - Dacia Duster · 3rd gen (2024–2026)
+- Opel / Vauxhall Grandland · 2nd gen (2024–2026)
+- Citroën C5 Aircross · 2nd gen (2025–2026)
 - Audi A6 · C9 (2025–2026)
 - Audi Q3 · 3rd gen (2025–2026)
 - Audi Q5 · 3rd gen (2024–2026)
@@ -254,9 +385,12 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - Chevrolet Equinox · 3rd gen (2018–2024)
 - Tesla Model S · 2021 refresh (2021–2026)
 - Hyundai Sonata · DN8 (8th gen) (2020–2026)
+- Toyota C-HR · 1st gen (2016–2023)
 - Renault Kangoo · 3rd gen (incl. Mercedes Citan, Nissan Townstar) (2021–2026)
 - Volkswagen Jetta · Mk7 (2019–2026)
 
-Also: catalog names added in `data/catalog.json` (Tayron, C-HR+, Grand Highlander, TX, EV4, K4, Ioniq 9, Tourneo Courier,
-A6 e-tron, ES90, 6e, CX-70, N°8, Equinox EV, Blazer EV, Silverado EV, Optiq, Envista, Smart #5) and end years
-(Audi A1/A4 2025, Subaru Legacy 2025, Chevrolet Aveo 2020).
+Pages renamed to include a sister model they already described (e.g. `3008 / 5008`, `Mazda3 / CX-30`,
+`A-Class / B-Class / CLA / GLA`) are in the first list too.
+
+Also: catalog names added in `data/catalog.json` (Tayron, C-HR+, Grand Highlander, TX, EV4, K4, Ioniq 9, Tourneo Courier, A6 e-tron, ES90, 6e, CX-70, N°8, Equinox EV, Blazer EV, Silverado EV, Optiq, Envista, #5)
+and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 2020, Audi e-tron 2025, Ford Edge 2024, Ford Escape 2025, Toyota Venza 2024, Kia Rio 2023, Kia Forte 2024).

@@ -144,6 +144,15 @@ NEW = {
         "complaint_group": "engine",
         "repair_cost_id": "oil_consumption_repair",
     },
+    "kona_ev_recall": {
+        "title": "Kona Electric battery recall (fire risk, 2018-2020): battery replaced",
+        "frequency": "common",
+        "severity": "critical",
+        "symptoms": ["Charging was limited to 90% until the fix"],
+        "what_to_check": ["Ask for proof the battery recall was done"],
+        "complaint_group": "hybrid_ev",
+        "repair_cost_id": "ev_battery",
+    },
     "mx5_gearbox": {
         "title": "Manual gearbox noise or failure on early cars (2015-2017)",
         "frequency": "occasional",
@@ -650,6 +659,92 @@ PAGES += [
          [eng("fire10", "1.0 mild hybrid (65 hp)", "gas")]),
 ]
 
+# Round 2 (2026-12-21): bestsellers that share engines with pages we already have.
+MQB_A0 = [prob("dsg7_dq200", ["tsi10", "tsi15"]), prob("coolant_housing_leak", ["tsi10", "tsi15"])]
+PAGES += [
+    page(VW, "skoda_kamiq_scala", "Skoda", "Kamiq / Scala", "1st gen (MQB A0)", [2019, 2026], EU, ["suv", "hatchback"],
+         [eng("tsi10", "1.0 TSI (95-116 hp)", "gas"), eng("tsi15", "1.5 TSI (150 hp)", "gas"),
+          eng("tdi16", "1.6 TDI (95-116 hp)", "diesel", [2019, 2021])],
+         ["Roomy for its size", "Practical, efficient"], MQB_A0, ["A diesel used mostly in the city is a DPF risk"]),
+    page(VW, "vw_tcross_taigo", "Volkswagen", "T-Cross / Taigo", "1st gen (MQB A0)", [2019, 2026], EU, ["suv"],
+         [eng("tsi10", "1.0 TSI (95-116 hp)", "gas"), eng("tsi15", "1.5 TSI (150 hp)", "gas"),
+          eng("tdi16", "1.6 TDI (95 hp)", "diesel", [2019, 2021])],
+         ["Compact and practical", "Modern safety equipment"], MQB_A0, ["A diesel used mostly in the city is a DPF risk"]),
+    page(VW, "seat_arona_1", "Seat", "Arona", "1st gen", [2017, 2026], EU, ["suv"],
+         [eng("tsi10", "1.0 TSI (95-116 hp)", "gas"), eng("tsi15", "1.5 TSI (150 hp)", "gas"),
+          eng("tdi16", "1.6 TDI (95-115 hp)", "diesel", [2017, 2021]), eng("tgi", "1.0 TGI (CNG, 90 hp)", "gas")],
+         ["Good to drive", "Compact and practical"], MQB_A0, ["A diesel used mostly in the city is a DPF risk"]),
+    page(FG, "ford_puma_2", "Ford", "Puma", "2nd gen (crossover)", [2019, 2026], EU, ["suv"],
+         [eng("eb10", "1.0 EcoBoost / mild hybrid (95-155 hp)", "gas"), eng("st15", "1.5 EcoBoost ST (200 hp)", "gas", [2020, 2026]),
+          eng("ev", "Puma Gen-E electric", "ev", [2025, 2026])],
+         ["Great to drive", "Practical"], [prob("ecoboost10_coolant", ["eb10"])],
+         ["For the 1.0 EcoBoost, ask about the oil-bath timing belt condition and the oil used"]),
+    page(AU, "hyundai_kona_os", "Hyundai", "Kona / Kona Electric", "1st gen (OS)", [2017, 2023], EUUS, ["suv"],
+         [eng("tgdi10", "1.0 T-GDi (120 hp)", "gas"), eng("tgdi16", "1.6 T-GDi (177-198 hp)", "gas"),
+          eng("i20", "2.0 (147 hp, US)", "gas"), eng("hev", "1.6 hybrid (141 hp)", "hybrid", [2019, 2023]),
+          eng("crdi", "1.6 CRDi (115-136 hp)", "diesel", [2018, 2021]), eng("ev", "Kona Electric (39-64 kWh)", "ev", [2018, 2023])],
+         ["Compact and practical", "Electric version available"],
+         [prob("kona_ev_recall", ["ev"], [2018, 2020]), prob("dct7", ["tgdi16", "hev"])],
+         ["Check every software update was done at the dealer"]),
+    page(AU, "hyundai_kona_sx2", "Hyundai", "Kona / Kona Electric", "2nd gen (SX2)", [2023, 2026], EUUS, ["suv"],
+         [eng("tgdi10", "1.0 T-GDi (120 hp)", "gas"), eng("tgdi16", "1.6 T-GDi (138-198 hp)", "gas"),
+          eng("hev", "1.6 hybrid (141 hp)", "hybrid"), eng("ev", "Kona Electric (48-65 kWh)", "ev")]),
+    page(FR, "opel_grandland_x", "Opel / Vauxhall", "Grandland", "X (1st gen)", [2017, 2024], EU, ["suv"],
+         [PURETECH, eng("bluehdi", "1.5/2.0 BlueHDi (130-177 hp)", "diesel"),
+          eng("phev", "1.6 plug-in hybrid (225-300 hp)", "hybrid", [2020, 2024])],
+         ["Comfortable", "Modern safety equipment"], STELLANTIS_PROBS,
+         ["Buy the best-maintained one you can find; rust and timing belt history matter most"]),
+    page(FR, "opel_grandland_2", "Opel / Vauxhall", "Grandland", "2nd gen", [2024, 2026], EU, ["suv"],
+         [eng("hybrid48", "1.2 Hybrid (136-145 hp, 48 V)", "hybrid"), eng("phev", "1.6 plug-in hybrid (195 hp)", "hybrid"),
+          eng("ev", "Grandland Electric", "ev")]),
+    page(FR, "opel_crossland_x", "Opel / Vauxhall", "Crossland", "X (1st gen)", [2017, 2024], EU, ["suv"],
+         [PURETECH, BLUEHDI], ["Compact and practical", "Comfortable"], STELLANTIS_PROBS,
+         ["Buy the best-maintained one you can find; rust and timing belt history matter most"]),
+    page(FR, "citroen_c5_aircross_1", "Citroën", "C5 Aircross", "1st gen", [2018, 2025], EU, ["suv"],
+         [PURETECH, eng("thp16", "1.6 PureTech (180 hp)", "gas"), eng("bluehdi", "1.5/2.0 BlueHDi (130-180 hp)", "diesel"),
+          eng("phev", "1.6 plug-in hybrid (225 hp)", "hybrid", [2020, 2025])],
+         ["Very comfortable", "Very practical"], STELLANTIS_PROBS,
+         ["Buy the best-maintained one you can find; rust and timing belt history matter most"]),
+    page(FR, "citroen_c5_aircross_2", "Citroën", "C5 Aircross", "2nd gen", [2025, 2026], EU, ["suv"],
+         [eng("hybrid48", "1.2 Hybrid (145 hp, 48 V)", "hybrid"), eng("phev", "1.6 plug-in hybrid (195 hp)", "hybrid"),
+          eng("ev", "ë-C5 Aircross electric", "ev")]),
+    page(FR, "renault_arkana_1", "Renault", "Arkana", "1st gen", [2021, 2026], EU, ["suv"],
+         [eng("tce13", "1.3 TCe mild hybrid (140-160 hp)", "gas"), eng("etech", "E-Tech hybrid (145 hp)", "hybrid")],
+         ["Comfortable", "Modern and efficient"], [prob("edc_gearbox", ["tce13"]), prob("clio5_infotainment")],
+         ["Check every software update was done at the dealer"]),
+    page(AU, "toyota_chr_1", "Toyota", "C-HR", "1st gen", [2016, 2023], EUUS, ["suv"],
+         [eng("t12", "1.2 turbo (116 hp)", "gas"), eng("i20", "2.0 (144 hp, US)", "gas"), eng("hev18", "1.8 hybrid (122 hp)", "hybrid"),
+          eng("hev20", "2.0 hybrid (184 hp)", "hybrid", [2019, 2023])], **NL),
+    page(AU, "toyota_chr_2", "Toyota", "C-HR", "2nd gen", [2023, 2026], EU, ["suv"],
+         [eng("hev18", "1.8 hybrid (140 hp)", "hybrid"), eng("hev20", "2.0 hybrid (197 hp)", "hybrid"),
+          eng("phev", "2.0 plug-in hybrid (223 hp)", "hybrid")]),
+]
+
+# Pages that already cover a sister model ("incl. 5008"): name it, so picking "Peugeot 5008" finds the page.
+RENAME = {
+    "ford_focus_2": ("Focus / C-Max", "Mk2"),
+    "ford_focus_3": ("Focus / C-Max", "Mk3 (incl. US Focus)"),
+    "ford_mondeo_4": ("Mondeo / S-Max / Galaxy", "Mk4"),
+    "bmw_x1_f48": ("X1 / 2 Series Active Tourer", "F48 / F45"),
+    "mb_a_w169": ("A-Class / B-Class", "W169 / W245"),
+    "mb_a_w176": ("A-Class / B-Class / CLA / GLA", "W176 / W246 / C117 / X156"),
+    "mb_a_w177": ("A-Class / B-Class / CLA / GLA", "W177 / W247 / C118 / H247"),
+    "mb_ml_w164": ("M-Class / GL", "W164 / X164"),
+    "volvo_xc60_1": ("XC60 / S60 / V60", "1st gen (S60/V60 2010-2018)"),
+    "peugeot_3008_1": ("3008 / 5008", "1st gen"),
+    "peugeot_3008_2": ("3008 / 5008", "2nd gen"),
+    "peugeot_3008_3": ("3008 / 5008", "3rd gen"),
+    "citroen_c3_3": ("C3 / C3 Aircross", "3rd gen"),
+    "citroen_c3_4": ("C3 / C3 Aircross", "4th gen"),
+    "citroen_c4_1": ("C4 / C4 Picasso", "1st gen"),
+    "citroen_c4_2": ("C4 / C4 Picasso", "2nd gen"),
+    "citroen_c4_3": ("C4 / C4 X", "3rd gen"),
+    "renault_megane_2": ("Megane / Scenic", "2nd gen"),
+    "renault_megane_3": ("Megane / Scenic / Fluence", "3rd gen"),
+    "toyota_prius_xw30": ("Prius / Prius+", "XW30 (3rd gen)"),
+    "mazda_3_bp": ("Mazda3 / CX-30", "BP (4th gen)"),
+}
+
 # Generations still on sale: extend their years (and mark for review).
 EXTEND = {
     "volvo_xc90_2": 2026,
@@ -679,6 +774,13 @@ for f in MODEL_FILES:
     files[f]["models"] = [m for m in files[f]["models"] if m["id"] not in new_ids]
 for f, m in PAGES:
     files[f]["models"].append(m)
+
+for pid, (model, gen) in RENAME.items():
+    m = find_page(pid)
+    if m is None:
+        raise SystemExit(f"no page {pid}")
+    m["model"], m["generation"] = model, gen
+    m["review"] = REVIEW
 
 for pid, to in {**EXTEND, **SHORTEN}.items():
     m = find_page(pid)
@@ -732,6 +834,12 @@ CATALOG_YEARS = {
     ("Audi", "A1"): 2025,
     ("Subaru", "Legacy"): 2025,
     ("Chevrolet", "Aveo"): 2020,
+    ("Audi", "e-tron"): 2025,
+    ("Ford", "Edge"): 2024,
+    ("Ford", "Escape"): 2025,
+    ("Toyota", "Venza"): 2024,
+    ("Kia", "Rio"): 2023,
+    ("Kia", "Forte"): 2024,
 }
 
 cat = json.load(open("data/catalog.json"))
@@ -762,3 +870,44 @@ lines += [" ]", "}"]
 open("data/catalog.json", "w").write("\n".join(lines) + "\n")
 print(f"{len(PAGES)} pages ({sum(1 for _, m in PAGES if m.get('too_new'))} too new), "
       f"{sum(len(v) for v in CATALOG_ADD.values())} catalog names")
+
+# The mechanic's list (docs/mechanic-review-newer-cars.md), rebuilt from the data every run.
+rows = {"probs": [], "too": [], "nl": []}
+for f in MODEL_FILES:
+    for m in files[f]["models"]:
+        if "review" not in m:
+            continue
+        name = f"{m['make']} {m['model']} · {m['generation']} ({m['years'][0]}–{m['years'][1]})"
+        if m.get("too_new"):
+            rows["too"].append(name)
+        elif m.get("not_listed"):
+            rows["nl"].append(name)
+        else:
+            rows["probs"].append((name, [p["title"] for p in m["problems"]]))
+doc = [
+    "# Mechanic review: newer cars (2026-12 sweep)",
+    "",
+    "Added or changed in `data/models/*.json` by `scripts/catalog/generations_2026.py` (every page carries `\"review\"`).",
+    "AI-drafted from general knowledge. Please check the years, the engines and the problems below.",
+    "",
+    "## Pages with problems (check each problem applies to this generation and engine)",
+    "",
+]
+for name, titles in rows["probs"]:
+    doc.append(f"- **{name}**")
+    doc += [f"  - {t}" for t in titles]
+doc += ["", "## Too new for known problems (no problems on purpose; check years and engines only)", ""]
+doc += [f"- {n}" for n in rows["too"]]
+doc += ["", "## Problems not drafted yet (pickable by name, years and engines; check years and engines)", ""]
+doc += [f"- {n}" for n in rows["nl"]]
+doc += [
+    "",
+    "Pages renamed to include a sister model they already described (e.g. `3008 / 5008`, `Mazda3 / CX-30`,",
+    "`A-Class / B-Class / CLA / GLA`) are in the first list too.",
+    "",
+    "Also: catalog names added in `data/catalog.json` (" + ", ".join(n for v in CATALOG_ADD.values() for n, *_ in v) + ")",
+    "and end years (" + ", ".join(f"{mk} {n} {to}" for (mk, n), to in CATALOG_YEARS.items()) + ").",
+    "",
+]
+open("docs/mechanic-review-newer-cars.md", "w").write("\n".join(doc))
+print(f"mechanic list: {len(rows['probs'])} with problems, {len(rows['too'])} too new, {len(rows['nl'])} not listed")
