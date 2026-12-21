@@ -26,9 +26,6 @@ export default function LearnScreen() {
           <CarArt kind="coupe" width={130} color={t.onNight} />
           <View style={[styles.lane, { backgroundColor: t.lane }]} />
         </View>
-        <AppText variant="overline" tone="lane">
-          Learn
-        </AppText>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
           Buy smarter
         </AppText>

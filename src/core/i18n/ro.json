@@ -881,5 +881,15 @@
   "{n} de mașini": "{n} de mașini",
   "1 with a verdict": "1 cu verdict",
   "{n} with a verdict": "{n} cu verdict",
-  "{check}: I noticed a problem there. Has that been looked at?": "{check}: am observat o problemă aici. S-a uitat cineva la asta?"
+  "{check}: I noticed a problem there. Has that been looked at?": "{check}: am observat o problemă aici. S-a uitat cineva la asta?",
+  "Type it": "Scrie-l",
+  "Reading the VIN…": "Citesc VIN-ul…",
+  "Every US model in NHTSA’s list": "Orice model american din lista NHTSA",
+  "P0301 or “shakes”": "P0301 sau „tremură”",
+  "Check-engine light on? A cheap OBD2 reader (about $20 / 100 lei) or any parts store can read the code. Then search it above.": "S-a aprins martorul de motor? Un cititor OBD2 ieftin (cam 100 lei) sau orice magazin de piese îți poate citi codul. Apoi caută-l mai sus.",
+  "No cars marked as bought yet. Mark one on its verdict.": "Nicio mașină marcată drept cumpărată. O poți marca din verdictul ei.",
+  "No cars you passed on yet.": "Nicio mașină refuzată încă.",
+  "Premium feature": "Funcție Premium",
+  "Language and region": "Limba și regiunea",
+  "About": "Despre aplicație"
 }

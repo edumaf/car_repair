@@ -38,11 +38,14 @@ function NextStep({
   progress,
   verdict,
   verdictLabel,
+  resumed,
 }: {
   car: CarRecord;
   progress: Progress;
   verdict: Verdict | null;
   verdictLabel: string | null;
+  /** This car is the banner's "Continue" button: don't repeat the word here. */
+  resumed?: boolean;
 }) {
   const t = useTheme();
   const decided = verdict && verdict !== 'INCOMPLETE';
@@ -95,10 +98,12 @@ function NextStep({
         </AppText>
       )}
       <View style={styles.nextAction}>
-        <AppText variant="label" tone="brand">
-          {action}
-        </AppText>
-        <Ionicons name="chevron-forward" size={16} color={t.brand} />
+        {resumed ? null : (
+          <AppText variant="label" tone="brand">
+            {action}
+          </AppText>
+        )}
+        <Ionicons name="chevron-forward" size={16} color={resumed ? t.faint : t.brand} />
       </View>
     </Pressable>
   );
@@ -110,12 +115,14 @@ function CarCard({
   selecting,
   selected,
   onSelect,
+  resumed,
 }: {
   car: CarRecord;
   progress: Progress;
   selecting?: boolean;
   selected?: boolean;
   onSelect?: () => void;
+  resumed?: boolean;
 }) {
   const t = useTheme();
   const recalls = car.report?.recalls?.length;
@@ -163,7 +170,7 @@ function CarCard({
           <Ionicons name="chevron-forward" size={18} color={t.faint} />
         )}
       </Pressable>
-      {selecting ? null : <NextStep car={car} progress={progress} verdict={verdict} verdictLabel={verdictLabel} />}
+      {selecting ? null : <NextStep car={car} progress={progress} verdict={verdict} verdictLabel={verdictLabel} resumed={resumed} />}
     </View>
   );
 }
@@ -192,22 +199,24 @@ export default function GarageScreen() {
   const [selected, setSelected] = useState<string[]>([]);
 
   if (cars.isSuccess && list.length > 0) {
-    const shown = filter === 'all' ? list : list.filter((c) => c.status === filter);
+    const activity = (c: CarRecord) => Math.max(summaries.data?.[c.id]?.lastAt ?? 0, c.updatedAt ?? 0, c.createdAt ?? 0);
+    const sorted = [...list].sort((a, b) => activity(b) - activity(a));
+    const shown = filter === 'all' ? sorted : sorted.filter((c) => c.status === filter);
+    const decided = list.filter((c) => c.verdict && c.verdict !== 'INCOMPLETE').length;
     const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= 3 ? s : [...s, id]));
     return (
       <Screen>
         <NightPanel style={styles.banner}>
-          <AppText variant="overline" tone="lane">
-            Your garage
-          </AppText>
           <AppText variant="display" tone="onNight" accessibilityRole="header">
-            Cars you’re checking
+            Your garage
           </AppText>
           <AppText variant="label" tone="onNightMuted">
             {[
               plural(list.length, '1 car', '{n} cars', '{n} de mașini'),
-              plural(list.filter((c) => c.verdict && c.verdict !== 'INCOMPLETE').length, '1 with a verdict', '{n} with a verdict'),
-            ].join(' · ')}
+              decided ? plural(decided, '1 with a verdict', '{n} with a verdict') : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </AppText>
           <RoadScene hero={bodyKind(list[0].body)} heroWidth={120} height={92} />
           {!selecting && resume ? (
@@ -238,11 +247,16 @@ export default function GarageScreen() {
             selecting={selecting}
             selected={selected.includes(c.id)}
             onSelect={() => toggle(c.id)}
+            resumed={!selecting && c.id === resume?.id}
           />
         ))}
         {shown.length === 0 ? (
           <AppText tone="muted" align="center">
-            No cars here.
+            {filter === 'bought'
+              ? 'No cars marked as bought yet. Mark one on its verdict.'
+              : filter === 'passed'
+                ? 'No cars you passed on yet.'
+                : 'No cars here.'}
           </AppText>
         ) : null}
         {list.length >= 2 ? (
@@ -269,8 +283,9 @@ export default function GarageScreen() {
             </View>
           ) : (
             <Button
-              label={premium ? 'Compare cars' : 'Compare cars (Premium)'}
-              icon="git-compare-outline"
+              label="Compare cars"
+              icon={premium ? 'git-compare-outline' : 'lock-closed-outline'}
+              accessibilityHint={premium ? undefined : tr('Premium feature')}
               kind="secondary"
               onPress={() =>
                 premium ? setSelecting(true) : router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } })
@@ -285,9 +300,6 @@ export default function GarageScreen() {
   return (
     <Screen>
       <NightPanel style={styles.hero}>
-        <AppText variant="overline" tone="lane">
-          Your garage
-        </AppText>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
           Check your first car
         </AppText>
@@ -313,7 +325,6 @@ export default function GarageScreen() {
               {x.text}
             </AppText>
           </View>
-          <Ionicons name={x.icon} size={22} color={t.brand} />
         </View>
       ))}
     </Screen>
@@ -321,9 +332,9 @@ export default function GarageScreen() {
 }
 
 const STEPS = [
-  { title: 'Add the car', text: 'Scan the VIN or pick the make and model.', icon: 'barcode-outline' },
-  { title: 'Walk around it', text: 'A 15-minute guided check, problem areas first.', icon: 'clipboard-outline' },
-  { title: 'Get a clear verdict', text: 'Likely repairs, questions for the seller and an offer.', icon: 'speedometer-outline' },
+  { title: 'Add the car', text: 'Scan the VIN or pick the make and model.' },
+  { title: 'Walk around it', text: 'A 15-minute guided check, problem areas first.' },
+  { title: 'Get a clear verdict', text: 'Likely repairs, questions for the seller and an offer.' },
 ] as const;
 
 const styles = StyleSheet.create({

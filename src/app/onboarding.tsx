@@ -256,11 +256,11 @@ const styles = StyleSheet.create({
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.xl, paddingTop: space.lg },
   brandDot: { width: 10, height: 10, borderRadius: 5 },
   welcomeText: { flex: 1, justifyContent: 'flex-end', paddingHorizontal: space.xl, paddingBottom: space.xl, gap: space.md },
-  bigHero: { fontSize: 68, lineHeight: 66 },
+  bigHero: { fontSize: 68, lineHeight: 66, textTransform: 'uppercase' },
   content: { padding: space.xl, gap: space.md },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.lg },
   back: { minWidth: minTouch, minHeight: minTouch, justifyContent: 'center', marginLeft: -space.sm },
-  question: { fontSize: 46, lineHeight: 46 },
+  question: { fontSize: 42, lineHeight: 44 },
   options: { gap: space.sm, marginTop: space.md },
   option: {
     flexDirection: 'row',

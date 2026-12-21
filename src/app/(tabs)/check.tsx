@@ -45,7 +45,8 @@ export default function CheckScreen() {
       if (vin) router.push({ pathname: '/add/vin', params: { vin, from: aiIsSample() ? 'sample' : 'photo' } });
       else Alert.alert('Couldn’t read the VIN', 'Try again a bit closer, without glare, or type it.');
     } catch (e) {
-      if (e instanceof PhotoPermissionError) Alert.alert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
+      if (e instanceof PhotoPermissionError)
+        Alert.alert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
       else Alert.alert('Couldn’t read the VIN', tr((e as Error).message));
     } finally {
       if (uri) deleteTempImages([uri]);
@@ -64,21 +65,29 @@ export default function CheckScreen() {
   return (
     <Screen>
       <NightPanel style={styles.hero}>
-        <AppText variant="overline" tone="lane">
-          Check a car
-        </AppText>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
           Start with the VIN
         </AppText>
         <AppText tone="onNightMuted">The 17-character code on the windshield or the driver’s door frame.</AppText>
         <VinSpots />
         <Button label="Scan the VIN barcode" kind="road" icon="barcode-outline" onPress={() => router.push('/add/scan')} />
+        {/* The other two ways to enter the same VIN, side by side under the main one. */}
         <View style={[styles.typeRow, { borderColor: t.nightRaised }]}>
-          <Button label="Type the VIN instead" kind="roadGhost" icon="keypad-outline" onPress={() => router.push('/add/vin')} />
+          <View style={styles.half}>
+            <Button label="Type it" kind="roadGhost" compact icon="keypad-outline" onPress={() => router.push('/add/vin')} />
+          </View>
+          <View style={[styles.split, { backgroundColor: t.nightRaised }]} />
+          <View style={styles.half}>
+            {reading ? (
+              <ActivityIndicator color={t.lane} style={styles.reading} accessibilityLabel={tr('Reading the VIN…')} />
+            ) : (
+              <Button label="Take a photo" kind="roadGhost" compact icon="camera-outline" onPress={askSource} />
+            )}
+          </View>
         </View>
       </NightPanel>
 
-      <AppText variant="overline" tone="muted">
+      <AppText variant="heading" accessibilityRole="header">
         No VIN yet?
       </AppText>
       <Card>
@@ -90,18 +99,10 @@ export default function CheckScreen() {
         />
         <Divider />
         <Row
-          icon="flag-outline"
+          icon="search-outline"
           title="US car not in our list?"
-          subtitle="Search every US model in NHTSA’s list"
+          subtitle="Every US model in NHTSA’s list"
           onPress={() => router.push('/add/ymm')}
-        />
-        <Divider />
-        <Row
-          icon="camera-outline"
-          title="Take a photo of the VIN"
-          subtitle="We read the 17 characters for you"
-          right={reading ? <ActivityIndicator color={t.brand} /> : undefined}
-          onPress={reading ? undefined : askSource}
         />
       </Card>
       <AppText variant="caption" tone="muted">
@@ -116,5 +117,15 @@ const styles = StyleSheet.create({
   hero: { gap: space.md },
   spots: { alignSelf: 'center', width: 180, height: 75, marginVertical: space.sm },
   spot: { position: 'absolute', width: 14, height: 14, borderRadius: radius.pill, borderWidth: 3 },
-  typeRow: { borderTopWidth: 1, marginHorizontal: -space.xl, marginBottom: -space.md, paddingHorizontal: space.md },
+  typeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    marginHorizontal: -space.xl,
+    marginBottom: -space.md,
+    paddingHorizontal: space.xs,
+  },
+  half: { flex: 1 },
+  split: { width: 1, alignSelf: 'stretch', marginVertical: space.md },
+  reading: { minHeight: 52 },
 });

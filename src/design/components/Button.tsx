@@ -18,9 +18,11 @@ export interface ButtonProps {
   loading?: boolean;
   disabled?: boolean;
   accessibilityHint?: string;
+  /** Less side padding, for two buttons side by side. */
+  compact?: boolean;
 }
 
-export function Button({ label, onPress, kind = 'primary', icon, loading, disabled, accessibilityHint }: ButtonProps) {
+export function Button({ label, onPress, kind = 'primary', icon, loading, disabled, accessibilityHint, compact }: ButtonProps) {
   const t = useTheme();
   const inactive = disabled || loading;
   const bg = { primary: t.brand, secondary: t.surface, ghost: 'transparent', road: t.lane, roadGhost: 'transparent' }[kind];
@@ -38,6 +40,7 @@ export function Button({ label, onPress, kind = 'primary', icon, loading, disabl
       }}
       style={({ pressed }) => [
         styles.base,
+        compact && styles.compact,
         {
           backgroundColor: bg,
           borderColor: kind === 'secondary' ? t.borderStrong : 'transparent',
@@ -57,5 +60,6 @@ export function Button({ label, onPress, kind = 'primary', icon, loading, disabl
 
 const styles = StyleSheet.create({
   base: { minHeight: minTouch + 8, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: space.xl, justifyContent: 'center' },
+  compact: { paddingHorizontal: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
 });

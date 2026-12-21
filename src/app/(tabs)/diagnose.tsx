@@ -12,6 +12,7 @@ import { Divider, Row } from '@/design/components/Row';
 import { NightPanel } from '@/design/components/NightPanel';
 import { SectionHead } from '@/design/components/SectionHead';
 import { Screen } from '@/design/components/Screen';
+import { Tag } from '@/design/components/Tag';
 import { radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
 import { tr } from '@/core/i18n/i18n';
@@ -52,15 +53,14 @@ export default function DiagnoseScreen() {
   const categories = useMemo(() => [...new Set(SYMPTOMS.map((s) => s.category))], []);
 
   const lastParts = useLastPartsCar();
+  // One symptom group open at a time (a grid of lamps instead of nine long boxed lists).
+  const [openCat, setOpenCat] = useState<string>(categories[0]);
 
   const openCode = (code: string) => router.push({ pathname: '/diagnose/code/[code]', params: { code } });
 
   return (
     <Screen>
       <NightPanel style={styles.hero}>
-        <AppText variant="overline" tone="lane">
-          Diagnose
-        </AppText>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
           What’s wrong with the car?
         </AppText>
@@ -70,7 +70,7 @@ export default function DiagnoseScreen() {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder={tr('e.g. P0301, “misfire” or “shakes”')}
+            placeholder={tr('P0301 or “shakes”')}
             placeholderTextColor={t.onNightMuted}
             autoCapitalize="none"
             autoCorrect={false}
@@ -78,7 +78,7 @@ export default function DiagnoseScreen() {
             submitBehavior="blurAndSubmit"
             onSubmitEditing={() => CODE_PATTERN.test(exact) && openCode(exact)}
             accessibilityLabel={tr('Search error codes')}
-            style={[type.mono, { flex: 1, color: t.onNight, paddingVertical: space.md }]}
+            style={[query ? type.mono : type.body, { flex: 1, color: t.onNight, paddingVertical: space.md, minHeight: 48 }]}
           />
         </View>
       </NightPanel>
@@ -112,10 +112,61 @@ export default function DiagnoseScreen() {
           ) : null}
         </Card>
       ) : null}
-      <AppText variant="caption" tone="muted">
-        Check-engine light on? You need the code first: plug a cheap OBD2 reader (about $20 / 100 lei) into the socket under the dashboard,
-        or ask a parts store or mechanic to read it.
+      <AppText variant="title" accessibilityRole="header" style={{ marginTop: space.xs }}>
+        Or describe what’s happening
       </AppText>
+      <View style={styles.grid} accessibilityRole="tablist">
+        {categories.map((cat) => {
+          const on = cat === openCat;
+          const urgent = SYMPTOMS.some((s) => s.category === cat && s.urgency_hint === 'stop_now');
+          return (
+            <Pressable
+              key={cat}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={tr(cat)}
+              onPress={() => setOpenCat(cat)}
+              style={({ pressed }) => [
+                styles.tile,
+                { backgroundColor: on ? t.tint.brand : t.surface, borderColor: on ? t.brand : t.border, opacity: pressed ? 0.8 : 1 },
+              ]}>
+              <View style={[styles.tileLamp, { backgroundColor: t.night, borderColor: t.nightRaised }]}>
+                <Ionicons name={CATEGORY_ICON[cat] ?? 'help-circle-outline'} size={19} color={t.lane} />
+                {urgent ? <View style={[styles.urgentDot, { backgroundColor: t.stop, borderColor: t.night }]} /> : null}
+              </View>
+              <AppText variant="label" align="center" numberOfLines={2} style={on ? { color: t.brand } : undefined}>
+                {cat}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.category}>
+        <SectionHead icon={CATEGORY_ICON[openCat] ?? 'help-circle-outline'} color={t.lane} title={openCat} />
+        <Card>
+          {SYMPTOMS.filter((s) => s.category === openCat).map((s, i) => (
+            <Fragment key={s.id}>
+              {i > 0 ? <Divider /> : null}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr(s.title) + (s.urgency_hint === 'stop_now' ? `. ${tr('Urgent')}` : '')}
+                onPress={() => router.push({ pathname: '/diagnose/symptom/[id]', params: { id: s.id } })}
+                style={({ pressed }) => [styles.symptom, pressed && { opacity: 0.7 }]}>
+                <AppText variant="bodyStrong" style={{ flex: 1 }}>
+                  {s.title}
+                </AppText>
+                {s.urgency_hint === 'stop_now' ? <Tag label="Urgent" color="stop" icon="warning" /> : null}
+                <Ionicons name="chevron-forward" size={18} color={t.faint} />
+              </Pressable>
+            </Fragment>
+          ))}
+          {openCat === 'Warning lights' ? (
+            <AppText variant="caption" tone="muted">
+              Check-engine light on? A cheap OBD2 reader (about $20 / 100 lei) or any parts store can read the code. Then search it above.
+            </AppText>
+          ) : null}
+        </Card>
+      </View>
 
       <PartsEntryCard
         title="Parts for my car"
@@ -130,35 +181,6 @@ export default function DiagnoseScreen() {
             : router.push({ pathname: '/add/model', params: { for: 'parts' } })
         }
       />
-
-      <AppText variant="title" accessibilityRole="header" style={{ marginTop: space.sm }}>
-        Or describe what’s happening
-      </AppText>
-      {categories.map((cat) => (
-        <View key={cat} style={styles.category}>
-          <SectionHead icon={CATEGORY_ICON[cat] ?? 'help-circle-outline'} color={t.lane} title={cat} />
-          <Card>
-            {SYMPTOMS.filter((s) => s.category === cat).map((s, i) => (
-              <Fragment key={s.id}>
-                {i > 0 ? <Divider /> : null}
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={tr(s.title)}
-                  onPress={() => router.push({ pathname: '/diagnose/symptom/[id]', params: { id: s.id } })}
-                  style={({ pressed }) => [styles.symptom, pressed && { opacity: 0.7 }]}>
-                  <AppText variant="bodyStrong" style={{ flex: 1 }}>
-                    {s.title}
-                  </AppText>
-                  {s.urgency_hint === 'stop_now' ? (
-                    <Ionicons name="warning" size={18} color={t.stop} accessibilityLabel={tr('Urgent')} />
-                  ) : null}
-                  <Ionicons name="chevron-forward" size={18} color={t.faint} />
-                </Pressable>
-              </Fragment>
-            ))}
-          </Card>
-        </View>
-      ))}
     </Screen>
   );
 }
@@ -174,6 +196,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
   },
   category: { gap: space.md },
-  catHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  tile: {
+    // Three per row on every phone width.
+    width: '31.5%',
+    flexGrow: 1,
+    minHeight: 96,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.sm,
+    paddingVertical: space.md,
+    paddingHorizontal: space.xs,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+  },
+  tileLamp: { width: 38, height: 38, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  urgentDot: { position: 'absolute', top: -3, right: -3, width: 11, height: 11, borderRadius: 6, borderWidth: 2 },
   symptom: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 44 },
 });

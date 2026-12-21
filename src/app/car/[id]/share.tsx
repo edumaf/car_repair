@@ -88,7 +88,7 @@ export default function ShareCard() {
       <ChoiceChips choices={FORMATS} value={format} onChange={setFormat} />
       <View ref={ref} collapsable={false} style={[styles.card, { width: W, height: H, backgroundColor: t.night }]}>
         <View style={styles.top}>
-          <AppText variant="overline" style={{ color: t.lane }}>
+          <AppText variant="caps" style={{ color: t.lane }}>
             Used car check
           </AppText>
           <AppText variant="display" style={{ color: t.onNight }}>
@@ -116,7 +116,7 @@ export default function ShareCard() {
         </View>
         <View style={styles.footer}>
           {!premium ? (
-            <AppText variant="overline" style={{ color: t.onNightMuted }}>
+            <AppText variant="caps" style={{ color: t.onNightMuted }}>
               Free check
             </AppText>
           ) : null}
