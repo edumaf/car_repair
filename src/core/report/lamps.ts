@@ -25,6 +25,8 @@ export interface LampInput {
   modelPageMayFit: boolean;
   /** Decimal separator for the compact badge ("2.3k" / "2,3k"). */
   decimal?: '.' | ',';
+  /** The car's generation is too new for known problems (model page with too_new). */
+  tooNew?: boolean;
 }
 
 /** 2315 → "2.3k", 12000 → "12k", 950 → "950". */
@@ -40,7 +42,7 @@ export function compactCount(n: number, decimal: '.' | ',' = '.'): string {
 
 const severeRecall = (r: Recall) => r.parkIt || r.parkOutside;
 
-export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = '.' }: LampInput): Lamp[] {
+export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = '.', tooNew = false }: LampInput): Lamp[] {
   // The report, only when its recall/complaint/rating data can exist (US-market car).
   const us = report && report.coverage !== 'none' ? report : null;
   const usOnly = (id: LampId): Lamp => ({ id, state: 'off', badge: null, note: report ? 'US cars only' : null });
@@ -48,9 +50,11 @@ export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = 
   const problems: Lamp =
     knownProblems === null
       ? { id: 'problems', state: 'off', badge: null, note: modelPageMayFit ? 'Pick the model' : 'Not in our data' }
-      : knownProblems === 0
-        ? { id: 'problems', state: 'dim', badge: '0', note: 'None listed' }
-        : { id: 'problems', state: 'lit', badge: String(knownProblems), note: null };
+      : tooNew
+        ? { id: 'problems', state: 'dim', badge: null, note: 'Too new' }
+        : knownProblems === 0
+          ? { id: 'problems', state: 'dim', badge: '0', note: 'None listed' }
+          : { id: 'problems', state: 'lit', badge: String(knownProblems), note: null };
 
   let recalls: Lamp;
   if (!us) recalls = usOnly('recalls');

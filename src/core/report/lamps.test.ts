@@ -105,3 +105,10 @@ describe('gaugeSegments', () => {
     [3, 0, 0],
   ])('%i of %i → %i of 18', (checked, total, lit) => expect(gaugeSegments(checked, total, 18)).toBe(lit));
 });
+
+describe('too new generation', () => {
+  it('shows a dim lamp that says so, with no count', () => {
+    const l = reportLamps({ report: null, knownProblems: 0, modelPageMayFit: true, tooNew: true })[0];
+    expect(l).toEqual({ id: 'problems', state: 'dim', badge: null, note: 'Too new' });
+  });
+});

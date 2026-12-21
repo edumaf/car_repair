@@ -47,6 +47,8 @@ export interface CatalogModel {
   years: [number, number | null];
   /** Engines as sold; `years` when fitted only part of the model's years (last = null: to the model's end). */
   engines: { name: string; fuel: Fuel; years?: [number, number | null] }[];
+  /** Only the years of a model that no model page covers (listed next to the model's pages). */
+  partial?: boolean;
 }
 export const catalogModel = (m: CatalogMake['models'][number]): CatalogModel => ({
   name: m.name,

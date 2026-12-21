@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": 1,
-  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model."
+  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model. Pages marked `review` were added or changed in the 2026-12 sweep (newer cars up to 2026); `too_new` pages list no problems on purpose."
  },
  "models": [
   {
@@ -4149,7 +4149,7 @@
    "generation": "ZE0 / ZE1",
    "years": [
     2010,
-    2024
+    2025
    ],
    "markets": [
     "eu",
@@ -4221,7 +4221,8 @@
      "JN3",
      "SJN"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mazda_3_bk_bl",
@@ -4535,7 +4536,7 @@
    "generation": "GJ/GL (3rd gen)",
    "years": [
     2012,
-    2023
+    2024
    ],
    "markets": [
     "eu",
@@ -4608,7 +4609,8 @@
      "3MZ",
      "JM3"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mazda_cx5_ke",
@@ -6388,7 +6390,7 @@
    "generation": "LY / JY",
    "years": [
     2013,
-    2024
+    2026
    ],
    "markets": [
     "eu"
@@ -6469,7 +6471,8 @@
      "JS2",
      "MA3"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "subaru_outback_forester",
@@ -8003,6 +8006,2486 @@
      "XP7"
     ]
    }
+  },
+  {
+   "id": "honda_civic_11",
+   "make": "Honda",
+   "model": "Civic",
+   "generation": "11th gen",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (158 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t15",
+     "name": "1.5 turbo (180-200 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ehev",
+     "name": "2.0 e:HEV hybrid (184 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "typer",
+     "name": "Type R 2.0 turbo (315-329 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Very reliable",
+    "Great to drive"
+   ],
+   "problems": [
+    {
+     "id": "sticky_steering",
+     "title": "Steering that feels sticky at steady speed (investigated by NHTSA)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Small corrections need extra force, then the wheel moves too far"
+     ],
+     "what_to_check": [
+      "On the test drive, make small steering corrections on a straight road",
+      "Ask whether the steering software or rack was updated"
+     ],
+     "complaint_group": "steering",
+     "repair_cost_id": "power_steering",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2022,
+      2024
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Sporty versions are often driven hard: check clutch, tires and brakes"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_crv_6",
+   "make": "Honda",
+   "model": "CR-V",
+   "generation": "6th gen",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (190 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ehev",
+     "name": "2.0 e:HEV hybrid (204 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 e:PHEV plug-in hybrid (184 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_accord_10",
+   "make": "Honda",
+   "model": "Accord",
+   "generation": "10th gen (US)",
+   "years": [
+    2018,
+    2022
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (192 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t20",
+     "name": "2.0 turbo (252 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (212 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Very reliable",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "accord10_ac",
+     "title": "A/C condenser leaks",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "A/C not cold"
+     ],
+     "what_to_check": [
+      "Test A/C"
+     ],
+     "complaint_group": "climate",
+     "repair_cost_id": "ac_condenser"
+    },
+    {
+     "id": "accord10_infotainment",
+     "title": "Infotainment / Bluetooth glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Freezes"
+     ],
+     "what_to_check": [
+      "Test the screen"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Check both keys and all driver-assist features work"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_accord_11",
+   "make": "Honda",
+   "model": "Accord",
+   "generation": "11th gen (US)",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (192 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (204 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_tucson_nx4",
+   "make": "Hyundai / Kia",
+   "model": "Tucson / Sportage",
+   "generation": "NX4 / NQ5",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tgdi",
+     "name": "1.6 T-GDi (150-180 hp, also mild hybrid)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 T-GDi hybrid (230 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 T-GDi plug-in hybrid (265 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "crdi",
+     "name": "1.6 CRDi (115-136 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "i25",
+     "name": "2.5 (US, 187 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Modern safety equipment",
+    "Good value"
+   ],
+   "problems": [
+    {
+     "id": "dct7",
+     "title": "7-speed dual-clutch (DCT) judder or jerky shifts",
+     "engines": [
+      "tgdi"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Jerky low-speed shifts"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "crdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mazda_3_bp",
+   "make": "Mazda",
+   "model": "Mazda3",
+   "generation": "BP (4th gen, incl. CX-30)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "g20",
+     "name": "2.0 Skyactiv-G (122-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "g25",
+     "name": "2.5 / 2.5 turbo (US, 186-250 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "x20",
+     "name": "2.0 Skyactiv-X (180-186 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d18",
+     "name": "1.8 Skyactiv-D (116 hp)",
+     "fuel": "diesel",
+     "years": [
+      2019,
+      2021
+     ]
+    }
+   ],
+   "strengths": [
+    "Great to drive",
+    "Premium feel"
+   ],
+   "problems": [
+    {
+     "id": "aeb_false_braking",
+     "title": "Emergency braking activating with nothing ahead (recall on early cars)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Sudden braking with nothing in front"
+     ],
+     "what_to_check": [
+      "Ask whether the recall software update was done"
+     ],
+     "complaint_group": "driver_assist",
+     "repair_cost_id": "adas_sensor",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2019,
+      2019
+     ]
+    },
+    {
+     "id": "mazda3_infotainment",
+     "title": "Infotainment \"ghost touch\" / screen faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen acts by itself"
+     ],
+     "what_to_check": [
+      "Test the screen"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Check both keys and all driver-assist features work"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mazda_mx5_nd",
+   "make": "Mazda",
+   "model": "MX-5",
+   "generation": "ND",
+   "years": [
+    2015,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "convertible"
+   ],
+   "engines": [
+    {
+     "id": "g15",
+     "name": "1.5 Skyactiv-G (131-132 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "g20",
+     "name": "2.0 Skyactiv-G (160-184 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Fun rear-wheel drive",
+    "Very reliable"
+   ],
+   "problems": [
+    {
+     "id": "mx5_gearbox",
+     "title": "Manual gearbox noise or failure on early cars (2015-2017)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Whine or grinding, gears hard to select"
+     ],
+     "what_to_check": [
+      "Shift through every gear on the test drive, also when warm"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_repair",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2015,
+      2017
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Sporty versions are often driven hard: check clutch, tires and brakes"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mazda_cx5_3",
+   "make": "Mazda",
+   "model": "CX-5",
+   "generation": "3rd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "g25",
+     "name": "2.5 e-Skyactiv G (141-187 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mitsubishi_asx_2",
+   "make": "Mitsubishi",
+   "model": "ASX",
+   "generation": "2nd gen (Renault Captur based)",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t10",
+     "name": "1.0 MPI-T (91 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t13",
+     "name": "1.3 DI-T mild hybrid (140-158 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 HEV full hybrid (143 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mitsubishi_outlander_4",
+   "make": "Mitsubishi",
+   "model": "Outlander",
+   "generation": "4th gen",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "g25",
+     "name": "2.5 (US, 181 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "phev",
+     "name": "2.4 plug-in hybrid (248-302 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_altima_l34",
+   "make": "Nissan",
+   "model": "Altima",
+   "generation": "L34 (6th gen)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i25",
+     "name": "2.5 (188 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "vc20",
+     "name": "2.0 VC-Turbo (236-248 hp)",
+     "fuel": "gas",
+     "years": [
+      2019,
+      2022
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Efficient"
+   ],
+   "problems": [
+    {
+     "id": "cvt_judder",
+     "title": "CVT automatic: judder, whine or slipping",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Whining",
+      "Loss of power uphill"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for CVT fluid changes and any CVT replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement"
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_leaf_3",
+   "make": "Nissan",
+   "model": "Leaf",
+   "generation": "3rd gen",
+   "years": [
+    2026,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "ev",
+     "name": "Electric (52-75 kWh)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_camry_xv80",
+   "make": "Toyota",
+   "model": "Camry",
+   "generation": "XV80",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "2.5 hybrid (225-232 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_hilux_8",
+   "make": "Toyota",
+   "model": "Hilux",
+   "generation": "8th gen (AN120/130)",
+   "years": [
+    2015,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "gd24",
+     "name": "2.4 D-4D (150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "gd28",
+     "name": "2.8 D-4D (177-204 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Tough and capable",
+    "Capable 4x4"
+   ],
+   "problems": [
+    {
+     "id": "hilux_dpf",
+     "title": "DPF blocking with white exhaust smoke (2.8 diesel, 2015-2020)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "White smoke from the exhaust",
+      "DPF warning light"
+     ],
+     "what_to_check": [
+      "Ask whether Toyota's DPF fix was done",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean",
+     "engines": [
+      "gd28"
+     ],
+     "years": [
+      2015,
+      2020
+     ]
+    },
+    {
+     "id": "hilux_leaf",
+     "title": "Leaf spring wear from overloading",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Sagging rear"
+     ],
+     "what_to_check": [
+      "Look at the rear ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "4x4 versions often worked hard off-road: check underneath"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_tacoma_3",
+   "make": "Toyota",
+   "model": "Tacoma",
+   "generation": "3rd gen",
+   "years": [
+    2016,
+    2023
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "i27",
+     "name": "2.7 (159 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6_35",
+     "name": "3.5 V6 (278 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Tough and capable",
+    "Strong resale value"
+   ],
+   "problems": [
+    {
+     "id": "auto_hunting",
+     "title": "Automatic gearbox hunting between gears (V6)",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Frequent, slow downshifts on hills"
+     ],
+     "what_to_check": [
+      "Test drive up a hill and at motorway speed"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_service",
+     "engines": [
+      "v6_35"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "4x4 versions often worked hard off-road: check underneath"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_tacoma_4",
+   "make": "Toyota",
+   "model": "Tacoma",
+   "generation": "4th gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "t24",
+     "name": "2.4 turbo (228-278 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.4 i-Force Max hybrid (326 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_prius_xw60",
+   "make": "Toyota",
+   "model": "Prius",
+   "generation": "XW60 (5th gen)",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (196 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 plug-in hybrid (Prius Prime, 223 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_rav4_xa60",
+   "make": "Toyota",
+   "model": "RAV4",
+   "generation": "XA60 (6th gen)",
+   "years": [
+    2026,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "2.5 hybrid",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.5 plug-in hybrid",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "tesla_model3_highland",
+   "make": "Tesla",
+   "model": "Model 3",
+   "generation": "2024 facelift (Highland)",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "rwd",
+     "name": "Rear-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "lr",
+     "name": "Long Range all-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "perf",
+     "name": "Performance",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "tesla_modely_juniper",
+   "make": "Tesla",
+   "model": "Model Y",
+   "generation": "2025 facelift (Juniper)",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "rwd",
+     "name": "Rear-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "lr",
+     "name": "Long Range all-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "perf",
+     "name": "Performance",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "jeep_grand_cherokee_wl",
+   "make": "Jeep",
+   "model": "Grand Cherokee",
+   "generation": "WL",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "v6_36",
+     "name": "3.6 V6 (293 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8_57",
+     "name": "5.7 V8 (US, 357 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 4xe plug-in hybrid (375-380 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Capable 4x4, comfortable",
+    "Comfortable"
+   ],
+   "problems": [
+    {
+     "id": "jeep_4xe_recall",
+     "title": "Plug-in hybrid (4xe) battery fire recall",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Owners were told to park outside and not charge until the fix"
+     ],
+     "what_to_check": [
+      "Ask for proof the battery recall was done"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "hybrid_battery",
+     "engines": [
+      "phev"
+     ]
+    },
+    {
+     "id": "wl_air_susp",
+     "title": "Air suspension faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Sits low"
+     ],
+     "what_to_check": [
+      "Check ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "jeep_wrangler_jl",
+   "make": "Jeep",
+   "model": "Wrangler",
+   "generation": "JL",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t20",
+     "name": "2.0 turbo (270 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6_36",
+     "name": "3.6 V6 (285 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "crd22",
+     "name": "2.2 diesel (EU, 200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 4xe plug-in hybrid (375-380 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2021,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Capable 4x4",
+    "Strong resale value"
+   ],
+   "problems": [
+    {
+     "id": "death_wobble",
+     "title": "\"Death wobble\": violent steering shake after bumps (worn steering/suspension)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Violent shaking at speed after a bump"
+     ],
+     "what_to_check": [
+      "Check steering parts for play; test drive at 70-100 km/h"
+     ],
+     "complaint_group": "steering",
+     "repair_cost_id": "tie_rod_ends"
+    },
+    {
+     "id": "jeep_4xe_recall",
+     "title": "Plug-in hybrid (4xe) battery fire recall",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Owners were told to park outside and not charge until the fix"
+     ],
+     "what_to_check": [
+      "Ask for proof the battery recall was done"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "hybrid_battery",
+     "engines": [
+      "phev"
+     ]
+    },
+    {
+     "id": "jk_leaks",
+     "title": "Water leaks (roof panels, doors)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Wet carpets"
+     ],
+     "what_to_check": [
+      "Check carpets"
+     ],
+     "complaint_group": "structure"
+    }
+   ],
+   "buying_tips": [
+    "Lifted or modified Jeeps need extra checks of steering and suspension"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "chevrolet_cruze_2",
+   "make": "Chevrolet",
+   "model": "Cruze",
+   "generation": "2nd gen (J400)",
+   "years": [
+    2016,
+    2019
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "t14",
+     "name": "1.4 turbo (153 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d16",
+     "name": "1.6 diesel (137 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2019
+     ]
+    }
+   ],
+   "strengths": [
+    "Efficient",
+    "Cheap to buy and run"
+   ],
+   "problems": [
+    {
+     "id": "cruze_pcv",
+     "title": "PCV / valve cover failure (1.4 Turbo)",
+     "engines": [
+      "t14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Whistle, oil leak"
+     ],
+     "what_to_check": [
+      "Listen for whistling at idle"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "pcv_valve"
+    },
+    {
+     "id": "cruze2_coolant",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "t14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "Check both keys and all driver-assist features work"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "chevrolet_silverado_t1",
+   "make": "Chevrolet",
+   "model": "Silverado / GMC Sierra",
+   "generation": "T1 (4th gen)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "v8_53",
+     "name": "5.3 V8",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8_62",
+     "name": "6.2 V8 (L87)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t27",
+     "name": "2.7 turbo 4-cyl",
+     "fuel": "gas"
+    },
+    {
+     "id": "d30",
+     "name": "3.0 Duramax diesel",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Tough and capable",
+    "Huge parts supply"
+   ],
+   "problems": [
+    {
+     "id": "afm_lifters",
+     "title": "Lifter failure / oil consumption (cylinder deactivation, AFM)",
+     "engines": [
+      "v8_53",
+      "v8_62"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking, misfire, oil use"
+     ],
+     "what_to_check": [
+      "Listen for ticking; check oil use"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "id": "gm_l87_recall",
+     "title": "6.2 V8 (L87) engine failure recall: crankshaft and bearings",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking from the engine",
+      "Engine stalls or won't start"
+     ],
+     "what_to_check": [
+      "Ask for proof the engine recall inspection or repair was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "v8_62"
+     ],
+     "years": [
+      2021,
+      2024
+     ]
+    },
+    {
+     "id": "t1_10speed",
+     "title": "10-speed automatic harsh or erratic shifts",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Harsh 2-3 shift, clunks"
+     ],
+     "what_to_check": [
+      "Test drive; ask for software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_service"
+    }
+   ],
+   "buying_tips": [
+    "Check how hard it worked: clutch, suspension and rust"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "chevrolet_equinox_4",
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "generation": "4th gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (175 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_outback_bt",
+   "make": "Subaru",
+   "model": "Outback / Legacy",
+   "generation": "BT / BW (2020-2025)",
+   "years": [
+    2020,
+    2025
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "estate",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (182 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fa24",
+     "name": "2.4 turbo boxer (260 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Very safe, comfortable",
+    "Spacious and capable"
+   ],
+   "problems": [
+    {
+     "id": "eyesight_windshield",
+     "title": "Windshield cracks easily (EyeSight cameras behind it)",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Cracks without an obvious stone chip"
+     ],
+     "what_to_check": [
+      "Check the windshield for cracks",
+      "A new windshield needs the EyeSight cameras calibrated"
+     ],
+     "complaint_group": "lighting_visibility",
+     "repair_cost_id": "windshield",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "outback_infotainment",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "suzuki_swift_5",
+   "make": "Suzuki",
+   "model": "Swift",
+   "generation": "5th gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "z12",
+     "name": "1.2 mild hybrid (83 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_qashqai_j12",
+   "make": "Nissan",
+   "model": "Qashqai",
+   "generation": "J12",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "dig13",
+     "name": "1.3 DIG-T mild hybrid (140-158 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "epower",
+     "name": "1.5 e-Power (190 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
+      2026
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_xtrail_t33",
+   "make": "Nissan",
+   "model": "X-Trail / Rogue",
+   "generation": "T33",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "vc15",
+     "name": "1.5 VC-Turbo (163-201 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "epower",
+     "name": "1.5 e-Power (204-213 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "id": "qr25",
+     "name": "2.5 (US, 181 hp)",
+     "fuel": "gas",
+     "years": [
+      2021,
+      2022
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_juke_f16",
+   "make": "Nissan",
+   "model": "Juke",
+   "generation": "F16",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "dig10",
+     "name": "1.0 DIG-T (114 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 Hybrid (143 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
+      2026
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_micra_k14",
+   "make": "Nissan",
+   "model": "Micra",
+   "generation": "K14",
+   "years": [
+    2017,
+    2023
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "ig",
+     "name": "0.9/1.0 IG-T (90-117 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i10",
+     "name": "1.0 (71 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dci15",
+     "name": "1.5 dCi (90 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2019
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_micra_k13",
+   "make": "Nissan",
+   "model": "Micra",
+   "generation": "K13",
+   "years": [
+    2010,
+    2017
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "i12",
+     "name": "1.2 (80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "digs",
+     "name": "1.2 DIG-S (98 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_sentra_b18",
+   "make": "Nissan",
+   "model": "Sentra",
+   "generation": "B18",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (149 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_yaris_xp210",
+   "make": "Toyota",
+   "model": "Yaris",
+   "generation": "XP210 (4th gen)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "i10",
+     "name": "1.0 (72 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i15",
+     "name": "1.5 (125 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.5 Hybrid (116-130 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_jazz_4",
+   "make": "Honda",
+   "model": "Jazz / Fit",
+   "generation": "4th gen (hybrid)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "ehev",
+     "name": "1.5 e:HEV hybrid (109-122 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_i20_bc3",
+   "make": "Hyundai",
+   "model": "i20",
+   "generation": "BC3 (3rd gen)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "mpi12",
+     "name": "1.2 MPI (79-84 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi10",
+     "name": "1.0 T-GDi (100-120 hp, also mild hybrid)",
+     "fuel": "gas"
+    },
+    {
+     "id": "n16",
+     "name": "i20 N 1.6 T-GDi (204 hp)",
+     "fuel": "gas",
+     "years": [
+      2021,
+      2024
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_elantra_ad",
+   "make": "Hyundai",
+   "model": "Elantra",
+   "generation": "AD (6th gen)",
+   "years": [
+    2016,
+    2020
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (147 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i16",
+     "name": "1.6 (128 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t16",
+     "name": "1.6 turbo (201 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t14",
+     "name": "1.4 turbo (128 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_elantra_cn7",
+   "make": "Hyundai",
+   "model": "Elantra",
+   "generation": "CN7 (7th gen)",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (147 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 hybrid (139 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "n20",
+     "name": "Elantra N 2.0 turbo (276 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_santafe_tm",
+   "make": "Hyundai / Kia",
+   "model": "Santa Fe / Sorento",
+   "generation": "TM / MQ4",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t16",
+     "name": "1.6 T-GDi hybrid / plug-in hybrid (230-265 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "crdi22",
+     "name": "2.2 CRDi (200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "i25",
+     "name": "2.4/2.5 (US, 185-191 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t25",
+     "name": "2.0/2.5 turbo (US, 235-281 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_sonata_lf",
+   "make": "Hyundai / Kia",
+   "model": "Sonata / Optima",
+   "generation": "LF / JF",
+   "years": [
+    2015,
+    2020
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "i24",
+     "name": "2.0/2.4 (150-185 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t16",
+     "name": "1.6 turbo (178-180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t20",
+     "name": "2.0 turbo (245 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "crdi",
+     "name": "1.7 CRDi (141 hp, EU Optima)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid / plug-in hybrid",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "kia_rio_picanto_2017",
+   "make": "Kia",
+   "model": "Rio / Picanto",
+   "generation": "Rio YB / Picanto JA",
+   "years": [
+    2017,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "mpi10",
+     "name": "1.0 MPI (67 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi12",
+     "name": "1.2 MPI (84 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi",
+     "name": "1.0 T-GDi (100-120 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "crdi",
+     "name": "1.4 CRDi (Rio, 77-90 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2020
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mazda_2_dj",
+   "make": "Mazda",
+   "model": "Mazda2",
+   "generation": "DJ",
+   "years": [
+    2014,
+    2024
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "g15",
+     "name": "1.5 Skyactiv-G (75-115 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d15",
+     "name": "1.5 Skyactiv-D (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2018
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_forester_sk",
+   "make": "Subaru",
+   "model": "Forester",
+   "generation": "SK (5th gen)",
+   "years": [
+    2019,
+    2024
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (182 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ebox",
+     "name": "2.0 e-Boxer mild hybrid (150 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_impreza_gt",
+   "make": "Subaru",
+   "model": "Impreza / XV (Crosstrek)",
+   "generation": "GT / GT XV",
+   "years": [
+    2017,
+    2023
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb16",
+     "name": "1.6 boxer (114 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fb20",
+     "name": "2.0 boxer (152 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ebox",
+     "name": "2.0 e-Boxer mild hybrid (150 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_outback_7",
+   "make": "Subaru",
+   "model": "Outback",
+   "generation": "7th gen",
+   "years": [
+    2026,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fa24",
+     "name": "2.4 turbo boxer (260 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "chevrolet_equinox_3",
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "generation": "3rd gen",
+   "years": [
+    2018,
+    2024
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t20",
+     "name": "2.0 turbo (252 hp)",
+     "fuel": "gas",
+     "years": [
+      2018,
+      2020
+     ]
+    },
+    {
+     "id": "d16",
+     "name": "1.6 diesel (137 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2019
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "tesla_model_s_2021",
+   "make": "Tesla",
+   "model": "Model S",
+   "generation": "2021 refresh",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "lr",
+     "name": "Long Range all-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "plaid",
+     "name": "Plaid",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_forester_6",
+   "make": "Subaru",
+   "model": "Forester",
+   "generation": "6th gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.5 hybrid (194 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_impreza_6",
+   "make": "Subaru",
+   "model": "Impreza / XV (Crosstrek)",
+   "generation": "6th gen (Crosstrek 3rd gen)",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb20",
+     "name": "2.0 boxer (152 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ebox",
+     "name": "2.0 e-Boxer mild hybrid (136 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (US, 182 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_sonata_dn8",
+   "make": "Hyundai",
+   "model": "Sonata",
+   "generation": "DN8 (8th gen)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i25",
+     "name": "2.5 (191 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t16",
+     "name": "1.6 turbo (180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (192 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_micra_6",
+   "make": "Nissan",
+   "model": "Micra",
+   "generation": "6th gen (electric, Renault 5 based)",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "ev",
+     "name": "Electric (40-52 kWh)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mazda_2_hybrid",
+   "make": "Mazda",
+   "model": "Mazda2",
+   "generation": "Mazda2 Hybrid (Toyota Yaris based)",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "1.5 hybrid (116-130 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]
 }

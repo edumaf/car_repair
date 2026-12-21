@@ -471,17 +471,23 @@ export default function CarReport() {
   // Instrument cluster (design B): the model's known problems for this engine/year + NHTSA's recalls, complaints, rating.
   const model = c.modelId ? getModel(c.modelId) : undefined;
   const engine = model?.engines.find((e) => e.id === c.engineId) ?? (model ? engineFromDecode(model, c.powertrain, c.engineDesc) : null);
-  const known = model ? problemsFor(model, engine?.id ?? null, c.year).relevant : null;
+  const known = model && !model.not_listed ? problemsFor(model, engine?.id ?? null, c.year).relevant : null;
   const lamps = reportLamps({
     report: report ?? null,
     knownProblems: known ? known.length : null,
-    modelPageMayFit: findModelsByName(c.make, c.model, c.year).length > 0,
+    tooNew: !!model?.too_new,
+    modelPageMayFit: !model && findModelsByName(c.make, c.model, c.year).length > 0,
     decimal: region === 'ro' || region === 'eu' ? ',' : '.',
   });
   const us = !!report && report.coverage !== 'none';
   const onLamp = (id: LampId) => jump(id === 'problems' ? 'model' : !us ? 'history' : id === 'crash' ? 'safety' : id);
   const progress = checklistProgress(c.powertrain, confirmedAnswers(answers.data ?? {}));
-  const spec = [model ? trGen(model.generation) : c.trim ? trGen(c.trim) : null, engine?.name ?? c.engineDesc, c.drive, fuelLabel(c.powertrain, region)]
+  const spec = [
+    model ? trGen(model.generation) : c.trim ? trGen(c.trim) : null,
+    engine?.name ?? c.engineDesc,
+    c.drive,
+    fuelLabel(c.powertrain, region),
+  ]
     .filter(Boolean)
     .map((x) => tr(String(x)))
     .join(' · ');

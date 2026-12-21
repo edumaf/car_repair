@@ -99,10 +99,10 @@ export function ModelCard({ car }: { car: CarRecord }) {
   const [choosing, setChoosing] = useState(false);
   const model = car.modelId ? getModel(car.modelId) : undefined;
 
-  if (!model) {
+  if (!model || model.not_listed) {
     // A model page may fit (then the user picks the generation); otherwise say plainly we have none for it yet
     // (cars picked by name from the full make/model list, e.g. a Chery Tiggo 7 Pro).
-    const pageMayFit = findModelsByName(car.make, car.model, car.year).length > 0;
+    const pageMayFit = !model && findModelsByName(car.make, car.model, car.year).length > 0;
     return (
       <View style={styles.section}>
         <SectionHead icon="construct-outline" color={t.faint} title="Known problems" />
@@ -119,6 +119,32 @@ export function ModelCard({ car }: { car: CarRecord }) {
             onPress={() => router.push({ pathname: '/add/model', params: { carId: car.id } })}
           />
         </Card>
+      </View>
+    );
+  }
+
+  if (model.too_new) {
+    // A brand-new generation: honest about it, no problems invented (owner, 2026-12-21).
+    return (
+      <View style={styles.sections}>
+        <View style={styles.section}>
+          <SectionHead
+            icon="construct-outline"
+            color={t.faint}
+            title="Known problems"
+            sub={`${model.make} ${model.model} ${trGen(model.generation)}`}
+          />
+          <Card>
+            <AppText variant="bodyStrong">Too new for known problems</AppText>
+            <AppText variant="label" tone="muted">
+              {tr(
+                'This generation came out in {year}. Problems show up after a few years on the road, so we don’t list any yet. The inspection still covers what matters on any car.',
+                { year: model.years[0] },
+              )}
+            </AppText>
+          </Card>
+        </View>
+        <BuyingTips tips={model.buying_tips} />
       </View>
     );
   }
@@ -143,7 +169,9 @@ export function ModelCard({ car }: { car: CarRecord }) {
           icon="construct-outline"
           color={relevant.length ? amber : t.faint}
           title={engine ? 'Known for this engine' : 'Known for this model'}
-          sub={tr('{model}: commonly reported, not a diagnosis of this car', { model: `${model.make} ${model.model} ${trGen(model.generation)}` })}
+          sub={tr('{model}: commonly reported, not a diagnosis of this car', {
+            model: `${model.make} ${model.model} ${trGen(model.generation)}`,
+          })}
         />
         <Card>
           {picking ? (
@@ -224,21 +252,27 @@ export function ModelCard({ car }: { car: CarRecord }) {
         </View>
       ) : null}
 
-      {model.buying_tips.length ? (
-        <View style={styles.section}>
-          <SectionHead icon="bulb-outline" color={t.brand} title="Buying tips" />
-          <Card>
-            {model.buying_tips.map((x, i) => (
-              <View key={i} style={styles.tip}>
-                <Ionicons name="arrow-forward" size={15} color={t.brand} style={{ marginTop: 2 }} />
-                <AppText variant="label" style={{ flex: 1 }}>
-                  {x}
-                </AppText>
-              </View>
-            ))}
-          </Card>
-        </View>
-      ) : null}
+      <BuyingTips tips={model.buying_tips} />
+    </View>
+  );
+}
+
+function BuyingTips({ tips }: { tips: readonly string[] }) {
+  const t = useTheme();
+  if (!tips.length) return null;
+  return (
+    <View style={styles.section}>
+      <SectionHead icon="bulb-outline" color={t.brand} title="Buying tips" />
+      <Card>
+        {tips.map((x, i) => (
+          <View key={i} style={styles.tip}>
+            <Ionicons name="arrow-forward" size={15} color={t.brand} style={{ marginTop: 2 }} />
+            <AppText variant="label" style={{ flex: 1 }}>
+              {x}
+            </AppText>
+          </View>
+        ))}
+      </Card>
     </View>
   );
 }

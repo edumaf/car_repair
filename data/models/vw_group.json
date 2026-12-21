@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": 1,
-  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model."
+  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model. Pages marked `review` were added or changed in the 2026-12 sweep (newer cars up to 2026); `too_new` pages list no problems on purpose."
  },
  "models": [
   {
@@ -3447,7 +3447,7 @@
    "generation": "1st gen",
    "years": [
     2017,
-    2026
+    2025
    ],
    "markets": [
     "eu"
@@ -3552,7 +3552,8 @@
     "model_codes": [
      "A1"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_caddy_3",
@@ -8105,7 +8106,7 @@
    "generation": "B9",
    "years": [
     2015,
-    2024
+    2025
    ],
    "markets": [
     "eu",
@@ -8225,7 +8226,8 @@
      "8W",
      "F4"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "audi_a6_c6",
@@ -9013,6 +9015,1456 @@
      "8X"
     ]
    }
+  },
+  {
+   "id": "audi_a1_gb",
+   "make": "Audi",
+   "model": "A1",
+   "generation": "2nd gen (GB)",
+   "years": [
+    2018,
+    2025
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "tfsi10",
+     "name": "1.0 TFSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (200-207 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "Good to drive"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "15tsi_kangaroo",
+     "title": "Hesitation / \"kangaroo\" jerking when cold (1.5 TSI, early cars)",
+     "engines": [
+      "tfsi15"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Jerky low-speed driving in the first minutes"
+     ],
+     "what_to_check": [
+      "Drive from a cold start and check for software updates"
+     ],
+     "complaint_group": "engine"
+    }
+   ],
+   "buying_tips": [
+    "Prefer cars with documented DSG and timing-chain history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a3_8y",
+   "make": "Audi",
+   "model": "A3",
+   "generation": "4th gen (8Y)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "tfsi10",
+     "name": "1.0 TFSI (110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI (150 hp, mild hybrid with S tronic)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (190-333 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (116-200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "1.4/1.5 TFSI e plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "Modern and efficient"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tfsi10",
+      "tfsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "tfsi15"
+     ]
+    },
+    {
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a6_c8",
+   "make": "Audi",
+   "model": "A6",
+   "generation": "C8",
+   "years": [
+    2018,
+    2025
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (190-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi30",
+     "name": "3.0 TFSI (340 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (163-204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi30",
+     "name": "3.0 TDI (231-344 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "2.0 TFSI e plug-in hybrid (299-367 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi20",
+      "tdi30"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "air_suspension_7p",
+     "title": "Air suspension leaks and compressor failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Car sits low after standing",
+      "Suspension warning"
+     ],
+     "what_to_check": [
+      "Check the ride height after the car stood overnight"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a6_c9",
+   "make": "Audi",
+   "model": "A6",
+   "generation": "C9",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI mild hybrid (204 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI mild hybrid (204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsi30",
+     "name": "3.0 TFSI mild hybrid (367 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_q3_f3",
+   "make": "Audi",
+   "model": "Q3",
+   "generation": "2nd gen (F3)",
+   "years": [
+    2018,
+    2025
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (190-245 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "1.4 TFSI e plug-in hybrid (245 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Practical, efficient",
+    "Premium feel"
+   ],
+   "problems": [
+    {
+     "id": "15tsi_kangaroo",
+     "title": "Hesitation / \"kangaroo\" jerking when cold (1.5 TSI, early cars)",
+     "engines": [
+      "tfsi15"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Jerky low-speed driving in the first minutes"
+     ],
+     "what_to_check": [
+      "Drive from a cold start and check for software updates"
+     ],
+     "complaint_group": "engine"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_q3_3",
+   "make": "Audi",
+   "model": "Q3",
+   "generation": "3rd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI mild hybrid (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "1.5 TFSI e plug-in hybrid (272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_q5_fy",
+   "make": "Audi",
+   "model": "Q5",
+   "generation": "2nd gen (FY)",
+   "years": [
+    2017,
+    2024
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi30",
+     "name": "3.0 TDI (286-347 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "2.0 TFSI e plug-in hybrid (299-367 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable premium SUV",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "tdi20"
+     ],
+     "years": [
+      2020,
+      2024
+     ]
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi20",
+      "tdi30"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "air_suspension_7p",
+     "title": "Air suspension leaks and compressor failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Car sits low after standing",
+      "Suspension warning"
+     ],
+     "what_to_check": [
+      "Check the ride height after the car stood overnight"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_q5_3",
+   "make": "Audi",
+   "model": "Q5",
+   "generation": "3rd gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI mild hybrid (204-272 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI mild hybrid (204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsi30",
+     "name": "SQ5 3.0 TFSI (367 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsie",
+     "name": "2.0 TFSI e plug-in hybrid (299-367 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2025,
+      2026
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_passat_b9",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "generation": "B9",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "etsi15",
+     "name": "1.5 eTSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (122-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.5 eHybrid plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_tiguan_3",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "generation": "3rd gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "etsi15",
+     "name": "1.5 eTSI (130-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (201-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.5 eHybrid plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_touareg_cr",
+   "make": "Volkswagen",
+   "model": "Touareg",
+   "generation": "3rd gen (CR)",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tdi30",
+     "name": "3.0 V6 TDI (231-286 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tsi30",
+     "name": "3.0 V6 TSI (340 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ehybrid",
+     "name": "3.0 V6 eHybrid plug-in hybrid (381-462 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable, strong diesels",
+    "Capable and luxurious"
+   ],
+   "problems": [
+    {
+     "id": "air_suspension_7p",
+     "title": "Air suspension leaks and compressor failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Car sits low after standing",
+      "Suspension warning"
+     ],
+     "what_to_check": [
+      "Check the ride height after the car stood overnight"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi30"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_touran_2",
+   "make": "Volkswagen",
+   "model": "Touran",
+   "generation": "2nd gen (5T)",
+   "years": [
+    2015,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "tsi",
+     "name": "1.0/1.2/1.4/1.5 TSI (110-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (110-115 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (122-190 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi",
+      "tdi16"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdi16",
+      "tdi20"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Family cars: check the interior and rear seats for heavy wear"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_t_roc_2",
+   "make": "Volkswagen",
+   "model": "T-Roc",
+   "generation": "2nd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "etsi15",
+     "name": "1.5 eTSI mild hybrid (116-150 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_transporter_t7",
+   "make": "Volkswagen",
+   "model": "Transporter",
+   "generation": "T7 (2024, Ford Transit Custom based)",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "van"
+   ],
+   "engines": [
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (110-170 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "2.5 plug-in hybrid (232 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "Electric (e-Transporter)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_caddy_5",
+   "make": "Volkswagen",
+   "model": "Caddy",
+   "generation": "5th gen",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "van",
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (114 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (75-122 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.5 eHybrid plug-in hybrid (150 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2024,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Modern and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Many were work vans: check for overloading and high real mileage"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "seat_leon_4",
+   "make": "Seat",
+   "model": "Leon",
+   "generation": "4th gen (KL, incl. Cupra Leon)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI / eTSI (90-110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI / eTSI (130-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (190-310 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (115-150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.4/1.5 eHybrid plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Modern and efficient"
+   ],
+   "problems": [
+    {
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ]
+    },
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "skoda_fabia_4",
+   "make": "Skoda",
+   "model": "Fabia",
+   "generation": "4th gen (PJ)",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "mpi10",
+     "name": "1.0 MPI (65-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Roomy for its size",
+    "Cheap to run"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for mechatronic/clutch replacement or software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "Simple 1.0 MPI with manual gearbox is the cheapest to maintain"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "skoda_kodiaq_2",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "generation": "2nd gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI mild hybrid (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "iv",
+     "name": "1.5 TSI iV plug-in hybrid (204 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "skoda_superb_4",
+   "make": "Skoda",
+   "model": "Superb",
+   "generation": "4th gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI mild hybrid (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (122-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "iv",
+     "name": "1.5 TSI iV plug-in hybrid (204 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_jetta_mk7",
+   "make": "Volkswagen",
+   "model": "Jetta",
+   "generation": "Mk7",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "tsi14",
+     "name": "1.4/1.5 TSI (147-158 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gli",
+     "name": "GLI 2.0 TSI (228 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]
 }

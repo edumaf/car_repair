@@ -63,14 +63,45 @@ const modelKey = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9+]/g, '');
 
-/** The make's other models (name + body types, from the catalog): those without any full model page. */
+/** When the car list names no engines for some years: offer the fuels, so the year can still be picked. */
+const FUEL_ENGINES: CatalogModel['engines'] = [
+  { name: 'Petrol / gas', fuel: 'gas' },
+  { name: 'Diesel', fuel: 'diesel' },
+  { name: 'Hybrid', fuel: 'hybrid' },
+  { name: 'Electric', fuel: 'ev' },
+];
+
+/** Runs of years in [from, to] that no model page covers, e.g. [[2025, 2026]] for a Duster when pages stop at 2024. */
+export function uncoveredYears(from: number, to: number, covered: ReadonlySet<number>): [number, number][] {
+  const out: [number, number][] = [];
+  for (let y = from; y <= to; y++) {
+    if (covered.has(y)) continue;
+    const last = out[out.length - 1];
+    if (last && last[1] === y - 1) last[1] = y;
+    else out.push([y, y]);
+  }
+  return out;
+}
+
+/**
+ * The make's other models (name + body types, from the catalog): those without any full model page, plus the years of
+ * a model that its pages don't cover (`partial`), so every year of every model can be picked (owner, 2026-12-21:
+ * a 2025 Duster and a 2023 Civic couldn't be picked because older generations had pages).
+ */
 export function otherModelsForMake(
   make: string,
   catalog: readonly CatalogMake[] = CATALOG,
   models: readonly CarModel[] = MODELS,
+  thisYear: number = new Date().getFullYear(),
 ): CatalogModel[] {
   const wanted = names(make);
-  const withPage = new Set(modelPagesForMake(make, models).flatMap((m) => m.model.split('/').map(modelKey)));
+  const covered = new Map<string, Set<number>>();
+  for (const pg of modelPagesForMake(make, models))
+    for (const k of pg.model.split('/').map(modelKey)) {
+      const years = covered.get(k) ?? new Set<number>();
+      for (let y = pg.years[0]; y <= pg.years[1]; y++) years.add(y);
+      covered.set(k, years);
+    }
   const seen = new Set<string>();
   const out: CatalogModel[] = [];
   for (const c of catalog) {
@@ -79,12 +110,26 @@ export function otherModelsForMake(
     for (const entry of c.models) {
       const m = catalogModel(entry);
       const key = modelKey(m.name);
-      if (withPage.has(key) || seen.has(key)) continue;
+      if (seen.has(key)) continue;
       seen.add(key);
-      out.push(m);
+      const pageYears = covered.get(key);
+      if (!pageYears) {
+        out.push(m);
+        continue;
+      }
+      const to = m.years[1] ?? thisYear;
+      for (const [a, b] of uncoveredYears(m.years[0], to, pageYears)) {
+        const engines = m.engines.filter((e) => !e.years || (e.years[0] <= b && (e.years[1] ?? to) >= a));
+        out.push({
+          ...m,
+          years: [a, b === to && m.years[1] === null ? null : b],
+          engines: (engines.length ? engines : FUEL_ENGINES).map((e) => ({ name: e.name, fuel: e.fuel })),
+          partial: true,
+        });
+      }
     }
   }
-  return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || a.years[0] - b.years[0]);
 }
 
 const CATALOG_ID = 'catalog:';

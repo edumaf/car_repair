@@ -1,0 +1,262 @@
+# Mechanic review: newer cars (2026-12 sweep)
+
+Added or changed in `data/models/*.json` by `scripts/catalog/generations_2026.py` (every page carries `"review"`).
+AI-drafted from general knowledge. Please check the years, the engines and the problems below.
+
+## Pages with problems (please check each problem applies to this generation and engine)
+
+- **Nissan Leaf · ZE0 / ZE1 (2010–2025)**
+  - Battery capacity loss (no active battery cooling; worse in hot climates)
+  - Onboard charger / charge port faults
+- **Mazda Mazda6 · GJ/GL (3rd gen) (2012–2024)**
+  - Oil level rising, DPF and injector carbon issues (2.2 Skyactiv-D, short trips)
+  - Electronic parking brake / rear caliper faults
+- **Suzuki Vitara / S-Cross · LY / JY (2013–2026)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AllGrip 4x4 coupling not serviced
+- **Honda Civic · 11th gen (2021–2026)**
+  - Steering that feels sticky at steady speed (investigated by NHTSA)
+- **Honda Accord · 10th gen (US) (2018–2022)**
+  - A/C condenser leaks
+  - Infotainment / Bluetooth glitches
+- **Hyundai / Kia Tucson / Sportage · NX4 / NQ5 (2021–2026)**
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mazda Mazda3 · BP (4th gen, incl. CX-30) (2019–2026)**
+  - Emergency braking activating with nothing ahead (recall on early cars)
+  - Infotainment "ghost touch" / screen faults
+- **Mazda MX-5 · ND (2015–2026)**
+  - Manual gearbox noise or failure on early cars (2015-2017)
+- **Nissan Altima · L34 (6th gen) (2019–2026)**
+  - CVT automatic: judder, whine or slipping
+- **Toyota Hilux · 8th gen (AN120/130) (2015–2026)**
+  - DPF blocking with white exhaust smoke (2.8 diesel, 2015-2020)
+  - Leaf spring wear from overloading
+- **Toyota Tacoma · 3rd gen (2016–2023)**
+  - Automatic gearbox hunting between gears (V6)
+- **Jeep Grand Cherokee · WL (2022–2026)**
+  - Plug-in hybrid (4xe) battery fire recall
+  - Air suspension faults
+- **Jeep Wrangler · JL (2018–2026)**
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - Plug-in hybrid (4xe) battery fire recall
+  - Water leaks (roof panels, doors)
+- **Chevrolet Cruze · 2nd gen (J400) (2016–2019)**
+  - PCV / valve cover failure (1.4 Turbo)
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Chevrolet Silverado / GMC Sierra · T1 (4th gen) (2019–2026)**
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - 6.2 V8 (L87) engine failure recall: crankshaft and bearings
+  - 10-speed automatic harsh or erratic shifts
+- **Subaru Outback / Legacy · BT / BW (2020-2025) (2020–2025)**
+  - Windshield cracks easily (EyeSight cameras behind it)
+  - Infotainment and touch controls freezing or rebooting
+- **Volvo XC90 · 2nd gen (2015–2026)**
+  - Infotainment (Sensus) freezes and electrical glitches
+  - Air suspension faults (if fitted)
+  - Hybrid charging / battery faults (T8)
+  - AdBlue (DEF) system faults
+- **BMW 1 Series · F40 (2019–2024)**
+  - 7-speed dual-clutch (DCT) jerky at low speed
+  - EGR valve and DPF clogging (diesel, short trips)
+- **BMW X5 · G05 (2018–2026)**
+  - Air suspension leaks and compressor failure
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz A-Class · W177 (incl. CLA C118, B W247, GLA H247) (2018–2026)**
+  - 7G-DCT dual-clutch: jerky shifts, mechatronic
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz C-Class · W206 (2021–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Infotainment and touch controls freezing or rebooting
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz GLE · W167 (2019–2026)**
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz Sprinter · VS30 (2018–2026)**
+  - AdBlue (DEF) system faults
+- **Ford Kuga / Escape · Mk3 (US: Escape 2020-) (2019–2026)**
+  - Plug-in hybrid battery recall (fire risk, Kuga PHEV 2020-2021)
+  - AdBlue (DEF) system faults
+  - 10-speed automatic harsh or erratic shifts
+- **Ford Explorer · 6th gen (2020–2026)**
+  - Rear axle bolt can break, so the car may roll in Park (recall)
+  - 10-speed automatic harsh or erratic shifts
+- **Ford F-150 · 14th gen (2021–2026)**
+  - 10-speed automatic harsh or erratic shifts
+  - Cam phaser rattle at cold start (EcoBoost)
+- **Ford Fiesta · Mk8 (2017–2023)**
+  - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
+- **Volvo XC60 · 2nd gen (2017–2026)**
+  - High oil consumption (2.0 petrol, early cars)
+  - Infotainment (Sensus) freezes and electrical glitches
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Renault Megane · 4th gen (2016–2024)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - EGR valve and DPF clogging (diesel, short trips)
+  - R-Link 2 infotainment glitches
+- **Citroën C3 · 3rd gen (incl. C3 Aircross) (2016–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+- **Opel / Vauxhall Astra · L (2021–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Opel / Vauxhall Mokka · B (2020–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Peugeot 2008 · 2nd gen (2019–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Peugeot 308 · 3rd gen (2021–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Peugeot 508 · 2nd gen (2018–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Citroën C4 · 3rd gen (incl. C4 X) (2020–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Citroën Berlingo · 3rd gen (incl. Peugeot Rifter/Partner, Opel Combo) (2018–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Renault Captur · 2nd gen (2019–2026)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - Infotainment / electrical glitches
+  - AdBlue (DEF) system faults
+- **Opel / Vauxhall Zafira · C (Tourer) (2011–2019)**
+  - PCV (breather) diaphragm failure and coolant leaks (1.4 Turbo)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Volkswagen T-Roc · 1st gen (2017–2025)**
+  - 7-speed DSG (dry clutch) faults
+  - Hesitation when cold (1.5 TSI, early cars)
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Audi A4 · B9 (2015–2025)**
+  - Coolant leak from the plastic water pump / thermostat housing
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - S tronic gearbox jerky shifts / mechatronic
+  - AdBlue (DEF) system faults
+- **Audi A1 · 2nd gen (GB) (2018–2025)**
+  - 7-speed DSG (dry clutch) faults
+  - Hesitation / "kangaroo" jerking when cold (1.5 TSI, early cars)
+- **Audi A3 · 4th gen (8Y) (2020–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Infotainment and touch controls freezing or rebooting
+  - AdBlue (DEF) system faults
+- **Audi A6 · C8 (2018–2025)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - AdBlue (DEF) system faults
+  - Air suspension leaks and compressor failure
+- **Audi Q3 · 2nd gen (F3) (2018–2025)**
+  - Hesitation / "kangaroo" jerking when cold (1.5 TSI, early cars)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AdBlue (DEF) system faults
+- **Audi Q5 · 2nd gen (FY) (2017–2024)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - AdBlue (DEF) system faults
+  - Air suspension leaks and compressor failure
+- **Volkswagen Touareg · 3rd gen (CR) (2018–2026)**
+  - Air suspension leaks and compressor failure
+  - AdBlue (DEF) system faults
+- **Volkswagen Touran · 2nd gen (5T) (2015–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AdBlue (DEF) system faults
+- **Volkswagen Caddy · 5th gen (2020–2026)**
+  - Infotainment and touch controls freezing or rebooting
+  - AdBlue (DEF) system faults
+- **Seat Leon · 4th gen (KL, incl. Cupra Leon) (2020–2026)**
+  - Infotainment and touch controls freezing or rebooting
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - 7-speed DSG (dry clutch) faults
+  - AdBlue (DEF) system faults
+- **Skoda Fabia · 4th gen (PJ) (2021–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+
+## Too new for known problems (no problems on purpose; check years and engines only)
+
+- Honda CR-V · 6th gen (2023–2026)
+- Honda Accord · 11th gen (US) (2023–2026)
+- Mazda CX-5 · 3rd gen (2025–2026)
+- Mitsubishi ASX · 2nd gen (Renault Captur based) (2023–2026)
+- Mitsubishi Outlander · 4th gen (2022–2026)
+- Nissan Leaf · 3rd gen (2026–2026)
+- Toyota Camry · XV80 (2025–2026)
+- Toyota Tacoma · 4th gen (2024–2026)
+- Toyota Prius · XW60 (5th gen) (2023–2026)
+- Toyota RAV4 · XA60 (6th gen) (2026–2026)
+- Tesla Model 3 · 2024 facelift (Highland) (2024–2026)
+- Tesla Model Y · 2025 facelift (Juniper) (2025–2026)
+- Chevrolet Equinox · 4th gen (2025–2026)
+- Suzuki Swift · 5th gen (2024–2026)
+- Subaru Outback · 7th gen (2026–2026)
+- Subaru Forester · 6th gen (2025–2026)
+- Subaru Impreza / XV (Crosstrek) · 6th gen (Crosstrek 3rd gen) (2023–2026)
+- Nissan Micra · 6th gen (electric, Renault 5 based) (2025–2026)
+- Mazda Mazda2 · Mazda2 Hybrid (Toyota Yaris based) (2022–2026)
+- BMW 1 Series · F70 (2024–2026)
+- BMW 5 Series · G60/G61 (2023–2026)
+- BMW X1 · U11 (2022–2026)
+- BMW X3 · G45 (2024–2026)
+- Mercedes-Benz E-Class · W214 (2023–2026)
+- Mercedes-Benz GLC · X254 (2022–2026)
+- Ford Transit Custom · 2nd gen (2023–2026)
+- Fiat 500 · 500 Hybrid (2025, on the 500e body) (2025–2026)
+- Peugeot 3008 · 3rd gen (incl. 5008 III) (2024–2026)
+- Citroën C3 · 4th gen (incl. C3 Aircross II) (2024–2026)
+- Renault Clio · 6th gen (2026–2026)
+- Dacia Duster · 3rd gen (2024–2026)
+- Audi A6 · C9 (2025–2026)
+- Audi Q3 · 3rd gen (2025–2026)
+- Audi Q5 · 3rd gen (2024–2026)
+- Volkswagen Passat · B9 (2024–2026)
+- Volkswagen Tiguan · 3rd gen (2024–2026)
+- Volkswagen T-Roc · 2nd gen (2025–2026)
+- Volkswagen Transporter · T7 (2024, Ford Transit Custom based) (2024–2026)
+- Skoda Kodiaq · 2nd gen (2024–2026)
+- Skoda Superb · 4th gen (2024–2026)
+
+## Problems not drafted yet (pickable by name, years and engines; check years and engines)
+
+- Nissan Qashqai · J12 (2021–2026)
+- Nissan X-Trail / Rogue · T33 (2021–2026)
+- Nissan Juke · F16 (2019–2026)
+- Nissan Micra · K14 (2017–2023)
+- Nissan Micra · K13 (2010–2017)
+- Nissan Sentra · B18 (2020–2026)
+- Toyota Yaris · XP210 (4th gen) (2020–2026)
+- Honda Jazz / Fit · 4th gen (hybrid) (2020–2026)
+- Hyundai i20 · BC3 (3rd gen) (2020–2026)
+- Hyundai Elantra · AD (6th gen) (2016–2020)
+- Hyundai Elantra · CN7 (7th gen) (2021–2026)
+- Hyundai / Kia Santa Fe / Sorento · TM / MQ4 (2018–2026)
+- Hyundai / Kia Sonata / Optima · LF / JF (2015–2020)
+- Kia Rio / Picanto · Rio YB / Picanto JA (2017–2026)
+- Mazda Mazda2 · DJ (2014–2024)
+- Subaru Forester · SK (5th gen) (2019–2024)
+- Subaru Impreza / XV (Crosstrek) · GT / GT XV (2017–2023)
+- Chevrolet Equinox · 3rd gen (2018–2024)
+- Tesla Model S · 2021 refresh (2021–2026)
+- Hyundai Sonata · DN8 (8th gen) (2020–2026)
+- Renault Kangoo · 3rd gen (incl. Mercedes Citan, Nissan Townstar) (2021–2026)
+- Volkswagen Jetta · Mk7 (2019–2026)
+
+Also: catalog names added in `data/catalog.json` (Tayron, C-HR+, Grand Highlander, TX, EV4, K4, Ioniq 9, Tourneo Courier,
+A6 e-tron, ES90, 6e, CX-70, N°8, Equinox EV, Blazer EV, Silverado EV, Optiq, Envista, Smart #5) and end years
+(Audi A1/A4 2025, Subaru Legacy 2025, Chevrolet Aveo 2020).

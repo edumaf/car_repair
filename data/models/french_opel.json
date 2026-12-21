@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": 1,
-  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model."
+  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model. Pages marked `review` were added or changed in the 2026-12 sweep (newer cars up to 2026); `too_new` pages list no problems on purpose."
  },
  "models": [
   {
@@ -1804,7 +1804,7 @@
    "generation": "4th gen",
    "years": [
     2016,
-    2023
+    2024
    ],
    "markets": [
     "eu"
@@ -1908,7 +1908,8 @@
      "VF6",
      "X7L"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "renault_captur_1",
@@ -4437,7 +4438,7 @@
    "generation": "3rd gen (incl. C3 Aircross)",
    "years": [
     2016,
-    2026
+    2024
    ],
    "markets": [
     "eu"
@@ -4482,7 +4483,7 @@
      ],
      "years": [
       2013,
-      2026
+      2024
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_belt"
@@ -4505,7 +4506,7 @@
      ],
      "years": [
       2013,
-      2026
+      2024
      ],
      "complaint_group": "engine",
      "repair_cost_id": "oil_consumption_repair"
@@ -4527,7 +4528,7 @@
      ],
      "years": [
       2015,
-      2026
+      2024
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "adblue_system"
@@ -4539,7 +4540,8 @@
      "VF7",
      "VR7"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "citroen_c4_1",
@@ -6500,6 +6502,1252 @@
      "KL4"
     ]
    }
+  },
+  {
+   "id": "opel_astra_l",
+   "make": "Opel / Vauxhall",
+   "model": "Astra",
+   "generation": "L",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "puretech",
+     "name": "1.2 PureTech / Turbo (100-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "bluehdi",
+     "name": "1.5 BlueHDi (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 plug-in hybrid (180-225 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "Astra Electric",
+     "fuel": "ev",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable",
+    "Modern safety equipment"
+   ],
+   "problems": [
+    {
+     "id": "puretech_wet_belt",
+     "title": "Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Engine-fault message",
+      "Brake assistance warning (vacuum pump)"
+     ],
+     "what_to_check": [
+      "Ask when the timing belt was changed and which oil was used (must be the specified grade)",
+      "Ask for an inspection of the belt condition",
+      "Avoid cars with gaps in the service history"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "puretech_oil",
+     "title": "High oil consumption (1.2 PureTech)",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services",
+      "Blue smoke"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "adblue_tank_psa",
+     "title": "AdBlue (DEF) tank/pump failure (BlueHDi)",
+     "engines": [
+      "bluehdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings",
+      "Ask whether the AdBlue tank was replaced"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "3008_screens",
+     "title": "Screen / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screens"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Buy the best-maintained one you can find; rust and timing belt history matter most"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "opel_mokka_b",
+   "make": "Opel / Vauxhall",
+   "model": "Mokka",
+   "generation": "B",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "puretech",
+     "name": "1.2 PureTech / Turbo (100-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "bluehdi",
+     "name": "1.5 BlueHDi (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ev",
+     "name": "Mokka Electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Electric version available"
+   ],
+   "problems": [
+    {
+     "id": "puretech_wet_belt",
+     "title": "Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Engine-fault message",
+      "Brake assistance warning (vacuum pump)"
+     ],
+     "what_to_check": [
+      "Ask when the timing belt was changed and which oil was used (must be the specified grade)",
+      "Ask for an inspection of the belt condition",
+      "Avoid cars with gaps in the service history"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "puretech_oil",
+     "title": "High oil consumption (1.2 PureTech)",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services",
+      "Blue smoke"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "adblue_tank_psa",
+     "title": "AdBlue (DEF) tank/pump failure (BlueHDi)",
+     "engines": [
+      "bluehdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings",
+      "Ask whether the AdBlue tank was replaced"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "3008_screens",
+     "title": "Screen / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screens"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Buy the best-maintained one you can find; rust and timing belt history matter most"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "peugeot_2008_2",
+   "make": "Peugeot",
+   "model": "2008",
+   "generation": "2nd gen",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "puretech",
+     "name": "1.2 PureTech / Turbo (100-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "bluehdi",
+     "name": "1.5 BlueHDi (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ev",
+     "name": "e-2008 electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Electric version available"
+   ],
+   "problems": [
+    {
+     "id": "puretech_wet_belt",
+     "title": "Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Engine-fault message",
+      "Brake assistance warning (vacuum pump)"
+     ],
+     "what_to_check": [
+      "Ask when the timing belt was changed and which oil was used (must be the specified grade)",
+      "Ask for an inspection of the belt condition",
+      "Avoid cars with gaps in the service history"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "puretech_oil",
+     "title": "High oil consumption (1.2 PureTech)",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services",
+      "Blue smoke"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "adblue_tank_psa",
+     "title": "AdBlue (DEF) tank/pump failure (BlueHDi)",
+     "engines": [
+      "bluehdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings",
+      "Ask whether the AdBlue tank was replaced"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "3008_screens",
+     "title": "Screen / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screens"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Buy the best-maintained one you can find; rust and timing belt history matter most"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "peugeot_308_3",
+   "make": "Peugeot",
+   "model": "308",
+   "generation": "3rd gen",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "puretech",
+     "name": "1.2 PureTech / Turbo (100-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "bluehdi",
+     "name": "1.5 BlueHDi (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 plug-in hybrid (180-225 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "e-308 electric",
+     "fuel": "ev",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable",
+    "Modern safety equipment"
+   ],
+   "problems": [
+    {
+     "id": "puretech_wet_belt",
+     "title": "Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Engine-fault message",
+      "Brake assistance warning (vacuum pump)"
+     ],
+     "what_to_check": [
+      "Ask when the timing belt was changed and which oil was used (must be the specified grade)",
+      "Ask for an inspection of the belt condition",
+      "Avoid cars with gaps in the service history"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "puretech_oil",
+     "title": "High oil consumption (1.2 PureTech)",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services",
+      "Blue smoke"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "adblue_tank_psa",
+     "title": "AdBlue (DEF) tank/pump failure (BlueHDi)",
+     "engines": [
+      "bluehdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings",
+      "Ask whether the AdBlue tank was replaced"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "3008_screens",
+     "title": "Screen / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screens"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Buy the best-maintained one you can find; rust and timing belt history matter most"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "peugeot_3008_3",
+   "make": "Peugeot",
+   "model": "3008",
+   "generation": "3rd gen (incl. 5008 III)",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hybrid48",
+     "name": "1.2 Hybrid (136-145 hp, 48 V)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 plug-in hybrid (195 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "E-3008 electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "peugeot_508_2",
+   "make": "Peugeot",
+   "model": "508",
+   "generation": "2nd gen",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "puretech",
+     "name": "1.2 PureTech / Turbo (100-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "thp16",
+     "name": "1.6 PureTech (180-225 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "bluehdi",
+     "name": "1.5/2.0 BlueHDi (130-180 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 plug-in hybrid (225-360 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Good to drive"
+   ],
+   "problems": [
+    {
+     "id": "puretech_wet_belt",
+     "title": "Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Engine-fault message",
+      "Brake assistance warning (vacuum pump)"
+     ],
+     "what_to_check": [
+      "Ask when the timing belt was changed and which oil was used (must be the specified grade)",
+      "Ask for an inspection of the belt condition",
+      "Avoid cars with gaps in the service history"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "puretech_oil",
+     "title": "High oil consumption (1.2 PureTech)",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services",
+      "Blue smoke"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "adblue_tank_psa",
+     "title": "AdBlue (DEF) tank/pump failure (BlueHDi)",
+     "engines": [
+      "bluehdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings",
+      "Ask whether the AdBlue tank was replaced"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "3008_screens",
+     "title": "Screen / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screens"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Buy the best-maintained one you can find; rust and timing belt history matter most"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "citroen_c4_3",
+   "make": "Citroën",
+   "model": "C4",
+   "generation": "3rd gen (incl. C4 X)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "puretech",
+     "name": "1.2 PureTech / Turbo (100-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "bluehdi",
+     "name": "1.5 BlueHDi (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ev",
+     "name": "ë-C4 electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [
+    "Very comfortable",
+    "Electric version available"
+   ],
+   "problems": [
+    {
+     "id": "puretech_wet_belt",
+     "title": "Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Engine-fault message",
+      "Brake assistance warning (vacuum pump)"
+     ],
+     "what_to_check": [
+      "Ask when the timing belt was changed and which oil was used (must be the specified grade)",
+      "Ask for an inspection of the belt condition",
+      "Avoid cars with gaps in the service history"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "puretech_oil",
+     "title": "High oil consumption (1.2 PureTech)",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services",
+      "Blue smoke"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "adblue_tank_psa",
+     "title": "AdBlue (DEF) tank/pump failure (BlueHDi)",
+     "engines": [
+      "bluehdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings",
+      "Ask whether the AdBlue tank was replaced"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "3008_screens",
+     "title": "Screen / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screens"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Buy the best-maintained one you can find; rust and timing belt history matter most"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "citroen_berlingo_3",
+   "make": "Citroën",
+   "model": "Berlingo",
+   "generation": "3rd gen (incl. Peugeot Rifter/Partner, Opel Combo)",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "van",
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "puretech",
+     "name": "1.2 PureTech / Turbo (100-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "bluehdi",
+     "name": "1.5 BlueHDi (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ev",
+     "name": "Electric (ë-Berlingo)",
+     "fuel": "ev",
+     "years": [
+      2021,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Huge boot"
+   ],
+   "problems": [
+    {
+     "id": "puretech_wet_belt",
+     "title": "Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Engine-fault message",
+      "Brake assistance warning (vacuum pump)"
+     ],
+     "what_to_check": [
+      "Ask when the timing belt was changed and which oil was used (must be the specified grade)",
+      "Ask for an inspection of the belt condition",
+      "Avoid cars with gaps in the service history"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "puretech_oil",
+     "title": "High oil consumption (1.2 PureTech)",
+     "engines": [
+      "puretech"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services",
+      "Blue smoke"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "adblue_tank_psa",
+     "title": "AdBlue (DEF) tank/pump failure (BlueHDi)",
+     "engines": [
+      "bluehdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings",
+      "Ask whether the AdBlue tank was replaced"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "3008_screens",
+     "title": "Screen / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screens"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Many were work vans: check for overloading and high real mileage"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "citroen_c3_4",
+   "make": "Citroën",
+   "model": "C3",
+   "generation": "4th gen (incl. C3 Aircross II)",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "turbo100",
+     "name": "1.2 Turbo (100 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hybrid48",
+     "name": "1.2 Hybrid (110-145 hp, 48 V)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "ë-C3 electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "renault_captur_2",
+   "make": "Renault",
+   "model": "Captur",
+   "generation": "2nd gen",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tce10",
+     "name": "1.0 TCe (90-100 hp, also LPG)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tce13",
+     "name": "1.3 TCe (130-160 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dci15",
+     "name": "1.5 Blue dCi (95-115 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "etech",
+     "name": "E-Tech hybrid / plug-in hybrid (145-160 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Comfortable"
+   ],
+   "problems": [
+    {
+     "id": "edc_gearbox",
+     "title": "EDC dual-clutch automatic: jerky pull-away or clutch wear",
+     "engines": [
+      "tce13"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Shudder or jerk when pulling away",
+      "Gear warning"
+     ],
+     "what_to_check": [
+      "Test drive in traffic",
+      "Ask for clutch/software work"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "clio5_infotainment",
+     "title": "Infotainment / electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes"
+     ],
+     "what_to_check": [
+      "Test the screen"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "adblue_clio5",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "dci15"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "renault_clio_6",
+   "make": "Renault",
+   "model": "Clio",
+   "generation": "6th gen",
+   "years": [
+    2026,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "tce12",
+     "name": "1.2 TCe (115 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "etech",
+     "name": "E-Tech full hybrid (160 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "dacia_duster_3",
+   "make": "Dacia",
+   "model": "Duster",
+   "generation": "3rd gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tce10",
+     "name": "1.0 TCe ECO-G (100 hp, petrol + LPG)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tce12",
+     "name": "1.2 TCe mild hybrid (130 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hybrid",
+     "name": "1.6/1.8 Hybrid (140-155 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "UU1",
+     "VGA"
+    ]
+   }
+  },
+  {
+   "id": "renault_kangoo_3",
+   "make": "Renault",
+   "model": "Kangoo",
+   "generation": "3rd gen (incl. Mercedes Citan, Nissan Townstar)",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "van",
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "tce13",
+     "name": "1.3 TCe (100-130 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dci15",
+     "name": "1.5 Blue dCi (75-115 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ev",
+     "name": "E-Tech electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "opel_zafira_c",
+   "make": "Opel / Vauxhall",
+   "model": "Zafira",
+   "generation": "C (Tourer)",
+   "years": [
+    2011,
+    2019
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "t14",
+     "name": "1.4 Turbo (120-140 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t16",
+     "name": "1.6 Turbo (170-200 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "cdti16",
+     "name": "1.6 CDTI (120-136 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "cdti20",
+     "name": "2.0 CDTI (110-170 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "turbo14_pcv",
+     "title": "PCV (breather) diaphragm failure and coolant leaks (1.4 Turbo)",
+     "engines": [
+      "t14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Whistle at idle, rough idle",
+      "Coolant smell"
+     ],
+     "what_to_check": [
+      "Listen for whistling; check coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "pcv_valve"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "cdti16",
+      "cdti20"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "Family cars: check the interior and rear seats for heavy wear"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]
 }

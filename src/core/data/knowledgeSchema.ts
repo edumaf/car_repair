@@ -35,25 +35,41 @@ export const modelProblemSchema = z.object({
   repair_cost_id: id.nullable().optional(),
 });
 
-export const modelSchema = z.object({
-  id,
-  make: text,
-  model: text,
-  generation: text,
-  years: yearRange,
-  markets: z.array(z.enum(MARKETS)).min(1),
-  body: z.array(text).min(1),
-  engines: z.array(engineSchema).min(1),
-  strengths: z.array(text).min(1),
-  problems: z.array(modelProblemSchema).min(1),
-  buying_tips: z.array(text).default([]),
-  vin: z
-    .object({
-      wmi: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{3}$/)).min(1),
-      model_codes: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{2}$/)).optional(),
-    })
-    .optional(),
-});
+export const modelSchema = z
+  .object({
+    id,
+    make: text,
+    model: text,
+    generation: text,
+    years: yearRange,
+    markets: z.array(z.enum(MARKETS)).min(1),
+    body: z.array(text).min(1),
+    engines: z.array(engineSchema).min(1),
+    strengths: z.array(text),
+    problems: z.array(modelProblemSchema),
+    buying_tips: z.array(text).default([]),
+    /**
+     * A generation on sale too briefly for problems to be known (owner, 2026-12-21): it can be picked and gets the
+     * model-aware inspection, but lists no problems and no strengths. Never invent problems for it.
+     */
+    too_new: z.boolean().optional(),
+    /**
+     * Added so the generation can be picked (name, years, engines), but its problems aren't drafted yet: shown like a
+     * car without a model page ("we don't have known problems for this model yet"). Mechanic review.
+     */
+    not_listed: z.boolean().optional(),
+    /** Added or changed after the first data round: shown in the mechanic review list (e.g. "2026-12 sweep"). */
+    review: z.string().optional(),
+    vin: z
+      .object({
+        wmi: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{3}$/)).min(1),
+        model_codes: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{2}$/)).optional(),
+      })
+      .optional(),
+  })
+  .refine((m) => (m.too_new || m.not_listed ? m.problems.length === 0 : m.problems.length > 0 && m.strengths.length > 0), {
+    message: 'a model page lists problems and strengths, unless it is too_new or not_listed (then it lists no problems)',
+  });
 
 export const modelsFileSchema = z.object({
   _meta: z.object({ version: z.number().int(), note: z.string() }),

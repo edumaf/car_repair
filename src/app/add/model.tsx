@@ -370,7 +370,9 @@ export default function PickModel() {
           </View>
         }
         data={items}
-        keyExtractor={(x) => (x.kind === 'page' ? x.model.id : x.kind === 'name' ? `name:${x.name.name}` : `label:${x.text}`)}
+        keyExtractor={(x) =>
+          x.kind === 'page' ? x.model.id : x.kind === 'name' ? `name:${x.name.name}:${x.name.years[0]}` : `label:${x.text}`
+        }
         renderItem={({ item: x, index }) => {
           const prev = items[index - 1];
           const next = items[index + 1];
@@ -402,6 +404,12 @@ export default function PickModel() {
             <Row
               pos={pos}
               title={x.name.name}
+              // Years a model's pages don't cover (e.g. the newest Duster): say which years this entry is.
+              subtitle={
+                x.name.partial
+                  ? `${x.name.years[0]}–${x.name.years[1] == null || x.name.years[1] >= new Date().getFullYear() ? tr('now') : x.name.years[1]}`
+                  : undefined
+              }
               onPress={() => {
                 // Same screens as a model page (engine → year → save), just without known problems.
                 const m = catalogAsModel(make.split(' / ')[0], x.name);
