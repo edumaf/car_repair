@@ -248,4 +248,36 @@ describe('cars that share a page keep their own engines and faults', () => {
       }
     }
   });
+
+  it('shows no fault from years this car was not sold (the 2006-2011 Ducato gearbox judder on a 2021 Movano)', () => {
+    const movano = MODELS.flatMap(carsOnPage).find((c) => c.make === 'Opel' && c.model === 'Movano' && c.years[0] === 2021);
+    expect(movano?.problems.map((p) => p.id)).not.toContain('ducato_reverse');
+    for (const c of MODELS.flatMap(carsOnPage))
+      for (const p of c.problems) if (p.years) expect(p.years[0] <= c.years[1] && p.years[1] >= c.years[0]).toBe(true);
+  });
+});
+
+describe('every generation since 1992 (owner, 2026-12-21)', () => {
+  const generations = (make: string, model: string) =>
+    modelGroupsForMake(make, false, 2026)
+      .find((g) => g.name === model)
+      ?.entries.map((e) => (e.kind === 'page' ? e.model.years[0] : 'no page'));
+
+  it.each([
+    ['BMW', '7 Series', [2022, 2015, 2008, 2001, 1994, 1986]],
+    ['BMW', '3 Series', [2019, 2011, 2005, 1998, 1990]],
+    ['Mercedes-Benz', 'S-Class', [2020, 2013, 2005, 1998, 1991]],
+    ['Land Rover', 'Range Rover', [2021, 2012, 2002, 1994, 1970]],
+    ['Ford', 'Mustang', [2023, 2015, 2004, 1993, 1978]],
+    ['Mini', 'Countryman', [2023, 2017, 2010]],
+  ])('%s %s', (make, model, years) => expect(generations(make, model)).toEqual(years));
+
+  it('leaves no year since 1992 without a page on a model that has one', () => {
+    const gaps = listAllMakes().flatMap((make) =>
+      modelGroupsForMake(make, false, 2026)
+        .filter((g) => g.entries.some((e) => e.kind === 'page') && g.entries.some((e) => e.kind === 'name'))
+        .map((g) => `${make} ${g.name}`),
+    );
+    expect(gaps).toEqual([]);
+  });
 });

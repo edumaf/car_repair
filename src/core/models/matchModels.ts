@@ -67,7 +67,10 @@ function asNamed(page: CarModel, n: NonNullable<CarModel['names']>[number]): Car
     years: n.years,
     engines,
     problems: page.problems.filter(
-      (p) => (!p.cars || p.cars.includes(n.model)) && (p.engines.includes('all') || p.engines.some((e) => had.has(e))),
+      (p) =>
+        (!p.cars || p.cars.includes(n.model)) &&
+        (!p.years || (p.years[0] <= to && p.years[1] >= from)) &&
+        (p.engines.includes('all') || p.engines.some((e) => had.has(e))),
     ),
   };
 }
@@ -137,6 +140,8 @@ export function uncoveredYears(from: number, to: number, covered: ReadonlySet<nu
   return out;
 }
 
+const FIRST_YEAR = 1992;
+
 /**
  * The make's other models (name + body types, from the catalog): those without any full model page, plus the years of
  * a model that its pages don't cover (`partial`), so every year of every model can be picked (owner, 2026-12-21:
@@ -179,6 +184,8 @@ export function otherModelsForMake(
       if (m.notSold) for (let y = m.notSold[0]; y <= m.notSold[1]; y++) notOffered.add(y);
       if (sold) for (let y = m.years[0]; y <= to; y++) if (!sold.has(y)) notOffered.add(y);
       for (const [a, b] of uncoveredYears(m.years[0], to, notOffered)) {
+        // The generations start in 1992: no leftover "1990" row next to them.
+        if (b < FIRST_YEAR) continue;
         const engines = m.engines.filter((e) => !e.years || (e.years[0] <= b && (e.years[1] ?? to) >= a));
         out.push({
           ...m,

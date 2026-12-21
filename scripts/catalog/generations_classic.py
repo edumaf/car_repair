@@ -21,6 +21,8 @@ import json
 import re
 import unicodedata
 
+from generations_more import ALSO, CHANGED, DOUBLE, LINES_MORE, NEW_MORE, NOT_SOLD_MORE, P_MORE, TOO_NEW_MORE, YEARS_MORE
+
 REVIEW = "2026-12 classics: AI-drafted, needs the mechanic review"
 OUT = "data/models/classic.json"
 
@@ -821,8 +823,19 @@ def parse(line, too_new=False):
     return m
 
 
+NEW.update(NEW_MORE)
+P.update(P_MORE)
+CATALOG_YEARS.update(YEARS_MORE)
+NOT_SOLD.update(NOT_SOLD_MORE)
+for old, new in CHANGED.items():
+    if LINES.count(old) != 1:
+        raise SystemExit(f"CHANGED matches {LINES.count(old)} lines: {old}")
+    LINES = LINES.replace(old, new)
+LINES += LINES_MORE
+TOO_NEW += TOO_NEW_MORE
+
 models = [parse(x) for x in LINES.strip().splitlines() if x.strip() and not x.startswith("#")]
-models += [parse(x, True) for x in TOO_NEW.strip().splitlines()]
+models += [parse(x, True) for x in TOO_NEW.strip().splitlines() if x.strip()]
 note = ("Older generations back to 1992 (owner request 2026-12-21), written by scripts/catalog/generations_classic.py. AI-drafted from general"
         " automotive knowledge (commonly reported issues). NOT a diagnosis and not exhaustive. A mechanic must review before launch.")
 json.dump({"_meta": {"version": 1, "note": note}, "models": models}, open(OUT, "w"), ensure_ascii=False, indent=1)
@@ -841,6 +854,12 @@ for f in sorted(glob.glob("data/models/*.json")):
             m["model"], m["generation"] = m["names"][0]["model"], m["names"][0]["generation"]
             hit = True
             extra_done.add(m["id"])
+        for a, b, g, y0, y1, e in ALSO.get(m["id"], []):
+            extra_done.add(m["id"])
+            own = m.get("names") or [{"make": x, "model": m["model"], "generation": m["generation"], "years": m["years"]} for x in m["make"].split(" / ")]
+            m["names"] = [n for n in own if (n["make"], n["model"]) != (a, b)]
+            m["names"].append({"make": a, "model": b, "generation": g, "years": [y0, y1], **({"engines": e} if e else {})})
+            hit = True
         if m["id"] in GENERATIONS:
             m["generation"] = GENERATIONS[m["id"]]
             hit = True
@@ -848,8 +867,8 @@ for f in sorted(glob.glob("data/models/*.json")):
         open(f, "w").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
 
 
-if extra_done != set(EXTRA_NAMES):
-    raise SystemExit(f"no page for {set(EXTRA_NAMES) - extra_done}")
+if extra_done != {*EXTRA_NAMES, *ALSO}:
+    raise SystemExit(f"no page for { {*EXTRA_NAMES, *ALSO} - extra_done}")
 
 
 def catalog_entries(spec):
@@ -886,11 +905,13 @@ for m in models:
             continue
         eng = [e for e in m["engines"] if not isinstance((n.get("engines") or [None])[0], str) or e["id"] in n["engines"]]
         mk["models"].append({"name": n["model"], "body": m["body"], "years": list(n["years"]), "engines": [[e["name"], e["fuel"]] for e in eng]})
+for make, name in DOUBLE:
+    by_make[make]["models"] = [x for x in by_make[make]["models"] if x["name"] != name]
 cat["makes"].sort(key=lambda m: slug(m["make"]))
 for (make, name), to in CATALOG_YEARS.items():
     for m in by_make[make]["models"]:
         if m["name"] == name and to:
-            m["years"][1] = to
+            m["years"] = to if isinstance(to, list) else [m["years"][0], to]
 for (make, name), gap in NOT_SOLD.items():
     for m in by_make.get(make, {"models": []})["models"]:
         if m["name"] == name:
