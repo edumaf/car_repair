@@ -48,6 +48,7 @@ import { capturePhoto, PhotoPermissionError, type PhotoSource } from '@/media/ph
 import { tr } from '@/core/i18n/i18n';
 import { formatNumber } from '@/core/region';
 import { centerOffset } from '@/core/ui/centerOffset';
+import { gaugeSegments } from '@/core/report/lamps';
 
 type Inspection = ReturnType<typeof useInspection>;
 
@@ -122,13 +123,18 @@ function SectionChips({
   );
 }
 
+const GAUGE = 18;
+
 /** Overall progress, and the way into the "All checks" list (tap it). */
 function OverallBar({ checked, total, onOpenList }: { checked: number; total: number; onOpenList: () => void }) {
   const t = useTheme();
   return (
     <View style={styles.overall}>
-      <View style={[styles.track, { backgroundColor: t.sunken }]}>
-        <View style={[styles.fill, { width: `${total ? (checked / total) * 100 : 0}%`, backgroundColor: t.brand }]} />
+      {/* The same fuel-gauge segments as the car report and the garage. */}
+      <View style={styles.segments}>
+        {Array.from({ length: GAUGE }, (_, i) => (
+          <View key={i} style={[styles.segment, { backgroundColor: i < gaugeSegments(checked, total, GAUGE) ? t.brand : t.sunken }]} />
+        ))}
       </View>
       <Pressable
         accessibilityRole="button"
@@ -697,8 +703,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  track: { flex: 1, height: 6, borderRadius: radius.pill, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: radius.pill },
+  segments: { flex: 1, flexDirection: 'row', gap: 2 },
+  segment: { flex: 1, height: 6, borderRadius: 1.5 },
   content: { padding: space.xl, paddingBottom: space.xxxl },
   card: { gap: space.md },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },

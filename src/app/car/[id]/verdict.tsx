@@ -24,6 +24,9 @@ import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { TextField, parseNumber } from '@/design/components/TextField';
 import { VerdictSignal } from '@/design/components/VerdictSignal';
+import { NightPanel } from '@/design/components/NightPanel';
+import { SectionHead } from '@/design/components/SectionHead';
+import { FuelGauge } from '@/features/car/ReportCluster';
 import { FLAG_COLOR, flagTagLabel } from '@/features/car/listingFlagStyle';
 import { radius, space, useTheme } from '@/design/tokens';
 import { useUpdateCar } from '@/hooks/useCars';
@@ -135,24 +138,25 @@ export default function VerdictScreen() {
 
   return (
     <FormScroll contentContainerStyle={styles.content}>
-      <VerdictSignal key={signature ?? ''} verdict={result.verdict} possibleScam={result.possibleScam} reveal />
-      <AppText variant="label" tone="muted">
-        Based on {checked} of {inspection.entries.length} checks{car.listingText ? ' and the listing text' : ''}.
-      </AppText>
+      <NightPanel style={styles.signal}>
+        <VerdictSignal key={signature ?? ''} verdict={result.verdict} possibleScam={result.possibleScam} reveal night />
+        <FuelGauge checked={checked} total={inspection.entries.length} label="Based on" flush />
+        {car.listingText ? (
+          <AppText variant="caption" tone="onNightMuted">
+            Also counts the warning signs in the listing text.
+          </AppText>
+        ) : null}
+      </NightPanel>
 
+      <SectionHead style={styles.head} icon="reader-outline" color={t.lane} title="Why" />
       <Card>
-        <AppText variant="overline" tone="muted">
-          Why
-        </AppText>
         {result.reasons.map((r, i) => (
           <Bullet key={i}>{r}</Bullet>
         ))}
         {listingMatches.length ? (
           <View style={styles.flags}>
             <Divider />
-            <AppText variant="overline" tone="muted">
-              Warning signs in the listing
-            </AppText>
+            <AppText variant="bodyStrong">Warning signs in the listing</AppText>
             {listingMatches.map((m) => (
               <View key={m.flag.id} style={styles.flag}>
                 <Tag label={flagTagLabel(m)} color={FLAG_COLOR[m.flag.severity]} icon="alert-circle" />
@@ -177,10 +181,16 @@ export default function VerdictScreen() {
       </Card>
 
       {result.repairEstimate && costs ? (
+        <SectionHead
+          style={styles.head}
+          icon="construct-outline"
+          color={t.lane}
+          title="Estimated repairs"
+          sub="Typical US range at an independent shop"
+        />
+      ) : null}
+      {result.repairEstimate && costs ? (
         <Card>
-          <AppText variant="overline" tone="muted">
-            Estimated repairs
-          </AppText>
           <CostRangeBar range={result.repairEstimate} scaleMax={Math.max(result.repairEstimate.high * 1.2, 1000)} />
           {result.repairs.map((r) => (
             <View key={r.cost.id} style={styles.repairRow}>
@@ -196,19 +206,23 @@ export default function VerdictScreen() {
         </Card>
       ) : null}
 
-      <Card>
-        <View style={styles.cardHead}>
-          <AppText variant="overline" tone="muted" style={{ flex: 1 }}>
-            Questions to ask the seller
-          </AppText>
+      <SectionHead
+        style={styles.head}
+        icon="chatbubble-ellipses-outline"
+        color={t.lane}
+        title="Questions to ask the seller"
+        right={
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr('Copy all questions')}
             onPress={() => copy(questions.join('\n'), 'questions')}
+            style={styles.copy}
             hitSlop={8}>
             <Ionicons name="copy-outline" size={20} color={t.brand} />
           </Pressable>
-        </View>
+        }
+      />
+      <Card>
         {questions.map((q, i) => (
           <Bullet key={i} icon="help-circle-outline" color={t.brand}>
             {q}
@@ -216,11 +230,11 @@ export default function VerdictScreen() {
         ))}
       </Card>
 
+      {showScript || (result.verdict === 'INCOMPLETE' && result.problemItems.length > 0) ? (
+        <SectionHead style={styles.head} icon="megaphone-outline" color={t.lane} title="Negotiation script" />
+      ) : null}
       {showScript ? (
         <Card>
-          <AppText variant="overline" tone="muted">
-            Negotiation script
-          </AppText>
           <ChoiceChips choices={TONES} value={tone} onChange={setTone} />
           {costs && car.askingPrice == null ? (
             <View style={{ gap: space.sm }}>
@@ -241,8 +255,8 @@ export default function VerdictScreen() {
             </View>
           ) : offer != null ? (
             <AppText variant="label">
-              Suggested offer: <AppText variant="bodyStrong">{usd(offer)}</AppText> (asking {usd(car.askingPrice ?? 0)} minus the middle
-              of the repair range)
+              Suggested offer: <AppText variant="bodyStrong">{usd(offer)}</AppText> (asking {usd(car.askingPrice ?? 0)} minus the middle of
+              the repair range)
             </AppText>
           ) : null}
           <View style={[styles.script, { backgroundColor: t.sunken }]}>
@@ -263,9 +277,6 @@ export default function VerdictScreen() {
       {result.verdict === 'INCOMPLETE' && result.problemItems.length > 0 ? (
         // Say when the script comes, so it isn't a mystery (owner looked for it at 14 of 54 checks).
         <Card>
-          <AppText variant="overline" tone="muted">
-            Negotiation script
-          </AppText>
           <AppText tone="muted">
             {tr('It appears once you’ve done {need} of the {total} checks ({left} to go).', {
               need: scriptNeeds,
@@ -322,13 +333,15 @@ export default function VerdictScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: space.xl, gap: space.lg, paddingBottom: space.xxxl },
+  content: { padding: space.lg, gap: space.md, paddingBottom: space.xxxl },
+  signal: { gap: space.md },
+  head: { marginTop: space.md },
+  copy: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   bullet: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xs },
   flags: { gap: space.sm, marginTop: space.xs },
   flag: { gap: space.xs, alignItems: 'flex-start' },
   repairRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  cardHead: { flexDirection: 'row', alignItems: 'center' },
   script: { borderRadius: radius.md, padding: space.lg },
   disclaimer: { flexDirection: 'row', gap: space.sm, borderWidth: 1, borderRadius: radius.md, padding: space.md },
   decide: { flexDirection: 'row', gap: space.sm },

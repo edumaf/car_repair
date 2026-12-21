@@ -10,10 +10,10 @@ import { AppText } from '@/design/components/AppText';
 import { Card } from '@/design/components/Card';
 import { usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
-import { Tag } from '@/design/components/Tag';
 import { radius, space, useTheme, type SignalColor } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
 import { tr } from '@/core/i18n/i18n';
+import { SectionHead } from '@/design/components/SectionHead';
 
 type Urgency = 'stop_now' | 'soon' | 'monitor' | 'ok' | 'caution' | 'stop';
 
@@ -80,41 +80,60 @@ export function UrgencyBanner({ urgency }: { urgency: Urgency }) {
   );
 }
 
-const LIKELY: Record<Cause['likelihood'], { label: string; color: SignalColor }> = {
-  common: { label: 'Most likely', color: 'brand' },
-  possible: { label: 'Possible', color: 'slate' },
-  rare: { label: 'Less likely', color: 'slate' },
+const LIKELY: Record<Cause['likelihood'], { label: string; level: number }> = {
+  common: { label: 'Most likely', level: 3 },
+  possible: { label: 'Possible', level: 2 },
+  rare: { label: 'Less likely', level: 1 },
 };
 
+/** How likely a cause is, as a tiny three-segment gauge plus the word (the gauge is never the only signal). */
+function LikelyMeter({ likelihood }: { likelihood: Cause['likelihood'] }) {
+  const t = useTheme();
+  const l = LIKELY[likelihood];
+  return (
+    <View style={styles.meter}>
+      <View style={styles.segments}>
+        {[1, 2, 3].map((n) => (
+          <View key={n} style={[styles.segment, { backgroundColor: n <= l.level ? t.brand : t.border }]} />
+        ))}
+      </View>
+      <AppText variant="caption" tone={l.level === 3 ? 'brand' : 'muted'}>
+        {l.label}
+      </AppText>
+    </View>
+  );
+}
+
 export function CauseList({ causes, title = 'Likely causes' }: { causes: readonly Cause[]; title?: string }) {
+  const t = useTheme();
   const region = useRegion();
   const costs = showRepairCosts(region);
   return (
-    <Card>
-      <AppText variant="overline" tone="muted">
-        {title}
-      </AppText>
-      {sortCauses(causes).map((c, i) => {
-        const cost = c.repair_cost_id ? getRepairCost(c.repair_cost_id) : undefined;
-        return (
-          <View key={i} style={{ gap: space.xs }}>
-            {i > 0 ? <Divider /> : null}
-            <Tag label={LIKELY[c.likelihood].label} color={LIKELY[c.likelihood].color} />
-            <AppText variant="bodyStrong">{c.text}</AppText>
-            {c.diy_check ? (
-              <AppText variant="label" tone="brand">
-                Try yourself: {c.diy_check}
-              </AppText>
-            ) : null}
-            {costs && cost ? (
-              <AppText variant="caption" tone="muted">
-                If it needs fixing: typically {usd(cost.low)}–{usd(cost.high)} in the US.
-              </AppText>
-            ) : null}
-          </View>
-        );
-      })}
-    </Card>
+    <View style={styles.section}>
+      <SectionHead icon="git-branch-outline" color={t.lane} title={title} sub="Most likely first" />
+      <Card>
+        {sortCauses(causes).map((c, i) => {
+          const cost = c.repair_cost_id ? getRepairCost(c.repair_cost_id) : undefined;
+          return (
+            <View key={i} style={{ gap: space.xs }}>
+              {i > 0 ? <Divider /> : null}
+              <LikelyMeter likelihood={c.likelihood} />
+              <AppText variant="bodyStrong">{c.text}</AppText>
+              {c.diy_check ? (
+                <AppText variant="label" tone="brand">
+                  Try yourself: {c.diy_check}
+                </AppText>
+              ) : null}
+              {costs && cost ? (
+                <AppText variant="caption" tone="muted">
+                  If it needs fixing: typically {usd(cost.low)}–{usd(cost.high)} in the US.
+                </AppText>
+              ) : null}
+            </View>
+          );
+        })}
+      </Card>
+    </View>
   );
 }
 
@@ -122,5 +141,9 @@ export const DIAGNOSE_DISCLAIMER =
   'Likely causes from general automotive knowledge, not a diagnosis of your car. Only check things you’re comfortable with, with the engine off and cool. Brakes, steering, airbags, fuel leaks and hybrid/EV high-voltage parts are always a job for a mechanic.';
 
 const styles = StyleSheet.create({
+  section: { gap: space.md },
+  meter: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  segments: { flexDirection: 'row', gap: 2 },
+  segment: { width: 10, height: 6, borderRadius: 2 },
   banner: { flexDirection: 'row', gap: space.md, padding: space.lg, borderRadius: radius.md, borderWidth: 1, alignItems: 'flex-start' },
 });

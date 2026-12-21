@@ -17,11 +17,16 @@ import { Card } from '@/design/components/Card';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
-import { SeverityTag, Tag } from '@/design/components/Tag';
 import { minTouch, space, useTheme } from '@/design/tokens';
 import { useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
+import { SectionHead } from '@/design/components/SectionHead';
 import { tr } from '@/core/i18n/i18n';
+
+/** Severity as one plain word next to a colored dot (the dot is never the only signal, CLAUDE.md §12). */
+const SEVERITY_WORD = { info: 'Good to know', minor: 'Minor', major: 'Major', critical: 'Serious' } as const;
+const severityColor = (t: ReturnType<typeof useTheme>, s: keyof typeof SEVERITY_WORD) =>
+  s === 'critical' ? t.stop : s === 'major' ? t.warn : s === 'minor' ? t.caution : t.slate;
 
 export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showCost: boolean }) {
   const t = useTheme();
@@ -41,9 +46,14 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
         </AppText>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={t.faint} />
       </View>
-      <View style={styles.tags}>
-        <Tag label={problem.frequency === 'common' ? 'Common' : 'Occasional'} color={problem.frequency === 'common' ? 'warn' : 'slate'} />
-        <SeverityTag severity={problem.severity} />
+      <View
+        style={styles.meta}
+        accessible
+        accessibilityLabel={`${tr(problem.frequency === 'common' ? 'Common' : 'Occasional')}, ${tr(SEVERITY_WORD[problem.severity])}`}>
+        <View style={[styles.dot, { backgroundColor: severityColor(t, problem.severity) }]} />
+        <AppText variant="caption" tone="muted">
+          {tr(problem.frequency === 'common' ? 'Common' : 'Occasional')} · {tr(SEVERITY_WORD[problem.severity])}
+        </AppText>
       </View>
       {open ? (
         <View style={{ gap: space.xs }}>
@@ -65,7 +75,11 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
           ))}
           {showCost && cost ? (
             <AppText variant="caption" tone="muted">
-              {tr('If it needs fixing: {name}, typically {low}–{high} in the US.', { name: tr(cost.name), low: usd(cost.low), high: usd(cost.high) })}
+              {tr('If it needs fixing: {name}, typically {low}–{high} in the US.', {
+                name: tr(cost.name),
+                low: usd(cost.low),
+                high: usd(cost.high),
+              })}
             </AppText>
           ) : null}
         </View>
@@ -75,6 +89,7 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
 }
 
 export function ModelCard({ car }: { car: CarRecord }) {
+  const t = useTheme();
   const region = useRegion();
   const update = useUpdateCar(car.id);
   const [showOther, setShowOther] = useState(false);
@@ -86,22 +101,22 @@ export function ModelCard({ car }: { car: CarRecord }) {
     // (cars picked by name from the full make/model list, e.g. a Chery Tiggo 7 Pro).
     const pageMayFit = findModelsByName(car.make, car.model, car.year).length > 0;
     return (
-      <Card>
-        <AppText variant="overline" tone="muted">
-          Known problems for this model
-        </AppText>
-        <AppText variant="label">
-          {pageMayFit
-            ? 'Choose the exact model to see its common problems and what to check.'
-            : 'We don’t have known problems for this model yet. The inspection still covers what matters on any car.'}
-        </AppText>
-        <Button
-          label={pageMayFit ? 'Choose the model' : 'Choose a different model'}
-          kind={pageMayFit ? 'secondary' : 'ghost'}
-          icon="list-outline"
-          onPress={() => router.push({ pathname: '/add/model', params: { carId: car.id } })}
-        />
-      </Card>
+      <View style={styles.section}>
+        <SectionHead icon="construct-outline" color={t.faint} title="Known problems" />
+        <Card>
+          <AppText variant="label">
+            {pageMayFit
+              ? 'Choose the exact model to see its common problems and what to check.'
+              : 'We don’t have known problems for this model yet. The inspection still covers what matters on any car.'}
+          </AppText>
+          <Button
+            label={pageMayFit ? 'Choose the model' : 'Choose a different model'}
+            kind={pageMayFit ? 'secondary' : 'ghost'}
+            icon="list-outline"
+            onPress={() => router.push({ pathname: '/add/model', params: { carId: car.id } })}
+          />
+        </Card>
+      </View>
     );
   }
 
@@ -117,102 +132,123 @@ export function ModelCard({ car }: { car: CarRecord }) {
   const engineMatters = engineChangesProblems(model);
   const picking = choosing || (!engine && engineMatters);
 
+  const amber = t.scheme === 'light' ? '#B45309' : t.lane;
   return (
-    <Card>
-      <AppText variant="overline" tone="muted">
-        About the {model.make} {model.model} · {model.generation}
-      </AppText>
-      {picking ? (
-        <View style={{ gap: space.sm }}>
-          <AppText variant="label">{engineMatters ? 'Which engine? Problems differ a lot between engines.' : 'Which engine?'}</AppText>
-          <ChoiceChips
-            label="Engine"
-            choices={chooseFrom.map((e) => ({ value: e.id, label: e.name }))}
-            value={engine?.id ?? null}
-            onChange={(id) => {
-              update.mutate({ engineId: id });
-              setChoosing(false);
-            }}
-          />
-        </View>
-      ) : engine ? (
-        <View style={styles.engineRow}>
-          <AppText variant="label" tone="muted" style={{ flex: 1 }}>
-            {fromVin ? tr('Engine: {name} (from the VIN)', { name: engine.name }) : tr('Engine: {name}', { name: engine.name })}
-          </AppText>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr('Change the engine')}
-            onPress={() => setChoosing(true)}
-            style={styles.change}>
-            <AppText variant="label" tone="brand">
-              Change
-            </AppText>
-          </Pressable>
-        </View>
-      ) : (
-        <AppText variant="caption" tone="muted">
-          Same common problems for every engine of this model.
-        </AppText>
-      )}
-
-      <AppText variant="overline" tone="muted">
-        Good to know
-      </AppText>
-      {model.strengths.map((x, i) => (
-        <AppText key={i} variant="label">
-          + {x}
-        </AppText>
-      ))}
-
-      <AppText variant="overline" tone="muted">
-        Commonly reported problems{engine ? ` (${engine.name})` : ''}
-      </AppText>
-      {relevant.map((p, i) => (
-        <View key={p.id} style={{ gap: space.sm }}>
-          {i > 0 ? <Divider /> : null}
-          <ProblemRow problem={p} showCost={showCost} />
-        </View>
-      ))}
-      {other.length ? (
-        <Button
-          label={showOther ? 'Hide other engines and years' : tr('Show {n} more for other engines/years', { n: other.length })}
-          kind="ghost"
-          onPress={() => setShowOther((x) => !x)}
+    <View style={styles.sections}>
+      <View style={styles.section}>
+        <SectionHead
+          icon="construct-outline"
+          color={relevant.length ? amber : t.faint}
+          title={engine ? 'Known for this engine' : 'Known for this model'}
+          sub={tr('{model}: commonly reported, not a diagnosis of this car', { model: `${model.make} ${model.model} ${model.generation}` })}
         />
-      ) : null}
-      {showOther
-        ? other.map((p) => (
-            <View key={p.id} style={{ gap: space.sm }}>
+        <Card>
+          {picking ? (
+            <View style={{ gap: space.sm }}>
+              <AppText variant="label">{engineMatters ? 'Which engine? Problems differ a lot between engines.' : 'Which engine?'}</AppText>
+              <ChoiceChips
+                label="Engine"
+                choices={chooseFrom.map((e) => ({ value: e.id, label: e.name }))}
+                value={engine?.id ?? null}
+                onChange={(id) => {
+                  update.mutate({ engineId: id });
+                  setChoosing(false);
+                }}
+              />
+            </View>
+          ) : engine ? (
+            <View style={styles.engineRow}>
+              <Ionicons name="cog-outline" size={16} color={t.muted} />
+              <AppText variant="label" tone="muted" style={{ flex: 1 }}>
+                {fromVin ? tr('{name} (from the VIN)', { name: engine.name }) : engine.name}
+              </AppText>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tr('Change the engine')}
+                onPress={() => setChoosing(true)}
+                style={styles.change}>
+                <AppText variant="label" tone="brand">
+                  Change
+                </AppText>
+              </Pressable>
+            </View>
+          ) : (
+            <AppText variant="caption" tone="muted">
+              Same common problems for every engine of this model.
+            </AppText>
+          )}
+          {relevant.length ? null : <AppText variant="label">No commonly reported problems listed for this engine and year.</AppText>}
+          {relevant.map((p) => (
+            <View key={p.id} style={{ gap: space.md }}>
               <Divider />
               <ProblemRow problem={p} showCost={showCost} />
             </View>
-          ))
-        : null}
+          ))}
+          {showOther
+            ? other.map((p) => (
+                <View key={p.id} style={{ gap: space.md }}>
+                  <Divider />
+                  <ProblemRow problem={p} showCost={showCost} />
+                </View>
+              ))
+            : null}
+          {other.length ? (
+            <>
+              <Divider />
+              <Pressable accessibilityRole="button" onPress={() => setShowOther((x) => !x)} style={styles.more}>
+                <AppText variant="label" tone="brand">
+                  {showOther ? 'Hide other engines and years' : tr('{n} more for other engines and years', { n: other.length })}
+                </AppText>
+              </Pressable>
+            </>
+          ) : null}
+        </Card>
+      </View>
+
+      {model.strengths.length ? (
+        <View style={styles.section}>
+          <SectionHead icon="checkmark" color={t.go} title="Strengths" />
+          <View style={styles.chips}>
+            {model.strengths.map((x, i) => (
+              <View key={i} style={[styles.chip, { backgroundColor: t.tint.go }]}>
+                <AppText variant="label" style={{ color: t.scheme === 'light' ? '#15803D' : '#86EFAC' }}>
+                  {x}
+                </AppText>
+              </View>
+            ))}
+          </View>
+        </View>
+      ) : null}
 
       {model.buying_tips.length ? (
-        <>
-          <AppText variant="overline" tone="muted">
-            Buying tips
-          </AppText>
-          {model.buying_tips.map((x, i) => (
-            <AppText key={i} variant="label">
-              → {x}
-            </AppText>
-          ))}
-        </>
+        <View style={styles.section}>
+          <SectionHead icon="bulb-outline" color={t.brand} title="Buying tips" />
+          <Card>
+            {model.buying_tips.map((x, i) => (
+              <View key={i} style={styles.tip}>
+                <Ionicons name="arrow-forward" size={15} color={t.brand} style={{ marginTop: 2 }} />
+                <AppText variant="label" style={{ flex: 1 }}>
+                  {x}
+                </AppText>
+              </View>
+            ))}
+          </Card>
+        </View>
       ) : null}
-      <AppText variant="caption" tone="muted">
-        Commonly reported issues for this model, from general knowledge. Not a diagnosis of this car: a mechanic’s inspection is what tells
-        you its real condition.
-      </AppText>
-    </Card>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  sections: { gap: space.xl },
+  section: { gap: space.md },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  chip: { minHeight: 34, paddingHorizontal: space.md, borderRadius: 17, justifyContent: 'center' },
+  tip: { flexDirection: 'row', gap: space.sm },
+  more: { minHeight: 36, justifyContent: 'center' },
   problemHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: -2 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
   engineRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   change: { minHeight: minTouch, minWidth: minTouch, justifyContent: 'center', paddingHorizontal: space.sm },
 });
