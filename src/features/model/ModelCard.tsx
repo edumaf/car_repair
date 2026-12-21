@@ -20,7 +20,7 @@ import { Divider } from '@/design/components/Row';
 import { minTouch, space, useTheme } from '@/design/tokens';
 import { useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { SectionHead } from '@/features/car/ReportCluster';
+import { SectionHead } from '@/design/components/SectionHead';
 import { tr } from '@/core/i18n/i18n';
 
 /** Severity as one plain word next to a colored dot (the dot is never the only signal, CLAUDE.md §12). */
@@ -46,7 +46,10 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
         </AppText>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={t.faint} />
       </View>
-      <View style={styles.meta} accessible accessibilityLabel={`${tr(problem.frequency === 'common' ? 'Common' : 'Occasional')}, ${tr(SEVERITY_WORD[problem.severity])}`}>
+      <View
+        style={styles.meta}
+        accessible
+        accessibilityLabel={`${tr(problem.frequency === 'common' ? 'Common' : 'Occasional')}, ${tr(SEVERITY_WORD[problem.severity])}`}>
         <View style={[styles.dot, { backgroundColor: severityColor(t, problem.severity) }]} />
         <AppText variant="caption" tone="muted">
           {tr(problem.frequency === 'common' ? 'Common' : 'Occasional')} · {tr(SEVERITY_WORD[problem.severity])}
@@ -72,7 +75,11 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
           ))}
           {showCost && cost ? (
             <AppText variant="caption" tone="muted">
-              {tr('If it needs fixing: {name}, typically {low}–{high} in the US.', { name: tr(cost.name), low: usd(cost.low), high: usd(cost.high) })}
+              {tr('If it needs fixing: {name}, typically {low}–{high} in the US.', {
+                name: tr(cost.name),
+                low: usd(cost.low),
+                high: usd(cost.high),
+              })}
             </AppText>
           ) : null}
         </View>
@@ -170,9 +177,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
               Same common problems for every engine of this model.
             </AppText>
           )}
-          {relevant.length ? null : (
-            <AppText variant="label">No commonly reported problems listed for this engine and year.</AppText>
-          )}
+          {relevant.length ? null : <AppText variant="label">No commonly reported problems listed for this engine and year.</AppText>}
           {relevant.map((p) => (
             <View key={p.id} style={{ gap: space.md }}>
               <Divider />

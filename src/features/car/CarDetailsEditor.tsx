@@ -68,7 +68,12 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
         <DetailChip value={car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null} empty="Mileage" onPress={edit} />
         <DetailChip value={car.sellerType !== 'unknown' ? tr(SELLER_LABELS[car.sellerType]) : null} empty="Seller" onPress={edit} />
         {anySet ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={tr('Edit price and mileage')} onPress={edit} style={styles.pencil} hitSlop={6}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr('Edit price and mileage')}
+            onPress={edit}
+            style={styles.pencil}
+            hitSlop={6}>
             <Ionicons name="create-outline" size={18} color={t.brand} />
           </Pressable>
         ) : null}

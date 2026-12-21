@@ -872,5 +872,13 @@
   "{name} (from the VIN)": "{name} (din VIN)",
   "No commonly reported problems listed for this engine and year.": "Nicio problemă raportată des pentru acest motor și an.",
   "{n} more for other engines and years": "Încă {n} pentru alte motoare și ani",
-  "Strengths": "Puncte forte"
+  "Strengths": "Puncte forte",
+  "Also counts the warning signs in the listing text.": "Ține cont și de semnele de alarmă din textul anunțului.",
+  "Typical US range at an independent shop": "Interval tipic în SUA, la un service independent",
+  "Most likely first": "Cele mai probabile primele",
+  "1 car": "1 mașină",
+  "{n} cars": "{n} mașini",
+  "{n} de mașini": "{n} de mașini",
+  "1 with a verdict": "1 cu verdict",
+  "{n} with a verdict": "{n} cu verdict"
 }

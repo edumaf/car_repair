@@ -3,7 +3,8 @@ import type { Recall, VehicleReport } from '../vehicle/types';
 import { compactCount, gaugeSegments, reportLamps, type LampId } from './lamps';
 
 const base: VehicleReport = { ...(altima as unknown as VehicleReport), coverage: 'nhtsa' };
-const byId = (lamps: ReturnType<typeof reportLamps>) => Object.fromEntries(lamps.map((l) => [l.id, l])) as Record<LampId, (typeof lamps)[number]>;
+const byId = (lamps: ReturnType<typeof reportLamps>) =>
+  Object.fromEntries(lamps.map((l) => [l.id, l])) as Record<LampId, (typeof lamps)[number]>;
 
 describe('compactCount', () => {
   it.each([
@@ -41,13 +42,19 @@ describe('reportLamps', () => {
     const recall = (over: Partial<Recall>): Recall => ({ ...base.recalls![0], parkIt: false, parkOutside: false, ...over });
     const plain = byId(reportLamps({ report: { ...base, recalls: [recall({})] }, knownProblems: null, modelPageMayFit: false }));
     expect(plain.recalls.state).toBe('lit');
-    const park = byId(reportLamps({ report: { ...base, recalls: [recall({ parkIt: true })] }, knownProblems: null, modelPageMayFit: false }));
+    const park = byId(
+      reportLamps({ report: { ...base, recalls: [recall({ parkIt: true })] }, knownProblems: null, modelPageMayFit: false }),
+    );
     expect(park.recalls.state).toBe('alert');
   });
 
   it('nothing found stays dim (never green: no recalls doesn’t make a car safe)', () => {
     const l = byId(
-      reportLamps({ report: { ...base, recalls: [], complaints: { ...base.complaints!, total: 0, groups: [] } }, knownProblems: 0, modelPageMayFit: true }),
+      reportLamps({
+        report: { ...base, recalls: [], complaints: { ...base.complaints!, total: 0, groups: [] } },
+        knownProblems: 0,
+        modelPageMayFit: true,
+      }),
     );
     expect(l.recalls).toMatchObject({ state: 'dim', badge: '0', note: 'None found' });
     expect(l.complaints).toMatchObject({ state: 'dim', note: 'None on file' });
@@ -56,7 +63,13 @@ describe('reportLamps', () => {
 
   it('crash rating: 4–5 green, 3 amber, 1–2 red, none dim', () => {
     const crash = (overall: number | null) =>
-      byId(reportLamps({ report: { ...base, safety: overall ? { ...base.safety!, overall } : null }, knownProblems: null, modelPageMayFit: false })).crash;
+      byId(
+        reportLamps({
+          report: { ...base, safety: overall ? { ...base.safety!, overall } : null },
+          knownProblems: null,
+          modelPageMayFit: false,
+        }),
+      ).crash;
     expect(crash(4).state).toBe('good');
     expect(crash(3).state).toBe('lit');
     expect(crash(2).state).toBe('alert');

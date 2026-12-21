@@ -26,11 +26,24 @@ import { carKeys, useCars } from '@/hooks/useCars';
 import { usePremium } from '@/hooks/usePremium';
 import { plural, tr } from '@/core/i18n/i18n';
 import { openCarStep } from '@/features/car/openCar';
+import { gaugeSegments } from '@/core/report/lamps';
 
 type Progress = { checked: number; total: number };
 
+const SEGMENTS = 12;
+
 /** The one thing to do next with this car: start, continue, or read the verdict. */
-function NextStep({ car, progress, verdict, verdictLabel }: { car: CarRecord; progress: Progress; verdict: Verdict | null; verdictLabel: string | null }) {
+function NextStep({
+  car,
+  progress,
+  verdict,
+  verdictLabel,
+}: {
+  car: CarRecord;
+  progress: Progress;
+  verdict: Verdict | null;
+  verdictLabel: string | null;
+}) {
   const t = useTheme();
   const decided = verdict && verdict !== 'INCOMPLETE';
   const started = progress.checked > 0;
@@ -53,9 +66,19 @@ function NextStep({ car, progress, verdict, verdictLabel }: { car: CarRecord; pr
         </View>
       ) : started ? (
         <View style={styles.progressWrap}>
-          <View style={[styles.track, { backgroundColor: t.sunken }]}>
-            <View style={[styles.fill, { backgroundColor: t.brand, width: `${Math.round((progress.checked / Math.max(1, progress.total)) * 100)}%` }]} />
+          {/* The same fuel-gauge segments as the car report. */}
+          <View style={styles.segments}>
+            {Array.from({ length: SEGMENTS }, (_, i) => (
+              <View
+                key={i}
+                style={[
+                  styles.segment,
+                  { backgroundColor: i < gaugeSegments(progress.checked, progress.total, SEGMENTS) ? t.brand : t.sunken },
+                ]}
+              />
+            ))}
           </View>
+
           <AppText variant="caption" tone="muted">
             {tr('{checked} of {total} checked', progress)}
           </AppText>
@@ -175,10 +198,10 @@ export default function GarageScreen() {
             Cars you’re checking
           </AppText>
           <AppText variant="label" tone="onNightMuted">
-            {tr('{n} cars · {checked} with a verdict', {
-              n: list.length,
-              checked: list.filter((c) => c.verdict && c.verdict !== 'INCOMPLETE').length,
-            })}
+            {[
+              plural(list.length, '1 car', '{n} cars', '{n} de mașini'),
+              plural(list.filter((c) => c.verdict && c.verdict !== 'INCOMPLETE').length, '1 with a verdict', '{n} with a verdict'),
+            ].join(' · ')}
           </AppText>
           <RoadScene hero={bodyKind(list[0].body)} heroWidth={120} height={92} />
           {!selecting && resume ? (
@@ -314,9 +337,17 @@ const styles = StyleSheet.create({
   },
   nextAction: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   progressWrap: { flex: 1, gap: 4 },
-  track: { height: 6, borderRadius: 3, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 3 },
-  art: { width: 88, height: 64, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', overflow: 'hidden' },
+  segments: { flexDirection: 'row', gap: 2, maxWidth: 180 },
+  segment: { flex: 1, height: 6, borderRadius: 1.5 },
+  art: {
+    width: 88,
+    height: 64,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+    overflow: 'hidden',
+  },
   artLane: { position: 'absolute', left: 10, right: 10, bottom: 7, height: 3, borderRadius: 2 },
   text: { flex: 1, gap: 2 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs, marginTop: space.xs },

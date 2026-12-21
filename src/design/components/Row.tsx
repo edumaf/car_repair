@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { minTouch, radius, space, useTheme } from '../tokens';
+import { minTouch, space, useTheme } from '../tokens';
 import { AppText } from './AppText';
 import { tr } from '@/core/i18n/i18n';
 
@@ -23,8 +23,9 @@ export function Row({ icon, title, subtitle, right, onPress, disabled }: RowProp
   const content = (
     <View style={[styles.row, disabled && { opacity: 0.55 }]}>
       {icon ? (
-        <View style={[styles.iconTile, { backgroundColor: t.tint.brand }]}>
-          <Ionicons name={icon} size={20} color={t.brand} />
+        // A small lit lamp, the app's dashboard language (same as the part lamps and the car report).
+        <View style={[styles.iconTile, { backgroundColor: t.night, borderColor: t.nightRaised }]}>
+          <Ionicons name={icon} size={19} color={t.lane} />
         </View>
       ) : null}
       <View style={styles.text}>
@@ -68,6 +69,6 @@ export function Divider() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: minTouch, paddingVertical: space.xs },
-  iconTile: { width: 38, height: 38, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  iconTile: { width: 38, height: 38, borderRadius: 11, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: 2 },
 });

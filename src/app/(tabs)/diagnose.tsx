@@ -10,6 +10,7 @@ import { AppText } from '@/design/components/AppText';
 import { Card } from '@/design/components/Card';
 import { Divider, Row } from '@/design/components/Row';
 import { NightPanel } from '@/design/components/NightPanel';
+import { SectionHead } from '@/design/components/SectionHead';
 import { Screen } from '@/design/components/Screen';
 import { radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
@@ -112,8 +113,8 @@ export default function DiagnoseScreen() {
         </Card>
       ) : null}
       <AppText variant="caption" tone="muted">
-        Check-engine light on? You need the code first: plug a cheap OBD2 reader (about $20 / 100 lei) into the socket under the
-        dashboard, or ask a parts store or mechanic to read it.
+        Check-engine light on? You need the code first: plug a cheap OBD2 reader (about $20 / 100 lei) into the socket under the dashboard,
+        or ask a parts store or mechanic to read it.
       </AppText>
 
       <PartsEntryCard
@@ -130,34 +131,33 @@ export default function DiagnoseScreen() {
         }
       />
 
-      <AppText variant="heading">Or describe what’s happening</AppText>
+      <AppText variant="title" accessibilityRole="header" style={{ marginTop: space.sm }}>
+        Or describe what’s happening
+      </AppText>
       {categories.map((cat) => (
-        <Card key={cat}>
-          <View style={styles.catHead}>
-            <Ionicons name={CATEGORY_ICON[cat] ?? 'help-circle-outline'} size={18} color={t.brand} />
-            <AppText variant="overline" tone="muted">
-              {cat}
-            </AppText>
-          </View>
-          {SYMPTOMS.filter((s) => s.category === cat).map((s, i) => (
-            <Fragment key={s.id}>
-              {i > 0 ? <Divider /> : null}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={tr(s.title)}
-                onPress={() => router.push({ pathname: '/diagnose/symptom/[id]', params: { id: s.id } })}
-                style={({ pressed }) => [styles.symptom, pressed && { opacity: 0.7 }]}>
-                <AppText variant="bodyStrong" style={{ flex: 1 }}>
-                  {s.title}
-                </AppText>
-                {s.urgency_hint === 'stop_now' ? (
-                  <Ionicons name="warning" size={18} color={t.stop} accessibilityLabel={tr('Urgent')} />
-                ) : null}
-                <Ionicons name="chevron-forward" size={18} color={t.faint} />
-              </Pressable>
-            </Fragment>
-          ))}
-        </Card>
+        <View key={cat} style={styles.category}>
+          <SectionHead icon={CATEGORY_ICON[cat] ?? 'help-circle-outline'} color={t.lane} title={cat} />
+          <Card>
+            {SYMPTOMS.filter((s) => s.category === cat).map((s, i) => (
+              <Fragment key={s.id}>
+                {i > 0 ? <Divider /> : null}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={tr(s.title)}
+                  onPress={() => router.push({ pathname: '/diagnose/symptom/[id]', params: { id: s.id } })}
+                  style={({ pressed }) => [styles.symptom, pressed && { opacity: 0.7 }]}>
+                  <AppText variant="bodyStrong" style={{ flex: 1 }}>
+                    {s.title}
+                  </AppText>
+                  {s.urgency_hint === 'stop_now' ? (
+                    <Ionicons name="warning" size={18} color={t.stop} accessibilityLabel={tr('Urgent')} />
+                  ) : null}
+                  <Ionicons name="chevron-forward" size={18} color={t.faint} />
+                </Pressable>
+              </Fragment>
+            ))}
+          </Card>
+        </View>
       ))}
     </Screen>
   );
@@ -173,6 +173,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingHorizontal: space.md,
   },
+  category: { gap: space.md },
   catHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   symptom: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 44 },
 });

@@ -30,7 +30,11 @@ export interface LampInput {
 /** 2315 → "2.3k", 12000 → "12k", 950 → "950". */
 export function compactCount(n: number, decimal: '.' | ',' = '.'): string {
   if (n < 1000) return String(n);
-  if (n < 10000) return `${(Math.floor(n / 100) / 10).toFixed(1).replace('.', decimal).replace(/[.,]0$/, '')}k`;
+  if (n < 10000)
+    return `${(Math.floor(n / 100) / 10)
+      .toFixed(1)
+      .replace('.', decimal)
+      .replace(/[.,]0$/, '')}k`;
   return `${Math.floor(n / 1000)}k`;
 }
 

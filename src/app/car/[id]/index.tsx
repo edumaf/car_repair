@@ -48,7 +48,8 @@ import { checklistProgress } from '@/core/checklist/buildChecklist';
 import { reportLamps, type LampId } from '@/core/report/lamps';
 import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
 import { PartLamp } from '@/design/components/PartLamp';
-import { ReportCluster, SectionHead, ToolLamp } from '@/features/car/ReportCluster';
+import { ReportCluster, ToolLamp } from '@/features/car/ReportCluster';
+import { SectionHead } from '@/design/components/SectionHead';
 import { inspectionKeys } from '@/hooks/useInspection';
 import { useQuery } from '@tanstack/react-query';
 
@@ -352,8 +353,8 @@ function HistoryCard() {
         </View>
       ))}
       <AppText variant="caption" tone="muted">
-        Recalls, owner complaints and crash-test ratings come from US government data (NHTSA), so they aren’t shown for cars sold
-        outside the US.
+        Recalls, owner complaints and crash-test ratings come from US government data (NHTSA), so they aren’t shown for cars sold outside
+        the US.
       </AppText>
     </Card>
   );
@@ -468,8 +469,7 @@ export default function CarReport() {
 
   // Instrument cluster (design B): the model's known problems for this engine/year + NHTSA's recalls, complaints, rating.
   const model = c.modelId ? getModel(c.modelId) : undefined;
-  const engine =
-    model?.engines.find((e) => e.id === c.engineId) ?? (model ? engineFromDecode(model, c.powertrain, c.engineDesc) : null);
+  const engine = model?.engines.find((e) => e.id === c.engineId) ?? (model ? engineFromDecode(model, c.powertrain, c.engineDesc) : null);
   const known = model ? problemsFor(model, engine?.id ?? null, c.year).relevant : null;
   const lamps = reportLamps({
     report: report ?? null,
@@ -478,19 +478,14 @@ export default function CarReport() {
     decimal: region === 'ro' || region === 'eu' ? ',' : '.',
   });
   const us = !!report && report.coverage !== 'none';
-  const onLamp = (id: LampId) =>
-    jump(id === 'problems' ? 'model' : !us ? 'history' : id === 'crash' ? 'safety' : id);
+  const onLamp = (id: LampId) => jump(id === 'problems' ? 'model' : !us ? 'history' : id === 'crash' ? 'safety' : id);
   const progress = checklistProgress(c.powertrain, confirmedAnswers(answers.data ?? {}));
-  const spec = [
-    model ? model.generation : c.trim,
-    engine?.name ?? c.engineDesc,
-    c.drive,
-    fuelLabel(c.powertrain, region),
-  ]
+  const spec = [model ? model.generation : c.trim, engine?.name ?? c.engineDesc, c.drive, fuelLabel(c.powertrain, region)]
     .filter(Boolean)
     .map((x) => tr(String(x)))
     .join(' · ');
-  const recallColor = lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? (t.scheme === 'light' ? '#B45309' : t.lane) : t.faint;
+  const recallColor =
+    lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? (t.scheme === 'light' ? '#B45309' : t.lane) : t.faint;
   const listing = (
     <View onLayout={mark.listing} style={styles.section}>
       <SectionHead

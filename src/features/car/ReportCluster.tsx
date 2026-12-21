@@ -43,7 +43,8 @@ function lampColor(state: LampState, lane: string): string {
   return { lit: lane, alert: NIGHT_STOP, good: NIGHT_GO, dim: DIM, off: OFF }[state];
 }
 
-const glow = (color: string) => (Platform.OS === 'web' ? {} : { textShadowColor: color, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } });
+const glow = (color: string) =>
+  Platform.OS === 'web' ? {} : { textShadowColor: color, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } };
 
 function ClusterLamp({ lamp, testing, onPress }: { lamp: Lamp; testing: boolean; onPress: () => void }) {
   const t = useTheme();
@@ -52,7 +53,12 @@ function ClusterLamp({ lamp, testing, onPress }: { lamp: Lamp; testing: boolean;
   const on = state === 'lit' || state === 'alert' || state === 'good';
   const color = lampColor(state, t.lane);
   const meta = LAMP[lamp.id];
-  const spoken = [tr(meta.label), lamp.badge, lamp.note ? tr(lamp.note) : null, A11Y[lamp.id][lamp.state] ? tr(A11Y[lamp.id][lamp.state]!) : null]
+  const spoken = [
+    tr(meta.label),
+    lamp.badge,
+    lamp.note ? tr(lamp.note) : null,
+    A11Y[lamp.id][lamp.state] ? tr(A11Y[lamp.id][lamp.state]!) : null,
+  ]
     .filter(Boolean)
     .join('. ');
   return (
@@ -97,24 +103,36 @@ function ClusterLamp({ lamp, testing, onPress }: { lamp: Lamp; testing: boolean;
 
 const SEGMENTS = 18;
 
-/** The inspection as a fuel gauge: segments light up as checks are answered. */
-function FuelGauge({ checked, total, onPress }: { checked: number; total: number; onPress: () => void }) {
+/** The inspection as a fuel gauge: segments light up as checks are answered. On the night panel only. */
+export function FuelGauge({
+  checked,
+  total,
+  onPress,
+  label = 'Inspection',
+  flush = false,
+}: {
+  checked: number;
+  total: number;
+  onPress?: () => void;
+  label?: string;
+  /** No side margin (inside a padded panel). */
+  flush?: boolean;
+}) {
   const t = useTheme();
   const lit = gaugeSegments(checked, total, SEGMENTS);
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityLabel={tr('Inspection: {checked} of {total} checks done', { checked, total })}
+      disabled={!onPress}
       onPress={onPress}
-      style={({ pressed }) => [styles.gauge, { borderTopColor: t.nightRaised }, pressed && { opacity: 0.8 }]}>
+      style={({ pressed }) => [styles.gauge, flush && styles.gaugeFlush, { borderTopColor: t.nightRaised }, pressed && { opacity: 0.8 }]}>
       <View style={styles.gaugeHead}>
         <AppText variant="overline" tone="lane">
-          Inspection
+          {label}
         </AppText>
         <AppText variant="mono" style={{ color: t.onNightMuted, fontSize: 13 }}>
-          {checked
-            ? tr('{checked} / {total} checks', { checked, total })
-            : tr('Not started · {total} checks', { total })}
+          {checked ? tr('{checked} / {total} checks', { checked, total }) : tr('Not started · {total} checks', { total })}
         </AppText>
       </View>
       <View style={styles.segments}>
@@ -124,7 +142,15 @@ function FuelGauge({ checked, total, onPress }: { checked: number; total: number
             style={[
               styles.segment,
               i < lit
-                ? [{ backgroundColor: t.lane }, Platform.OS === 'ios' && { shadowColor: t.lane, shadowOpacity: 0.6, shadowRadius: 3, shadowOffset: { width: 0, height: 0 } }]
+                ? [
+                    { backgroundColor: t.lane },
+                    Platform.OS === 'ios' && {
+                      shadowColor: t.lane,
+                      shadowOpacity: 0.6,
+                      shadowRadius: 3,
+                      shadowOffset: { width: 0, height: 0 },
+                    },
+                  ]
                 : { backgroundColor: 'rgba(244,247,251,0.13)' },
             ]}
           />
@@ -187,29 +213,6 @@ export function ReportCluster({
       </View>
       <FuelGauge checked={checked} total={total} onPress={onInspect} />
     </NightPanel>
-  );
-}
-
-/** A section title with a small lamp square, used down the report. */
-export function SectionHead({ icon, color, title, sub, right }: { icon: IconName; color: string; title: string; sub?: string; right?: ReactNode }) {
-  const t = useTheme();
-  return (
-    <View style={styles.sectionHead}>
-      <View style={[styles.sectionLamp, { backgroundColor: t.night, borderColor: t.nightRaised }]}>
-        <Ionicons name={icon} size={17} color={color} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <AppText variant="heading" accessibilityRole="header">
-          {title}
-        </AppText>
-        {sub ? (
-          <AppText variant="caption" tone="muted">
-            {sub}
-          </AppText>
-        ) : null}
-      </View>
-      {right}
-    </View>
   );
 }
 
@@ -279,11 +282,10 @@ const styles = StyleSheet.create({
   lampLabel: { letterSpacing: 0.4, alignSelf: 'stretch', paddingHorizontal: 2 },
   note: { fontSize: 11, lineHeight: 14, marginTop: -4 },
   gauge: { marginHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.lg, borderTopWidth: 1, gap: space.sm },
+  gaugeFlush: { marginHorizontal: 0, paddingBottom: 0 },
   gaugeHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   segments: { flexDirection: 'row', gap: 3 },
   segment: { flex: 1, height: 10, borderRadius: 2 },
-  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  sectionLamp: { width: 32, height: 32, borderRadius: 9, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   tool: { flex: 1, alignItems: 'center', gap: 7 },
   toolLamp: { width: 64, height: 64, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   lock: {
