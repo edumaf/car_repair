@@ -10460,10 +10460,35 @@
      "fuel": "gas"
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Efficient",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "Prefer a full VW service history"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -10736,6 +10761,809 @@
    ],
    "buying_tips": [
     "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a4_b5",
+   "make": "Audi",
+   "model": "A4",
+   "generation": "B5",
+   "years": [
+    1994,
+    2001
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "t18",
+     "name": "1.8 / 1.8 T (125-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.4/2.8 V6 (165-193 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-115 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (150 hp)",
+     "fuel": "diesel",
+     "years": [
+      1997,
+      2001
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "ignition_coils_18t",
+     "title": "Ignition coil failures (1.8 T)",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, flashing check-engine light"
+     ],
+     "what_to_check": [
+      "Check for misfires at idle and under load"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "oil_sludge_18t",
+     "title": "Oil sludge in the 1.8 T if oil changes were skipped",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Turbo failure"
+     ],
+     "what_to_check": [
+      "Ask for regular oil-change records",
+      "Check under the oil cap for sludge"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "turbo"
+    },
+    {
+     "id": "v6tdi_camshafts",
+     "title": "Camshaft and follower wear (2.5 V6 TDI)",
+     "engines": [
+      "tdi25"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking noise",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Avoid unless there is proof of camshaft replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    },
+    {
+     "id": "rust_b5",
+     "title": "Rust on older cars (sills, door bottoms, around the rear window)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills and door bottoms"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    }
+   ],
+   "buying_tips": [
+    "At this age, condition matters more than the engine: look hard for rust and service history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a4_b6",
+   "make": "Audi",
+   "model": "A4",
+   "generation": "B6",
+   "years": [
+    2000,
+    2004
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate",
+    "convertible"
+   ],
+   "engines": [
+    {
+     "id": "t18",
+     "name": "1.8 T (150-190 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "petrol",
+     "name": "2.0/3.0 petrol (130-220 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (155-180 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "multitronic",
+     "title": "Multitronic CVT automatic failure (judder, slipping, limp mode)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Limp mode"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for proof of gearbox repairs"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_repair",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "ignition_coils_18t",
+     "title": "Ignition coil failures (1.8 T)",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, flashing check-engine light"
+     ],
+     "what_to_check": [
+      "Check for misfires at idle and under load"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "oil_sludge_18t",
+     "title": "Oil sludge in the 1.8 T if oil changes were skipped",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Turbo failure"
+     ],
+     "what_to_check": [
+      "Ask for regular oil-change records",
+      "Check under the oil cap for sludge"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "turbo"
+    },
+    {
+     "id": "v6tdi_camshafts",
+     "title": "Camshaft and follower wear (2.5 V6 TDI)",
+     "engines": [
+      "tdi25"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking noise",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Avoid unless there is proof of camshaft replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    }
+   ],
+   "buying_tips": [
+    "Avoid Multitronic (CVT) automatics without proof of repair"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a6_c5",
+   "make": "Audi",
+   "model": "A6",
+   "generation": "C5",
+   "years": [
+    1997,
+    2004
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "t18",
+     "name": "1.8 T (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.4/2.8/3.0 V6 (165-220 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (110-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (150-180 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "multitronic",
+     "title": "Multitronic CVT automatic failure (judder, slipping, limp mode)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Limp mode"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for proof of gearbox repairs"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_repair",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "v6tdi_camshafts",
+     "title": "Camshaft and follower wear (2.5 V6 TDI)",
+     "engines": [
+      "tdi25"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking noise",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Avoid unless there is proof of camshaft replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "oil_sludge_18t",
+     "title": "Oil sludge in the 1.8 T if oil changes were skipped",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Turbo failure"
+     ],
+     "what_to_check": [
+      "Ask for regular oil-change records",
+      "Check under the oil cap for sludge"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "turbo"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    }
+   ],
+   "buying_tips": [
+    "Avoid Multitronic (CVT) automatics without proof of repair"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a3_8l",
+   "make": "Audi",
+   "model": "A3",
+   "generation": "8L",
+   "years": [
+    1996,
+    2003
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "i16",
+     "name": "1.6 (101-102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t18",
+     "name": "1.8 / 1.8 T (125-225 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-130 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "1.9 TDI is famously durable"
+   ],
+   "problems": [
+    {
+     "id": "ignition_coils_18t",
+     "title": "Ignition coil failures (1.8 T)",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, flashing check-engine light"
+     ],
+     "what_to_check": [
+      "Check for misfires at idle and under load"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    },
+    {
+     "id": "instrument_cluster_mk4",
+     "title": "Instrument cluster faults (gauges or display stop working)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Fuel or temperature gauge stuck",
+      "Dead display pixels"
+     ],
+     "what_to_check": [
+      "Watch all gauges move at start-up"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "id": "rust_mk4",
+     "title": "Rust on sills, wheel arches and around the tailgate on older cars",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check the sills, wheel arches and tailgate edges"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    }
+   ],
+   "buying_tips": [
+    "The 1.6 MPI and 1.9 TDI are the simplest, most durable choices"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "skoda_fabia_1",
+   "make": "Skoda",
+   "model": "Fabia",
+   "generation": "1st gen (6Y)",
+   "years": [
+    1999,
+    2007
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "htp12",
+     "name": "1.2 HTP three-cylinder (54-64 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i14",
+     "name": "1.4 (60-100 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi",
+     "name": "1.4/1.9 TDI / SDI (64-130 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Cheap to run",
+    "1.9 TDI is famously durable"
+   ],
+   "problems": [
+    {
+     "id": "mpi12_chain",
+     "title": "Timing chain wear on the 1.2 three-cylinder (60-70 hp)",
+     "engines": [
+      "htp12"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at start",
+      "Rough running"
+     ],
+     "what_to_check": [
+      "Listen at a cold start",
+      "Ask about chain replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_chain"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "i14",
+      "tdi"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    },
+    {
+     "id": "rust_oct1",
+     "title": "Rust on older cars (sills, wheel arches, tailgate)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills, arches and tailgate"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_polo_9n",
+   "make": "Volkswagen",
+   "model": "Polo",
+   "generation": "9N / 9N3",
+   "years": [
+    2001,
+    2009
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "htp12",
+     "name": "1.2 three-cylinder (55-70 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi",
+     "name": "1.4/1.9 TDI (70-130 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "Cheap to run"
+   ],
+   "problems": [
+    {
+     "id": "mpi12_chain",
+     "title": "Timing chain wear on the 1.2 three-cylinder (60-70 hp)",
+     "engines": [
+      "htp12"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at start",
+      "Rough running"
+     ],
+     "what_to_check": [
+      "Listen at a cold start",
+      "Ask about chain replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_chain"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "i14",
+      "tdi"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
    ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }

@@ -201,7 +201,7 @@
    "generation": "Mk3 (incl. US Focus)",
    "years": [
     2010,
-    2018
+    2019
    ],
    "markets": [
     "eu",
@@ -7938,6 +7938,1034 @@
    ],
    "buying_tips": [
     "For the 1.0 EcoBoost, ask about the oil-bath timing belt condition and the oil used"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_smax_galaxy_2",
+   "make": "Ford",
+   "model": "S-Max / Galaxy",
+   "generation": "Mk2",
+   "years": [
+    2015,
+    2023
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "eb15",
+     "name": "1.5 EcoBoost (160 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "id": "eb20",
+     "name": "2.0 EcoBoost (240 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2018
+     ]
+    },
+    {
+     "id": "tdci",
+     "name": "2.0 TDCi (120-210 hp)",
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2018
+     ]
+    },
+    {
+     "id": "ecoblue",
+     "name": "2.0 EcoBlue (150-240 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2023
+     ]
+    },
+    {
+     "id": "hev",
+     "name": "2.5 hybrid (190 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2021,
+      2023
+     ]
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Comfortable long-distance car"
+   ],
+   "problems": [
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdci",
+      "ecoblue"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "adblue",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Family cars: check the interior and rear seats for heavy wear"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "volvo_s60_v60_3",
+   "make": "Volvo",
+   "model": "S60 / V60",
+   "generation": "3rd / 2nd gen (2018-)",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "t5",
+     "name": "T4/T5/B4/B5 2.0 petrol (190-250 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d4",
+     "name": "D3/D4 2.0 diesel (150-190 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2020
+     ]
+    },
+    {
+     "id": "t8",
+     "name": "T6/T8 plug-in hybrid (340-455 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Very safe, comfortable",
+    "Comfortable long-distance car"
+   ],
+   "problems": [
+    {
+     "id": "drive_e_oil",
+     "title": "High oil consumption (2.0 petrol, early cars)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair",
+     "engines": [
+      "t5"
+     ],
+     "years": [
+      2018,
+      2019
+     ]
+    },
+    {
+     "id": "xc90_sensus",
+     "title": "Infotainment (Sensus) freezes and electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, warnings"
+     ],
+     "what_to_check": [
+      "Test the screen and all functions"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "d4"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_gl_x166",
+   "make": "Mercedes-Benz",
+   "model": "GL / GLS",
+   "generation": "X166",
+   "years": [
+    2012,
+    2019
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "v6d",
+     "name": "GL 350 d / GLS 350 d 3.0 V6 diesel",
+     "fuel": "diesel"
+    },
+    {
+     "id": "v6",
+     "name": "GL 400 / GLS 400 3.0 V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "GL 500 / GLS 500 4.7 V8",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Roomy 3-row SUV",
+    "Comfortable premium SUV"
+   ],
+   "problems": [
+    {
+     "id": "w166_airmatic",
+     "title": "Air suspension faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Sits low"
+     ],
+     "what_to_check": [
+      "Check ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "v6d"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_gls_x167",
+   "make": "Mercedes-Benz",
+   "model": "GLS",
+   "generation": "X167",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "i6",
+     "name": "GLS 450 3.0 mild hybrid (367-381 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i6d",
+     "name": "GLS 350 d / 400 d 2.9 (286-330 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "v8",
+     "name": "GLS 580 4.0 V8 mild hybrid",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Roomy 3-row SUV",
+    "Capable and luxurious"
+   ],
+   "problems": [
+    {
+     "id": "w166_airmatic",
+     "title": "Air suspension faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Sits low"
+     ],
+     "what_to_check": [
+      "Check ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "i6d"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_2at_u06",
+   "make": "BMW",
+   "model": "2 Series Active Tourer",
+   "generation": "U06",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "b38",
+     "name": "216/218/220 1.5 (122-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b47",
+     "name": "218d/220d 2.0 (150-163 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "225e/230e plug-in hybrid (245-326 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_3_e46",
+   "make": "BMW",
+   "model": "3 Series",
+   "generation": "E46",
+   "years": [
+    1998,
+    2006
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate",
+    "coupe",
+    "convertible",
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "n42",
+     "name": "316i/318i 1.8/2.0 (115-143 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "m54",
+     "name": "320i-330i six-cylinder (150-231 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "m47",
+     "name": "318d/320d 2.0 (115-150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "m57",
+     "name": "330d 3.0 (184-204 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Rear-wheel drive handling",
+    "Smooth six-cylinder engines"
+   ],
+   "problems": [
+    {
+     "id": "cooling_plastic",
+     "title": "Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Coolant level drops",
+      "Temperature gauge climbs above the middle"
+     ],
+     "what_to_check": [
+      "Ask when the cooling system parts were last replaced",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "vanos",
+     "title": "VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Rough idle",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask whether the VANOS seals were renewed",
+      "Listen at a cold start"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "cam_phasers",
+     "engines": [
+      "n42",
+      "m54"
+     ]
+    },
+    {
+     "id": "e46_subframe",
+     "title": "Rear subframe mounts can crack the floor (saloon, coupé)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Clunk from the rear under load"
+     ],
+     "what_to_check": [
+      "Have a mechanic check the rear subframe mounts on a lift"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "frame_damage",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "swirl_flaps",
+     "title": "Swirl flaps can break into the engine (older M47/M57 diesels)",
+     "engines": [
+      "m47",
+      "m57"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None before failure"
+     ],
+     "what_to_check": [
+      "Ask whether the swirl flaps were removed or replaced"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    }
+   ],
+   "buying_tips": [
+    "At this age, condition matters more than the engine: look hard for rust and service history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_5_e39",
+   "make": "BMW",
+   "model": "5 Series",
+   "generation": "E39",
+   "years": [
+    1995,
+    2004
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "m54",
+     "name": "520i-530i six-cylinder (150-231 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "535i/540i V8 (235-286 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "diesel",
+     "name": "520d/525d/530d (136-193 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Smooth six-cylinder engines"
+   ],
+   "problems": [
+    {
+     "id": "cooling_plastic",
+     "title": "Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Coolant level drops",
+      "Temperature gauge climbs above the middle"
+     ],
+     "what_to_check": [
+      "Ask when the cooling system parts were last replaced",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "vanos",
+     "title": "VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Rough idle",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask whether the VANOS seals were renewed",
+      "Listen at a cold start"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "cam_phasers",
+     "engines": [
+      "m54",
+      "v8"
+     ]
+    },
+    {
+     "id": "swirl_flaps",
+     "title": "Swirl flaps can break into the engine (older M47/M57 diesels)",
+     "engines": [
+      "diesel"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None before failure"
+     ],
+     "what_to_check": [
+      "Ask whether the swirl flaps were removed or replaced"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    }
+   ],
+   "buying_tips": [
+    "At this age, condition matters more than the engine: look hard for rust and service history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_focus_1",
+   "make": "Ford",
+   "model": "Focus",
+   "generation": "Mk1",
+   "years": [
+    1998,
+    2004
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "zetec",
+     "name": "1.4/1.6/1.8/2.0 Zetec (75-130 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tddi",
+     "name": "1.8 TDDi / TDCi (75-115 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Great to drive",
+    "Cheap parts"
+   ],
+   "problems": [
+    {
+     "id": "rear_springs",
+     "title": "Coil springs breaking",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Car sits low on one corner",
+      "Clunk over bumps"
+     ],
+     "what_to_check": [
+      "Look at the springs behind each wheel"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "focus2_rust",
+     "title": "Rust on rear wheel arches and sills (older cars)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check rear arches and sills"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "zetec"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_mondeo_3",
+   "make": "Ford",
+   "model": "Mondeo",
+   "generation": "Mk3",
+   "years": [
+    2000,
+    2007
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "duratec",
+     "name": "1.8/2.0 Duratec (110-145 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.5/3.0 V6 (170-226 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdci",
+     "name": "2.0/2.2 TDCi / TDDi (90-155 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Cheap parts"
+   ],
+   "problems": [
+    {
+     "id": "fiesta6_rust",
+     "title": "Rust (sills, arches)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills and arches"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "dual_mass_flywheel",
+     "title": "Dual-mass flywheel wear (manual)",
+     "engines": [
+      "tdci"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at idle that stops with the clutch pressed"
+     ],
+     "what_to_check": [
+      "Listen at idle, clutch released then pressed"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dual_mass_flywheel"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_kuga_1",
+   "make": "Ford",
+   "model": "Kuga",
+   "generation": "Mk1",
+   "years": [
+    2008,
+    2012
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tdci",
+     "name": "2.0 TDCi (136-163 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "t25",
+     "name": "2.5 five-cylinder turbo (200 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Comfortable"
+   ],
+   "problems": [
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdci"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "dual_mass_flywheel",
+     "title": "Dual-mass flywheel wear (manual)",
+     "engines": [
+      "tdci"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at idle that stops with the clutch pressed"
+     ],
+     "what_to_check": [
+      "Listen at idle, clutch released then pressed"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dual_mass_flywheel"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_e_w210",
+   "make": "Mercedes-Benz",
+   "model": "E-Class",
+   "generation": "W210",
+   "years": [
+    1995,
+    2002
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "petrol",
+     "name": "E 200-E 430 petrol (136-279 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "cdi",
+     "name": "E 200 CDI-E 320 CDI (102-197 hp)",
+     "fuel": "diesel",
+     "years": [
+      1998,
+      2002
+     ]
+    },
+    {
+     "id": "old_d",
+     "name": "E 220 D-E 300 TD (older diesels)",
+     "fuel": "diesel",
+     "years": [
+      1995,
+      1999
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Durable diesels"
+   ],
+   "problems": [
+    {
+     "id": "rust_b5",
+     "title": "Rust on older cars (sills, door bottoms, around the rear window)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills and door bottoms"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "om646_injectors",
+     "title": "Injector seal leaks / injectors (CDI)",
+     "engines": [
+      "cdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Diesel smell, puffing noise"
+     ],
+     "what_to_check": [
+      "Look for black deposits around injectors"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "fuel_injectors"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
    ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }

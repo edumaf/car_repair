@@ -5,7 +5,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 
 ## Pages with problems (check each problem applies to this generation and engine)
 
-- **Toyota Prius / Prius+ · XW30 (3rd gen) (2009–2015)**
+- **Toyota Prius · XW30 (3rd gen) (2009–2015)**
   - Hybrid battery ageing (high mileage / older cars)
   - EGR cooler clogging leading to head gasket failure
   - Inverter faults (recall)
@@ -33,6 +33,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - Manual gearbox noise or failure on early cars (2015-2017)
 - **Nissan Altima · L34 (6th gen) (2019–2026)**
   - CVT automatic: judder, whine or slipping
+  - VC-Turbo engine bearing failure recall (knocking, loss of power)
 - **Toyota Hilux · 8th gen (AN120/130) (2015–2026)**
   - DPF blocking with white exhaust smoke (2.8 diesel, 2015-2020)
   - Leaf spring wear from overloading
@@ -55,9 +56,28 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Subaru Outback / Legacy · BT / BW (2020-2025) (2020–2025)**
   - Windshield cracks easily (EyeSight cameras behind it)
   - Infotainment and touch controls freezing or rebooting
+- **Nissan X-Trail / Rogue · T33 (2021–2026)**
+  - VC-Turbo engine bearing failure recall (knocking, loss of power)
+  - CVT automatic: judder, whine or slipping
+- **Nissan Juke · F16 (2019–2026)**
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Nissan Sentra · B18 (2020–2026)**
+  - CVT automatic: judder, whine or slipping
+- **Hyundai / Kia Sonata / Optima · LF / JF (2015–2020)**
+  - Engine bearing failure / seizure (2.0T/2.4 Theta II; recall and extended warranty in the US)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mazda Mazda2 · DJ (2014–2024)**
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Subaru Forester · SK (5th gen) (2019–2024)**
+  - Windshield cracks easily (EyeSight cameras behind it)
 - **Hyundai Kona / Kona Electric · 1st gen (OS) (2017–2023)**
   - Kona Electric battery recall (fire risk, 2018-2020): battery replaced
   - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Toyota Prius+ · ZVW40 (Prius v) (2012–2021)**
+  - EGR cooler clogging leading to head gasket failure
+- **Honda Civic · 7th gen (2001–2005)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Rust (rear wheel arches and sills (salted roads))
 - **Ford Focus / C-Max · Mk2 (2004–2011)**
   - Timing belt replacement due
   - Injector seal leaks and turbo oil-starvation failures (1.6 TDCi)
@@ -65,7 +85,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - EGR valve and DPF clogging (diesel, short trips)
   - Ignition coil and lock barrel faults
   - Rust on rear wheel arches and sills (older cars)
-- **Ford Focus / C-Max · Mk3 (incl. US Focus) (2010–2018)**
+- **Ford Focus / C-Max · Mk3 (incl. US Focus) (2010–2019)**
   - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
   - Overheating / coolant problems (1.6 EcoBoost; recall for fire risk)
   - PowerShift dual-clutch automatic: shudder, slipping, control module failure
@@ -145,6 +165,51 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - EGR valve and DPF clogging (diesel, short trips)
 - **Ford Puma · 2nd gen (crossover) (2019–2026)**
   - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
+- **Ford S-Max / Galaxy · Mk2 (2015–2023)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AdBlue (DEF) system faults
+- **Volvo S60 / V60 · 3rd / 2nd gen (2018-) (2018–2026)**
+  - High oil consumption (2.0 petrol, early cars)
+  - Infotainment (Sensus) freezes and electrical glitches
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mercedes-Benz GL / GLS · X166 (2012–2019)**
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz GLS · X167 (2019–2026)**
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **BMW 3 Series · E46 (1998–2006)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Rear subframe mounts can crack the floor (saloon, coupé)
+  - Swirl flaps can break into the engine (older M47/M57 diesels)
+  - Window regulators and door lock modules failing
+- **BMW 5 Series · E39 (1995–2004)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Swirl flaps can break into the engine (older M47/M57 diesels)
+  - Worn front suspension arms (knocking)
+- **Ford Focus · Mk1 (1998–2004)**
+  - Coil springs breaking
+  - Rust on rear wheel arches and sills (older cars)
+  - Timing belt replacement due
+- **Ford Mondeo · Mk3 (2000–2007)**
+  - Rust (sills, arches)
+  - Dual-mass flywheel wear (manual)
+- **Ford Kuga · Mk1 (2008–2012)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+- **Mercedes-Benz E-Class · W210 (1995–2002)**
+  - Rust on older cars (sills, door bottoms, around the rear window)
+  - Injector seal leaks / injectors (CDI)
+  - Worn front suspension arms (knocking)
+- **Dacia Logan / Sandero · 1st gen (incl. MCV) (2004–2012)**
+  - Timing belt replacement due
+  - Ignition coil failures
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+  - Rust (sills, rear wheel arches and underbody) on older or salted-road cars
+  - Front suspension and steering wear (knocks, play)
+  - Heater fan / resistor faults
 - **Renault Megane / Scenic · 2nd gen (2002–2009)**
   - Timing belt replacement due
   - Ignition coil failures
@@ -237,6 +302,9 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - EDC dual-clutch automatic: jerky pull-away or clutch wear
   - Infotainment / electrical glitches
   - AdBlue (DEF) system faults
+- **Renault Kangoo · 3rd gen (incl. Mercedes Citan, Nissan Townstar) (2021–2026)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - AdBlue (DEF) system faults
 - **Opel / Vauxhall Zafira · C (Tourer) (2011–2019)**
   - PCV (breather) diaphragm failure and coolant leaks (1.4 Turbo)
   - EGR valve and DPF clogging (diesel, short trips)
@@ -258,6 +326,24 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Renault Arkana · 1st gen (2021–2026)**
   - EDC dual-clutch automatic: jerky pull-away or clutch wear
   - Infotainment / electrical glitches
+- **Renault Scenic · 4th gen (incl. Grand Scenic) (2016–2022)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - AdBlue (DEF) system faults
+- **Opel / Vauxhall Astra · G (1998–2004)**
+  - Ignition coil failures
+  - Timing belt replacement due
+- **Opel / Vauxhall Corsa · C (2000–2006)**
+  - Timing chain stretch (1.0/1.2 Twinport petrol)
+  - Easytronic automated gearbox faults
+  - Ignition coil failures
+- **Renault Clio · 2nd gen (incl. Symbol/Thalia) (1998–2012)**
+  - Ignition coil failures
+  - Timing belt replacement due
+  - Injector and turbo failures (older 1.5/1.9/2.2 dCi)
+- **Renault Laguna · 2nd gen (2001–2007)**
+  - Injector and turbo failures (older 1.5/1.9/2.2 dCi)
+  - Keycard reader faults
+  - Dual-mass flywheel wear (manual)
 - **Volkswagen T-Roc · 1st gen (2017–2025)**
   - 7-speed DSG (dry clutch) faults
   - Hesitation when cold (1.5 TSI, early cars)
@@ -306,6 +392,8 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Skoda Fabia · 4th gen (PJ) (2021–2026)**
   - 7-speed DSG (dry clutch) faults
   - Coolant leak from the plastic water pump / thermostat housing
+- **Volkswagen Jetta · Mk7 (2019–2026)**
+  - Coolant leak from the plastic water pump / thermostat housing
 - **Skoda Kamiq / Scala · 1st gen (MQB A0) (2019–2026)**
   - 7-speed DSG (dry clutch) faults
   - Coolant leak from the plastic water pump / thermostat housing
@@ -315,6 +403,41 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - **Seat Arona · 1st gen (2017–2026)**
   - 7-speed DSG (dry clutch) faults
   - Coolant leak from the plastic water pump / thermostat housing
+- **Audi A4 · B5 (1994–2001)**
+  - Ignition coil failures (1.8 T)
+  - Oil sludge in the 1.8 T if oil changes were skipped
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Timing belt overdue (interference engines)
+  - Worn front suspension arms (knocking)
+  - Rust on older cars (sills, door bottoms, around the rear window)
+- **Audi A4 · B6 (2000–2004)**
+  - Multitronic CVT automatic failure (judder, slipping, limp mode)
+  - Ignition coil failures (1.8 T)
+  - Oil sludge in the 1.8 T if oil changes were skipped
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Timing belt overdue (interference engines)
+  - Worn front suspension arms (knocking)
+- **Audi A6 · C5 (1997–2004)**
+  - Multitronic CVT automatic failure (judder, slipping, limp mode)
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Oil sludge in the 1.8 T if oil changes were skipped
+  - Timing belt overdue (interference engines)
+  - Worn front suspension arms (knocking)
+- **Audi A3 · 8L (1996–2003)**
+  - Ignition coil failures (1.8 T)
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+  - Instrument cluster faults (gauges or display stop working)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Skoda Fabia · 1st gen (6Y) (1999–2007)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+  - Rust on older cars (sills, wheel arches, tailgate)
+- **Volkswagen Polo · 9N / 9N3 (2001–2009)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
 
 ## Too new for known problems (no problems on purpose; check years and engines only)
 
@@ -347,6 +470,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 - Mercedes-Benz GLC · X254 (2022–2026)
 - Ford Transit Custom · 2nd gen (2023–2026)
 - Fiat 500 · 500 Hybrid (2025, on the 500e body) (2025–2026)
+- BMW 2 Series Active Tourer · U06 (2022–2026)
 - Peugeot 3008 / 5008 · 3rd gen (2024–2026)
 - Citroën C3 / C3 Aircross · 4th gen (2024–2026)
 - Renault Clio · 6th gen (2026–2026)
@@ -366,31 +490,23 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
 ## Problems not drafted yet (pickable by name, years and engines; check years and engines)
 
 - Nissan Qashqai · J12 (2021–2026)
-- Nissan X-Trail / Rogue · T33 (2021–2026)
-- Nissan Juke · F16 (2019–2026)
-- Nissan Micra · K14 (2017–2023)
+- Nissan Micra · K14 (2017–2024)
 - Nissan Micra · K13 (2010–2017)
-- Nissan Sentra · B18 (2020–2026)
 - Toyota Yaris · XP210 (4th gen) (2020–2026)
 - Honda Jazz / Fit · 4th gen (hybrid) (2020–2026)
 - Hyundai i20 · BC3 (3rd gen) (2020–2026)
 - Hyundai Elantra · AD (6th gen) (2016–2020)
 - Hyundai Elantra · CN7 (7th gen) (2021–2026)
 - Hyundai / Kia Santa Fe / Sorento · TM / MQ4 (2018–2026)
-- Hyundai / Kia Sonata / Optima · LF / JF (2015–2020)
 - Kia Rio / Picanto · Rio YB / Picanto JA (2017–2026)
-- Mazda Mazda2 · DJ (2014–2024)
-- Subaru Forester · SK (5th gen) (2019–2024)
 - Subaru Impreza / XV (Crosstrek) · GT / GT XV (2017–2023)
 - Chevrolet Equinox · 3rd gen (2018–2024)
 - Tesla Model S · 2021 refresh (2021–2026)
 - Hyundai Sonata · DN8 (8th gen) (2020–2026)
 - Toyota C-HR · 1st gen (2016–2023)
-- Renault Kangoo · 3rd gen (incl. Mercedes Citan, Nissan Townstar) (2021–2026)
-- Volkswagen Jetta · Mk7 (2019–2026)
 
 Pages renamed to include a sister model they already described (e.g. `3008 / 5008`, `Mazda3 / CX-30`,
 `A-Class / B-Class / CLA / GLA`) are in the first list too.
 
 Also: catalog names added in `data/catalog.json` (Tayron, C-HR+, Grand Highlander, TX, EV4, K4, Ioniq 9, Tourneo Courier, A6 e-tron, ES90, 6e, CX-70, N°8, Equinox EV, Blazer EV, Silverado EV, Optiq, Envista, #5)
-and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 2020, Audi e-tron 2025, Ford Edge 2024, Ford Escape 2025, Toyota Venza 2024, Kia Rio 2023, Kia Forte 2024).
+and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 2015, Renault Fluence 2016, Audi e-tron 2025, Ford Edge 2024, Ford Escape 2025, Toyota Venza 2024, Kia Rio 2023, Kia Forte 2024).

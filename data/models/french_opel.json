@@ -7,7 +7,7 @@
   {
    "id": "dacia_logan_1",
    "make": "Dacia",
-   "model": "Logan",
+   "model": "Logan / Sandero",
    "generation": "1st gen (incl. MCV)",
    "years": [
     2004,
@@ -163,7 +163,8 @@
      "UU2",
      "UU3"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "dacia_logan_2",
@@ -7663,10 +7664,52 @@
      "fuel": "ev"
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Very practical",
+    "Huge boot"
+   ],
+   "problems": [
+    {
+     "id": "edc_gearbox",
+     "title": "EDC dual-clutch automatic: jerky pull-away or clutch wear",
+     "engines": [
+      "tce13",
+      "dci15"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Shudder or jerk when pulling away",
+      "Gear warning"
+     ],
+     "what_to_check": [
+      "Test drive in traffic",
+      "Ask for clutch/software work"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "adblue_clio5",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "dci15"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Many were work vans: check for overloading and high real mileage"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -8268,6 +8311,461 @@
    ],
    "buying_tips": [
     "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "renault_scenic_4",
+   "make": "Renault",
+   "model": "Scenic",
+   "generation": "4th gen (incl. Grand Scenic)",
+   "years": [
+    2016,
+    2022
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "tce13",
+     "name": "1.2/1.3 TCe (115-160 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dci",
+     "name": "1.5/1.6/1.7 dCi (110-160 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Comfortable"
+   ],
+   "problems": [
+    {
+     "id": "edc_gearbox",
+     "title": "EDC dual-clutch automatic: jerky pull-away or clutch wear",
+     "engines": [
+      "tce13",
+      "dci"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Shudder or jerk when pulling away",
+      "Gear warning"
+     ],
+     "what_to_check": [
+      "Test drive in traffic",
+      "Ask for clutch/software work"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "adblue_clio5",
+     "title": "AdBlue (DEF) system faults",
+     "engines": [
+      "dci"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system",
+     "years": [
+      2018,
+      2022
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Family cars: check the interior and rear seats for heavy wear"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "opel_astra_g",
+   "make": "Opel / Vauxhall",
+   "model": "Astra",
+   "generation": "G",
+   "years": [
+    1998,
+    2004
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "estate",
+    "coupe",
+    "convertible"
+   ],
+   "engines": [
+    {
+     "id": "i14",
+     "name": "1.4/1.6 16v (90-103 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i18",
+     "name": "1.8/2.0 16v (116-136 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dti",
+     "name": "1.7/2.0/2.2 DTI (65-125 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Cheap parts",
+    "Simple mechanics"
+   ],
+   "problems": [
+    {
+     "id": "ignition_coils",
+     "title": "Ignition coil failures",
+     "engines": [
+      "i14",
+      "i18"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, check-engine light"
+     ],
+     "what_to_check": [
+      "Check for a smooth idle and pulling power"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "i14",
+      "i18"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "opel_corsa_c",
+   "make": "Opel / Vauxhall",
+   "model": "Corsa",
+   "generation": "C",
+   "years": [
+    2000,
+    2006
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "z10",
+     "name": "1.0/1.2 Twinport (58-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "z14",
+     "name": "1.4 16v (90 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "cdti",
+     "name": "1.3 CDTI / 1.7 DI (70-100 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Cheap to run",
+    "Cheap parts"
+   ],
+   "problems": [
+    {
+     "id": "ecotec_chain",
+     "title": "Timing chain stretch (1.0/1.2 Twinport petrol)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Listen at a cold start",
+      "Ask about chain replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_chain",
+     "engines": [
+      "z10"
+     ]
+    },
+    {
+     "id": "easytronic",
+     "title": "Easytronic automated gearbox faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Jerky shifts",
+      "Will not select gear"
+     ],
+     "what_to_check": [
+      "Test drive; check it engages every gear"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "clutch"
+    },
+    {
+     "id": "ignition_coils",
+     "title": "Ignition coil failures",
+     "engines": [
+      "z14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, check-engine light"
+     ],
+     "what_to_check": [
+      "Check for a smooth idle and pulling power"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "renault_clio_2",
+   "make": "Renault",
+   "model": "Clio",
+   "generation": "2nd gen (incl. Symbol/Thalia)",
+   "years": [
+    1998,
+    2012
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i12",
+     "name": "1.2 8v / 16v (58-75 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i14",
+     "name": "1.4/1.6 16v (95-110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dci15",
+     "name": "1.5 dCi (65-100 hp)",
+     "fuel": "diesel",
+     "years": [
+      2001,
+      2012
+     ]
+    }
+   ],
+   "strengths": [
+    "Cheap to run",
+    "Cheap parts"
+   ],
+   "problems": [
+    {
+     "id": "ignition_coils",
+     "title": "Ignition coil failures",
+     "engines": [
+      "i14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, check-engine light"
+     ],
+     "what_to_check": [
+      "Check for a smooth idle and pulling power"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "i12",
+      "i14"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "dci_injectors",
+     "title": "Injector and turbo failures (older 1.5/1.9/2.2 dCi)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Smoke and loss of power"
+     ],
+     "what_to_check": [
+      "Ask for injector and turbo replacement records"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "fuel_injectors",
+     "engines": [
+      "dci15"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "renault_laguna_2",
+   "make": "Renault",
+   "model": "Laguna",
+   "generation": "2nd gen",
+   "years": [
+    2001,
+    2007
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "i16",
+     "name": "1.6/1.8/2.0 16v (110-140 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dci19",
+     "name": "1.9 dCi (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "dci22",
+     "name": "2.2 dCi (150 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Good safety ratings"
+   ],
+   "problems": [
+    {
+     "id": "dci_injectors",
+     "title": "Injector and turbo failures (older 1.5/1.9/2.2 dCi)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Smoke and loss of power"
+     ],
+     "what_to_check": [
+      "Ask for injector and turbo replacement records"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "fuel_injectors",
+     "engines": [
+      "dci19",
+      "dci22"
+     ]
+    },
+    {
+     "id": "laguna3_keycard",
+     "title": "Keycard reader faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Card not detected"
+     ],
+     "what_to_check": [
+      "Start with both cards"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "id": "dual_mass_flywheel",
+     "title": "Dual-mass flywheel wear (manual)",
+     "engines": [
+      "dci19",
+      "dci22"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at idle that stops with the clutch pressed"
+     ],
+     "what_to_check": [
+      "Listen at idle, clutch released then pressed"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dual_mass_flywheel"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
    ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }

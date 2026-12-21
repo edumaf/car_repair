@@ -1266,7 +1266,7 @@
   {
    "id": "toyota_prius_xw30",
    "make": "Toyota",
-   "model": "Prius / Prius+",
+   "model": "Prius",
    "generation": "XW30 (3rd gen)",
    "years": [
     2009,
@@ -8637,6 +8637,28 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_replacement"
+    },
+    {
+     "id": "vc_turbo_recall",
+     "title": "VC-Turbo engine bearing failure recall (knocking, loss of power)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking from the engine",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask for proof the engine recall inspection or repair was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "vc20"
+     ],
+     "years": [
+      2019,
+      2022
+     ]
     }
    ],
    "buying_tips": [
@@ -9587,7 +9609,11 @@
     {
      "id": "vc15",
      "name": "1.5 VC-Turbo (163-201 hp)",
-     "fuel": "gas"
+     "fuel": "gas",
+     "years": [
+      2022,
+      2026
+     ]
     },
     {
      "id": "epower",
@@ -9608,10 +9634,58 @@
      ]
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Comfortable",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "vc_turbo_recall",
+     "title": "VC-Turbo engine bearing failure recall (knocking, loss of power)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking from the engine",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask for proof the engine recall inspection or repair was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "vc15"
+     ],
+     "years": [
+      2022,
+      2024
+     ]
+    },
+    {
+     "id": "cvt_judder",
+     "title": "CVT automatic: judder, whine or slipping",
+     "engines": [
+      "vc15",
+      "qr25"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Whining",
+      "Loss of power uphill"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for CVT fluid changes and any CVT replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement"
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -9645,10 +9719,32 @@
      ]
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Compact and practical",
+    "Modern safety equipment"
+   ],
+   "problems": [
+    {
+     "id": "dct7",
+     "title": "7-speed dual-clutch (DCT) judder or jerky shifts",
+     "engines": [
+      "dig10"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Jerky low-speed shifts"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -9658,7 +9754,7 @@
    "generation": "K14",
    "years": [
     2017,
-    2023
+    2024
    ],
    "markets": [
     "eu"
@@ -9748,10 +9844,35 @@
      "fuel": "gas"
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Efficient",
+    "Cheap to buy and run"
+   ],
+   "problems": [
+    {
+     "id": "cvt_judder",
+     "title": "CVT automatic: judder, whine or slipping",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Whining",
+      "Loss of power uphill"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for CVT fluid changes and any CVT replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement"
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -10032,10 +10153,59 @@
      "fuel": "hybrid"
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Roomy and comfortable",
+    "Good value"
+   ],
+   "problems": [
+    {
+     "id": "theta2_engine",
+     "title": "Engine bearing failure / seizure (2.0T/2.4 Theta II; recall and extended warranty in the US)",
+     "engines": [
+      "i24",
+      "t20"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking that gets louder",
+      "Engine stalls",
+      "Oil use"
+     ],
+     "what_to_check": [
+      "Ask if the recall / knock-sensor update was done and whether the engine was replaced",
+      "Listen for knocking when warm"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "crdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -10116,10 +10286,34 @@
      ]
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Fun to drive",
+    "Very reliable"
+   ],
+   "problems": [
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "d15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "For lots of city driving, choose petrol over diesel"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -10150,10 +10344,33 @@
      "fuel": "hybrid"
     }
    ],
-   "strengths": [],
-   "problems": [],
-   "buying_tips": [],
-   "not_listed": true,
+   "strengths": [
+    "Very safe, comfortable",
+    "Capable 4x4"
+   ],
+   "problems": [
+    {
+     "id": "eyesight_windshield",
+     "title": "Windshield cracks easily (EyeSight cameras behind it)",
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Cracks without an obvious stone chip"
+     ],
+     "what_to_check": [
+      "Check the windshield for cracks",
+      "A new windshield needs the EyeSight cameras calibrated"
+     ],
+     "complaint_group": "lighting_visibility",
+     "repair_cost_id": "windshield",
+     "engines": [
+      "all"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
@@ -10730,6 +10947,143 @@
     "Ask for the service history and the warranty papers: it may still be under the factory warranty"
    ],
    "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_prius_plus",
+   "make": "Toyota",
+   "model": "Prius+",
+   "generation": "ZVW40 (Prius v)",
+   "years": [
+    2012,
+    2021
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "1.8 hybrid (136 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Hybrids are very economical"
+   ],
+   "problems": [
+    {
+     "id": "xw30_egr",
+     "title": "EGR cooler clogging leading to head gasket failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking at start, misfires, coolant loss"
+     ],
+     "what_to_check": [
+      "Ask if the EGR system was cleaned",
+      "Check for coolant loss"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "head_gasket"
+    }
+   ],
+   "buying_tips": [
+    "Many hybrids were taxis: check real mileage"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_civic_7",
+   "make": "Honda",
+   "model": "Civic",
+   "generation": "7th gen",
+   "years": [
+    2001,
+    2005
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "coupe"
+   ],
+   "engines": [
+    {
+     "id": "i14",
+     "name": "1.4/1.6 (75-110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i17",
+     "name": "1.7 (US, 115-127 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ctdi",
+     "name": "1.7 CTDi (100 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "typer",
+     "name": "Type R 2.0 (200 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Very reliable",
+    "Cheap to run"
+   ],
+   "problems": [
+    {
+     "id": "auto_slipping",
+     "title": "Automatic gearbox failure (slipping, harsh shifts)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Slipping or flaring between gears"
+     ],
+     "what_to_check": [
+      "Test drive; ask for gearbox fluid changes or a replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement",
+     "engines": [
+      "i17"
+     ]
+    },
+    {
+     "id": "rust",
+     "title": "Rust (rear wheel arches and sills (salted roads))",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check the rear wheel arches and sills (salted roads)"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]

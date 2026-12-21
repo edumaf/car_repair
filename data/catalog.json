@@ -181,7 +181,7 @@
   {"make": "Chevrolet", "models": [
    {"name": "Spark", "body": ["hatchback"], "years": [2010, 2022], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.4 (US)", "gas"], ["Electric (Spark EV)", "ev", 2014, 2016]]},
    {"name": "Matiz", "body": ["hatchback"], "years": [2005, 2010], "engines": [["0.8", "gas"], ["1.0", "gas"]]},
-   {"name": "Aveo", "body": ["hatchback", "sedan"], "years": [2006, 2020]},
+   {"name": "Aveo", "body": ["hatchback", "sedan"], "years": [2006, 2015]},
    {"name": "Kalos", "body": ["hatchback", "sedan"], "years": [2005, 2008]},
    {"name": "Sonic", "body": ["hatchback", "sedan"], "years": [2012, 2020], "engines": [["1.4 turbo", "gas"], ["1.8", "gas"]]},
    {"name": "Cruze", "body": ["sedan", "hatchback", "estate"], "years": [2009, 2019]},
@@ -965,7 +965,7 @@
    {"name": "Scenic", "body": ["mpv"], "years": [1996, 2022], "engines": [["1.4", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.2 TCe", "gas", 2012, 2018], ["1.3 TCe", "gas", 2018, null], ["1.4 TCe", "gas", 2009, 2012], ["1.5 dCi", "diesel"], ["1.6 dCi", "diesel", 2011, 2018], ["1.7 Blue dCi", "diesel", 2018, null], ["1.9 dCi", "diesel", 1999, 2009]]},
    {"name": "Grand Scenic", "body": ["mpv"], "years": [2004, 2022], "engines": [["1.4", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.2 TCe", "gas", 2012, 2018], ["1.3 TCe", "gas", 2018, null], ["1.4 TCe", "gas", 2009, 2012], ["1.5 dCi", "diesel"], ["1.6 dCi", "diesel", 2011, 2018], ["1.7 Blue dCi", "diesel", 2018, null], ["1.9 dCi", "diesel", 2004, 2009]]},
    {"name": "Scenic E-Tech", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
-   {"name": "Fluence", "body": ["sedan"], "years": [2010, 2017], "engines": [["1.6", "gas"], ["1.5 dCi", "diesel"], ["Electric (Z.E.)", "ev", 2011, 2014]]},
+   {"name": "Fluence", "body": ["sedan"], "years": [2010, 2016], "engines": [["1.6", "gas"], ["1.5 dCi", "diesel"], ["Electric (Z.E.)", "ev", 2011, 2014]]},
    {"name": "Laguna", "body": ["hatchback", "estate", "coupe"], "years": [1994, 2015]},
    {"name": "Latitude", "body": ["sedan"], "years": [2010, 2015], "engines": [["2.0", "gas"], ["1.5 dCi", "diesel"], ["2.0 dCi", "diesel"]]},
    {"name": "Talisman", "body": ["sedan", "estate"], "years": [2015, 2022], "engines": [["1.3 TCe", "gas", 2018, null], ["1.6 TCe", "gas", 2015, 2018], ["1.8 TCe", "gas", 2018, null], ["1.5 dCi", "diesel", 2015, 2018], ["1.6 dCi", "diesel", 2015, 2018], ["1.7 Blue dCi", "diesel", 2018, null], ["2.0 Blue dCi", "diesel", 2018, null]]},
