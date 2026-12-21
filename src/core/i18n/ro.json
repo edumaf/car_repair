@@ -910,5 +910,7 @@
   "{n} adăugate": "{n} adăugate",
   "This generation came out in {year}. Problems show up after a few years on the road, so we don’t list any yet. The inspection still covers what matters on any car.": "Generația asta a apărut în {year}. Problemele ies la iveală după câțiva ani de drum, așa că încă nu listăm niciuna. Inspecția acoperă oricum ce contează la orice mașină.",
   "Too new for known problems": "Prea nouă pentru probleme cunoscute",
-  "Too new": "Prea nouă"
+  "Too new": "Prea nouă",
+  "e.g. 8500": "ex. 8.500",
+  "e.g. 7900": "ex. 7.900"
 }

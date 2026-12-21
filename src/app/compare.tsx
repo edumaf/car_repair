@@ -25,7 +25,7 @@ import { LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
-import { tr } from '@/core/i18n/i18n';
+import { tr, trGen } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
 
 interface Column {
@@ -129,7 +129,7 @@ export default function CompareScreen() {
       ),
     },
     { label: 'Year', render: (c) => <AppText variant="label">{c.car.year ?? '—'}</AppText> },
-    { label: 'Engine', render: (c) => <AppText variant="label">{c.car.engineDesc ?? '—'}</AppText> },
+    { label: 'Engine', render: (c) => <AppText variant="label">{c.car.engineDesc ? trGen(c.car.engineDesc) : '—'}</AppText> },
     {
       label: 'Recalls',
       render: (c) => <AppText variant="label">{c.car.report?.recalls ? String(c.car.report.recalls.length) : '—'}</AppText>,

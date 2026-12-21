@@ -31,7 +31,9 @@ interface CarHeaderProps {
 
 export function CarHeader(props: CarHeaderProps) {
   const t = useTheme();
-  const details = [props.trim ? trGen(props.trim) : null, props.engineDesc, props.drive, props.body].filter(Boolean).join(' · ');
+  const details = [props.trim ? trGen(props.trim) : null, props.engineDesc ? trGen(props.engineDesc) : null, props.drive, props.body]
+    .filter(Boolean)
+    .join(' · ');
   if (props.kind) {
     return (
       <NightPanel style={styles.night}>

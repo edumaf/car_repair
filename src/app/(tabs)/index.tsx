@@ -150,7 +150,7 @@ function CarCard({
           <AppText variant="heading">{carTitle(car)}</AppText>
           {car.trim || car.engineDesc ? (
             <AppText variant="caption" tone="muted" numberOfLines={1}>
-              {[car.trim ? trGen(car.trim) : null, car.engineDesc].filter(Boolean).join(' · ')}
+              {[car.trim ? trGen(car.trim) : null, car.engineDesc ? trGen(car.engineDesc) : null].filter(Boolean).join(' · ')}
             </AppText>
           ) : null}
           {facts.length ? (

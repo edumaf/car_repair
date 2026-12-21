@@ -79,7 +79,9 @@ export function trGen(text: string, to: Lang = lang): string {
     .replace(/\balso\b/g, 'și')
     .replace(/aluminium body/g, 'caroserie din aluminiu')
     .replace(/ sibling\b/g, '')
-    .replace(/\belectric\b/g, 'electrică');
+    .replace(/\belectric\b/g, 'electrică')
+    // NHTSA engine text ("2.5L 4-cyl") goes through here too.
+    .replace(/\b(\d+)-cyl\b/g, '$1 cil.');
 }
 
 /** Picks the right plural form: plural(n, '{n} recall', '{n} recalls'). Romanian uses "de" from 20 up. */

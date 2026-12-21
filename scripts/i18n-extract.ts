@@ -111,8 +111,9 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
         file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
       );
       const where = (n: ts.Node) => `${relative(ROOT, file)}:${src.getLineAndCharacterOfPosition(n.getStart()).line + 1}`;
-      const add = (key: string, n: ts.Node) => {
-        if (hasLetters(key)) found.push({ key: key.trim(), where: where(n) });
+      // tr('e.g. 8500') has no two letters in a row but is still text to translate (it slipped through once).
+      const add = (key: string, n: ts.Node, translated = false) => {
+        if (hasLetters(key) || (translated && /[A-Za-z]/.test(key))) found.push({ key: key.trim(), where: where(n) });
       };
       const visit = (n: ts.Node) => {
         if (ts.isJsxText(n)) {
@@ -130,7 +131,7 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
                   ? n.arguments.slice(1, 3)
                   : n.arguments.slice(0, 2);
             for (const a of args) {
-              if (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) add(a.text, a);
+              if (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) add(a.text, a, isT);
               else if (ts.isTemplateExpression(a) && isT) dynamic.push({ key: a.getText(src), where: where(a) });
             }
             // Alert button texts: [{ text: '…' }]

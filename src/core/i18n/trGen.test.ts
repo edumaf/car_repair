@@ -12,6 +12,7 @@ describe('trGen (generation names in Romanian)', () => {
     ['electric', 'electrică'],
     ['Mk6', 'Mk6'],
     ['169 and 312/319', '169 și 312/319'],
+    ['2.5L 4-cyl', '2.5L 4 cil.'],
   ])('%s → %s', (en, ro) => expect(trGen(en, 'ro')).toBe(ro));
 
   it('leaves English alone', () => expect(trGen('2nd gen', 'en')).toBe('2nd gen'));

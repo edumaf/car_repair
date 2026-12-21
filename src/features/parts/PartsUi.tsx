@@ -132,7 +132,7 @@ export function CategoryTile({ category, onPress }: { category: ShownCategory; o
           {plural(n, '1 type', '{n} types')}
         </AppText>
       </View>
-      <AppText variant="heading" numberOfLines={2}>
+      <AppText variant="heading" numberOfLines={3}>
         {category.title}
       </AppText>
       <AppText variant="caption" tone="muted" numberOfLines={2} style={{ flexGrow: 1 }}>
