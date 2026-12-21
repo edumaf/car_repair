@@ -156,7 +156,13 @@ export default function CompareScreen() {
             accessibilityLabel={tr('Open {car}', { car: carTitle(c.car) })}
             onPress={() => router.push({ pathname: '/car/[id]', params: { id: c.car.id } })}
             style={({ pressed }) => [styles.head, { backgroundColor: t.surface, borderColor: t.border, opacity: pressed ? 0.8 : 1 }]}>
-            <AppText variant="heading">{carTitle(c.car)}</AppText>
+            {/* Year and make small, the model bold: three columns fit an iPhone SE without breaking words. */}
+            <AppText variant="caption" tone="muted" numberOfLines={2} raw>
+              {[c.car.year, c.car.make].filter(Boolean).join(' ')}
+            </AppText>
+            <AppText variant={cols.length > 2 ? 'bodyStrong' : 'heading'} raw>
+              {c.car.model ?? carTitle(c.car)}
+            </AppText>
             <View style={styles.open}>
               <AppText variant="label" tone="brand">
                 Open
@@ -193,7 +199,7 @@ export default function CompareScreen() {
 const styles = StyleSheet.create({
   content: { padding: space.lg, gap: space.md, paddingBottom: space.xxxl },
   cols: { flexDirection: 'row', gap: space.sm },
-  head: { flex: 1, borderRadius: radius.md, borderWidth: 1, padding: space.md, gap: space.xs, minHeight: 44 },
+  head: { flex: 1, borderRadius: radius.md, borderWidth: 1, padding: space.md, gap: 2, minHeight: 44 },
   open: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   row: { gap: space.xs },
   cell: { flex: 1, minWidth: 0 },
