@@ -275,6 +275,7 @@ def prob(pid, engines=("all",), years=None, new_id=None, frequency=None):
         p = {"id": pid, **copy.deepcopy(NEW[pid])}
     else:
         p = copy.deepcopy(templates[pid])
+        p.pop("cars", None)  # says which cars of the other page it's for
     p["id"] = new_id or p["id"]
     p["engines"] = list(engines)
     p.pop("years", None)

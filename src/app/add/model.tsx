@@ -10,20 +10,20 @@ import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 're
 
 import type { CarModel, Engine } from '@/core/data/knowledgeSchema';
 import { manualReport } from '@/core/models/manualReport';
-import { BODY_TYPES, type BodyType, type CatalogModel } from '@/core/data/catalog';
+import { BODY_TYPES, type BodyType } from '@/core/data/catalog';
 import {
   catalogAsModel,
   engineYearsLabel,
   findModelsByVin,
   isCatalogModel,
   listAllMakes,
-  modelPagesForMake,
-  modelTitle,
+  modelGroupsForMake,
+  searchGroups,
   carsOnPageById,
   isFuelOnlyEngine,
-  otherModelsForMake,
   yearFits,
   yearsFor,
+  type ModelGroup,
 } from '@/core/models/matchModels';
 import { partsCarToParams } from '@/core/parts/params';
 import { partsCarTitle, type PartsCar } from '@/core/parts/parts';
@@ -49,7 +49,7 @@ import { tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { track } from '@/analytics/analytics';
 
-type Step = 'make' | 'model' | 'engine' | 'year' | 'fuel' | 'save' | 'manual';
+type Step = 'make' | 'model' | 'generation' | 'engine' | 'year' | 'fuel' | 'save' | 'manual';
 
 const FUELS = [
   { value: 'gas', label: 'Petrol / gas' },
@@ -109,6 +109,21 @@ function Row({
   );
 }
 
+/** "Renault Trafic · 3rd gen", the generation in the app's language. */
+const titleOf = (m: CarModel) => [`${m.make} ${m.model}`, trGen(m.generation)].filter(Boolean).join(' · ');
+type Entry = ModelGroup['entries'][number];
+const posBetween = (before: boolean, after: boolean): Pos => (before ? (after ? 'middle' : 'last') : after ? 'first' : 'only');
+const entryYears = (e: Entry): [number, number | null] => (e.kind === 'page' ? e.model.years : e.name.years);
+const entryName = (e: Entry) => (e.kind === 'page' ? e.model.model : e.name.name);
+const entryKey = (e: Entry) => (e.kind === 'page' ? `${e.model.id}:${e.model.model}` : `${e.name.name}:${e.name.years[0]}`);
+const entryDetail = (e: Entry) =>
+  [e.kind === 'page' ? trGen(e.model.generation) : null, yearsText(entryYears(e))].filter(Boolean).join(' · ');
+/** A model of this make with its code, as the search hint ("3 Series E46"). */
+const searchExample = (groups: ModelGroup[]) => {
+  const e = groups.flatMap((g) => g.entries).find((x) => x.kind === 'page' && x.model.generation.length <= 6 && x.model.generation);
+  return e ? [entryName(e), e.kind === 'page' ? e.model.generation : ''].join(' ') : (groups[0]?.name ?? '');
+};
+const yearsText = ([from, to]: [number, number | null]) => `${from}–${to === null || to >= new Date().getFullYear() ? tr('now') : to}`;
 const yearsLabel = (m: CarModel) => `${m.years[0]}–${m.years[1] >= new Date().getFullYear() ? tr('now') : m.years[1]}`;
 
 export default function PickModel() {
@@ -132,6 +147,7 @@ export default function PickModel() {
   const [step, setStep] = useState<Step>(only ? 'engine' : vinMatch?.make ? 'model' : 'make');
   const [make, setMake] = useState<string | null>(only?.make ?? vinMatch?.make ?? null);
   const [model, setModel] = useState<CarModel | null>(only);
+  const [group, setGroup] = useState<ModelGroup | null>(null);
   const [engine, setEngine] = useState<Engine | null>(null);
   const [year, setYear] = useState<number | null>(null);
   const [search, setSearch] = useState('');
@@ -232,6 +248,23 @@ export default function PickModel() {
     openCar(id);
   };
 
+  const pickEntry = (e: Entry) => {
+    setSearch('');
+    setPageBody(null);
+    setUnsureFuel(null);
+    // A car-list model goes through the same screens as a model page (engine → year → save), without known problems.
+    const m = e.kind === 'page' ? e.model : catalogAsModel((make ?? '').split(' / ')[0], e.name);
+    setModel(m);
+    if (e.kind === 'name' && m.engines.length === 1) {
+      // One engine (e.g. electric only): nothing to ask.
+      setEngine(m.engines[0]);
+      pickYear(m, m.engines[0]);
+    } else {
+      setEngine(null);
+      setStep('engine');
+    }
+  };
+
   const header = (title: string, overline?: string) => (
     <View style={styles.header}>
       {overline ? (
@@ -252,7 +285,7 @@ export default function PickModel() {
     </View>
   );
 
-  const searchBox = (placeholder: string) => (
+  const searchBox = (placeholder: string, params?: Record<string, string>) => (
     <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.border }]}>
       <Ionicons name="search" size={18} color={t.muted} />
       <TextInput
@@ -260,10 +293,10 @@ export default function PickModel() {
         submitBehavior="blurAndSubmit"
         value={search}
         onChangeText={setSearch}
-        placeholder={tr(placeholder)}
+        placeholder={tr(placeholder, params)}
         placeholderTextColor={t.faint}
         autoCorrect={false}
-        accessibilityLabel={tr(placeholder)}
+        accessibilityLabel={tr(placeholder, params)}
         style={[type.body, { flex: 1, color: t.ink, paddingVertical: space.sm }]}
       />
     </View>
@@ -359,21 +392,19 @@ export default function PickModel() {
   }
 
   if (step === 'model' && make) {
-    const models = modelPagesForMake(make)
-      .filter((m) => !s || `${m.model} ${m.generation}`.toLowerCase().includes(s))
-      .sort((a, b) => Number(vinCandidates.has(b.id)) - Number(vinCandidates.has(a.id)));
-    // Every other model of the make, from the catalog: picked by name, then year and fuel (no model page yet).
-    // (Not when choosing the model for a saved car: only model pages can be linked to it.)
-    const others = attaching ? [] : otherModelsForMake(make).filter((n) => !s || n.name.toLowerCase().includes(s));
-    type Item = { kind: 'page'; model: CarModel } | { kind: 'label'; text: string } | { kind: 'name'; name: CatalogModel };
-    const items: Item[] = [
-      ...(models.length ? [{ kind: 'label' as const, text: tr('Pick the generation') }] : []),
-      ...models.map((m) => ({ kind: 'page' as const, model: m })),
-      ...(others.length
-        ? [{ kind: 'label' as const, text: models.length ? tr('Other {make} models', { make }) : tr('{make} models', { make }) }]
-        : []),
-      ...others.map((n) => ({ kind: 'name' as const, name: n })),
-    ];
+    // Every model once; its generations come next. A search goes straight to them ("E36", "Golf 6", "W124").
+    // (When choosing the model for a saved car, only model pages can be linked to it.)
+    const groups = modelGroupsForMake(make, attaching);
+    const fits = groups.flatMap((g) => g.entries.filter((e) => e.kind === 'page' && vinCandidates.has(e.model.id)));
+    type Item = { kind: 'label'; text: string } | { kind: 'group'; group: ModelGroup } | { kind: 'entry'; entry: Entry };
+    const label = (text: string) => ({ kind: 'label' as const, text });
+    const entries = (list: Entry[]) => list.map((entry) => ({ kind: 'entry' as const, entry }));
+    const items: Item[] = s
+      ? entries(searchGroups(groups, s))
+      : [
+          ...(fits.length ? [label(tr('Fits your VIN')), ...entries(fits), label(tr('All {make} models', { make }))] : []),
+          ...groups.map((group) => ({ kind: 'group' as const, group })),
+        ];
     return (
       <FlatList
         key="models"
@@ -382,77 +413,45 @@ export default function PickModel() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         ListHeaderComponent={
-          <View style={{ gap: space.md }}>
+          <View style={{ gap: space.md, marginBottom: space.md }}>
             {header('Which model?', make)}
-            {searchBox('Search models')}
+            {searchBox('Model or code, e.g. {example}', { example: searchExample(groups) })}
           </View>
         }
         data={items}
         keyExtractor={(x) =>
-          x.kind === 'page'
-            ? `${x.model.id}:${x.model.model}`
-            : x.kind === 'name'
-              ? `name:${x.name.name}:${x.name.years[0]}`
-              : `label:${x.text}`
+          x.kind === 'label' ? `label:${x.text}` : x.kind === 'group' ? `group:${x.group.name}` : `entry:${entryKey(x.entry)}`
         }
         renderItem={({ item: x, index }) => {
-          const prev = items[index - 1];
-          const next = items[index + 1];
-          const pos: Pos =
-            (!prev || prev.kind === 'label') && (!next || next.kind === 'label')
-              ? 'only'
-              : !prev || prev.kind === 'label'
-                ? 'first'
-                : !next || next.kind === 'label'
-                  ? 'last'
-                  : 'middle';
-          return x.kind === 'label' ? (
-            <AppText variant="overline" tone="muted" style={styles.groupLabel}>
-              {x.text}
-            </AppText>
-          ) : x.kind === 'page' ? (
+          if (x.kind === 'label')
+            return (
+              <AppText variant="overline" tone="muted" style={styles.groupLabel}>
+                {x.text}
+              </AppText>
+            );
+          const joins = (o: Item | undefined) => !!o && o.kind !== 'label';
+          const pos = posBetween(joins(items[index - 1]), joins(items[index + 1]));
+          if (x.kind === 'entry')
+            return <Row pos={pos} title={entryName(x.entry)} subtitle={entryDetail(x.entry)} onPress={() => pickEntry(x.entry)} />;
+          const g = x.group;
+          return (
             <Row
               pos={pos}
-              title={x.model.model}
-              subtitle={[trGen(x.model.generation), yearsLabel(x.model), vinCandidates.has(x.model.id) ? tr('fits your VIN') : null]
-                .filter(Boolean)
-                .join(' · ')}
-              highlight={vinCandidates.has(x.model.id)}
+              title={g.name}
+              subtitle={yearsText(g.years)}
               onPress={() => {
-                setModel(x.model);
-                setSearch('');
-                setStep('engine');
-              }}
-            />
-          ) : (
-            <Row
-              pos={pos}
-              title={x.name.name}
-              // Years a model's pages don't cover (e.g. the newest Duster): say which years this entry is.
-              subtitle={
-                x.name.partial
-                  ? `${x.name.years[0]}–${x.name.years[1] == null || x.name.years[1] >= new Date().getFullYear() ? tr('now') : x.name.years[1]}`
-                  : undefined
-              }
-              onPress={() => {
-                // Same screens as a model page (engine → year → save), just without known problems.
-                const m = catalogAsModel(make.split(' / ')[0], x.name);
-                setModel(m);
-                setSearch('');
-                setPageBody(null);
-                setUnsureFuel(null);
-                if (m.engines.length === 1) {
-                  // One engine (e.g. electric only): nothing to ask.
-                  setEngine(m.engines[0]);
-                  pickYear(m, m.engines[0]);
-                } else {
-                  setEngine(null);
-                  setStep('engine');
-                }
+                if (g.entries.length === 1) return pickEntry(g.entries[0]);
+                setGroup(g);
+                setStep('generation');
               }}
             />
           );
         }}
+        ListEmptyComponent={
+          <AppText variant="label" tone="muted" style={{ marginBottom: space.md }}>
+            {tr('No {make} model matches “{search}”.', { make, search: search.trim() })}
+          </AppText>
+        }
         ListFooterComponent={
           <View>
             <Button
@@ -467,6 +466,29 @@ export default function PickModel() {
           </View>
         }
       />
+    );
+  }
+
+  if (step === 'generation' && make && group) {
+    return (
+      <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.list}>
+        {header('Which generation?', `${make.split(' / ')[0]} ${group.name}`)}
+        <AppText variant="label" tone="muted">
+          Pick it by the year. Years can overlap when the new model came out.
+        </AppText>
+        <View>
+          {group.entries.map((e, i) => (
+            <Row
+              key={entryKey(e)}
+              pos={posOf(i, group.entries.length)}
+              title={yearsText(entryYears(e))}
+              subtitle={e.kind === 'page' && e.model.generation ? trGen(e.model.generation) : undefined}
+              onPress={() => pickEntry(e)}
+            />
+          ))}
+        </View>
+        <Button label="Change the model" kind="ghost" onPress={() => setStep('model')} />
+      </ScrollView>
     );
   }
 
@@ -494,7 +516,7 @@ export default function PickModel() {
             Which engine?
           </AppText>
         ) : (
-          header('Which engine?', modelTitle(model))
+          header('Which engine?', titleOf(model))
         )}
         <AppText variant="label" tone="muted">
           {isCatalogModel(model)
@@ -543,7 +565,7 @@ export default function PickModel() {
         key="years"
         style={{ backgroundColor: t.bg }}
         contentContainerStyle={styles.list}
-        ListHeaderComponent={header('Which year?', modelTitle(model))}
+        ListHeaderComponent={header('Which year?', titleOf(model))}
         data={years}
         numColumns={3}
         columnWrapperStyle={{ gap: space.sm }}
@@ -569,7 +591,7 @@ export default function PickModel() {
   if (step === 'fuel' && model) {
     return (
       <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.list}>
-        {header('Petrol, diesel or…?', modelTitle(model))}
+        {header('Petrol, diesel or…?', titleOf(model))}
         <AppText variant="label" tone="muted">
           The parts differ by fuel (glow plugs, spark plugs, AdBlue…).
         </AppText>
@@ -628,7 +650,9 @@ export default function PickModel() {
           />
         ) : (
           <>
-            <CarDetailsForm value={details} onChange={setDetails} />
+            <View style={styles.details}>
+              <CarDetailsForm value={details} onChange={setDetails} />
+            </View>
             <Button
               label="Save and see the report"
               icon="arrow-forward"
@@ -676,7 +700,9 @@ export default function PickModel() {
             onChange={setUnsureFuel}
           />
         ) : null}
-        <CarDetailsForm value={details} onChange={setDetails} />
+        <View style={styles.details}>
+          <CarDetailsForm value={details} onChange={setDetails} />
+        </View>
         <Button label="Save and see the report" icon="arrow-forward" loading={create.isPending} onPress={save} />
       </FormScroll>
     );
@@ -698,6 +724,7 @@ const styles = StyleSheet.create({
   flatList: { padding: space.xl, paddingBottom: space.xxxl },
   header: { gap: space.xs, marginBottom: space.sm },
   groupLabel: { marginTop: space.lg, marginBottom: space.sm },
+  details: { marginVertical: space.md },
   labelGap: { marginBottom: space.sm },
   row: {
     flexDirection: 'row',

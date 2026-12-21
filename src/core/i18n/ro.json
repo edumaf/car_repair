@@ -609,7 +609,6 @@
   "e.g. Lada": "ex. Dacia",
   "e.g. Niva": "ex. Logan",
   "e.g. P0301 or “misfire”": "ex. P0301 sau „rateuri”",
-  "fits your VIN": "se potrivește cu VIN-ul tău",
   "in the US.": "în SUA.",
   "light on: this can be normal right after starting. Look again after 10 seconds.": "martor aprins: poate fi normal imediat după pornire. Uită-te din nou după 10 secunde.",
   "min read": "min de citit",
@@ -753,9 +752,6 @@
   "No mileage": "Fără kilometraj",
   "Add price and mileage": "Adaugă prețul și kilometrajul",
   "Edit price and mileage": "Modifică prețul și kilometrajul",
-  "With known problems and checks": "Cu probleme cunoscute și verificări",
-  "Other {make} models": "Alte modele {make}",
-  "{make} models": "Modele {make}",
   "Not in our data yet": "Nu e încă în datele noastre",
   "We don’t have known problems for this model yet. The inspection still covers what matters on any car.": "Nu avem încă probleme cunoscute pentru acest model. Inspecția acoperă oricum tot ce contează la orice mașină.",
   "Choose a different model": "Alege alt model",
@@ -913,5 +909,10 @@
   "Too new": "Prea nouă",
   "e.g. 8500": "ex. 8.500",
   "e.g. 7900": "ex. 7.900",
-  "Pick the generation": "Alege generația"
+  "Fits your VIN": "Se potrivește cu VIN-ul",
+  "All {make} models": "Toate modelele {make}",
+  "Model or code, e.g. {example}": "Model sau cod, ex. {example}",
+  "Which generation?": "Ce generație?",
+  "Pick it by the year. Years can overlap when the new model came out.": "Alege după an. Anii se pot suprapune când a apărut modelul nou.",
+  "No {make} model matches “{search}”.": "Niciun model {make} nu se potrivește cu „{search}”."
 }

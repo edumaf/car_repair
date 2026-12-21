@@ -4,8 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { getModel } from '@/core/data/knowledge';
-import { problemsFor } from '@/core/models/matchModels';
+import { modelOfCar, problemsFor } from '@/core/models/matchModels';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 import { priceCheck, type PriceCheckResult } from '@/core/price/priceCheck';
 import { formatNumber, money, showRepairCosts } from '@/core/region';
@@ -44,7 +43,7 @@ async function loadColumn(id: string): Promise<Column | null> {
   if (!car) return null;
   const comps = await listComparables(getDb(), id);
   const saved = car.verdictJson ? (JSON.parse(car.verdictJson) as { repairEstimate?: CostRange | null; possibleScam?: boolean }) : {};
-  const model = car.modelId ? getModel(car.modelId) : undefined;
+  const model = modelOfCar(car);
   const modelProblems = model ? problemsFor(model, car.engineId, car.year).relevant : [];
   const areas = [
     ...new Set([

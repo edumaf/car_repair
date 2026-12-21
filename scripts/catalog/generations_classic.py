@@ -470,7 +470,7 @@ Opel | Frontera~A / B~1991-2004 | suv | 2.0-2.4 (115-136 hp)~g; 3.2 V6 (205 hp)~
 Opel / Vauxhall | Adam~2013-2019~2013-2019 | hatchback | 1.2/1.4 (70-100 hp)~g; 1.0/1.4 Turbo (90-150 hp)~g | ecochain@1 | drive
 Opel | Tigra~B~2004-2009 | convertible | 1.4/1.8 (90-125 hp)~g; 1.3 CDTI (69 hp)~d | ecochain@1,easytronic,dpf13@2 | drive
 Opel / Vauxhall | Vivaro~B~2014-2019, Renault:Trafic~3rd gen~2014-2026 | van,mpv | 1.6 dCi/CDTI (90-145 hp)~d; 2.0 dCi (120-170 hp)~d | adblue,dmf,work | prac
-Opel / Vauxhall | Vivaro~C~2019-2026, Peugeot:Expert~3rd gen~2016-2026, Peugeot:Traveller~1st gen~2016-2026, Citroën:Jumpy~3rd gen~2016-2026, Citroën:SpaceTourer~1st gen~2016-2026, Opel:Zafira Life~1st gen~2019-2026, Toyota:Proace~2nd gen~2016-2026 | van,mpv | 1.5/1.6 BlueHDi (95-120 hp)~d; 2.0/2.2 BlueHDi (120-180 hp)~d; electric (136 hp)~e | bluechain@1,adbluepsa@1,2,work | prac
+Opel / Vauxhall | Vivaro~C~2019-2026, Peugeot:Expert~3rd gen~2016-2026, Peugeot:Traveller~1st gen~2016-2026, Citroën:Jumpy~3rd gen~2016-2026, Citroën:SpaceTourer~1st gen~2016-2026, Opel:Zafira Life~1st gen~2019-2026, Toyota:Proace~2nd gen~2016-2026 | van,mpv | 1.5/1.6 BlueHDi (95-120 hp)~d; 2.0/2.2 BlueHDi (120-180 hp)~d; Electric (136 hp)~e | bluechain@1,adbluepsa@1,2,work | prac
 Peugeot | Expert~2nd gen~2007-2016, Citroën:Jumpy~2nd gen~2007-2016, Fiat:Scudo~2nd gen~2007-2016, Toyota:Proace~1st gen~2013-2016 | van,mpv | 1.6 HDi (90 hp)~d; 2.0 HDi (94-163 hp)~d; 2.0 petrol (140 hp)~g | hdiseal@1,hditurbo@1,dmf@2,work | prac
 Peugeot | Expert~1st gen~1995-2006, Citroën:Jumpy~1st gen~1995-2006, Fiat:Scudo~1st gen~1995-2006 | van,mpv | 1.6-2.0 (79-136 hp)~g; 1.9 D/TD (69-92 hp)~d; 2.0 HDi/JTD (94-109 hp)~d | belt,work,rust2 | prac
 Fiat | Ducato~230 / 244~1994-2006, Peugeot:Boxer~1st gen~1994-2006, Citroën:Jumper~1st gen~1994-2006 | van | 2.0 petrol (109 hp)~g; 1.9-2.8 D/TD/JTD/HDi (68-146 hp)~d | rustvan,belt,work | tough
@@ -478,12 +478,12 @@ Fiat | Ducato~250~2006-2026, Peugeot:Boxer~2nd gen~2006-2026, Citroën:Jumper~2n
 Renault | Master~2nd gen~1997-2010, Opel:Movano~A~1998-2010, Vauxhall:Movano~A~1998-2010, Nissan:Interstar~1st gen~2002-2010 | van | 1.9/2.2 dCi/dTi (80-100 hp)~d; 2.5 dCi (100-146 hp)~d; 2.8/3.0 diesel (115-136 hp)~d | rustvan,dmf,dci@1,work | tough
 Renault | Master~3rd gen~2010-2024, Opel:Movano~B~2010-2021, Vauxhall:Movano~B~2010-2021 | van | 2.3 dCi/CDTI (100-180 hp)~d | adblue,dmf,work | tough
 Renault | Twingo~2nd gen~2007-2014 | hatchback | 1.2 / 1.2 TCe (58-102 hp)~g; 1.6 RS (133 hp)~g; 1.5 dCi (64-86 hp)~d | belt,dci@3 | eco
-Renault | Twingo~3rd gen~2014-2024, Smart:Forfour~W453~2014-2021, Smart:Fortwo~C453~2014-2024 | hatchback | 1.0 (61-71 hp)~g; 0.9 turbo (90-109 hp)~g; electric (82 hp)~e | tcechain@2 | eco
+Renault | Twingo~3rd gen~2014-2024, Smart:Forfour~W453~2014-2021, Smart:Fortwo~C453~2014-2024 | hatchback | 1.0 (61-71 hp)~g; 0.9 turbo (90-109 hp)~g; Electric (82 hp)~e | tcechain@2 | eco
 Renault | Modus~2004-2012~2004-2012 | mpv | 1.2-1.6 (75-112 hp)~g; 1.5 dCi (65-106 hp)~d | belt,dci@2 | prac
 Renault | Symbol~2nd gen~2008-2013 | sedan | 1.2/1.4/1.6 (75-105 hp)~g; 1.5 dCi (65-86 hp)~d | belt,dci@2 | cheap
 Renault | Koleos~1st gen~2008-2016 | suv | 2.5 (170 hp)~g; 2.0 dCi (150-175 hp)~d | dmf@2,egr@2 | comf
 Renault | Espace~5th gen~2015-2023, Talisman~2015-2022~2015-2022 | mpv,sedan,estate | 1.3-1.8 TCe (150-225 hp)~g; 1.5/1.6 dCi (110-160 hp)~d; 1.7/2.0 Blue dCi (150-200 hp)~d | edc,adblue@3 | comf
-Renault | Zoe~2012-2024~2012-2024 | hatchback | electric, 22/41 kWh (88-108 hp)~e; electric, 52 kWh (108-135 hp)~e | leased:2012-2020,charger | eco
+Renault | Zoe~2012-2024~2012-2024 | hatchback | Electric, 22/41 kWh (88-108 hp)~e; Electric, 52 kWh (108-135 hp)~e | leased:2012-2020,charger | eco
 Citroën | Xsara Picasso~1999-2012~1999-2012 | mpv | 1.6-2.0 (88-137 hp)~g; 1.6 HDi (90-110 hp)~d; 2.0 HDi (90 hp)~d | axle,belt,hdiseal@2,hditurbo@2 | prac
 Citroën | C8~2002-2014~2002-2014, Peugeot:807~2002-2014~2002-2014, Fiat:Ulysse~179~2002-2010, Lancia:Phedra~2002-2010~2002-2010 | mpv | 2.0/2.2 (136-170 hp)~g; 3.0 V6 (204 hp)~g; 2.0/2.2 HDi/JTD (107-170 hp)~d | belt,dmf@3,slide | prac
 Citroën | C3 Picasso~2009-2017~2009-2017 | mpv | 1.4/1.6 VTi (95-120 hp)~g; 1.2 PureTech (110 hp)~g; 1.6 HDi/BlueHDi (90-115 hp)~d | thp@1,ptbelt@2,hdiseal@3 | prac
@@ -631,8 +631,8 @@ Hyundai | H-1~A1 / TQ~1997-2021 | van,mpv | 2.4 (112-174 hp)~g; 2.5 CRDi/TD (80-
 Hyundai | Terracan~HP~2001-2007, Galloper~1991-2003~1991-2003 | suv | 3.0/3.5 V6 (141-200 hp)~g; 2.5 TD / 2.9 CRDi (99-163 hp)~d | rustframe | 4x4
 Hyundai | Trajet~FO~1999-2008 | mpv | 2.0 (133-140 hp)~g; 2.7 V6 (173 hp)~g; 2.0 CRDi (113-140 hp)~d | belt,rust2 | roomy
 Hyundai | Veloster~FS~2011-2017 | coupe | 1.6 GDi (132-140 hp)~g; 1.6 T-GDi (186-204 hp)~g | gdi,dct7 | drive
-Hyundai | Ioniq 5~NE~2021-2026, Ioniq 6~CE~2022-2026, Kia:EV6~CV~2021-2026, Genesis:GV60~JW~2022-2026 | suv,sedan | electric, rear-wheel drive (170-229 hp)~e; electric, all-wheel drive (235-650 hp)~e | iccu:2022-2024 | drive,eco
-Kia | Soul~AM / PS~2008-2019 | hatchback | 1.6 (126-140 hp)~g; 2.0 (142-164 hp)~g; 1.6 CRDi (128-136 hp)~d; electric (110 hp)~e | gdi@1,2 | prac
+Hyundai | Ioniq 5~NE~2021-2026, Ioniq 6~CE~2022-2026, Kia:EV6~CV~2021-2026, Genesis:GV60~JW~2022-2026 | suv,sedan | Electric, rear-wheel drive (170-229 hp)~e; Electric, all-wheel drive (235-650 hp)~e | iccu:2022-2024 | drive,eco
+Kia | Soul~AM / PS~2008-2019 | hatchback | 1.6 (126-140 hp)~g; 2.0 (142-164 hp)~g; 1.6 CRDi (128-136 hp)~d; Electric (110 hp)~e | gdi@1,2 | prac
 Kia | Carens~2nd / 3rd gen~2002-2012 | mpv | 1.6-2.0 (106-150 hp)~g; 1.6/2.0 CRDi (113-140 hp)~d | belt,dmf@2 | prac
 Kia | Carnival~1st gen~1998-2005, Sedona~1st gen~2002-2005 | mpv | 2.5/3.5 V6 (150-195 hp)~g; 2.9 TD/CRDi (126-144 hp)~d | belt,rust2 | roomy
 Kia | Cerato~LD~2004-2009 | sedan,hatchback | 1.6/2.0 (105-143 hp)~g; 1.5/1.6/2.0 CRDi (102-113 hp)~d | belt | cheap
@@ -645,12 +645,12 @@ Chevrolet | Tahoe~K2UC~2015-2020, Suburban~K2UC~2015-2020, GMC:Yukon~K2UC~2015-2
 Chevrolet | Tahoe~T1~2021-2026, Suburban~T1~2021-2026, GMC:Yukon~T1~2021-2026, Cadillac:Escalade~T1~2021-2026 | suv | 5.3 V8 (355 hp)~g; 6.2 V8 (420 hp)~g; 3.0 diesel (277-305 hp)~d | l87@2:2021-2024 | roomy
 Chevrolet | Traverse~1st gen~2009-2017, GMC:Acadia~1st gen~2007-2016, Buick:Enclave~1st gen~2008-2017, Saturn:Outlook~2007-2010~2007-2010 | suv | 3.6 V6 (275-288 hp)~g | v6gm | roomy
 Chevrolet | Impala~8th / 9th gen~2000-2013, Monte Carlo~6th gen~2000-2007 | sedan,coupe | 3.4-3.9 V6 (180-240 hp)~g; 5.3 V8 (303 hp)~g; 3.6 V6 (300 hp)~g | gasket@1:2000-2005,afm@2 | comf
-Chevrolet | Cobalt~2005-2010~2005-2010, HHR~2006-2011~2006-2011, Saturn:Ion~2003-2007~2003-2007, Pontiac:G6~2005-2010~2005-2010 | sedan,coupe,hatchback | 2.0-2.4 (140-260 hp)~g; 3.5-3.9 V6 (200-252 hp)~g | ignswitch | cheap
+Chevrolet | Cobalt~2005-2010~2005-2010, HHR~2006-2011~2006-2011, Saturn:Ion~2003-2007~2003-2007 | sedan,coupe,hatchback | 2.0-2.4 (140-260 hp)~g | ignswitch | cheap
 Chevrolet | Camaro~5th gen~2010-2015 | coupe,convertible | 3.6 V6 (304-323 hp)~g; 6.2 V8 (400-580 hp)~g | v6gm@1:2010-2011 | drive
 Chevrolet | Colorado~2nd gen~2015-2022, GMC:Canyon~2nd gen~2015-2022 | pickup | 2.5 (200 hp)~g; 3.6 V6 (305-308 hp)~g; 2.8 Duramax (181 hp)~d | shudder8@2,3 | tough
 Chevrolet | Sonic~2012-2020~2012-2020 | hatchback,sedan | 1.8 (138 hp)~g; 1.4 turbo (138 hp)~g | cruzecool,cruzepcv@2 | cheap
 Chevrolet | Orlando~2011-2018~2011-2018 | mpv | 1.4 turbo / 1.8 (140-141 hp)~g; 2.0 VCDi (130-163 hp)~d | cruzecool@1,egr@2 | prac
-Chevrolet | Bolt EV~2017-2023~2017-2023, Bolt EUV~2022-2023~2022-2023 | hatchback,suv | electric, 60-66 kWh (200 hp)~e | boltbat:2017-2022 | eco
+Chevrolet | Bolt EV~2017-2023~2017-2023, Bolt EUV~2022-2023~2022-2023 | hatchback,suv | Electric, 60-66 kWh (200 hp)~e | boltbat:2017-2022 | eco
 Chevrolet | Venture~1997-2005~1997-2005, Pontiac:Montana~1998-2009~1998-2009, Oldsmobile:Silhouette~1990-2004~1990-2004 | mpv | 3.1-3.9 V6 (120-240 hp)~g | gasket:1996-2005,auto | roomy
 Pontiac | Grand Am~5th gen~1999-2005, Oldsmobile:Alero~1999-2004~1999-2004 | sedan,coupe | 2.2/2.4 (140-150 hp)~g; 3.4 V6 (170-175 hp)~g | gasket@2 | cheap
 Cadillac | CTS~2nd gen~2008-2014 | sedan,estate,coupe | 2.8/3.0/3.6 V6 (211-318 hp)~g; 6.2 V8 (556 hp)~g | v6gm@1:2008-2011 | drive
@@ -669,7 +669,7 @@ Dodge | Durango~3rd gen~2011-2026 | suv | 3.6 V6 (290-295 hp)~g; 5.7/6.4 V8 (360
 Dodge | Journey~2008-2020~2008-2020, Fiat:Freemont~2011-2016~2011-2016 | suv | 2.4 (170-173 hp)~g; 2.7/3.5/3.6 V6 (185-283 hp)~g; 2.0 CRD/Multijet (140-170 hp)~d | tipm:2008-2012,pentastar@2 | roomy
 Jeep | Commander~XK~2006-2010 | suv | 3.7 V6 (210 hp)~g; 4.7/5.7 V8 (231-357 hp)~g; 3.0 CRD V6 (218 hp)~d | om642@3 | 4x4,roomy
 Jeep | Gladiator~JT~2019-2026 | pickup | 3.6 V6 (285 hp)~g; 3.0 EcoDiesel (260 hp)~d | wobble,pentastar@1 | 4x4,tough
-Tesla | Model X~2015-2026~2015-2026 | suv | electric, all-wheel drive (328-1020 hp)~e | mcu:2015-2018,airtesla,batt | roomy
+Tesla | Model X~2015-2026~2015-2026 | suv | Electric, all-wheel drive (328-1020 hp)~e | mcu:2015-2018,airtesla,batt | roomy
 """
 
 # New generations found on the way (launched 2022 or later): too new for known problems.
@@ -786,6 +786,7 @@ def parse(line, too_new=False):
         code, _, only = item.partition("@")
         pid = P[code]
         p = copy.deepcopy(NEW[pid]) if pid in NEW else copy.deepcopy(templates[pid])
+        p.pop("cars", None)  # says which cars of the other page it's for
         p = {"id": pid, **{k: v for k, v in p.items() if k not in ("id", "years", "engines")}}
         p["engines"] = [f"e{x}" for x in only.split(",") if x] if only else ["all"]
         if span:
@@ -802,7 +803,7 @@ def parse(line, too_new=False):
         "body": bodies.split(","), "engines": eng,
         "strengths": [S[x.strip()] for x in strengths.split(",") if x.strip()] if problems else [],
         "problems": problems,
-        "buying_tips": [] if not problems else [TIP],
+        "buying_tips": [TIP] if problems and max(n["years"][1] for n in names) <= 2010 else [],
     }
     if len(names) > 1:
         both = make == "Opel / Vauxhall"

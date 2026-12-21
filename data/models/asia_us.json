@@ -166,7 +166,7 @@
     },
     {
      "id": "hybrid",
-     "name": "1.8 hybrid (Auris, 2010+)",
+     "name": "1.8 hybrid (136 hp)",
      "fuel": "hybrid",
      "years": [
       2010,
@@ -206,7 +206,10 @@
      "id": "mmt_gearbox",
      "title": "MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear",
      "engines": [
-      "all"
+      "vvti16",
+      "zr18",
+      "d4d14",
+      "d4d20"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -294,6 +297,12 @@
      "years": [
       2006,
       2013
+     ],
+     "engines": [
+      "vvti16",
+      "zr18",
+      "d4d14",
+      "d4d20"
      ]
     },
     {
@@ -361,7 +370,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "vvti16",
+      "t12"
      ],
      "frequency": "common",
      "severity": "major",
@@ -400,7 +410,9 @@
      "id": "auris_water_pump",
      "title": "Water pump leaks",
      "engines": [
-      "all"
+      "vvti16",
+      "t12",
+      "d4d14"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -450,6 +462,10 @@
      "years": [
       2012,
       2019
+     ],
+     "engines": [
+      "vvti16",
+      "d4d14"
      ]
     },
     {
@@ -719,7 +735,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "vvti10"
      ],
      "frequency": "common",
      "severity": "major",
@@ -758,7 +774,8 @@
      "id": "yaris_water_pump",
      "title": "Water pump leaks",
      "engines": [
-      "all"
+      "vvti10",
+      "d4d14"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1008,7 +1025,8 @@
      "id": "rav4_awd",
      "title": "AWD coupling/rear diff whine",
      "engines": [
-      "all"
+      "petrol",
+      "d4d"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1024,7 +1042,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "petrol"
      ],
      "frequency": "common",
      "severity": "major",
@@ -1689,7 +1707,8 @@
      "id": "camry_torque_converter",
      "title": "Torque converter shudder at low speed",
      "engines": [
-      "all"
+      "ar25",
+      "v6"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1790,7 +1809,8 @@
      "id": "camry8_shift",
      "title": "8-speed automatic hesitant shifts (software)",
      "engines": [
-      "all"
+      "ar25",
+      "v6"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1997,7 +2017,12 @@
     },
     {
      "id": "petrol",
-     "name": "2.7/4.0 petrol (Tacoma)",
+     "name": "2.7/4.0 petrol",
+     "fuel": "gas"
+    },
+    {
+     "id": "petrol_hilux",
+     "name": "2.7/4.0 petrol",
      "fuel": "gas"
     }
    ],
@@ -2020,7 +2045,10 @@
       "Inspect the frame with a flashlight; tap it with a screwdriver handle"
      ],
      "complaint_group": "structure",
-     "repair_cost_id": "frame_damage"
+     "repair_cost_id": "frame_damage",
+     "cars": [
+      "Tacoma"
+     ]
     },
     {
      "id": "d4d_injectors_hilux",
@@ -2054,7 +2082,10 @@
       "Look at the rear ride height"
      ],
      "complaint_group": "suspension",
-     "repair_cost_id": "shocks_struts_pair"
+     "repair_cost_id": "shocks_struts_pair",
+     "cars": [
+      "Hilux"
+     ]
     }
    ],
    "buying_tips": [],
@@ -2091,6 +2122,10 @@
      "years": [
       2005,
       2015
+     ],
+     "engines": [
+      "d4d",
+      "petrol_hilux"
      ]
     },
     {
@@ -2100,6 +2135,9 @@
      "years": [
       2005,
       2015
+     ],
+     "engines": [
+      "petrol"
      ]
     }
    ],
@@ -2175,7 +2213,9 @@
      "id": "mmt_gearbox",
      "title": "MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear",
      "engines": [
-      "all"
+      "r18",
+      "l14",
+      "ctdi22"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -2657,7 +2697,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "k24",
+      "v6"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3027,7 +3068,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "t15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3119,7 +3160,7 @@
      "id": "mmt_gearbox",
      "title": "MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear",
      "engines": [
-      "all"
+      "l13"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -3427,6 +3468,11 @@
       2014,
       2018
      ]
+    },
+    {
+     "id": "mr20us",
+     "name": "2.0 (US, 141 hp)",
+     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -3535,6 +3581,12 @@
      "years": [
       2013,
       2021
+     ],
+     "engines": [
+      "digt12",
+      "digt13",
+      "dci15",
+      "dci16"
      ]
     },
     {
@@ -3544,6 +3596,9 @@
      "years": [
       2017,
       2022
+     ],
+     "engines": [
+      "mr20us"
      ]
     }
    ],
@@ -3994,7 +4049,10 @@
       "Ask about updates"
      ],
      "complaint_group": "driver_assist",
-     "repair_cost_id": "adas_sensor"
+     "repair_cost_id": "adas_sensor",
+     "cars": [
+      "Rogue"
+     ]
     }
    ],
    "buying_tips": [
@@ -4021,6 +4079,10 @@
      "years": [
       2013,
       2021
+     ],
+     "engines": [
+      "digt",
+      "dci16"
      ]
     },
     {
@@ -4030,6 +4092,9 @@
      "years": [
       2013,
       2020
+     ],
+     "engines": [
+      "qr25"
      ]
     }
    ],
@@ -6066,7 +6131,7 @@
     },
     {
      "id": "crdi",
-     "name": "1.7 CRDi (EU)",
+     "name": "1.7 CRDi",
      "fuel": "diesel"
     }
    ],
@@ -6162,6 +6227,10 @@
      "years": [
       2010,
       2015
+     ],
+     "engines": [
+      "theta",
+      "hybrid"
      ]
     },
     {
@@ -6431,6 +6500,9 @@
      "years": [
       2011,
       2017
+     ],
+     "engines": [
+      "kappa"
      ]
     }
    ],
@@ -6499,7 +6571,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "petrol"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6625,7 +6697,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "petrol"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6705,6 +6777,9 @@
      "years": [
       2011,
       2024
+     ],
+     "engines": [
+      "petrol"
      ]
     },
     {
@@ -7154,7 +7229,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "fb20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7223,6 +7298,9 @@
      "years": [
       2013,
       2017
+     ],
+     "engines": [
+      "fb20"
      ]
     }
    ],
@@ -7476,6 +7554,9 @@
      "years": [
       2005,
       2008
+     ],
+     "engines": [
+      "petrol"
      ]
     }
    ],
@@ -7771,7 +7852,7 @@
      "id": "malibu_shift",
      "title": "Harsh shifts (software)",
      "engines": [
-      "all"
+      "t15"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -8200,7 +8281,9 @@
      "id": "renegade_9speed",
      "title": "9-speed automatic rough shifts",
      "engines": [
-      "all"
+      "multiair",
+      "tigershark",
+      "mj"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -8286,6 +8369,11 @@
      "years": [
       2014,
       2024
+     ],
+     "engines": [
+      "multiair",
+      "tigershark",
+      "mj"
      ]
     }
    ],
@@ -10409,6 +10497,10 @@
      "years": [
       2022,
       2026
+     ],
+     "engines": [
+      "vc15",
+      "epower"
      ]
     },
     {
@@ -10418,6 +10510,10 @@
      "years": [
       2021,
       2026
+     ],
+     "engines": [
+      "vc15",
+      "qr25"
      ]
     }
    ]
@@ -10909,7 +11005,7 @@
     },
     {
      "id": "crdi",
-     "name": "1.7 CRDi (141 hp, EU Optima)",
+     "name": "1.7 CRDi (141 hp)",
      "fuel": "diesel"
     },
     {
@@ -10979,6 +11075,12 @@
      "years": [
       2015,
       2019
+     ],
+     "engines": [
+      "i24",
+      "t16",
+      "t20",
+      "hev"
      ]
     },
     {
@@ -11019,13 +11121,18 @@
      "fuel": "gas"
     },
     {
+     "id": "mpi16",
+     "name": "1.4/1.6 MPI (100-130 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tgdi",
      "name": "1.0 T-GDi (100-120 hp)",
      "fuel": "gas"
     },
     {
      "id": "crdi",
-     "name": "1.4 CRDi (Rio, 77-90 hp)",
+     "name": "1.4 CRDi (77-90 hp)",
      "fuel": "diesel",
      "years": [
       2017,
@@ -11046,6 +11153,12 @@
      "years": [
       2017,
       2023
+     ],
+     "engines": [
+      "mpi12",
+      "mpi16",
+      "tgdi",
+      "crdi"
      ]
     },
     {
@@ -11055,6 +11168,11 @@
      "years": [
       2017,
       2026
+     ],
+     "engines": [
+      "mpi10",
+      "mpi12",
+      "tgdi"
      ]
     }
    ]
@@ -11211,9 +11329,27 @@
      "fuel": "gas"
     },
     {
+     "id": "fb25",
+     "name": "2.5 boxer (US, 182 hp)",
+     "fuel": "gas",
+     "years": [
+      2021,
+      2023
+     ]
+    },
+    {
      "id": "ebox",
      "name": "2.0 e-Boxer mild hybrid (150 hp)",
      "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 plug-in hybrid (US, 148 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2023
+     ]
     }
    ],
    "strengths": [],
@@ -11229,6 +11365,11 @@
      "years": [
       2017,
       2023
+     ],
+     "engines": [
+      "fb16",
+      "fb20",
+      "ebox"
      ]
     },
     {
@@ -11238,6 +11379,11 @@
      "years": [
       2017,
       2023
+     ],
+     "engines": [
+      "fb16",
+      "fb20",
+      "ebox"
      ]
     },
     {
@@ -11247,6 +11393,11 @@
      "years": [
       2018,
       2023
+     ],
+     "engines": [
+      "fb20",
+      "fb25",
+      "phev"
      ]
     }
    ]

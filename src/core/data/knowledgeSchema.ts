@@ -27,6 +27,8 @@ export const modelProblemSchema = z.object({
   /** "all" or engine ids from the same model. */
   engines: z.array(z.string().min(1)).min(1),
   years: yearRange.optional(),
+  /** On a page that covers several cars: the only ones this problem belongs to ("Tacoma", not the Hilux). */
+  cars: z.array(text).min(1).optional(),
   frequency: z.enum(['common', 'occasional']),
   severity: z.enum(SEVERITIES),
   symptoms: z.array(text).min(1),
@@ -196,6 +198,9 @@ export function validateKnowledge(
       for (const d of dupes(model.engines.map((e) => e.id))) problems.push(`${where}: duplicate engine id ${d}`);
       for (const d of dupes(model.problems.map((p) => p.id))) problems.push(`${where}: duplicate problem id ${d}`);
       for (const p of model.problems) {
+        for (const c of p.cars ?? []) {
+          if (!model.names?.some((n) => n.model === c)) problems.push(`${where}.${p.id}: "${c}" is not a car on this page`);
+        }
         for (const e of p.engines) if (e !== 'all' && !engineIds.has(e)) problems.push(`${where}.${p.id}: unknown engine "${e}"`);
         if (p.engines.includes('all') && p.engines.length > 1)
           problems.push(`${where}.${p.id}: "all" must not be combined with engine ids`);

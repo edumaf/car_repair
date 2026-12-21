@@ -1,3 +1,4 @@
+import type { CarModel } from '../data/knowledgeSchema';
 import { getModel, MODELS } from '../data/knowledge';
 import { computeCheckDigit } from '../vin/vin';
 import {
@@ -11,6 +12,11 @@ import {
   modelsForMake,
   modelYearFromVin,
   problemsFor,
+  listAllMakes,
+  modelGroupsForMake,
+  searchGroups,
+  carsOnPage,
+  modelOfCar,
 } from './matchModels';
 
 describe('modelYearFromVin', () => {
@@ -169,4 +175,77 @@ describe('findModelsByName: models of their own are not the shorter-named car', 
     ['BUICK', 'Encore', 2016, 'opel_mokka_1'],
     ['TOYOTA', 'Corolla', 2022, 'toyota_corolla_e210'],
   ])('%s %s %i finds %s', (make, model, year, id) => expect(findModelsByName(make, model, year).map((m) => m.id)).toContain(id));
+});
+
+describe('the model picker: every model once, then its generations', () => {
+  const bmw = modelGroupsForMake('BMW');
+  const codes = (make: string, q: string) =>
+    searchGroups(modelGroupsForMake(make), q).map((e) => (e.kind === 'page' ? `${e.model.model} ${e.model.generation}` : e.name.name));
+
+  it('lists the 3 Series once, newest generation first, back to the E36', () => {
+    expect(bmw.filter((g) => g.name === '3 Series')).toHaveLength(1);
+    const g = bmw.find((x) => x.name === '3 Series')!;
+    expect(g.years).toEqual([1990, null]);
+    expect(g.entries[g.entries.length - 1]).toMatchObject({ kind: 'page', model: { generation: 'E36' } });
+  });
+
+  it('never shows a model name twice, for any make', () => {
+    for (const make of listAllMakes()) {
+      const names = modelGroupsForMake(make).map((g) => g.name.toLowerCase());
+      expect(new Set(names).size).toBe(names.length);
+    }
+  });
+
+  it('finds cars the way people type them', () => {
+    expect(codes('BMW', 'e36')).toContain('3 Series E36');
+    expect(codes('Volkswagen', 'golf 6')).toEqual(['Golf Mk6', 'Golf Variant Mk6']);
+    expect(codes('Mercedes-Benz', 'w124')).toEqual(['E-Class W124']);
+    expect(codes('Mercedes-Benz', 'cclass')).toEqual(expect.arrayContaining(['C-Class W202', 'C-Class W203']));
+    expect(codes('Skoda', 'octavia 2001')).toEqual(['Octavia 1st gen (1U)']);
+    expect(codes('Dacia', '1310')).toHaveLength(1);
+    expect(codes('BMW', 'xyz')).toEqual([]);
+  });
+
+  it('only offers model pages when linking a saved car', () => {
+    expect(modelGroupsForMake('BMW', true).every((g) => g.entries.every((e) => e.kind === 'page'))).toBe(true);
+  });
+});
+
+describe('cars that share a page keep their own engines and faults', () => {
+  const pick = (modelId: string, make: string, model: string) => modelOfCar({ modelId, make, model })!;
+  const ids = (m: CarModel) => m.engines.map((e) => e.id);
+  const faults = (m: CarModel) => m.problems.map((p) => p.id);
+
+  it('never offers a Citigo the e-up! or an engine from after it ended', () => {
+    const citigo = pick('vw_up', 'Skoda', 'Citigo');
+    expect(ids(citigo)).toEqual(['mpi10', 'citigo_ev']);
+    expect(citigo.engines[1].years).toEqual([2019, 2020]);
+    expect(ids(pick('vw_up', 'Volkswagen', 'e-up!'))).toEqual(['eup']);
+  });
+
+  it('keeps the Tacoma recall off the Hilux, and diesels off the Tacoma', () => {
+    const [hilux, tacoma] = [pick('toyota_hilux_7', 'Toyota', 'Hilux'), pick('toyota_hilux_7', 'Toyota', 'Tacoma')];
+    expect(faults(hilux)).not.toContain('frame_rust_tacoma');
+    expect(faults(tacoma)).toEqual(['frame_rust_tacoma']);
+    expect(tacoma.engines.every((e) => e.fuel === 'gas')).toBe(true);
+  });
+
+  it('gives every car on every page at least one engine, and problems only for engines it has', () => {
+    const emptyCars: string[] = [];
+    for (const car of MODELS.flatMap(carsOnPage)) {
+      expect([car.make, car.model, car.engines.length > 0]).toEqual([car.make, car.model, true]);
+      if (!car.too_new && !car.not_listed && !car.problems.length) emptyCars.push(`${car.make} ${car.model} ${car.generation}`);
+    }
+    expect(emptyCars).toEqual([]);
+  });
+
+  it('shows no gearbox or engine faults of the petrol car on an electric one', () => {
+    for (const car of MODELS.flatMap(carsOnPage)) {
+      if (!car.engines.some((e) => e.fuel !== 'ev')) continue;
+      for (const e of car.engines.filter((x) => x.fuel === 'ev')) {
+        const wrong = problemsFor(car, e.id, null).relevant.filter((p) => ['engine', 'transmission'].includes(p.complaint_group ?? ''));
+        expect([car.model, e.id, wrong.map((p) => p.id)]).toEqual([car.model, e.id, []]);
+      }
+    }
+  });
 });

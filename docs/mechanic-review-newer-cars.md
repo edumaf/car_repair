@@ -372,7 +372,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
   - High oil consumption (1.2 PureTech)
   - AdBlue (DEF) tank/pump failure (BlueHDi)
-  - Onboard charger / charging faults (e-208)
+  - Onboard charger / charging faults (electric)
 - **Peugeot 3008 · 1st gen (2009–2016); Peugeot 5008 · 1st gen (2009–2016)**
   - Timing chain stretch (1.6 THP / VTi petrol)
   - Carbon build-up and high oil use (1.6 THP)
@@ -426,6 +426,7 @@ AI-drafted from general knowledge. Please check the years, the engines and the p
   - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
   - High oil consumption (1.2 PureTech)
   - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Onboard charger / charging faults (electric)
 - **Opel Mokka · A (2012–2019); Vauxhall Mokka · A (2012–2019); Chevrolet Trax · 1st gen (2013–2022); Buick Encore · 1st gen (2013–2022)**
   - PCV (breather) failure and coolant leaks (1.4 Turbo)
   - EGR valve and DPF clogging (diesel, short trips)
@@ -2008,7 +2009,7 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
 - **Chevrolet Impala · 8th / 9th gen (2000–2013); Chevrolet Monte Carlo · 6th gen (2000–2007)**
   - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
   - Lifter failure / oil consumption (cylinder deactivation, AFM)
-- **Chevrolet Cobalt ·  (2005–2010); Chevrolet HHR ·  (2006–2011); Saturn Ion ·  (2003–2007); Pontiac G6 ·  (2005–2010)**
+- **Chevrolet Cobalt ·  (2005–2010); Chevrolet HHR ·  (2006–2011); Saturn Ion ·  (2003–2007)**
   - Ignition switch recall: the engine can switch off while driving
 - **Chevrolet Camaro · 5th gen (2010–2015)**
   - Timing chain stretch (3.6 V6, P0008 code)
@@ -2083,3 +2084,72 @@ and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 20
   - Battery degradation
 - **Chevrolet Trax · 2nd gen (2023–2026)** (too new)
 - **GMC Terrain · 3rd gen (2025–2026)** (too new)
+
+## Cars that share a page: engines each one had
+
+- Toyota Corolla 2006–2013: 1.33/1.6 Dual VVT-i; 1.8 (2ZR); 1.4 D-4D; 2.0/2.2 D-4D
+- Toyota Corolla 2012–2019: 1.33/1.6/1.8 petrol; 1.4/1.6 D-4D
+- Toyota Hilux 2005–2015: 2.5/3.0 D-4D; 2.7/4.0 petrol
+- Toyota Tacoma 2005–2015: 2.7/4.0 petrol
+- Nissan Qashqai 2013–2021: 1.2 DIG-T (115 hp); 1.3 DIG-T (140-160 hp); 1.5 dCi (110-115 hp); 1.6 dCi (130 hp)
+- Nissan Rogue Sport 2017–2022: 2.0 (US, 141 hp)
+- Nissan X-Trail 2013–2021: 1.3/1.6 DIG-T; 1.6/1.7 dCi
+- Nissan Rogue 2013–2020: 2.5 petrol (US)
+- Nissan X-Trail 2022–2026: 1.5 VC-Turbo (163-201 hp); 1.5 e-Power (204-213 hp)
+- Nissan Rogue 2021–2026: 1.5 VC-Turbo (163-201 hp); 2.5 (US, 181 hp)
+- Hyundai Sonata 2010–2015: 2.4 GDI / 2.0 turbo (Theta II); 2.4 hybrid
+- Hyundai Sonata 2015–2019: 2.0/2.4 (150-185 hp); 1.6 turbo (178-180 hp); 2.0 turbo (245 hp); 2.0 hybrid / plug-in hybrid
+- Kia Picanto 2011–2017: 1.0/1.25/1.4 petrol
+- Kia Rio 2017–2023: 1.2 MPI (84 hp); 1.4/1.6 MPI (100-130 hp); 1.0 T-GDi (100-120 hp); 1.4 CRDi (77-90 hp)
+- Kia Picanto 2017–2026: 1.0 MPI (67 hp); 1.2 MPI (84 hp); 1.0 T-GDi (100-120 hp)
+- Mitsubishi Outlander Sport 2011–2024: 1.6/1.8/2.0 petrol
+- Subaru Crosstrek 2013–2017: 1.6/2.0 boxer
+- Subaru Impreza 2017–2023: 1.6 boxer (114 hp); 2.0 boxer (152 hp); 2.0 e-Boxer mild hybrid (150 hp)
+- Subaru XV 2017–2023: 1.6 boxer (114 hp); 2.0 boxer (152 hp); 2.0 e-Boxer mild hybrid (150 hp)
+- Subaru Crosstrek 2018–2023: 2.0 boxer (152 hp); 2.5 boxer (US, 182 hp); 2.0 plug-in hybrid (US, 148 hp)
+- Chevrolet Kalos 2005–2008: 1.2/1.4/1.6 petrol
+- Fiat 500X 2014–2024: 1.4 MultiAir / 1.3 turbo; 2.4 Tigershark (US); 1.6/2.0 MultiJet
+- Ford C-Max 2003–2010: 1.4/1.6 Ti-VCT petrol (80-115 hp); 1.8/2.0 Duratec (125-145 hp); 1.6 TDCi (90-109 hp); 1.8 TDCi (115 hp); 2.0 TDCi (136 hp)
+- Ford Focus 2010–2018: 1.0 EcoBoost (100-125 hp); 1.5/1.6 EcoBoost (150-182 hp); 1.6 Ti-VCT (85-125 hp); 2.0 GDI (US, 160 hp); 1.5/1.6 TDCi (95-120 hp); 2.0 TDCi (115-185 hp); Focus Electric
+- Ford C-Max 2010–2019: 1.0 EcoBoost (100-125 hp); 1.5/1.6 EcoBoost (150-182 hp); 1.6 Ti-VCT (85-125 hp); 1.5/1.6 TDCi (95-120 hp); 2.0 TDCi (115-185 hp); 2.0 hybrid / Energi plug-in (US, 188 hp)
+- Ford Grand C-Max 2010–2019: 1.0 EcoBoost (100-125 hp); 1.5/1.6 EcoBoost (150-182 hp); 1.6 Ti-VCT (85-125 hp); 1.5/1.6 TDCi (95-120 hp); 2.0 TDCi (115-185 hp)
+- Ford Mondeo 2013–2022: 1.5/1.6 EcoBoost (150-180 hp); 2.0 EcoBoost (240 hp); 2.0 TDCi/EcoBlue; Hybrid / Energi plug-in
+- Ford Fusion 2013–2020: 1.5/1.6 EcoBoost (150-180 hp); 2.0 EcoBoost (240 hp); 2.5 (US, 175 hp); Hybrid / Energi plug-in
+- Ford Kuga 2012–2019: 1.5/1.6 EcoBoost (150-182 hp); 2.0 TDCi (120-180 hp)
+- Ford Escape 2012–2019: 1.5/1.6 EcoBoost (150-182 hp); 2.0 EcoBoost (US); 2.5 (US)
+- Ford Kuga 2019–2026: 1.5 EcoBoost (120-150 hp); 1.5/2.0 EcoBlue (120-190 hp); 2.5 hybrid (190 hp); 2.5 plug-in hybrid (225-243 hp)
+- Ford Escape 2020–2025: 1.5 EcoBoost (120-150 hp); 2.0 EcoBoost (US, 250 hp); 2.5 hybrid (190 hp); 2.5 plug-in hybrid (225-243 hp)
+- BMW X1 2015–2022: 16i/18i (B38 3-cyl); 20i/25i (B48); 16d-25d (B37/B47); 25e plug-in
+- BMW 2 Series Active Tourer 2014–2021: 16i/18i (B38 3-cyl); 20i/25i (B48); 16d-25d (B37/B47); 225xe plug-in hybrid (224 hp)
+- Mercedes-Benz GLB 2019–2026: 160/180/200 1.3 (109-163 hp); 220/250 2.0 (190-224 hp); 180 d 1.5 (116 hp); 200 d/220 d 2.0 (150-190 hp)
+- Mercedes-Benz GL 2006–2012: 280/320/350 CDI V6; 450/500/550 V8
+- Ford Ka 2008–2016: 1.2 8v (69 hp); 1.3 Multijet (75-95 hp)
+- Lancia Ypsilon 2011–2024: 1.2 8v (69 hp); 0.9 TwinAir (80-105 hp); 1.0 mild hybrid (70 hp); 1.3 Multijet (75-95 hp)
+- Volvo XC60 2008–2017: D3/D4/D5 2.4 five-cylinder diesel; D3/D4 2.0 Drive-E diesel (2014+); T5/T6 petrol
+- Volvo S60 2018–2026: T4/T5/B4/B5 2.0 petrol (190-250 hp); T6/T8 plug-in hybrid (340-455 hp)
+- Renault Fluence 2010–2016: 1.6 16v (110 hp); 1.5 dCi (86-110 hp); 1.6 dCi (130 hp)
+- Mercedes-Benz Citan 2012–2021: 1.5 dCi (70-110 hp); 1.2 TCe (114 hp)
+- Nissan Townstar 2022–2026: 1.3 TCe (100-130 hp); E-Tech electric
+- Peugeot 5008 2017–2024: 1.2 PureTech (130 hp); 1.6 PureTech/THP (180-225 hp); 1.5/2.0 BlueHDi
+- Citroën C3 2009–2016: 1.4/1.6 VTi; 1.0/1.2 PureTech; 1.4/1.6 HDi
+- DS DS 3 2016–2019: 1.0/1.2 PureTech; 1.6 THP; 1.4/1.6 HDi
+- Citroën C4 SpaceTourer 2018–2022: 1.2 PureTech; 1.6 HDi / 1.6-2.0 BlueHDi
+- Buick Encore 2013–2022: 1.4 Turbo (140 hp)
+- Volkswagen Golf Variant 2007–2009: 1.6 FSI (115 hp); 1.6 MPI (102 hp); 1.4 TSI twincharger (140-170 hp); 1.9 TDI (105 hp); 2.0 TDI PD (140 hp)
+- Volkswagen Golf Variant 2009–2013: 1.2 TSI (105 hp); 1.4 TSI (122-160 hp); 1.6 MPI (102 hp); 1.6 TDI (90-105 hp); 2.0 TDI (110-170 hp)
+- Volkswagen Golf Variant 2013–2020: 1.0 TSI (110-115 hp); 1.2 TSI (85-110 hp); 1.4/1.5 TSI (122-150 hp); 1.8 TSI (US, 170 hp); 2.0 TSI GTI/R (220-310 hp); 1.6 TDI (90-115 hp); 2.0 TDI (150-184 hp)
+- Volkswagen Golf Sportsvan 2014–2020: 1.0 TSI (110-115 hp); 1.2 TSI (85-110 hp); 1.4/1.5 TSI (122-150 hp); 1.6 TDI (90-115 hp); 2.0 TDI (150-184 hp)
+- Volkswagen Golf Variant 2020–2026: 1.0 TSI / eTSI; 1.5 TSI / eTSI; 2.0 TSI GTI/R; 2.0 TDI
+- Volkswagen Tiguan Allspace 2017–2024: 1.4/1.5 TSI (125-150 hp); 2.0 TSI (180-320 hp); 2.0 TDI (115-240 hp)
+- Volkswagen up! 2011–2023: 1.0 MPI (60-75 hp); 1.0 TSI (90-115 hp); e-up! (electric)
+- Volkswagen e-up! 2013–2023: e-up! (electric)
+- Skoda Citigo 2011–2020: 1.0 MPI (60-75 hp); Electric (83 hp)
+- Seat Mii 2011–2021: 1.0 MPI (60-75 hp); Electric (83 hp)
+- Volkswagen Taigo 2021–2026: 1.0 TSI (95-116 hp); 1.5 TSI (150 hp)
+- Audi A4 allroad 2009–2015: 2.0 TFSI (180-225 hp); 2.0 TDI (120-190 hp); 2.7/3.0 V6 TDI; 3.2 FSI / 3.0 TFSI
+- Audi A6 allroad 2000–2005: 2.7 biturbo V6 (230-250 hp); 2.5 V6 TDI (150-180 hp)
+- Audi A6 allroad 2006–2011: 2.7/3.0 V6 TDI (180-240 hp); 2.4/2.8/3.2 V6, 3.0 TFSI
+- Audi A6 allroad 2012–2018: 3.0 V6 TDI (204-326 hp); 3.0 TFSI supercharged
+- Audi A6 allroad 2019–2025: 2.0 TFSI (190-265 hp); 3.0 TFSI (340 hp); 2.0 TDI (163-204 hp); 3.0 TDI (231-344 hp)
+- Cupra Leon 2020–2026: 1.5 TSI / eTSI (130-150 hp); 2.0 TSI (190-310 hp); 2.0 TDI (115-150 hp); 1.4/1.5 eHybrid plug-in hybrid (204-272 hp)
+- Lexus ES 1992–2006: 3.0/3.3 V6 (185-233 hp)

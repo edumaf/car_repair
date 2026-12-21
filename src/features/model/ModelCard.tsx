@@ -5,10 +5,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { getModel } from '@/core/data/knowledge';
 import type { ModelProblem } from '@/core/data/knowledgeSchema';
 import { getRepairCost } from '@/core/data/seed';
-import { carOnPage, engineChangesProblems, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
+import { modelOfCar, engineChangesProblems, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { showRepairCosts } from '@/core/region';
 import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
@@ -97,9 +96,8 @@ export function ModelCard({ car }: { car: CarRecord }) {
   const update = useUpdateCar(car.id);
   const [showOther, setShowOther] = useState(false);
   const [choosing, setChoosing] = useState(false);
-  const page = car.modelId ? getModel(car.modelId) : undefined;
   // The same page under this car's own name ("Skoda Citigo", "GLA H247"), when the page covers sister cars.
-  const model = page ? carOnPage(page, car.make, car.model) : undefined;
+  const model = modelOfCar(car);
 
   if (!model || model.not_listed) {
     // A model page may fit (then the user picks the generation); otherwise say plainly we have none for it yet

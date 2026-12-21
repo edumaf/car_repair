@@ -5,8 +5,7 @@ import { useMemo } from 'react';
 import { photoCheckClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { buildChecklist, flattenChecklist } from '@/core/checklist/buildChecklist';
-import { getModel } from '@/core/data/knowledge';
-import { modelComplaintGroups, problemsFor } from '@/core/models/matchModels';
+import { modelComplaintGroups, modelOfCar, problemsFor } from '@/core/models/matchModels';
 import { sanitizePhotoResult } from '@/core/photoCheck/findings';
 import type { PhotoCheckType, Answer } from '@/core/types';
 import { topComplaintGroups } from '@/core/vehicle/normalize';
@@ -39,7 +38,7 @@ export function useInspection(carId: string) {
   const photoChecks = useQuery({ queryKey: inspectionKeys.photoChecks(carId), queryFn: () => listPhotoChecks(getDb(), carId) });
 
   // Known problem areas: NHTSA's top complaint groups plus the ones our model database lists for this engine/year.
-  const model = car.data?.modelId ? getModel(car.data.modelId) : undefined;
+  const model = useMemo(() => (car.data ? modelOfCar(car.data) : undefined), [car.data]);
   const topGroups = useMemo(() => {
     const c = car.data;
     if (!c) return [];

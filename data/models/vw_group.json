@@ -407,6 +407,13 @@
      "years": [
       2007,
       2009
+     ],
+     "engines": [
+      "fsi16",
+      "mpi16",
+      "tsi14tc",
+      "tdi19",
+      "tdi20pd"
      ]
     }
    ],
@@ -697,6 +704,13 @@
      "years": [
       2009,
       2013
+     ],
+     "engines": [
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tdi16",
+      "tdi20"
      ]
     }
    ],
@@ -793,7 +807,13 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -813,7 +833,13 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -964,6 +990,15 @@
      "years": [
       2013,
       2020
+     ],
+     "engines": [
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ]
     },
     {
@@ -973,6 +1008,13 @@
      "years": [
       2014,
       2020
+     ],
+     "engines": [
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tdi16",
+      "tdi20"
      ]
     }
    ],
@@ -1049,7 +1091,10 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15",
+      "tsi20",
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -1114,6 +1159,12 @@
      "years": [
       2020,
       2026
+     ],
+     "engines": [
+      "tsi10",
+      "tsi15",
+      "tsi20",
+      "tdi20"
      ]
     }
    ],
@@ -2104,7 +2155,10 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2124,7 +2178,10 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2321,7 +2378,11 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "gas20",
+      "gas25",
+      "tsi14",
+      "tsi18",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2685,7 +2746,9 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2705,7 +2768,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2766,7 +2831,9 @@
      "id": "haldex_awd",
      "title": "4x4 coupling (Haldex) pump or oil not serviced",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2831,6 +2898,11 @@
      "years": [
       2017,
       2024
+     ],
+     "engines": [
+      "tsi14",
+      "tsi20",
+      "tdi20"
      ]
     }
    ],
@@ -3517,6 +3589,15 @@
       2013,
       2023
      ]
+    },
+    {
+     "id": "citigo_ev",
+     "name": "Electric (83 hp)",
+     "fuel": "ev",
+     "years": [
+      2019,
+      2021
+     ]
     }
    ],
    "strengths": [
@@ -3529,7 +3610,7 @@
      "id": "asg_gearbox_up",
      "title": "Automated manual gearbox (ASG) slow and jerky shifts",
      "engines": [
-      "all"
+      "mpi10"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -3582,6 +3663,11 @@
      "years": [
       2011,
       2023
+     ],
+     "engines": [
+      "mpi10",
+      "tsi10",
+      "eup"
      ]
     },
     {
@@ -3603,6 +3689,10 @@
      "years": [
       2011,
       2020
+     ],
+     "engines": [
+      "mpi10",
+      "citigo_ev"
      ]
     },
     {
@@ -3612,6 +3702,10 @@
      "years": [
       2011,
       2021
+     ],
+     "engines": [
+      "mpi10",
+      "citigo_ev"
      ]
     }
    ],
@@ -5000,7 +5094,10 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15",
+      "tsi20",
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5632,7 +5729,10 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -5652,7 +5752,10 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7877,7 +7980,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7897,7 +8004,11 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -7980,7 +8091,11 @@
      "id": "haldex_awd",
      "title": "4x4 coupling (Haldex) pump or oil not serviced",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -8284,7 +8399,10 @@
       "Ask for gearbox oil changes and repair invoices"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_repair",
+     "cars": [
+      "A4"
+     ]
     },
     {
      "id": "egr_dpf",
@@ -8391,6 +8509,12 @@
      "years": [
       2009,
       2015
+     ],
+     "engines": [
+      "tsi20",
+      "tdi20",
+      "tdi30",
+      "v6"
      ]
     }
    ],
@@ -8650,7 +8774,10 @@
       "Ask for gearbox oil changes and repair invoices"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_repair",
+     "cars": [
+      "A6"
+     ]
     },
     {
      "id": "air_susp_c6",
@@ -8715,6 +8842,10 @@
      "years": [
       2006,
       2011
+     ],
+     "engines": [
+      "tdi27",
+      "v6"
      ]
     }
    ],
@@ -8847,7 +8978,10 @@
       "Ask for gearbox oil changes and repair invoices"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_repair",
+     "cars": [
+      "A6"
+     ]
     },
     {
      "id": "v6tdi_chain_c7",
@@ -8912,6 +9046,10 @@
      "years": [
       2012,
       2018
+     ],
+     "engines": [
+      "tdi30",
+      "v6"
      ]
     }
    ],
@@ -9726,6 +9864,12 @@
      "years": [
       2019,
       2025
+     ],
+     "engines": [
+      "tfsi20",
+      "tfsi30",
+      "tdi20",
+      "tdi30"
      ]
     }
    ],
@@ -10746,6 +10890,12 @@
      "years": [
       2020,
       2026
+     ],
+     "engines": [
+      "tsi15",
+      "tsi20",
+      "tdi20",
+      "ehybrid"
      ]
     }
    ],
@@ -11225,6 +11375,10 @@
      "years": [
       2021,
       2026
+     ],
+     "engines": [
+      "tsi10",
+      "tsi15"
      ]
     }
    ]
@@ -11684,6 +11838,15 @@
      "fuel": "gas"
     },
     {
+     "id": "v6t",
+     "name": "2.7 biturbo V6 (230-250 hp)",
+     "fuel": "gas",
+     "years": [
+      1999,
+      2004
+     ]
+    },
+    {
      "id": "tdi19",
      "name": "1.9 TDI (110-130 hp)",
      "fuel": "diesel"
@@ -11716,6 +11879,9 @@
      "repair_cost_id": "transmission_repair",
      "engines": [
       "all"
+     ],
+     "cars": [
+      "A6"
      ]
     },
     {
@@ -11812,6 +11978,10 @@
      "years": [
       2000,
       2005
+     ],
+     "engines": [
+      "v6t",
+      "tdi25"
      ]
     }
    ],

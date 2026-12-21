@@ -49,16 +49,26 @@ export function listAllMakes(catalog: readonly CatalogMake[] = CATALOG, models: 
 
 /**
  * A page as one of the cars it covers: "Volkswagen up!" read as "Skoda Citigo", 2011-2020, with the engines that car
- * had. Same page id, so its problems are found; the car keeps its own make, name and generation.
+ * had and only the problems it can have. Same page id, so its problems are found; the car keeps its own make, name and
+ * generation.
  */
 function asNamed(page: CarModel, n: NonNullable<CarModel['names']>[number]): CarModel {
+  const [from, to] = n.years;
+  // An engine's years stop where this car's do ("1.0 TSI, 2017–2023" on a car that ended in 2020).
+  const engines = page.engines
+    .filter((e) => (!n.engines || n.engines.includes(e.id)) && (!e.years || (e.years[0] <= to && e.years[1] >= from)))
+    .map((e) => (e.years ? { ...e, years: [Math.max(e.years[0], from), Math.min(e.years[1], to)] as [number, number] } : e));
+  const had = new Set(engines.map((e) => e.id));
   return {
     ...page,
     make: n.make,
     model: n.model,
     generation: n.generation,
     years: n.years,
-    engines: n.engines ? page.engines.filter((e) => n.engines!.includes(e.id)) : page.engines,
+    engines,
+    problems: page.problems.filter(
+      (p) => (!p.cars || p.cars.includes(n.model)) && (p.engines.includes('all') || p.engines.some((e) => had.has(e))),
+    ),
   };
 }
 
@@ -79,6 +89,12 @@ export const yearFits = (m: CarModel, year: number) => inYears(m, year, 1);
 export function carOnPage(page: CarModel, make: string | null, model: string | null): CarModel {
   const cars = carsOnPage(page);
   return cars.find((c) => norm(c.make) === norm(make ?? '') && modelKey(c.model) === modelKey(model ?? '')) ?? page;
+}
+
+/** The model page of a saved car, read as that car: its own engines and only its problems. */
+export function modelOfCar(car: { modelId: string | null; make: string | null; model: string | null }): CarModel | undefined {
+  const page = car.modelId ? MODELS.find((m) => m.id === car.modelId) : undefined;
+  return page && carOnPage(page, car.make, car.model);
 }
 
 /** The generations of this make that have a page, each under the car's own name ("Citigo" for Skoda, "GLA"). */
@@ -174,6 +190,65 @@ export function otherModelsForMake(
     }
   }
   return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || a.years[0] - b.years[0]);
+}
+
+/** One model name of a make, with everything that can be picked under it. */
+export interface ModelGroup {
+  name: string;
+  /** First and last year over all its entries (last = null while still sold). */
+  years: [number, number | null];
+  /** Generations with a page, and car-list entries (no page, or only the years no page covers), oldest last. */
+  entries: ({ kind: 'page'; model: CarModel } | { kind: 'name'; name: CatalogModel })[];
+}
+
+/**
+ * Every model of the make once, A to Z ("3 Series", "Golf"), so the list stays short however many generations there
+ * are; the generation is picked next. `pagesOnly`: for linking a saved car to a page.
+ */
+export function modelGroupsForMake(make: string, pagesOnly = false, thisYear: number = new Date().getFullYear()): ModelGroup[] {
+  const groups = new Map<string, ModelGroup>();
+  const add = (name: string, from: number, to: number | null, entry: ModelGroup['entries'][number]) => {
+    const g = groups.get(modelKey(name));
+    if (!g) return void groups.set(modelKey(name), { name, years: [from, to], entries: [entry] });
+    g.years = [Math.min(g.years[0], from), g.years[1] === null || to === null ? null : Math.max(g.years[1], to)];
+    g.entries.push(entry);
+  };
+  for (const m of modelPagesForMake(make)) add(m.model, m.years[0], m.years[1] >= thisYear ? null : m.years[1], { kind: 'page', model: m });
+  if (!pagesOnly) for (const n of otherModelsForMake(make)) add(n.name, n.years[0], n.years[1], { kind: 'name', name: n });
+  const start = (e: ModelGroup['entries'][number]) => (e.kind === 'page' ? e.model.years[0] : e.name.years[0]);
+  for (const g of groups.values()) g.entries.sort((a, b) => start(b) - start(a));
+  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+}
+
+const plain = (x: string) =>
+  x
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+/**
+ * Finds a car as people type it: "e36", "golf 6" (the Mk6, not every Golf sold in 2006), "w124", "3 series 2004",
+ * "cclass". Every word must start a word of the name or generation, or be one of its years.
+ */
+export function searchGroups(
+  groups: readonly ModelGroup[],
+  query: string,
+  thisYear: number = new Date().getFullYear(),
+): ModelGroup['entries'] {
+  const words = plain(query)
+    .split(/[^a-z0-9+!]+/)
+    .filter(Boolean);
+  if (!words.length) return [];
+  const found = (e: ModelGroup['entries'][number]) => {
+    const name = e.kind === 'page' ? e.model.model : e.name.name;
+    const [from, to] = e.kind === 'page' ? e.model.years : e.name.years;
+    const tokens = plain(`${name} ${e.kind === 'page' ? e.model.generation : ''}`).split(/[^a-z0-9+!]+/);
+    // "Mk6" is found by "6" too.
+    tokens.push(...tokens.map((x) => /^mk(\d+)$/.exec(x)?.[1] ?? '').filter(Boolean));
+    const isYear = (w: string) => /^(19|20)\d\d$/.test(w) && Number(w) >= from && Number(w) <= (to ?? thisYear);
+    return modelKey(name).startsWith(modelKey(query)) || words.every((w) => tokens.some((x) => x.startsWith(w)) || isYear(w));
+  };
+  return groups.flatMap((g) => g.entries.filter(found));
 }
 
 const CATALOG_ID = 'catalog:';

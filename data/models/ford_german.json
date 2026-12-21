@@ -210,6 +210,13 @@
      "years": [
       2003,
       2010
+     ],
+     "engines": [
+      "tivct16",
+      "duratec18",
+      "tdci16",
+      "tdci18",
+      "tdci20"
      ]
     }
    ]
@@ -267,6 +274,15 @@
      "id": "tdci20",
      "name": "2.0 TDCi (115-185 hp)",
      "fuel": "diesel"
+    },
+    {
+     "id": "cmax_hybrid",
+     "name": "2.0 hybrid / Energi plug-in (US, 188 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2012,
+      2018
+     ]
     },
     {
      "id": "ev",
@@ -332,7 +348,13 @@
      "id": "powershift_dct",
      "title": "PowerShift dual-clutch automatic: shudder, slipping, control module failure",
      "engines": [
-      "all"
+      "eb10",
+      "eb16",
+      "tivct16",
+      "gdi20",
+      "tdci15",
+      "tdci20",
+      "cmax_hybrid"
      ],
      "frequency": "common",
      "severity": "major",
@@ -448,6 +470,15 @@
      "years": [
       2010,
       2018
+     ],
+     "engines": [
+      "eb10",
+      "eb16",
+      "tivct16",
+      "gdi20",
+      "tdci15",
+      "tdci20",
+      "ev"
      ]
     },
     {
@@ -457,6 +488,14 @@
      "years": [
       2010,
       2019
+     ],
+     "engines": [
+      "eb10",
+      "eb16",
+      "tivct16",
+      "tdci15",
+      "tdci20",
+      "cmax_hybrid"
      ]
     },
     {
@@ -466,6 +505,13 @@
      "years": [
       2010,
       2019
+     ],
+     "engines": [
+      "eb10",
+      "eb16",
+      "tivct16",
+      "tdci15",
+      "tdci20"
      ]
     }
    ]
@@ -1139,7 +1185,10 @@
       2016,
       2020
      ],
-     "complaint_group": "transmission"
+     "complaint_group": "transmission",
+     "cars": [
+      "Fusion"
+     ]
     },
     {
      "id": "egr_dpf",
@@ -1181,7 +1230,10 @@
      "id": "fusion_6f35",
      "title": "6-speed automatic harsh shifts",
      "engines": [
-      "all"
+      "eb15",
+      "eb20",
+      "gas25",
+      "tdci20"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1192,7 +1244,10 @@
       "Test drive"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_service"
+     "repair_cost_id": "transmission_service",
+     "cars": [
+      "Fusion"
+     ]
     }
    ],
    "buying_tips": [],
@@ -1216,6 +1271,12 @@
      "years": [
       2013,
       2022
+     ],
+     "engines": [
+      "eb15",
+      "eb20",
+      "tdci20",
+      "hybrid"
      ]
     },
     {
@@ -1225,6 +1286,12 @@
      "years": [
       2013,
       2020
+     ],
+     "engines": [
+      "eb15",
+      "eb20",
+      "gas25",
+      "hybrid"
      ]
     }
    ],
@@ -1370,6 +1437,10 @@
      "years": [
       2012,
       2019
+     ],
+     "engines": [
+      "eb15",
+      "tdci20"
      ]
     },
     {
@@ -1379,6 +1450,11 @@
      "years": [
       2012,
       2019
+     ],
+     "engines": [
+      "eb15",
+      "eb20",
+      "gas25"
      ]
     }
    ],
@@ -3517,6 +3593,15 @@
       2019,
       2022
      ]
+    },
+    {
+     "id": "phev225",
+     "name": "225xe plug-in hybrid (224 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2015,
+      2021
+     ]
     }
    ],
    "strengths": [
@@ -3544,7 +3629,9 @@
      "id": "f48_dct",
      "title": "7-speed dual-clutch (DCT) jerky at low speed",
      "engines": [
-      "all"
+      "b38",
+      "b48",
+      "b47"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -3614,6 +3701,12 @@
      "years": [
       2015,
       2022
+     ],
+     "engines": [
+      "b38",
+      "b48",
+      "b47",
+      "phev"
      ]
     },
     {
@@ -3623,6 +3716,12 @@
      "years": [
       2014,
       2021
+     ],
+     "engines": [
+      "b38",
+      "b48",
+      "b47",
+      "phev225"
      ]
     }
    ]
@@ -4343,12 +4442,12 @@
    "engines": [
     {
      "id": "m266",
-     "name": "A150-A200 petrol",
+     "name": "150/170/200 petrol (95-193 hp)",
      "fuel": "gas"
     },
     {
      "id": "om640",
-     "name": "A160-A200 CDI",
+     "name": "160/180/200 CDI (82-140 hp)",
      "fuel": "diesel"
     }
    ],
@@ -4465,17 +4564,17 @@
    "engines": [
     {
      "id": "m270",
-     "name": "A180-A250 petrol (M270 1.6/2.0)",
+     "name": "160-250 petrol (1.6/2.0)",
      "fuel": "gas"
     },
     {
      "id": "om607",
-     "name": "A180d/B180d (1.5 dCi, Renault)",
+     "name": "160-180 CDI / d (1.5, Renault)",
      "fuel": "diesel"
     },
     {
      "id": "om651",
-     "name": "A200d/A220d (2.1/2.2 CDI)",
+     "name": "200-220 CDI / d (2.1)",
      "fuel": "diesel"
     }
    ],
@@ -5431,17 +5530,17 @@
    "engines": [
     {
      "id": "cdi30",
-     "name": "ML280/ML320/ML350 CDI (OM642)",
+     "name": "280/320/350 CDI V6",
      "fuel": "diesel"
     },
     {
      "id": "v6",
-     "name": "ML350 V6 petrol",
+     "name": "350 V6 petrol",
      "fuel": "gas"
     },
     {
      "id": "v8",
-     "name": "ML500 V8",
+     "name": "450/500/550 V8",
      "fuel": "gas"
     }
    ],
@@ -5549,6 +5648,10 @@
      "years": [
       2006,
       2012
+     ],
+     "engines": [
+      "cdi30",
+      "v8"
      ]
     }
    ]
@@ -5572,17 +5675,17 @@
    "engines": [
     {
      "id": "cdi22",
-     "name": "ML250 BlueTEC (OM651)",
+     "name": "250 BlueTEC / 250 d (2.1)",
      "fuel": "diesel"
     },
     {
      "id": "cdi30",
-     "name": "ML350 BlueTEC (OM642)",
+     "name": "350 BlueTEC / 350 d V6",
      "fuel": "diesel"
     },
     {
      "id": "v6",
-     "name": "ML350 / GLE400 petrol",
+     "name": "350/400 V6 petrol",
      "fuel": "gas"
     }
    ],
@@ -6017,6 +6120,15 @@
      "fuel": "gas"
     },
     {
+     "id": "fire10",
+     "name": "1.0 mild hybrid (70 hp)",
+     "fuel": "gas",
+     "years": [
+      2020,
+      2024
+     ]
+    },
+    {
      "id": "mj13",
      "name": "1.3 Multijet (75-95 hp)",
      "fuel": "diesel"
@@ -6059,7 +6171,12 @@
       "Test drive the automatic, select every gear"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "clutch"
+     "repair_cost_id": "clutch",
+     "cars": [
+      "500",
+      "500C",
+      "Ypsilon"
+     ]
     },
     {
      "id": "timing_belt_due",
@@ -6164,6 +6281,10 @@
      "years": [
       2008,
       2016
+     ],
+     "engines": [
+      "fire12",
+      "mj13"
      ]
     },
     {
@@ -6173,6 +6294,12 @@
      "years": [
       2011,
       2024
+     ],
+     "engines": [
+      "fire12",
+      "twinair",
+      "fire10",
+      "mj13"
      ]
     }
    ],
@@ -6729,6 +6856,11 @@
      "years": [
       2008,
       2017
+     ],
+     "engines": [
+      "d5",
+      "d4vea",
+      "t5"
      ]
     },
     {
@@ -7348,27 +7480,27 @@
    "engines": [
     {
      "id": "m282",
-     "name": "A 160/180/200 1.3 (109-163 hp)",
+     "name": "160/180/200 1.3 (109-163 hp)",
      "fuel": "gas"
     },
     {
      "id": "m260",
-     "name": "A 220/250 2.0 (190-224 hp)",
+     "name": "220/250 2.0 (190-224 hp)",
      "fuel": "gas"
     },
     {
      "id": "om608",
-     "name": "A 180 d 1.5 (116 hp)",
+     "name": "180 d 1.5 (116 hp)",
      "fuel": "diesel"
     },
     {
      "id": "om654",
-     "name": "A 200 d/220 d 2.0 (150-190 hp)",
+     "name": "200 d/220 d 2.0 (150-190 hp)",
      "fuel": "diesel"
     },
     {
      "id": "phev",
-     "name": "A 250 e plug-in hybrid (218 hp)",
+     "name": "250 e plug-in hybrid (218 hp)",
      "fuel": "hybrid"
     }
    ],
@@ -7463,6 +7595,12 @@
      "years": [
       2019,
       2026
+     ],
+     "engines": [
+      "m282",
+      "m260",
+      "om608",
+      "om654"
      ]
     }
    ]
@@ -7952,6 +8090,12 @@
      "years": [
       2019,
       2026
+     ],
+     "engines": [
+      "eb15",
+      "ecoblue",
+      "hev",
+      "phev"
      ]
     },
     {
@@ -7961,6 +8105,12 @@
      "years": [
       2020,
       2025
+     ],
+     "engines": [
+      "eb15",
+      "eb20",
+      "hev",
+      "phev"
      ]
     }
    ]
@@ -8740,6 +8890,10 @@
      "years": [
       2018,
       2026
+     ],
+     "engines": [
+      "t5",
+      "t8"
      ]
     },
     {

@@ -1474,7 +1474,9 @@
      "id": "edc_gearbox",
      "title": "EDC dual-clutch automatic: jerky pull-away or clutch wear",
      "engines": [
-      "all"
+      "tce10",
+      "tce13",
+      "dci15"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -1991,6 +1993,11 @@
      "years": [
       2010,
       2016
+     ],
+     "engines": [
+      "k4m16",
+      "dci15",
+      "dci16"
      ]
     }
    ]
@@ -2046,7 +2053,9 @@
      "id": "edc_gearbox",
      "title": "EDC dual-clutch automatic: jerky pull-away or clutch wear",
      "engines": [
-      "all"
+      "tce13",
+      "dci15",
+      "dci16"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2497,6 +2506,15 @@
      "fuel": "gas"
     },
     {
+     "id": "tce12",
+     "name": "1.2 TCe (114 hp)",
+     "fuel": "gas",
+     "years": [
+      2012,
+      2021
+     ]
+    },
+    {
      "id": "ze",
      "name": "Z.E. electric",
      "fuel": "ev",
@@ -2631,6 +2649,10 @@
      "years": [
       2012,
       2021
+     ],
+     "engines": [
+      "dci15",
+      "tce12"
      ]
     }
    ]
@@ -3177,6 +3199,15 @@
      "fuel": "gas"
     },
     {
+     "id": "hybrid48",
+     "name": "1.2 Hybrid (100-145 hp, 48 V)",
+     "fuel": "hybrid",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
      "id": "bluehdi",
      "name": "1.5 BlueHDi (100 hp)",
      "fuel": "diesel"
@@ -3264,7 +3295,7 @@
     },
     {
      "id": "e208_charging",
-     "title": "Onboard charger / charging faults (e-208)",
+     "title": "Onboard charger / charging faults (electric)",
      "engines": [
       "e208"
      ],
@@ -4217,6 +4248,11 @@
      "years": [
       2017,
       2024
+     ],
+     "engines": [
+      "puretech",
+      "thp",
+      "bluehdi"
      ]
     }
    ]
@@ -4540,7 +4576,7 @@
     },
     {
      "id": "thp",
-     "name": "1.6 THP (DS3)",
+     "name": "1.6 THP",
      "fuel": "gas"
     },
     {
@@ -4722,6 +4758,11 @@
      "years": [
       2009,
       2016
+     ],
+     "engines": [
+      "vti",
+      "puretech",
+      "hdi"
      ]
     },
     {
@@ -4740,6 +4781,11 @@
      "years": [
       2016,
       2019
+     ],
+     "engines": [
+      "puretech",
+      "thp",
+      "hdi"
      ]
     }
    ],
@@ -5339,6 +5385,10 @@
      "years": [
       2018,
       2022
+     ],
+     "engines": [
+      "puretech",
+      "hdi"
      ]
     }
    ]
@@ -6360,6 +6410,15 @@
      "fuel": "gas"
     },
     {
+     "id": "hybrid48",
+     "name": "1.2 Hybrid (100-145 hp, 48 V)",
+     "fuel": "hybrid",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
      "id": "bluehdi",
      "name": "1.5 diesel",
      "fuel": "diesel"
@@ -6444,6 +6503,23 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "e208_charging",
+     "title": "Onboard charger / charging faults (electric)",
+     "engines": [
+      "corsae"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Will not charge"
+     ],
+     "what_to_check": [
+      "Test charging if possible"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "ev_charger_port"
     }
    ],
    "buying_tips": [],
@@ -6976,6 +7052,9 @@
      "years": [
       2013,
       2022
+     ],
+     "engines": [
+      "turbo14"
      ]
     }
    ],
@@ -8006,7 +8085,7 @@
     },
     {
      "id": "ev",
-     "name": "Electric (ë-Berlingo)",
+     "name": "Electric (136 hp)",
      "fuel": "ev",
      "years": [
       2021,
@@ -8516,6 +8595,10 @@
      "years": [
       2022,
       2026
+     ],
+     "engines": [
+      "tce13",
+      "ev"
      ]
     }
    ]

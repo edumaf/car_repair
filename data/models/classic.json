@@ -1078,9 +1078,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Mercedes-Benz",
@@ -2811,9 +2809,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -3335,9 +3331,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Seat",
@@ -4416,9 +4410,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Daewoo",
@@ -4505,9 +4497,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Lada",
@@ -4593,9 +4583,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Lada",
@@ -5477,9 +5465,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -5553,9 +5539,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Opel",
@@ -6272,7 +6256,8 @@
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_replacement",
      "engines": [
-      "all"
+      "e1",
+      "e2"
      ]
     },
     {
@@ -6293,9 +6278,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Ford",
@@ -7319,9 +7302,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -7414,9 +7395,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Renault",
@@ -8170,9 +8149,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Peugeot",
@@ -8257,9 +8234,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Peugeot",
@@ -8370,9 +8345,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -11597,9 +11570,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -11818,9 +11789,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -12006,9 +11975,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Mitsubishi",
@@ -12349,9 +12316,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -12980,9 +12945,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -13449,9 +13412,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -13734,9 +13695,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -13859,9 +13818,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -14175,9 +14132,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Volvo",
@@ -14427,9 +14382,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -14595,9 +14548,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -14734,9 +14685,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Jeep",
@@ -15117,9 +15066,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Jeep",
@@ -15451,9 +15398,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -15548,9 +15493,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -15643,9 +15586,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -15726,9 +15667,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -15819,9 +15758,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "BMW",
@@ -15926,9 +15863,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -16030,9 +15965,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -16155,9 +16088,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -16401,9 +16332,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -16611,9 +16540,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Mini",
@@ -16797,9 +16724,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -16928,9 +16853,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17013,9 +16936,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17107,9 +17028,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17263,9 +17182,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17358,9 +17275,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17436,9 +17351,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17522,9 +17435,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17695,9 +17606,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17788,9 +17697,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -17919,9 +17826,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18025,9 +17930,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18136,9 +18039,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Volkswagen",
@@ -18229,9 +18130,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18324,9 +18223,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18429,9 +18326,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18510,9 +18405,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18643,9 +18536,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18729,9 +18620,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18845,9 +18734,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -18904,9 +18791,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19000,9 +18885,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19330,9 +19213,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19441,9 +19322,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19500,9 +19379,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19579,9 +19456,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19651,9 +19526,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19734,9 +19607,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Mercedes-Benz",
@@ -19831,9 +19702,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -19979,9 +19848,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Opel",
@@ -20080,9 +19947,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Opel",
@@ -20232,9 +20097,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -20411,9 +20274,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Opel",
@@ -20474,7 +20335,7 @@
     },
     {
      "id": "e3",
-     "name": "electric (136 hp)",
+     "name": "Electric (136 hp)",
      "fuel": "ev"
     }
    ],
@@ -20536,9 +20397,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Opel",
@@ -20724,9 +20583,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Peugeot",
@@ -21092,9 +20949,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Fiat",
@@ -21352,9 +21207,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Renault",
@@ -21459,9 +21312,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -21492,7 +21343,7 @@
     },
     {
      "id": "e3",
-     "name": "electric (82 hp)",
+     "name": "Electric (82 hp)",
      "fuel": "ev"
     }
    ],
@@ -21519,9 +21370,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Renault",
@@ -21621,9 +21470,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -21694,9 +21541,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -21767,9 +21612,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -21847,9 +21690,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Renault",
@@ -21890,12 +21731,12 @@
    "engines": [
     {
      "id": "e1",
-     "name": "electric, 22/41 kWh (88-108 hp)",
+     "name": "Electric, 22/41 kWh (88-108 hp)",
      "fuel": "ev"
     },
     {
      "id": "e2",
-     "name": "electric, 52 kWh (108-135 hp)",
+     "name": "Electric, 52 kWh (108-135 hp)",
      "fuel": "ev"
     }
    ],
@@ -21942,9 +21783,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -22057,9 +21896,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -22150,9 +21987,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Citroën",
@@ -22288,9 +22123,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -22401,9 +22234,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -22507,9 +22338,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Citroën",
@@ -22607,9 +22436,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -22790,9 +22617,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -22869,9 +22694,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -23021,9 +22844,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -23092,9 +22913,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Peugeot",
@@ -23223,9 +23042,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Fiat",
@@ -23492,9 +23309,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -23580,9 +23395,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -23673,9 +23486,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Fiat",
@@ -23845,9 +23656,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -24021,9 +23830,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -24121,9 +23928,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Alfa Romeo",
@@ -24226,9 +24031,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -24319,9 +24122,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -24677,9 +24478,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -24792,9 +24591,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -24881,9 +24678,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Ford",
@@ -24979,9 +24774,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Ford",
@@ -25082,9 +24875,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25143,9 +24934,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25216,9 +25005,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25299,9 +25086,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25378,9 +25163,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25454,9 +25237,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25611,9 +25392,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25709,9 +25488,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25791,9 +25568,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -25853,9 +25628,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -26009,9 +25782,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Land Rover",
@@ -26184,9 +25955,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -26282,9 +26051,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Land Rover",
@@ -26457,9 +26224,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -26541,9 +26306,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Land Rover",
@@ -26646,9 +26409,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Jaguar",
@@ -26729,9 +26490,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Jaguar",
@@ -26993,9 +26752,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -27050,9 +26807,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Porsche",
@@ -27132,9 +26887,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -27416,9 +27169,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Volvo",
@@ -27524,9 +27275,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Volvo",
@@ -27925,9 +27674,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -28075,9 +27822,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Lada",
@@ -28163,9 +27908,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -28379,9 +28122,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -28434,9 +28175,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -28599,9 +28338,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Honda",
@@ -28798,9 +28535,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -28878,9 +28613,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -28929,9 +28662,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -28986,9 +28717,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -29038,9 +28767,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -29263,9 +28990,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -29440,9 +29165,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -29640,9 +29363,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -29769,9 +29490,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -29949,9 +29668,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Nissan",
@@ -30048,9 +29765,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Nissan",
@@ -30126,9 +29841,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Nissan",
@@ -30204,9 +29917,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -30257,9 +29968,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -30316,9 +30025,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Nissan",
@@ -30433,9 +30140,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -30494,9 +30199,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -30603,9 +30306,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Subaru",
@@ -30687,9 +30388,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -30742,9 +30441,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -30815,9 +30512,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -31240,9 +30935,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -31486,9 +31179,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -31932,9 +31623,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -32511,9 +32200,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -32607,6 +32294,9 @@
      "years": [
       1992,
       2006
+     ],
+     "engines": [
+      "e1"
      ]
     }
    ],
@@ -32796,9 +32486,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -32874,9 +32562,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -32947,9 +32633,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33020,9 +32704,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33077,9 +32759,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33145,9 +32825,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33327,9 +33005,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Hyundai",
@@ -33438,9 +33114,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33527,9 +33201,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33752,9 +33424,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33777,12 +33447,12 @@
    "engines": [
     {
      "id": "e1",
-     "name": "electric, rear-wheel drive (170-229 hp)",
+     "name": "Electric, rear-wheel drive (170-229 hp)",
      "fuel": "ev"
     },
     {
      "id": "e2",
-     "name": "electric, all-wheel drive (235-650 hp)",
+     "name": "Electric, all-wheel drive (235-650 hp)",
      "fuel": "ev"
     }
    ],
@@ -33814,9 +33484,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Hyundai",
@@ -33891,7 +33559,7 @@
     },
     {
      "id": "e4",
-     "name": "electric (110 hp)",
+     "name": "Electric (110 hp)",
      "fuel": "ev"
     }
    ],
@@ -33919,9 +33587,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -33991,9 +33657,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -34406,9 +34070,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -34516,9 +34178,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -34618,9 +34278,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -34705,9 +34363,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -34825,9 +34481,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -34872,11 +34526,6 @@
      "id": "e1",
      "name": "2.0-2.4 (140-260 hp)",
      "fuel": "gas"
-    },
-    {
-     "id": "e2",
-     "name": "3.5-3.9 V6 (200-252 hp)",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -34901,9 +34550,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -34930,15 +34577,6 @@
      "years": [
       2003,
       2007
-     ]
-    },
-    {
-     "make": "Pontiac",
-     "model": "G6",
-     "generation": "",
-     "years": [
-      2005,
-      2010
      ]
     }
    ],
@@ -34998,9 +34636,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -35058,9 +34694,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -35150,9 +34784,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -35223,9 +34855,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -35247,7 +34877,7 @@
    "engines": [
     {
      "id": "e1",
-     "name": "electric, 60-66 kWh (200 hp)",
+     "name": "Electric, 60-66 kWh (200 hp)",
      "fuel": "ev"
     }
    ],
@@ -35277,9 +34907,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chevrolet",
@@ -35535,9 +35163,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -35754,9 +35380,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chrysler",
@@ -35955,9 +35579,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chrysler",
@@ -36204,9 +35826,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chrysler",
@@ -36310,9 +35930,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Chrysler",
@@ -36639,9 +36257,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Dodge",
@@ -36817,9 +36433,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -36898,9 +36512,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "names": [
     {
      "make": "Dodge",
@@ -37052,9 +36664,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
@@ -37076,7 +36686,7 @@
    "engines": [
     {
      "id": "e1",
-     "name": "electric, all-wheel drive (328-1020 hp)",
+     "name": "Electric, all-wheel drive (328-1020 hp)",
      "fuel": "ev"
     }
    ],
@@ -37140,9 +36750,7 @@
      ]
     }
    ],
-   "buying_tips": [
-    "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
+   "buying_tips": [],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },
   {
