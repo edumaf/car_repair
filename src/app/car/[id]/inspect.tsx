@@ -240,7 +240,7 @@ function PhotoResults({
             {readVin ? (
               <AppText variant="label" tone={carVin && readVin !== carVin ? 'stop' : 'ink'}>
                 AI read the VIN: {readVin}
-                {carVin ? (readVin === carVin ? ' (matches)' : tr(' — doesn’t match {vin}. Check it yourself.', { vin: carVin })) : ''}
+                {carVin ? (readVin === carVin ? ' (matches)' : tr('. It doesn’t match {vin}. Check it yourself.', { vin: carVin })) : ''}
               </AppText>
             ) : null}
             {trx.title_brand_words?.length ? (

@@ -141,3 +141,15 @@ describe('engineChangesProblems', () => {
     expect(engineChangesProblems(getModel('vw_golf_mk6')!)).toBe(true);
   });
 });
+
+describe('findModelsByName with short model names (Mercedes GL vs GLE/GLC/GLK)', () => {
+  it('does not take a GLE, GLC or GLK for the GL / GLS page', () => {
+    for (const model of ['GLE-Class', 'GLC-Class', 'GLK-Class'])
+      expect(findModelsByName('Mercedes-Benz', model, 2017).map((m) => m.model)).not.toContain('GL / GLS');
+  });
+  it('still finds the GL, the CLA and a Silverado 1500', () => {
+    expect(findModelsByName('Mercedes-Benz', 'GL-Class', 2014).map((m) => m.model)).toContain('GL / GLS');
+    expect(findModelsByName('Mercedes-Benz', 'CLA-Class', 2016).map((m) => m.model)).toContain('A-Class / B-Class / CLA / GLA');
+    expect(findModelsByName('Chevrolet', 'Silverado 1500', 2017).length).toBeGreaterThan(0);
+  });
+});

@@ -230,9 +230,19 @@ export function findModelsByName(
   return models.filter((m) => {
     if (!names(m.make).some((n) => n === mk || mk.startsWith(n) || n.startsWith(mk))) return false;
     const modelNames = names(m.model);
-    if (!modelNames.some((n) => n === md || md.startsWith(n))) return false;
+    if (!modelNames.some((n) => n === md || prefixMatch(md, n))) return false;
     return inYears(m, year, 0);
   });
+}
+
+/**
+ * "silverado1500" is a Silverado, "es350" an ES, "claclass" a CLA; but "gleclass" is not a "gl" and "glk" isn't either:
+ * a short page name only matches when what follows isn't more letters (or is just "class").
+ */
+function prefixMatch(decoded: string, pageName: string): boolean {
+  if (!decoded.startsWith(pageName)) return false;
+  const rest = decoded.slice(pageName.length);
+  return pageName.length >= 4 || !/^[a-z]/.test(rest) || rest === 'class';
 }
 
 /** Engines of the model that fit a powertrain (used to pre-select or narrow the engine choice). */

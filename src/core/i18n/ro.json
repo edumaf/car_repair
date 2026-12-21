@@ -639,7 +639,7 @@
   "{price} / year": "{price} / an",
   "{section}, {done} of {total} done": "{section}, {done} din {total} gata",
   "· Change": "· Schimbă",
-  "— doesn’t match {vin}. Check it yourself.": "— nu se potrivește cu {vin}. Verifică-l tu.",
+  ". It doesn’t match {vin}. Check it yourself.": ". Nu se potrivește cu {vin}. Verifică-l tu.",
   "Start with the VIN": "Începe cu VIN-ul",
   "The 17-character code on the windshield or the driver’s door frame.": "Codul de 17 caractere de pe parbriz sau din rama ușii șoferului.",
   "No VIN yet?": "Nu ai încă VIN-ul?",

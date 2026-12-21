@@ -1,6 +1,7 @@
-jest.mock('./supabase', () => ({ getAccessToken: jest.fn() }));
-
 import { errorFor, localDay } from './callFunction';
+
+// (jest hoists this above the import.)
+jest.mock('./supabase', () => ({ getAccessToken: jest.fn() }));
 
 describe('errorFor', () => {
   it.each([
