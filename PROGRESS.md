@@ -36,7 +36,16 @@ Before that, 2026-12-08: parts for each car, phone test round 2, every car picka
   Quality gates: `tsc` clean · **469 Jest tests** · `expo lint` **1 error + 1 warning** (were 10 + 1; the one left is
   `useKeyboardShown` setState-in-effect) · iOS bundle exports · browser check EN, light + dark, US + Romanian-market car.
   **Next: owner does phone test S (below), then merges #7.**
-- After merging: **share card** (nicer + the app name, once the owner has chosen the name), then the owner's accounts.
+- **Next chat (owner request 2026-12-21): FINAL SWEEP** of the whole app before launch work, after #7 is tested and
+  merged: every screen in EN + RO, light + dark, iPhone SE + Pro Max; polish in the design language below; remove
+  anything template-like or AI-sounding (identical boxes, capitals, walls of text, repeated buttons, filler copy);
+  everything reachable in 1–2 taps, no dead ends, clear empty states; same words for the same thing everywhere;
+  accessibility; bugs found on the way. **Newer cars:** check `data/catalog.json` and `data/models/` for models and
+  generations sold up to 2026 (EU + US, incl. Romania), add what's missing, extend years of models still sold; never
+  invent problems for brand-new generations ("too new for known problems"); mark additions for the mechanic review.
+  Plan first (grouped by screen, screenshots of the worst spots), owner OK, then small commits with before/after
+  screenshots and a phone test. Share card stays as is until the app name exists.
+- After the sweep: **share card** (nicer + the app name, once the owner has chosen the name), then the owner's accounts.
 - **After any package update:** restart with `npx expo start --clear` and fully close Expo Go on the phone. On
   2026-12-20 all pictures vanished after the Expo update until the owner did that (stale cache, not an app bug).
 - **Schedule:** Dec 20 has passed. None of the owner's accounts exist yet (Supabase + AI key, RevenueCat + App Store
