@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import type { Severity } from '@/core/types';
 
 import { radius, severityColor, space, useTheme, type SignalColor } from '../tokens';
+import { fonts } from '../typography';
 import { AppText } from './AppText';
 import { tr } from '@/core/i18n/i18n';
 
@@ -17,7 +18,8 @@ export function Tag({ label, color, icon }: { label: string; color: SignalColor;
   return (
     <View style={[styles.tag, { backgroundColor: t.tint[color] }]} accessible accessibilityLabel={tr(label)}>
       {icon ? <Ionicons name={icon} size={13} color={fg} /> : <View style={[styles.dot, { backgroundColor: t[color] }]} />}
-      <AppText variant="overline" style={{ color: fg }}>
+      {/* Sentence case, not shouted in capitals: quieter next to the content it labels. */}
+      <AppText variant="caption" style={[styles.label, { color: fg }]}>
         {label}
       </AppText>
     </View>
@@ -43,8 +45,9 @@ const styles = StyleSheet.create({
     gap: space.xs,
     alignSelf: 'flex-start',
     paddingHorizontal: space.sm,
-    paddingVertical: 4,
+    paddingVertical: 3,
     borderRadius: radius.pill,
   },
   dot: { width: 7, height: 7, borderRadius: 4 },
+  label: { fontFamily: fonts.sansBold, fontSize: 12, lineHeight: 16 },
 });

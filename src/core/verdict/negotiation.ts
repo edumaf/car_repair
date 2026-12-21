@@ -19,8 +19,14 @@ export function sellerQuestions(input: {
 }): string[] {
   const out: string[] = [];
   for (const f of input.listingFlags) out.push(tr(f.ask_seller));
+  // We only know the user marked the check as a problem, not which bad sign they saw: name the sign only when the
+  // check has just one, otherwise name the check (quoting the first sign could put words in the user's mouth).
   for (const i of input.problemItems)
-    out.push(tr('I noticed {sign}. Has that been looked at?', { sign: lowerFirst(tr(i.bad_signs[0] ?? i.title)).replace(/\.$/, '') }));
+    out.push(
+      i.bad_signs.length === 1
+        ? tr('I noticed {sign}. Has that been looked at?', { sign: lowerFirst(tr(i.bad_signs[0])).replace(/\.$/, '') })
+        : tr('{check}: I noticed a problem there. Has that been looked at?', { check: tr(i.title) }),
+    );
   // A few recalls get one question each; many are combined so the list stays readable.
   if (input.recalls.length > MAX_RECALL_QUESTIONS) {
     out.push(

@@ -880,5 +880,6 @@
   "{n} cars": "{n} mașini",
   "{n} de mașini": "{n} de mașini",
   "1 with a verdict": "1 cu verdict",
-  "{n} with a verdict": "{n} cu verdict"
+  "{n} with a verdict": "{n} cu verdict",
+  "{check}: I noticed a problem there. Has that been looked at?": "{check}: am observat o problemă aici. S-a uitat cineva la asta?"
 }

@@ -61,8 +61,14 @@ function NextStep({
       onPress={go}
       style={({ pressed }) => [styles.next, { borderTopColor: t.border, opacity: pressed ? 0.7 : 1 }]}>
       {decided ? (
-        <View style={{ flex: 1 }}>
-          <Tag label={verdictLabel ?? VERDICT_HEADLINE[verdict]} color={verdictColor[verdict]} />
+        <View style={styles.verdictLine}>
+          <View style={[styles.verdictDot, { backgroundColor: t[verdictColor[verdict]] }]} />
+          <AppText
+            variant="label"
+            numberOfLines={2}
+            style={{ flex: 1, color: verdictColor[verdict] === 'caution' && t.scheme === 'light' ? '#B45309' : t[verdictColor[verdict]] }}>
+            {verdictLabel ?? VERDICT_HEADLINE[verdict]}
+          </AppText>
         </View>
       ) : started ? (
         <View style={styles.progressWrap}>
@@ -337,6 +343,8 @@ const styles = StyleSheet.create({
   },
   nextAction: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   progressWrap: { flex: 1, gap: 4 },
+  verdictLine: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  verdictDot: { width: 9, height: 9, borderRadius: 5 },
   segments: { flexDirection: 'row', gap: 2, maxWidth: 180 },
   segment: { flex: 1, height: 6, borderRadius: 1.5 },
   art: {
