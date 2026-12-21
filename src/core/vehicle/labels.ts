@@ -48,3 +48,19 @@ export const powertrainLabel = (p: keyof typeof POWERTRAIN_LABEL) => POWERTRAIN_
 /** Fuel as people say it where they live: "Gas" in the US, "Petrol" in English elsewhere (Romanian: "Benzină"). */
 export const fuelLabel = (p: keyof typeof POWERTRAIN_LABEL, region: string) =>
   p === 'gas' && region !== 'us' ? 'Petrol' : POWERTRAIN_LABEL[p];
+
+/**
+ * The part of an NHTSA recall summary that says what is wrong. Summaries open with the same line on every recall
+ * ("Nissan North America, Inc. (Nissan) is recalling certain 2013-2018 Altima vehicles."), which pushed the defect
+ * out of the two lines we show; that opening is dropped. Falls back to the full text.
+ */
+export function recallGist(summary: string): string {
+  const text = summary.replace(/\s+/g, ' ').trim();
+  const at = text.search(/\bis recalling\b/i);
+  if (at < 0) return text;
+  const end = /\.\s+(?=[A-Z0-9"“(])/g;
+  end.lastIndex = at;
+  const m = end.exec(text);
+  const rest = m ? text.slice(m.index + m[0].length).trim() : '';
+  return rest.length >= 20 ? rest : text;
+}

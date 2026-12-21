@@ -13,7 +13,7 @@ import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
 import { formatNumber, historyLinks } from '@/core/region';
-import { complaintGroupLabel, fuelLabel, recallComponentLabel } from '@/core/vehicle/labels';
+import { complaintGroupLabel, fuelLabel, recallComponentLabel, recallGist } from '@/core/vehicle/labels';
 import type { ComplaintGroupStat, Recall, VehicleReport } from '@/core/vehicle/types';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
@@ -38,7 +38,7 @@ import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media
 import { getFlags } from '@/state/appFlags';
 import { useCar, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { tr } from '@/core/i18n/i18n';
+import { tr, trGen } from '@/core/i18n/i18n';
 import { getModel } from '@/core/data/knowledge';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
@@ -78,7 +78,7 @@ function RecallItem({ recall }: { recall: Recall }) {
       {recall.parkIt ? <Tag label="NHTSA: don’t drive until fixed" color="stop" icon="warning" /> : null}
       {recall.parkOutside ? <Tag label="NHTSA: park outside (fire risk)" color="stop" icon="flame" /> : null}
       <AppText variant="label" numberOfLines={open ? undefined : 2}>
-        {recall.summary}
+        {open ? recall.summary : recallGist(recall.summary)}
       </AppText>
       {open && recall.consequence ? (
         <AppText variant="caption" tone="muted">
@@ -160,7 +160,7 @@ function ProblemAreasCard({ report }: { report: VehicleReport }) {
             </Pressable>
           ))}
           <AppText variant="caption" tone="muted">
-            Tap a bar to read what owners wrote. Complaints are unverified reports from owners; popular models get more complaints.
+            Complaints are unverified reports from owners; popular models get more complaints.
           </AppText>
         </>
       )}
@@ -257,8 +257,9 @@ function ListingCard({
       {editing ? (
         <>
           <Button
-            label={premium ? 'Read it from screenshots' : 'Read it from screenshots (Premium)'}
-            icon="images-outline"
+            label="Read it from screenshots"
+            icon={premium ? 'images-outline' : 'lock-closed-outline'}
+            accessibilityHint={premium ? undefined : tr('Premium feature')}
             kind="secondary"
             loading={reading}
             onPress={readScreenshots}
@@ -294,7 +295,7 @@ function ListingCard({
             }}
           />
           <AppText variant="caption" tone="muted">
-            Pasted text is checked on your phone against common warning signs. Nothing is uploaded.
+            Pasted text is checked on your phone. Nothing is uploaded.
           </AppText>
         </>
       ) : (
@@ -480,7 +481,7 @@ export default function CarReport() {
   const us = !!report && report.coverage !== 'none';
   const onLamp = (id: LampId) => jump(id === 'problems' ? 'model' : !us ? 'history' : id === 'crash' ? 'safety' : id);
   const progress = checklistProgress(c.powertrain, confirmedAnswers(answers.data ?? {}));
-  const spec = [model ? model.generation : c.trim, engine?.name ?? c.engineDesc, c.drive, fuelLabel(c.powertrain, region)]
+  const spec = [model ? trGen(model.generation) : c.trim ? trGen(c.trim) : null, engine?.name ?? c.engineDesc, c.drive, fuelLabel(c.powertrain, region)]
     .filter(Boolean)
     .map((x) => tr(String(x)))
     .join(' · ');
@@ -492,7 +493,7 @@ export default function CarReport() {
         icon="newspaper-outline"
         color={t.lane}
         title="Listing check"
-        sub="Paste the ad or read it from screenshots: common warning signs, checked on your phone."
+        sub="Common warning signs in the ad: scams, missing papers, hidden damage."
       />
       <ListingCard
         car={c}
@@ -550,8 +551,8 @@ export default function CarReport() {
           <ToolLamp
             label="Verdict"
             icon="speedometer-outline"
-            disabled={!c.verdict}
-            hint={c.verdict ? 'Opens the verdict' : 'Appears once you start the inspection'}
+            disabled={!c.verdict && progress.checked === 0}
+            hint={c.verdict || progress.checked ? 'Opens the verdict' : 'Appears once you start the inspection'}
             onPress={() => router.push({ pathname: '/car/[id]/verdict', params: { id: c.id } })}
           />
         </View>

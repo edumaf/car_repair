@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { PartBrand, PartFitting } from '@/core/data/partsSchema';
-import { plural, tr } from '@/core/i18n/i18n';
+import { plural, tr, trGen } from '@/core/i18n/i18n';
 import { TIER_LEVEL, type Gearbox, type PartsCar, type ShownCategory } from '@/core/parts/parts';
 import { partsCarTitle } from '@/core/parts/parts';
 import { bodyKind } from '@/core/vehicle/bodyKind';
@@ -27,7 +27,7 @@ const PT_ICON = { gas: 'flame', diesel: 'water', hybrid: 'leaf', ev: 'flash' } a
 /** Night panel with the car drawing: whose parts these are, with a way to pick another car. */
 export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: () => void }) {
   const t = useTheme();
-  const details = [car.generation, car.engine].filter(Boolean).join(' · ');
+  const details = [car.generation ? trGen(car.generation) : null, car.engine].filter(Boolean).join(' · ');
   return (
     <NightPanel style={styles.hero}>
       <View style={styles.heroTop}>

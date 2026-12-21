@@ -70,6 +70,16 @@ describe('negotiationScript', () => {
     expect(f).not.toEqual(m);
   });
 
+  it('leaves the notes in brackets out of the sentence', () => {
+    const s = negotiationScript('friendly', {
+      issues: ['Timing belt + water pump (interference engines: critical if overdue)', 'Rust repair (localized)'],
+      estimate: null,
+      offer: null,
+    });
+    expect(s).toContain('timing belt + water pump and rust repair.');
+    expect(s).not.toContain('(');
+  });
+
   it('works without an offer or estimate', () => {
     expect(negotiationScript('friendly', { issues: ['Worn tires'], estimate: null, offer: null })).toMatch(
       /worn tires\. Is there some room on the price\?$/,

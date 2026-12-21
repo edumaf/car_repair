@@ -62,6 +62,26 @@ export function tr(source: string, vars?: Vars, to: Lang = lang): string {
 /** Marks a static English string for translation without translating it now (it's translated when shown). */
 export const tk = <T extends string>(source: T): T => source;
 
+/**
+ * Generation names from the model data ("2nd gen (incl. MCV)", "Mk6", "electric") in the current language. Codes
+ * like "Mk6" or "W204" stay as they are; ordinals and the few plain words are translated.
+ */
+export function trGen(text: string, to: Lang = lang): string {
+  if (to !== 'ro' || !text) return text;
+  const nth = (n: string) => (n === '1' ? 'generația 1' : `generația a ${n}-a`);
+  return text
+    .replace(/\b(\d+)(?:st|nd|rd|th)\/(\d+)(?:st|nd|rd|th) gen\b/g, 'generațiile $1/$2')
+    .replace(/\b(\d+)(?:st|nd|rd|th) and (\d+)(?:st|nd|rd|th) gen\b/g, 'generațiile $1 și $2')
+    .replace(/\b(\d+)(?:st|nd|rd|th) gen\b/g, (_m, n: string) => nth(n))
+    .replace(/\bUS\b/g, 'SUA')
+    .replace(/\bEU\b/g, 'UE')
+    .replace(/ and /g, ' și ')
+    .replace(/\balso\b/g, 'și')
+    .replace(/aluminium body/g, 'caroserie din aluminiu')
+    .replace(/ sibling\b/g, '')
+    .replace(/\belectric\b/g, 'electrică');
+}
+
 /** Picks the right plural form: plural(n, '{n} recall', '{n} recalls'). Romanian uses "de" from 20 up. */
 export function plural(n: number, one: string, other: string, roOther20?: string): string {
   if (n === 1) return tr(one, { n });

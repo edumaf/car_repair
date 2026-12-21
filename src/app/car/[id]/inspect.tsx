@@ -325,11 +325,12 @@ function ItemCard({
     <View style={styles.card}>
       <View style={styles.head}>
         <View style={styles.headText}>
-          <AppText variant="overline" tone="muted">
-            {sectionTitle} · {position}
-          </AppText>
-          <View style={styles.tags}>
+          {/* The section is already lit in the chip strip above: only the position here. */}
+          <View style={styles.tags} accessible accessibilityLabel={`${tr(sectionTitle)}, ${position}`}>
             <SeverityTag severity={item.severity} />
+            <AppText variant="caption" tone="muted">
+              {position}
+            </AppText>
           </View>
           <AppText variant="title" accessibilityRole="header">
             {item.title}
@@ -709,7 +710,7 @@ const styles = StyleSheet.create({
   card: { gap: space.md },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
   headText: { flex: 1, gap: space.sm },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
   step: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   stepNum: { width: 18, textAlign: 'center' },
   photoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

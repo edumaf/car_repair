@@ -4,7 +4,7 @@
 // ignition (skipped with Reduce Motion). Lamp states come from core/report/lamps.ts.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { tr } from '@/core/i18n/i18n';
 import { gaugeSegments, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
@@ -46,7 +46,9 @@ function lampColor(state: LampState, lane: string): string {
 const glow = (color: string) =>
   Platform.OS === 'web' ? {} : { textShadowColor: color, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } };
 
-function ClusterLamp({ lamp, testing, onPress }: { lamp: Lamp; testing: boolean; onPress: () => void }) {
+const US_ONLY = 'US cars only';
+
+function ClusterLamp({ lamp, testing, onPress, hideNote }: { lamp: Lamp; testing: boolean; onPress: () => void; hideNote?: boolean }) {
   const t = useTheme();
   // During the bulb check every lamp shows lit, like a dashboard at ignition.
   const state: LampState = testing ? 'lit' : lamp.state;
@@ -86,17 +88,25 @@ function ClusterLamp({ lamp, testing, onPress }: { lamp: Lamp; testing: boolean;
         ) : null}
       </View>
       <AppText
-        variant="overline"
+        variant="label"
         style={[styles.lampLabel, { color: on ? t.onNight : t.onNightMuted }]}
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={0.75}
+        maxFontSizeMultiplier={1.4}
         align="center">
         {meta.label}
       </AppText>
-      <AppText variant="caption" style={[styles.note, { color: t.onNightMuted }]} numberOfLines={1} align="center">
-        {lamp.note && !testing ? lamp.note : ' '}
-      </AppText>
+      {hideNote ? null : (
+        <AppText
+          variant="caption"
+          style={[styles.note, { color: t.onNightMuted }]}
+          numberOfLines={1}
+          maxFontSizeMultiplier={1.4}
+          align="center">
+          {lamp.note && !testing ? lamp.note : ' '}
+        </AppText>
+      )}
     </Pressable>
   );
 }
@@ -189,12 +199,16 @@ export function ReportCluster({
     return () => clearTimeout(timer);
   }, []);
   const testing = bulbCheck && !reduce;
+  const { width } = useWindowDimensions();
+  const small = width < 400;
+  // Outside the US three lamps would each say "US cars only": say it once under the row instead.
+  const usOnly = lamps.filter((l) => l.note === US_ONLY).length > 1;
 
   return (
     <NightPanel style={styles.panel}>
       <View style={styles.top}>
         <View style={{ flex: 1, gap: 2 }}>
-          <AppText variant="display" tone="onNight" accessibilityRole="header">
+          <AppText variant={small ? 'title' : 'display'} tone="onNight" accessibilityRole="header">
             {title}
           </AppText>
           {spec ? (
@@ -202,15 +216,25 @@ export function ReportCluster({
               {spec}
             </AppText>
           ) : null}
-          {vin ? <VinText vin={vin} onNight /> : null}
         </View>
-        <CarArt kind={kind} width={104} color={t.onNight} style={{ marginTop: space.xs }} />
+        <CarArt kind={kind} width={small ? 84 : 104} color={t.onNight} style={{ marginTop: space.xs }} />
       </View>
+      {/* Full width, so the 17 characters stay on one line on small phones. */}
+      {vin ? (
+        <View style={styles.vin}>
+          <VinText vin={vin} onNight />
+        </View>
+      ) : null}
       <View style={styles.lamps}>
         {lamps.map((l) => (
-          <ClusterLamp key={l.id} lamp={l} testing={testing} onPress={() => onLamp(l.id)} />
+          <ClusterLamp key={l.id} lamp={l} testing={testing} hideNote={usOnly && l.note === US_ONLY} onPress={() => onLamp(l.id)} />
         ))}
       </View>
+      {usOnly ? (
+        <AppText variant="caption" tone="onNightMuted" align="center" style={styles.usOnly}>
+          Recalls, complaints and crash test: US cars only
+        </AppText>
+      ) : null}
       <FuelGauge checked={checked} total={total} onPress={onInspect} />
     </NightPanel>
   );
@@ -279,7 +303,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: { fontSize: 11, lineHeight: 14 },
-  lampLabel: { letterSpacing: 0.4, alignSelf: 'stretch', paddingHorizontal: 2 },
+  lampLabel: { alignSelf: 'stretch', paddingHorizontal: 2, fontSize: 13 },
+  vin: { paddingHorizontal: space.xl, paddingTop: space.sm },
+  usOnly: { paddingHorizontal: space.xl, marginTop: -space.xs, paddingBottom: space.sm },
   note: { fontSize: 11, lineHeight: 14, marginTop: -4 },
   gauge: { marginHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.lg, borderTopWidth: 1, gap: space.sm },
   gaugeFlush: { marginHorizontal: 0, paddingBottom: 0 },

@@ -67,7 +67,13 @@ export function negotiationScript(
   tone: Tone,
   input: { issues: readonly string[]; estimate: CostRange | null; offer: number | null },
 ): string {
-  const top = input.issues.slice(0, 2).map((s) => tr(s).toLowerCase());
+  // Plain names in the sentence: "timing belt + water pump", not "… (interference engines: critical if overdue)".
+  const top = input.issues.slice(0, 2).map((s) =>
+    tr(s)
+      .replace(/\s*\([^)]*\)/g, '')
+      .trim()
+      .toLowerCase(),
+  );
   const issues = top.length === 2 ? tr('{a} and {b}', { a: top[0], b: top[1] }) : (top[0] ?? tr('a few issues'));
   const cost = input.estimate
     ? tr(', which typically cost {low}–{high} to fix', { low: usd(input.estimate.low), high: usd(input.estimate.high) })

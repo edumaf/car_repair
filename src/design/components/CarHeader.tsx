@@ -1,5 +1,6 @@
 // Year make model + trim/engine/drive line + powertrain tag (+ VIN). Used on confirm and report screens.
 // With `kind` (body type), it becomes a night-road panel with our line-art drawing of that body type.
+import { trGen } from '@/core/i18n/i18n';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, View } from 'react-native';
 
@@ -30,7 +31,7 @@ interface CarHeaderProps {
 
 export function CarHeader(props: CarHeaderProps) {
   const t = useTheme();
-  const details = [props.trim, props.engineDesc, props.drive, props.body].filter(Boolean).join(' · ');
+  const details = [props.trim ? trGen(props.trim) : null, props.engineDesc, props.drive, props.body].filter(Boolean).join(' · ');
   if (props.kind) {
     return (
       <NightPanel style={styles.night}>

@@ -21,7 +21,7 @@ import { minTouch, space, useTheme } from '@/design/tokens';
 import { useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
 import { SectionHead } from '@/design/components/SectionHead';
-import { tr } from '@/core/i18n/i18n';
+import { tr, trGen } from '@/core/i18n/i18n';
 
 /** Severity as one plain word next to a colored dot (the dot is never the only signal, CLAUDE.md §12). */
 const SEVERITY_WORD = { info: 'Good to know', minor: 'Minor', major: 'Major', critical: 'Serious' } as const;
@@ -69,9 +69,12 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
             What to check
           </AppText>
           {problem.what_to_check.map((x, i) => (
-            <AppText key={i} variant="label" tone="brand">
-              ✓ {x}
-            </AppText>
+            <View key={i} style={styles.tip}>
+              <Ionicons name="checkmark" size={16} color={t.go} style={{ marginTop: 1 }} />
+              <AppText variant="label" style={{ flex: 1 }}>
+                {x}
+              </AppText>
+            </View>
           ))}
           {showCost && cost ? (
             <AppText variant="caption" tone="muted">
@@ -140,7 +143,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
           icon="construct-outline"
           color={relevant.length ? amber : t.faint}
           title={engine ? 'Known for this engine' : 'Known for this model'}
-          sub={tr('{model}: commonly reported, not a diagnosis of this car', { model: `${model.make} ${model.model} ${model.generation}` })}
+          sub={tr('{model}: commonly reported, not a diagnosis of this car', { model: `${model.make} ${model.model} ${trGen(model.generation)}` })}
         />
         <Card>
           {picking ? (
@@ -208,15 +211,16 @@ export function ModelCard({ car }: { car: CarRecord }) {
       {model.strengths.length ? (
         <View style={styles.section}>
           <SectionHead icon="checkmark" color={t.go} title="Strengths" />
-          <View style={styles.chips}>
+          <Card>
             {model.strengths.map((x, i) => (
-              <View key={i} style={[styles.chip, { backgroundColor: t.tint.go }]}>
-                <AppText variant="label" style={{ color: t.scheme === 'light' ? '#15803D' : '#86EFAC' }}>
+              <View key={i} style={styles.tip}>
+                <Ionicons name="checkmark-circle" size={16} color={t.go} style={{ marginTop: 1 }} />
+                <AppText variant="label" style={{ flex: 1 }}>
                   {x}
                 </AppText>
               </View>
             ))}
-          </View>
+          </Card>
         </View>
       ) : null}
 
@@ -242,10 +246,8 @@ export function ModelCard({ car }: { car: CarRecord }) {
 const styles = StyleSheet.create({
   sections: { gap: space.xl },
   section: { gap: space.md },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  chip: { minHeight: 34, paddingHorizontal: space.md, borderRadius: 17, justifyContent: 'center' },
   tip: { flexDirection: 'row', gap: space.sm },
-  more: { minHeight: 36, justifyContent: 'center' },
+  more: { minHeight: minTouch, justifyContent: 'center' },
   problemHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   meta: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: -2 },
   dot: { width: 8, height: 8, borderRadius: 4 },

@@ -38,6 +38,12 @@ import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
 import { coverageBucket } from '@/core/analyticsEvents';
 
+const STATUS_CHOICES = [
+  { value: 'considering', label: 'Still deciding' },
+  { value: 'bought', label: 'Bought it' },
+  { value: 'passed', label: 'Passed' },
+] as const;
+
 const TONES = [
   { value: 'friendly', label: 'Friendly' },
   { value: 'firm', label: 'Firm' },
@@ -181,13 +187,7 @@ export default function VerdictScreen() {
       </Card>
 
       {result.repairEstimate && costs ? (
-        <SectionHead
-          style={styles.head}
-          icon="construct-outline"
-          color={t.lane}
-          title="Estimated repairs"
-          sub="Typical US range at an independent shop"
-        />
+        <SectionHead style={styles.head} icon="construct-outline" color={t.lane} title="Estimated repairs" />
       ) : null}
       {result.repairEstimate && costs ? (
         <Card>
@@ -294,6 +294,9 @@ export default function VerdictScreen() {
         </AppText>
       </View>
 
+      {/* Where this car stands: one control instead of two loose buttons (shown in the garage filters). */}
+      <SectionHead style={styles.head} icon="flag-outline" color={t.lane} title="Decided?" />
+      <ChoiceChips choices={STATUS_CHOICES} value={car.status} onChange={(status) => update.mutate({ status })} />
       {result.verdict !== 'INCOMPLETE' ? (
         <Button
           label="Share card"
@@ -305,29 +308,9 @@ export default function VerdictScreen() {
       <Button
         label={result.verdict === 'INCOMPLETE' ? 'Keep checking' : 'Back to the checklist'}
         icon="clipboard-outline"
-        kind="secondary"
+        kind={result.verdict === 'INCOMPLETE' ? 'primary' : 'ghost'}
         onPress={() => router.back()}
       />
-      <Divider />
-      <AppText variant="label" tone="muted" align="center">
-        Decided?
-      </AppText>
-      <View style={styles.decide}>
-        <View style={{ flex: 1 }}>
-          <Button
-            label={car.status === 'bought' ? 'Bought ✓' : 'I bought it'}
-            kind="ghost"
-            onPress={() => update.mutate({ status: car.status === 'bought' ? 'considering' : 'bought' })}
-          />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Button
-            label={car.status === 'passed' ? 'Passed ✓' : 'I passed'}
-            kind="ghost"
-            onPress={() => update.mutate({ status: car.status === 'passed' ? 'considering' : 'passed' })}
-          />
-        </View>
-      </View>
     </FormScroll>
   );
 }
@@ -344,5 +327,4 @@ const styles = StyleSheet.create({
   repairRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   script: { borderRadius: radius.md, padding: space.lg },
   disclaimer: { flexDirection: 'row', gap: space.sm, borderWidth: 1, borderRadius: radius.md, padding: space.md },
-  decide: { flexDirection: 'row', gap: space.sm },
 });

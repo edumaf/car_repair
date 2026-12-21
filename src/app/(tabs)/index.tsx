@@ -24,7 +24,7 @@ import { Tag } from '@/design/components/Tag';
 import { minTouch, radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { carKeys, useCars } from '@/hooks/useCars';
 import { usePremium } from '@/hooks/usePremium';
-import { plural, tr } from '@/core/i18n/i18n';
+import { plural, tr, trGen } from '@/core/i18n/i18n';
 import { openCarStep } from '@/features/car/openCar';
 import { gaugeSegments } from '@/core/report/lamps';
 
@@ -150,7 +150,7 @@ function CarCard({
           <AppText variant="heading">{carTitle(car)}</AppText>
           {car.trim || car.engineDesc ? (
             <AppText variant="caption" tone="muted" numberOfLines={1}>
-              {[car.trim, car.engineDesc].filter(Boolean).join(' · ')}
+              {[car.trim ? trGen(car.trim) : null, car.engineDesc].filter(Boolean).join(' · ')}
             </AppText>
           ) : null}
           {facts.length ? (

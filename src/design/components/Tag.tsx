@@ -44,10 +44,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.xs,
     alignSelf: 'flex-start',
+    // Long labels wrap inside the pill instead of running out of their card.
+    maxWidth: '100%',
     paddingHorizontal: space.sm,
     paddingVertical: 3,
     borderRadius: radius.pill,
   },
   dot: { width: 7, height: 7, borderRadius: 4 },
-  label: { fontFamily: fonts.sansBold, fontSize: 12, lineHeight: 16 },
+  label: { fontFamily: fonts.sansBold, fontSize: 12, lineHeight: 16, flexShrink: 1 },
 });
