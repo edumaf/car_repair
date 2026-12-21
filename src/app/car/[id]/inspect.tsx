@@ -634,7 +634,7 @@ export default function Inspect() {
         onClose={() => setListOpen(false)}
       />
       {typing ? null : (
-        <SafeAreaView edges={['bottom']} style={[styles.bottom, { backgroundColor: t.surface, borderTopColor: t.border }]}>
+        <SafeAreaView edges={{ bottom: 'maximum' }} style={[styles.bottom, { backgroundColor: t.surface, borderTopColor: t.border }]}>
           {answeredHere ? (
             <AppText variant="caption" tone="muted" align="center">
               {current === 'problem'
@@ -731,7 +731,7 @@ const styles = StyleSheet.create({
   modelNotes: { borderRadius: radius.md, padding: space.md, gap: space.sm },
   note: { minHeight: 80, borderWidth: 1, borderRadius: radius.md, padding: space.md, textAlignVertical: 'top' },
   addNote: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: minTouch },
-  bottom: { borderTopWidth: hairline, paddingHorizontal: space.lg, paddingTop: space.md, gap: space.sm },
+  bottom: { borderTopWidth: hairline, paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.sm, gap: space.sm },
   nav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, paddingBottom: space.xs },
   navBtn: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: minTouch, paddingHorizontal: space.sm },
 });

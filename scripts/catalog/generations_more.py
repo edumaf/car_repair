@@ -493,7 +493,7 @@ Lexus | RX~AL30~2022-2026 | suv | RX 350 2.4 turbo (275 hp)~g; RX 350h/500h hybr
 Lexus | NX~AZ20~2021-2026 | suv | 2.4 turbo/2.5 (203-279 hp)~g; NX 350h hybrid (240-244 hp)~h; NX 450h+ plug-in hybrid (304-309 hp)~h
 Lexus | ES~8th gen~2025-2026 | sedan | 2.5 hybrid (201-247 hp)~h; Electric (224-343 hp)~e
 Mitsubishi | Colt~7th gen~2023-2026 | hatchback | 1.0 turbo (91 hp)~g; 1.0 LPG (100 hp)~g; 1.6 hybrid (143 hp)~h
-Land Rover | Range Rover~L460~2021-2026, Range Rover Sport~L461~2022-2026 | suv | 3.0 petrol (360-400 hp)~g; 4.4 V8 (530-635 hp)~g; 3.0 diesel (249-350 hp)~d; plug-in hybrid (440-550 hp)~h
+Land Rover | Range Rover~L460~2021-2026, Range Rover Sport~L461~2022-2026 | suv | 3.0 petrol (360-400 hp)~g; 4.4 V8 (530-635 hp)~g; 3.0 diesel (249-350 hp)~d; Plug-in hybrid (440-550 hp)~h
 Lancia | Ypsilon~4th gen~2024-2026 | hatchback | 1.2 hybrid (100-110 hp, 48 V)~h; Electric (156-280 hp)~e
 Opel / Vauxhall | Frontera~2nd gen~2024-2026 | suv | 1.2 hybrid (100-145 hp, 48 V)~h; Electric (113 hp)~e
 Renault | Twingo~4th gen~2025-2026 | hatchback | Electric (82 hp)~e

@@ -258,6 +258,34 @@ export function searchGroups(
   return groups.flatMap((g) => g.entries.filter(found));
 }
 
+const FUEL_WORDS: Record<Powertrain, RegExp> = {
+  gas: /petrol|\b(TSI|TFSI|THP|VTi|PureTech|MPI|SCe|TCe|EcoBoost|16v|8v)\b/i,
+  diesel: /diesel|\b(TDI|dCi|HDi|D-4D|CDTI|CRDi|TDCi|CDI)\b/i,
+  hybrid: /hybrid|PHEV/i,
+  ev: /\bEV\b|electric version/i,
+};
+
+/** Engine sizes in a text, ranges filled in: "1.2-1.4 TSI" → 1.2, 1.3, 1.4. */
+function sizesIn(s: string): number[] {
+  const out: number[] = [];
+  for (const m of s.matchAll(/(\d\.\d)(?:\s?[-–]\s?(\d\.\d))?/g))
+    for (let v = Math.round(Number(m[1]) * 10); v <= Math.round(Number(m[2] ?? m[1]) * 10); v++) out.push(v);
+  return out;
+}
+
+/** Strengths and buying tips worth showing for this car: "1.9 TDI is durable" says nothing about a 1.4 petrol. */
+export function adviceFor(texts: readonly string[], engine: Engine | null | undefined, fuel: Powertrain | null): string[] {
+  const own = engine?.fuel ?? fuel;
+  const ownSizes = engine ? sizesIn(engine.name) : [];
+  return texts.filter((x) => {
+    const about = (Object.keys(FUEL_WORDS) as Powertrain[]).filter((f) => FUEL_WORDS[f].test(x));
+    // A hybrid has a petrol engine too.
+    if (own && about.length && !about.includes(own) && !(own === 'hybrid' && about.includes('gas'))) return false;
+    const sizes = sizesIn(x);
+    return !sizes.length || !ownSizes.length || sizes.some((v) => ownSizes.includes(v));
+  });
+}
+
 const CATALOG_ID = 'catalog:';
 
 /**

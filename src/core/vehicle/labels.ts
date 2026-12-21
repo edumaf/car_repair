@@ -44,7 +44,6 @@ export function recallComponentLabel(component: string): string {
 }
 
 const POWERTRAIN_LABEL = { gas: 'Gas', diesel: 'Diesel', hybrid: 'Hybrid', ev: 'Electric' } as const;
-export const powertrainLabel = (p: keyof typeof POWERTRAIN_LABEL) => POWERTRAIN_LABEL[p];
 /** Fuel as people say it where they live: "Gas" in the US, "Petrol" in English elsewhere (Romanian: "Benzină"). */
 export const fuelLabel = (p: keyof typeof POWERTRAIN_LABEL, region: string) =>
   p === 'gas' && region !== 'us' ? 'Petrol' : POWERTRAIN_LABEL[p];

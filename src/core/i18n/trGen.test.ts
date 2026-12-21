@@ -1,3 +1,4 @@
+import { setRegion } from '../region';
 import { trGen } from './i18n';
 
 describe('trGen (generation and engine names in Romanian)', () => {
@@ -32,4 +33,11 @@ describe('trGen (generation and engine names in Romanian)', () => {
   ])('%s → %s', (en, ro) => expect(trGen(en, 'ro')).toBe(ro));
 
   it('leaves English alone', () => expect(trGen('2nd gen', 'en')).toBe('2nd gen'));
+
+  it('says "gas" in the US and "petrol" elsewhere', () => {
+    setRegion('us');
+    expect(trGen('3.0 petrol (360-400 hp)', 'en')).toBe('3.0 gas (360-400 hp)');
+    setRegion('uk');
+    expect(trGen('3.0 petrol (360-400 hp)', 'en')).toBe('3.0 petrol (360-400 hp)');
+  });
 });

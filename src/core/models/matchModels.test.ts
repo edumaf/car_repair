@@ -17,6 +17,7 @@ import {
   searchGroups,
   carsOnPage,
   modelOfCar,
+  adviceFor,
 } from './matchModels';
 
 describe('modelYearFromVin', () => {
@@ -279,5 +280,21 @@ describe('every generation since 1992 (owner, 2026-12-21)', () => {
         .map((g) => `${make} ${g.name}`),
     );
     expect(gaps).toEqual([]);
+  });
+});
+
+describe('adviceFor (strengths and tips for this engine only)', () => {
+  const gas = { id: 'a', name: '1.2-1.4 TSI (85-140 hp)', fuel: 'gas' } as const;
+  const diesel = { id: 'b', name: '1.6 TDI (90-105 hp)', fuel: 'diesel' } as const;
+  const texts = ['Comfortable', '1.9 TDI is famously durable', '2.5 (US) is simple and durable', 'Durable diesels', 'Avoid the 1.3 TSI', 'Reliable petrol'];
+
+  it('keeps what is about this engine or the whole car', () => {
+    expect(adviceFor(texts, gas, null)).toEqual(['Comfortable', 'Avoid the 1.3 TSI', 'Reliable petrol']);
+    expect(adviceFor(texts, diesel, null)).toEqual(['Comfortable', 'Durable diesels']);
+  });
+  it('uses the fuel when the engine is not known, and keeps everything when neither is', () => {
+    expect(adviceFor(texts, null, 'diesel')).toEqual(['Comfortable', '1.9 TDI is famously durable', '2.5 (US) is simple and durable', 'Durable diesels']);
+    expect(adviceFor(texts, null, null)).toEqual(texts);
+    expect(adviceFor(texts, null, 'hybrid')).toContain('Reliable petrol');
   });
 });

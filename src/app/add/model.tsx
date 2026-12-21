@@ -566,6 +566,7 @@ export default function PickModel() {
         style={{ backgroundColor: t.bg }}
         contentContainerStyle={styles.list}
         ListHeaderComponent={header('Which year?', titleOf(model))}
+        ListFooterComponent={<Button label="Change the engine" kind="ghost" onPress={() => setStep('engine')} />}
         data={years}
         numColumns={3}
         columnWrapperStyle={{ gap: space.sm }}
@@ -667,6 +668,7 @@ export default function PickModel() {
   }
 
   if (step === 'save' && model) {
+    const askFuel = needsFuel(model, engine);
     const pageBodies = model.body.filter((b): b is BodyType => (BODY_TYPES as readonly string[]).includes(b));
     return (
       <FormScroll contentContainerStyle={styles.list}>
@@ -674,8 +676,8 @@ export default function PickModel() {
           overline="Your car"
           title={[year, model.make, model.model].filter(Boolean).join(' ')}
           trim={model.generation || null}
-          engineDesc={engine ? (isFuelOnlyEngine(engine.name) ? fuelLabel(engine.fuel, region) : engine.name) : 'Engine not chosen'}
-          powertrain={engine?.fuel ?? unsureFuel ?? model.engines[0].fuel}
+          engineDesc={engine ? (isFuelOnlyEngine(engine.name) ? fuelLabel(engine.fuel, region) : engine.name) : tr('Engine not chosen')}
+          powertrain={engine?.fuel ?? unsureFuel ?? (askFuel ? null : model.engines[0].fuel)}
           vin={p.vin ?? null}
           kind={bodyKind(pageBody ?? model.body[0])}
         />
@@ -689,7 +691,7 @@ export default function PickModel() {
           />
         ) : null}
         {pageBodies.length > 1 ? <BodyChoice bodies={pageBodies} value={pageBody} onChange={setPageBody} /> : null}
-        {!engine && new Set(model.engines.map((e) => e.fuel)).size > 1 ? (
+        {askFuel ? (
           <ChoiceChips
             label="Fuel"
             choices={FUELS.filter((f) => model.engines.some((e) => e.fuel === f.value)).map((f) => ({
@@ -703,7 +705,14 @@ export default function PickModel() {
         <View style={styles.details}>
           <CarDetailsForm value={details} onChange={setDetails} />
         </View>
-        <Button label="Save and see the report" icon="arrow-forward" loading={create.isPending} onPress={save} />
+        {/* The fuel decides which checks apply (a diesel has no spark plugs), so it is never guessed. */}
+        <Button
+          label={askFuel && !unsureFuel ? 'Pick the fuel first' : 'Save and see the report'}
+          icon="arrow-forward"
+          disabled={askFuel && !unsureFuel}
+          loading={create.isPending}
+          onPress={save}
+        />
       </FormScroll>
     );
   }

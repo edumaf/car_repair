@@ -6,7 +6,8 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Powertrain } from '@/core/types';
 import type { BodyKind } from '@/core/vehicle/bodyKind';
-import { powertrainLabel } from '@/core/vehicle/labels';
+import { fuelLabel } from '@/core/vehicle/labels';
+import { useRegion } from '@/hooks/useRegion';
 
 import { radius, space, useTheme } from '../tokens';
 import { AppText } from './AppText';
@@ -23,7 +24,8 @@ interface CarHeaderProps {
   engineDesc?: string | null;
   drive?: string | null;
   body?: string | null;
-  powertrain: Powertrain;
+  /** null = not known yet: no fuel tag. */
+  powertrain: Powertrain | null;
   vin?: string | null;
   overline?: string;
   kind?: BodyKind;
@@ -31,6 +33,7 @@ interface CarHeaderProps {
 
 export function CarHeader(props: CarHeaderProps) {
   const t = useTheme();
+  const region = useRegion();
   const details = [props.trim ? trGen(props.trim) : null, props.engineDesc ? trGen(props.engineDesc) : null, props.drive, props.body]
     .filter(Boolean)
     .join(' · ');
@@ -50,12 +53,14 @@ export function CarHeader(props: CarHeaderProps) {
           {props.title}
         </AppText>
         {details ? <AppText tone="onNightMuted">{details}</AppText> : null}
-        <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
-          <Ionicons name={PT_ICON[props.powertrain]} size={13} color={t.lane} />
-          <AppText variant="overline" tone="lane">
-            {powertrainLabel(props.powertrain)}
-          </AppText>
-        </View>
+        {props.powertrain ? (
+          <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
+            <Ionicons name={PT_ICON[props.powertrain]} size={13} color={t.lane} />
+            <AppText variant="overline" tone="lane">
+              {fuelLabel(props.powertrain, region)}
+            </AppText>
+          </View>
+        ) : null}
         {props.vin ? <VinText vin={props.vin} onNight /> : null}
       </NightPanel>
     );
@@ -72,7 +77,7 @@ export function CarHeader(props: CarHeaderProps) {
       </AppText>
       {details ? <AppText tone="muted">{details}</AppText> : null}
       <View style={styles.tags}>
-        <Tag label={powertrainLabel(props.powertrain)} color="brand" icon={PT_ICON[props.powertrain]} />
+        {props.powertrain ? <Tag label={fuelLabel(props.powertrain, region)} color="brand" icon={PT_ICON[props.powertrain]} /> : null}
       </View>
       {props.vin ? <VinText vin={props.vin} /> : null}
     </View>

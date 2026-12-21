@@ -3,6 +3,7 @@ import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ComponentProps } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/design/tokens';
 import { fonts } from '@/design/typography';
@@ -33,6 +34,7 @@ function CheckIcon({ focused }: { focused: boolean }) {
 
 export default function TabLayout() {
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   // First launch: onboarding first (flags are loaded before the app renders).
   if (!getFlags().onboardingDone) return <Redirect href="/onboarding" />;
   return (
@@ -41,7 +43,8 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: t.brand,
         tabBarInactiveTintColor: t.faint,
-        tabBarStyle: { backgroundColor: t.surface, borderTopColor: t.border },
+        // The default 49 pt cuts the labels on phones without a home bar (iPhone SE).
+        tabBarStyle: { backgroundColor: t.surface, borderTopColor: t.border, height: 56 + insets.bottom },
         tabBarLabelStyle: { fontFamily: fonts.sansMedium, fontSize: 11 },
       }}>
       <Tabs.Screen name="index" options={{ title: tr('Garage'), tabBarIcon: icon('car-sport', 'car-sport-outline') }} />

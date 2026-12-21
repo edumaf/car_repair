@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { ModelProblem } from '@/core/data/knowledgeSchema';
 import { getRepairCost } from '@/core/data/seed';
-import { modelOfCar, engineChangesProblems, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
+import { adviceFor, modelOfCar, engineChangesProblems, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { showRepairCosts } from '@/core/region';
 import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
@@ -156,6 +156,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
   const { relevant, other } = problemsFor(model, engine?.id ?? null, car.year);
   const fuelEngines = model.engines.filter((e) => e.fuel === car.powertrain);
   const chooseFrom = fuelEngines.length ? fuelEngines : model.engines;
+  const strengths = adviceFor(model.strengths, engine, car.powertrain);
   const showCost = showRepairCosts(region);
   // Only ask "which engine?" when the answer changes the problems we show.
   const engineMatters = engineChangesProblems(model);
@@ -179,7 +180,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
               <AppText variant="label">{engineMatters ? 'Which engine? Problems differ a lot between engines.' : 'Which engine?'}</AppText>
               <ChoiceChips
                 label="Engine"
-                choices={chooseFrom.map((e) => ({ value: e.id, label: e.name }))}
+                choices={chooseFrom.map((e) => ({ value: e.id, label: trGen(e.name) }))}
                 value={engine?.id ?? null}
                 onChange={(id) => {
                   update.mutate({ engineId: id });
@@ -191,7 +192,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
             <View style={styles.engineRow}>
               <Ionicons name="cog-outline" size={16} color={t.muted} />
               <AppText variant="label" tone="muted" style={{ flex: 1 }}>
-                {fromVin ? tr('{name} (from the VIN)', { name: trGen(engine.name) }) : trGen(engine.name)}
+                {fromVin && car.vin ? tr('{name} (from the VIN)', { name: trGen(engine.name) }) : trGen(engine.name)}
               </AppText>
               <Pressable
                 accessibilityRole="button"
@@ -236,11 +237,11 @@ export function ModelCard({ car }: { car: CarRecord }) {
         </Card>
       </View>
 
-      {model.strengths.length ? (
+      {strengths.length ? (
         <View style={styles.section}>
           <SectionHead icon="checkmark" color={t.go} title="Strengths" />
           <Card>
-            {model.strengths.map((x, i) => (
+            {strengths.map((x, i) => (
               <View key={i} style={styles.tip}>
                 <Ionicons name="checkmark-circle" size={16} color={t.go} style={{ marginTop: 1 }} />
                 <AppText variant="label" style={{ flex: 1 }}>
@@ -252,7 +253,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
         </View>
       ) : null}
 
-      <BuyingTips tips={model.buying_tips} />
+      <BuyingTips tips={adviceFor(model.buying_tips, engine, car.powertrain)} />
     </View>
   );
 }

@@ -7,6 +7,7 @@
 // Mark static strings that are shown later (e.g. in a lookup table) with tk() so the extractor finds them.
 // `npm run i18n` lists strings without a Romanian translation; a Jest test fails if any are missing.
 import roData from '../../../data/i18n/ro.json';
+import { getRegion } from '../region';
 import ro from './ro.json';
 
 export const LANGS = ['en', 'ro'] as const;
@@ -67,7 +68,9 @@ export const tk = <T extends string>(source: T): T => source;
  * like "Mk6" or "W204" stay as they are; ordinals and the few plain words are translated.
  */
 export function trGen(text: string, to: Lang = lang): string {
-  if (to !== 'ro' || !text) return text;
+  // The data says "petrol"; Americans say "gas" (the fuel label under it does too).
+  if (to !== 'ro') return getRegion() === 'us' ? text.replace(/\bpetrol\b/g, 'gas') : text;
+  if (!text) return text;
   const nth = (n: string) => (n === '1' ? 'generația 1' : `generația a ${n}-a`);
   return (
     text
@@ -85,6 +88,7 @@ export function trGen(text: string, to: Lang = lang): string {
       .replace(/\bLPG\b/g, 'GPL')
       .replace(/\bCNG\b/g, 'GNC')
       .replace(/\bplug-in hybrid\b/g, 'hibrid plug-in')
+      .replace(/\bPlug-in hybrid\b/g, 'Hibrid plug-in')
       .replace(/(^|[^-\w] ?|\d )hybrid\b/g, (m: string, before: string, at: number, all: string) =>
         /(mild|full) $/.test(all.slice(0, at + before.length)) ? m : `${before}hibrid`,
       )

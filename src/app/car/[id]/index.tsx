@@ -12,7 +12,7 @@ import { ApiError, type VehicleLookup } from '@/core/api/types';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
-import { formatNumber, historyLinks } from '@/core/region';
+import { formatDate, formatNumber, historyLinks } from '@/core/region';
 import { complaintGroupLabel, fuelLabel, recallComponentLabel, recallGist } from '@/core/vehicle/labels';
 import type { ComplaintGroupStat, Recall, VehicleReport } from '@/core/vehicle/types';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
@@ -328,7 +328,7 @@ function ListingCard({
 }
 
 /** For cars outside NHTSA's coverage: official history checks for the region, and why the US lamps are off. */
-function HistoryCard() {
+function HistoryCard({ hasVin }: { hasVin: boolean }) {
   const t = useTheme();
   const region = useRegion();
   const links = historyLinks(region);
@@ -352,10 +352,19 @@ function HistoryCard() {
           </Pressable>
         </View>
       ))}
-      <AppText variant="caption" tone="muted">
-        Recalls, owner complaints and crash-test ratings come from US government data (NHTSA), so they aren’t shown for cars sold outside
-        the US.
-      </AppText>
+      {region === 'us' && !hasVin ? (
+        <>
+          <AppText variant="label">
+            Is it a US car? Check it by VIN to see its official recalls, owner complaints and crash-test ratings.
+          </AppText>
+          <Button label="Check it by VIN" kind="secondary" icon="barcode-outline" onPress={() => router.push('/add/vin')} />
+        </>
+      ) : (
+        <AppText variant="caption" tone="muted">
+          Recalls, owner complaints and crash-test ratings come from US government data (NHTSA), so they aren’t shown for cars sold outside
+          the US.
+        </AppText>
+      )}
     </Card>
   );
 }
@@ -569,7 +578,7 @@ export default function CarReport() {
             </View>
             <View onLayout={mark.history} style={styles.section}>
               <SectionHead icon="document-text-outline" color={t.brand} title="History" />
-              <HistoryCard />
+              <HistoryCard hasVin={!!c.vin} />
             </View>
             {listing}
           </>
@@ -609,7 +618,7 @@ export default function CarReport() {
             {listing}
             <AppText variant="caption" tone="muted">
               Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA), as of{' '}
-              {new Date(report.fetchedAt).toLocaleDateString('en-US')}. Not a vehicle history report. Not affiliated with NHTSA or any
+              {formatDate(report.fetchedAt, region)}. Not a vehicle history report. Not affiliated with NHTSA or any
               manufacturer.
             </AppText>
           </>
@@ -624,7 +633,7 @@ export default function CarReport() {
         </Pressable>
       </ScrollView>
       {typing ? null : (
-        <SafeAreaView edges={['bottom']} style={[styles.cta, { backgroundColor: t.surface, borderTopColor: t.border }]}>
+        <SafeAreaView edges={{ bottom: 'maximum' }} style={[styles.cta, { backgroundColor: t.surface, borderTopColor: t.border }]}>
           <Button
             label={
               progress.checked
@@ -650,5 +659,5 @@ const styles = StyleSheet.create({
   stars: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   linkRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 44 },
   remove: { flexDirection: 'row', alignItems: 'center', gap: space.sm, alignSelf: 'flex-start', minHeight: 44 },
-  cta: { paddingHorizontal: space.xl, paddingTop: space.md, borderTopWidth: StyleSheet.hairlineWidth },
+  cta: { paddingHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.md, borderTopWidth: StyleSheet.hairlineWidth },
 });

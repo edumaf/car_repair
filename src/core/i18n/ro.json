@@ -685,7 +685,7 @@
   "Ask: {question}": "Întreabă: {question}",
   "Couldn’t read the screenshot": "Nu am putut citi captura de ecran",
   "Ask why it’s so cheap": "Întreabă de ce e atât de ieftină",
-  "Fill in from a screenshot": "Completează dintr-o captură de ecran",
+  "Fill in from a screenshot": "Completează din captură",
   "Sample numbers: reading screenshots needs our server, which isn’t switched on yet.": "Cifre de test: citirea capturilor are nevoie de serverul nostru, care nu e pornit încă.",
   "Read by AI from your screenshot (then deleted). Check the numbers, then add the listing.": "Citit de AI din captura ta (apoi ștearsă). Verifică cifrele, apoi adaugă anunțul.",
   "Far below typical": "Mult sub prețul obișnuit",
@@ -839,7 +839,7 @@
   "Continue the inspection · {checked}/{total}": "Continuă inspecția · {checked}/{total}",
   "US cars only": "Doar mașini SUA",
   "Pick the model": "Alege modelul",
-  "Not in our data": "Nu e în datele noastre",
+  "Not in our data": "Fără date",
   "None listed": "Niciuna listată",
   "out of 5": "din 5",
   "{value}. Edit": "{value}. Modifică",
@@ -910,5 +910,8 @@
   "{title}: small problem found.": "{title}: problemă mică găsită.",
   "{title}: important, and you weren’t sure.": "{title}: importantă, și nu ai fost sigur.",
   "No checks done yet. Do a few for a verdict.": "Nicio verificare făcută încă. Fă câteva pentru un verdict.",
-  "No checks done yet, so there may be more to find.": "Nicio verificare făcută încă, deci s-ar putea să mai fie lucruri de găsit."
+  "No checks done yet, so there may be more to find.": "Nicio verificare făcută încă, deci s-ar putea să mai fie lucruri de găsit.",
+  "Pick the fuel first": "Alege întâi combustibilul",
+  "Is it a US car? Check it by VIN to see its official recalls, owner complaints and crash-test ratings.": "E o mașină din SUA? Verifică după VIN, ca să vezi rechemările oficiale, reclamațiile proprietarilor și testele de impact.",
+  "Check it by VIN": "Verifică după VIN"
 }

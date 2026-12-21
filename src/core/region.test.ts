@@ -1,4 +1,4 @@
-import { defaultMileageUnit, formatNumber, historyLinks, money, regionFromLocale, showRepairCosts } from './region';
+import { defaultMileageUnit, formatDate, formatNumber, historyLinks, money, regionFromLocale, showRepairCosts } from './region';
 
 describe('region', () => {
   it.each([
@@ -40,4 +40,11 @@ it('groups thousands the local way', () => {
   expect(formatNumber(1234567, 'eu')).toBe('1.234.567');
   expect(formatNumber(950, 'ro')).toBe('950');
   expect(formatNumber(-1500, 'us')).toBe('-1,500');
+});
+
+it('writes dates the local way', () => {
+  const day = new Date(2026, 11, 5, 12).toISOString();
+  expect(formatDate(day, 'us')).toBe('12/05/2026');
+  expect(formatDate(day, 'ro')).toBe('05.12.2026');
+  expect(formatDate(day, 'uk')).toBe('05/12/2026');
 });

@@ -8,7 +8,8 @@ import { plural, tr, trGen } from '@/core/i18n/i18n';
 import { TIER_LEVEL, type Gearbox, type PartsCar, type ShownCategory } from '@/core/parts/parts';
 import { partsCarTitle } from '@/core/parts/parts';
 import { bodyKind } from '@/core/vehicle/bodyKind';
-import { powertrainLabel } from '@/core/vehicle/labels';
+import { fuelLabel } from '@/core/vehicle/labels';
+import { useRegion } from '@/hooks/useRegion';
 import { AppText } from '@/design/components/AppText';
 import { CarArt } from '@/design/components/CarArt';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
@@ -28,6 +29,7 @@ const PT_ICON = { gas: 'flame', diesel: 'water', hybrid: 'leaf', ev: 'flash' } a
 /** Night panel with the car drawing: whose parts these are, with a way to pick another car. */
 export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: () => void }) {
   const t = useTheme();
+  const region = useRegion();
   const details = [car.generation ? trGen(car.generation) : null, car.engine ? trGen(car.engine) : null].filter(Boolean).join(' · ');
   const small = useWindowDimensions().width < 400;
   return (
@@ -45,7 +47,7 @@ export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: (
         <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
           <Ionicons name={PT_ICON[car.powertrain]} size={13} color={t.lane} />
           <AppText variant="overline" tone="lane">
-            {powertrainLabel(car.powertrain)}
+            {fuelLabel(car.powertrain, region)}
           </AppText>
         </View>
         {onChangeCar ? (

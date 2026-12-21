@@ -120,6 +120,16 @@ export function formatNumber(n: number, r: Region = region): string {
   return n < 0 ? `-${digits}` : digits;
 }
 
+/** "12/21/2026" in the US, "21.12.2026" in Romania and Europe, "21/12/2026" elsewhere. */
+export function formatDate(when: number | string, r: Region = region): string {
+  const at = new Date(when);
+  const day = String(at.getDate()).padStart(2, '0');
+  const month = String(at.getMonth() + 1).padStart(2, '0');
+  const year = at.getFullYear();
+  if (r === 'us') return `${month}/${day}/${year}`;
+  return [day, month, year].join(r === 'ro' || r === 'eu' ? '.' : '/');
+}
+
 /** "$15,900" / "£8,500" / "8.500 €" (Romania, Europe) / "8,500" (no symbol for "other"). */
 export function money(n: number, r: Region = region): string {
   const sym = currencySymbol(r);
