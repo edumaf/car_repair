@@ -14,13 +14,17 @@ export function firstOpen(href: Href, now = Date.now()): boolean {
   return true;
 }
 
-export const router: typeof expoRouter = {
-  ...expoRouter,
-  back: () => {
+/**
+ * Everything else goes straight to Expo Router's own `router`, looked up at each call (it is this object's prototype).
+ * Never copy it with `...expoRouter`: on the phone this file loads before the first screen is drawn, when each of its
+ * functions only throws "The imperative router is unavailable", and a copy keeps throwing forever.
+ */
+export const router: typeof expoRouter = Object.assign(Object.create(expoRouter) as typeof expoRouter, {
+  back: (...args: Parameters<typeof expoRouter.back>) => {
     openedAt.clear(); // gone back: opening it again is a new tap, however quick
-    expoRouter.back();
+    expoRouter.back(...args);
   },
-  push: (href, options) => {
-    if (firstOpen(href)) expoRouter.push(href, options);
+  push: (...args: Parameters<typeof expoRouter.push>) => {
+    if (firstOpen(args[0])) expoRouter.push(...args);
   },
-};
+});

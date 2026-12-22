@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **641 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **642 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -293,6 +293,11 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
   - **Large text** (iPhone text size): buttons, garage cards and tab names no longer cut.
   - Code: `searchMakes` / `searchAllMakes` (`src/core/models/matchModels.ts`), `infoLine` (i18n), `moneyRange` (region),
     `see_mechanic` in `data/symptoms.json`. `generations_rest.py` and `generations_us.py` hold the new car lists.
+  - **Bug found on the owner's phone (2026-12-22), fixed:** "The imperative router is unavailable before the first render
+    has finished" on leaving the welcome questions, and on every other `replace`/`navigate`. Cause: `src/navigation.ts`
+    copied Expo Router's functions (`...expoRouter`) before the first screen was drawn; on the phone the copies only
+    throw. The browser preview loads files in another order, so it didn't show. `navigationReal.test.tsx` now runs the
+    real router the phone's way.
   - **Checked only in a browser preview** (SE + Pro Max, EN + RO, light + dark, larger text), not on a phone.
 - **Generators** (edit these, never the JSON; run from the repo root, in this order, twice gives the same result):
   `python3 scripts/catalog/generations_2026.py && python3 scripts/catalog/generations_classic.py && python3
