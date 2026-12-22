@@ -186,6 +186,8 @@ function PhotoResults({
         const trx = r.transcriptions ?? {};
         const readVin = trx.vin_text ? normalizeVin(trx.vin_text) : null;
         const vinFits = !!readVin && !!carVin && sameVin(readVin, carVin);
+        // The sample answer always reads the same VIN: a red "doesn't match" about it would only scare.
+        const compareVin = !!carVin && !pc.sample;
         const odometer = trx.odometer_value ?? null;
         const odometerUnit = trx.odometer_unit ?? car.mileageUnit;
         return (
@@ -221,7 +223,7 @@ function PhotoResults({
               <PhotoFindingChip
                 key={`${s.light}-${s.itemId}`}
                 title={tr('{light} light is on', { light: tr(LIGHT_LABEL[s.light]) })}
-                detail={tr('Confirm marks “{check}” as a problem.', { check: tr(getChecklistItem(s.itemId)?.title ?? s.itemId) })}
+                detail={tr('Confirm adds this to the problems: {problem}.', { problem: tr(getChecklistItem(s.itemId)?.problem ?? s.itemId) })}
                 decision={pc.decisions[`light:${s.light}:${s.itemId}`]}
                 onConfirm={() =>
                   inspection.decide.mutate({
@@ -266,9 +268,9 @@ function PhotoResults({
             ) : null}
             {trx.dot_code ? <AppText variant="label">AI read the tire date code: {trx.dot_code}</AppText> : null}
             {readVin ? (
-              <AppText variant="label" tone={carVin && !vinFits ? 'stop' : 'ink'}>
+              <AppText variant="label" tone={compareVin && !vinFits ? 'stop' : 'ink'}>
                 AI read the VIN: {readVin}
-                {carVin ? (vinFits ? ' (matches)' : tr('. It doesn’t match {vin}. Check it yourself.', { vin: carVin })) : ''}
+                {compareVin ? (vinFits ? ' (matches)' : tr('. It doesn’t match {vin}. Check it yourself.', { vin: carVin })) : ''}
               </AppText>
             ) : null}
             {trx.title_brand_words?.length ? (

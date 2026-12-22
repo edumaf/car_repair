@@ -24,7 +24,26 @@ const clean = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[‘’]/g, "'")
     .replace(/[‐-―]/g, '-')
-    .replace(/\s+/g, ' ');
+    .replace(/\s*\n\s*/g, '\n')
+    .replace(/[^\S\n]+/g, ' ');
+
+// "No accidents", "never flooded", "nu are rugină", "fără daună totală" say the opposite of the warning sign. The "no"
+// has to be in the same sentence and at most 3 words before; "nothing but", "only" and "doar" turn it around again.
+const DENIED =
+  /(?:^|[^a-z0-9'])(?:no|not|never|without|zero|nu|n-a|n-are|fara|nici|niciun|nicio|niciodata|[a-z]+n't)((?: [a-z0-9'-]+){0,3}) ?$/;
+const EXCEPTION = /\b(?:but|only|except|just|decat|doar|numai)\b/;
+const OWN_NEGATION = /^(?:no|not|nu|fara)\b/;
+
+function isDenied(phrase: string, before: string): boolean {
+  if (OWN_NEGATION.test(phrase)) return false; // "no title", "nu porneste"
+  const m = before.match(DENIED);
+  return m !== null && !EXCEPTION.test(m[1]);
+}
+
+function contains(hay: string, phrase: string): boolean {
+  const re = new RegExp(`(?<![a-z0-9])${escape(phrase).replace(/ /g, '\\s')}(?![a-z0-9])`, 'g');
+  return [...hay.matchAll(re)].some((m) => !isDenied(phrase, hay.slice(Math.max(0, m.index - 60), m.index)));
+}
 
 const SEVERITY_ORDER = { scam: 0, critical: 1, major: 2, caution: 3 } as const;
 
@@ -32,7 +51,7 @@ export function matchListingFlags(text: string, flags: readonly ListingFlag[] = 
   const hay = clean(text);
   const out: ListingFlagMatch[] = [];
   for (const flag of flags) {
-    const matched = flag.match.filter((phrase) => new RegExp(`(^|[^a-z0-9])${escape(clean(phrase))}(?=$|[^a-z0-9])`).test(hay));
+    const matched = flag.match.filter((phrase) => contains(hay, clean(phrase)));
     if (matched.length) out.push({ flag, matched });
   }
   return sortMatches(out);

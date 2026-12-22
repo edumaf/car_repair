@@ -2654,6 +2654,18 @@
       "dci15",
       "tce12"
      ]
+    },
+    {
+     "make": "Nissan",
+     "model": "NV250",
+     "generation": "",
+     "years": [
+      2019,
+      2021
+     ],
+     "engines": [
+      "dci15"
+     ]
     }
    ]
   },
@@ -4741,6 +4753,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "clutch"
+    },
+    {
+     "id": "takata_stop_drive",
+     "title": "Takata air bag recall: cars that weren't repaired must not be driven",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Check the VIN on Citroën's recall page before you go: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2009,
+      2019
+     ]
     }
    ],
    "buying_tips": [],
@@ -5159,6 +5192,15 @@
       2006,
       2013
      ]
+    },
+    {
+     "make": "Citroën",
+     "model": "Grand C4 Picasso",
+     "generation": "1st gen",
+     "years": [
+      2006,
+      2013
+     ]
     }
    ]
   },
@@ -5349,6 +5391,30 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "clutch"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2010,
+      2018
+     ],
+     "cars": [
+      "C4"
+     ]
     }
    ],
    "buying_tips": [],
@@ -5389,6 +5455,15 @@
      "engines": [
       "puretech",
       "hdi"
+     ]
+    },
+    {
+     "make": "Citroën",
+     "model": "Grand C4 Picasso",
+     "generation": "2nd gen",
+     "years": [
+      2013,
+      2018
      ]
     }
    ]
@@ -5911,6 +5986,27 @@
      ],
      "complaint_group": "lighting_visibility",
      "repair_cost_id": "headlight_restore"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2005,
+      2010
+     ]
     }
    ],
    "buying_tips": [],
@@ -5921,7 +6017,39 @@
      "VXK",
      "W0S"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Opel",
+     "model": "Astra",
+     "generation": "H",
+     "years": [
+      2004,
+      2010
+     ]
+    },
+    {
+     "make": "Vauxhall",
+     "model": "Astra",
+     "generation": "H",
+     "years": [
+      2004,
+      2010
+     ]
+    },
+    {
+     "make": "Saturn",
+     "model": "Astra",
+     "generation": "H",
+     "years": [
+      2007,
+      2009
+     ],
+     "engines": [
+      "z18"
+     ]
+    }
+   ]
   },
   {
    "id": "opel_astra_j",
@@ -6064,6 +6192,23 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_service"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -7003,6 +7148,31 @@
       "Check for warnings"
      ],
      "complaint_group": "transmission"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2018
+     ],
+     "cars": [
+      "Mokka",
+      "Trax"
+     ]
     }
    ],
    "buying_tips": [],
@@ -8691,6 +8861,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2016
+     ]
     }
    ],
    "buying_tips": [

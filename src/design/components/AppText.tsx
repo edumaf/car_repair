@@ -3,7 +3,7 @@ import { Text, type TextProps } from 'react-native';
 
 import { useTheme, type Theme } from '../tokens';
 import { type, type TypeVariant } from '../typography';
-import { tr } from '@/core/i18n/i18n';
+import { curlyQuotes, tr } from '@/core/i18n/i18n';
 
 type Tone = 'ink' | 'muted' | 'faint' | 'brand' | 'go' | 'caution' | 'warn' | 'stop' | 'slate' | 'onBrand' | 'onNight' | 'onNightMuted' | 'lane';
 
@@ -17,10 +17,12 @@ export interface AppTextProps extends TextProps {
 
 const toneColor = (t: Theme, tone: Tone) => (tone === 'caution' && t.scheme === 'light' ? '#B45309' : t[tone]);
 
+const shown = (text: string) => curlyQuotes(tr(text));
+
 /** Translates plain string children (the English text is the key, see core/i18n). */
 function translate(children: ReactNode): ReactNode {
-  if (typeof children === 'string') return tr(children);
-  if (Array.isArray(children)) return Children.map(children, (c) => (typeof c === 'string' ? tr(c) : c));
+  if (typeof children === 'string') return shown(children);
+  if (Array.isArray(children)) return Children.map(children, (c) => (typeof c === 'string' ? shown(c) : c));
   return children;
 }
 

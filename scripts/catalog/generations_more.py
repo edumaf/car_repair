@@ -179,7 +179,7 @@ Audi | A8~D5~2017-2026 | sedan | 3.0 TFSI (340 hp)~g; 4.0 V8/6.0 W12 (460-585 hp
 Audi | Q8~4M~2018-2026 | suv | 3.0 TFSI (340 hp)~g; SQ8/RS Q8 V8 (507-640 hp)~g; 3.0 TDI (231-286 hp)~d; 3.0 TFSI e plug-in hybrid (381-462 hp)~h | mhev@1,2,3,airtesla,adblue@3 | comf
 Audi | TT~8S~2014-2023 | coupe,convertible | 1.8/2.0 TFSI (180-320 hp)~g; 2.5 TFSI TT RS (400 hp)~g; 2.0 TDI (184 hp)~d | coolhouse@1,haldexvw,dsg6 | drive
 Audi | e-tron~GE~2018-2025 | suv | Electric 50 (313 hp)~e; Electric 55/S (360-503 hp)~e | boltbat:2019-2022,airtesla | comf
-Audi | R8~42~2007-2015 | coupe,convertible | 4.2 V8 (420-430 hp)~g; 5.2 V10 (525-570 hp)~g | |
+Audi | R8~42~2007-2015 | coupe,convertible | 4.2 V8 (420-430 hp)~g; 5.2 V10 (525-570 hp)~g | | drive
 Volkswagen | Crafter~2nd gen~2016-2026 | van | 2.0 TDI (102-177 hp)~d; Electric (136 hp)~e | adblue@1,egrcool@1,work | tough
 Volkswagen | ID.3~E11~2020-2026, ID.4~E21~2020-2026, ID.5~E39~2022-2026, Skoda:Enyaq~5A~2020-2026, Audi:Q4 e-tron~FZ~2021-2026, Cupra:Born~K11~2021-2026 | hatchback,suv | Electric (126-340 hp)~e | infot,twelvev | eco,roomy
 Volkswagen | LT~2nd gen~1996-2006 | van | 2.3 (143 hp)~g; 2.5 SDI/TDI (75-109 hp)~d; 2.8 TDI (125-158 hp)~d | rustvan,belt@2,work | tough
@@ -229,7 +229,7 @@ Fiat | Sedici~2006-2014~2006-2014, Suzuki:SX4~1st gen~2006-2014 | hatchback,suv 
 Fiat | Coupe~1993-2000~1993-2000 | coupe | 1.8/2.0 (130-155 hp)~g; 2.0 turbo (190-220 hp)~g | belt,rust2 | drive
 Fiat | Barchetta~1995-2005~1995-2005 | convertible | 1.8 (130 hp)~g | belt,drains | fun
 Fiat | Palio~1996-2012~1996-2012, Siena~1996-2012~1996-2012 | hatchback,estate,sedan | 1.2-1.6 (68-101 hp)~g; 1.7 TD/1.9 D/JTD (63-80 hp)~d | belt,rust2 | cheap,simple
-Fiat | 124 Spider~348~2016-2019, Abarth:124 Spider~348~2016-2019 | convertible | 1.4 MultiAir turbo (140-170 hp)~g | multiair,drains | fun
+Fiat | 124 Spider~348~2016-2020, Abarth:124 Spider~348~2016-2019 | convertible | 1.4 MultiAir turbo (140-170 hp)~g | multiair,drains | fun
 Alfa Romeo | 155~167~1992-1998, Lancia:Dedra~835~1989-1999 | sedan,estate | 1.6-2.0 (75-205 hp)~g; 2.5 V6 (163-166 hp)~g; 1.9/2.0/2.5 TD (90-125 hp)~d | belt,rust2 | drive
 Alfa Romeo | 164~1987-1998~1987-1998, Lancia:Thema~834~1984-1994 | sedan,estate | 2.0 (117-205 hp)~g; 2.8-3.2 V6-V8 (150-232 hp)~g; 2.4/2.5 TD (100-125 hp)~d | belt,rust2 | comf
 Alfa Romeo | Spider~916~1995-2005, GTV~916~1995-2005 | convertible,coupe | 1.8/2.0 Twin Spark/JTS (144-165 hp)~g; 2.0 V6 turbo/3.0/3.2 V6 (190-240 hp)~g | belt,rust2 | drive
@@ -456,7 +456,7 @@ Chrysler | Town & Country~1st / 2nd gen~1989-1995, Voyager~1st / 2nd gen~1984-19
 Chrysler | Concorde~1st gen~1992-1997, Dodge:Intrepid~1st gen~1992-1997 | sedan | 3.3/3.5 V6 (153-214 hp)~g | auto | roomy
 Chrysler | Stratus~JA~1995-2001, Dodge:Stratus~1st gen~1995-2000, Sebring~1st gen~1995-2000, Plymouth:Breeze~1996-2000~1996-2000 | sedan,convertible,coupe | 2.0/2.4 (131-150 hp)~g; 2.5 V6 (155-168 hp)~g | belt,auto | cheap
 Chrysler | Pacifica~2nd gen~2016-2026, Voyager~US (RU)~2019-2026^1 | mpv | 3.6 V6 (287 hp)~g; 3.6 V6 plug-in hybrid (260 hp)~h | auto9@1,boltbat@2:2017-2018,pentastar | roomy
-Chrysler | Crossfire~2003-2008~2003-2008 | coupe,convertible | 3.2 V6 (215-330 hp)~g | |
+Chrysler | Crossfire~2003-2008~2003-2008 | coupe,convertible | 3.2 V6 (215-330 hp)~g | | rwd,fun
 Dodge | Durango~1st / 2nd gen~1997-2009 | suv | 3.7/3.9 V6 (175-215 hp)~g; 4.7-5.9 V8 (230-376 hp)~g | rusttruck,auto | tough,roomy
 Dodge | Dakota~1st-3rd gen~1987-2011 | pickup | 2.5-3.9 (120-210 hp)~g; 4.7-5.9 V8 (230-302 hp)~g | rusttruck,auto | tough
 Dodge | Nitro~2006-2012~2006-2012 | suv | 3.7/4.0 V6 (210-260 hp)~g; 2.8 CRD (177 hp)~d | tipm,wreg | tough
@@ -576,7 +576,7 @@ Saab | 9-5~2nd gen~2010-2011 | sedan | 1.6/2.0 turbo/2.8 V6 (180-300 hp)~g; 2.0 
 
 LINES_MORE += """Acura | TLX~2nd gen~2020-2025 | sedan | 2.0 turbo (272 hp)~g; 3.0 turbo V6 Type S (355 hp)~g | |
 Acura | RDX~3rd gen~2018-2026 | suv | 2.0 turbo (272 hp)~g | |
-Audi | R8~4S~2015-2024 | coupe,convertible | 5.2 V10 (532-620 hp)~g | |
+Audi | R8~4S~2015-2024 | coupe,convertible | 5.2 V10 (532-620 hp)~g | | drive
 Buick | LaCrosse~3rd gen~2016-2019, Regal~6th gen~2017-2020 | sedan,estate | 2.5 mild hybrid/2.0 turbo (194-259 hp)~g; 3.6 V6 (310 hp)~g | |
 Chevrolet | Corvette~C8~2019-2026 | coupe,convertible | 6.2 V8 (490-495 hp)~g; 5.5 V8 Z06/ZR1 (670-1064 hp)~g; 6.2 V8 E-Ray hybrid (655 hp)~h | |
 Chevrolet | Trailblazer~2nd gen (US)~2020-2026, Buick:Encore GX~2020-2026~2020-2026 | suv | 1.2/1.3 turbo (137-155 hp)~g | |

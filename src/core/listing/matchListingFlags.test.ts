@@ -22,6 +22,33 @@ describe('matchListingFlags', () => {
     expect(ids(text).sort()).toEqual([...expected].sort());
   });
 
+  it.each([
+    'No accidents, never flooded, no water damage.',
+    'Not salvage. Never overheats, no rust on frame.',
+    'Has never had frame damage',
+    'Nu are rugină, nu a fost accidentată, fără daună totală',
+    'nu a fost niciodata inundata, nu pierde antigel',
+    'Niciun martor aprins? Nu are martor aprins.',
+    '3.0 Hurricane engine, LED flood lights',
+  ])('a denied warning sign is no warning sign: %j', (text) => expect(ids(text)).toEqual([]));
+
+  it.each<[string, string]>([
+    ['No lowballers. Salvage title', 'salvage_rebuilt'],
+    ['No accidents\nSalvage title', 'salvage_rebuilt'], // another line, another sentence
+    ['I accept nothing but wire transfer, no cash', 'wire_or_gift_cards'],
+    ['Do not ask, only wire transfer', 'wire_or_gift_cards'],
+    ['Payment by wire\ntransfer', 'wire_or_gift_cards'], // a line break from a screenshot
+    ['No title', 'no_title'],
+    ['Nu porneste', 'needs_work'],
+    ['Never flooded, but water damage inside', 'flood_hint'],
+  ])('still sees it in %j', (text, id) => expect(ids(text)).toContain(id));
+
+  it('delivery alone is a question, not a scam (dealers deliver too)', () => {
+    expect(listingOverall(matchListingFlags('Dealer. Livrare la domiciliu.'))).toBe('ask_questions');
+    expect(listingOverall(matchListingFlags('Shipping included'))).toBe('ask_questions');
+    expect(listingOverall(matchListingFlags('Mașina e în depozit, livrare la domiciliu.'))).toBe('possible_scam');
+  });
+
   it('sorts by severity and summarizes', () => {
     const m = matchListingFlags('as is, salvage, western union');
     expect(m.map((x) => x.flag.severity)).toEqual(['scam', 'critical', 'caution']);

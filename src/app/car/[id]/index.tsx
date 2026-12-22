@@ -10,9 +10,10 @@ import { listingClient, vehicleClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { ApiError, type VehicleLookup } from '@/core/api/types';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
+import { listingFacts } from '@/core/listing/listingFacts';
 import { listingOverall } from '@/core/listing/matchListingFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
-import { formatDate, formatNumber, historyLinks } from '@/core/region';
+import { currencySymbol, formatDate, formatNumber, historyLinks, money } from '@/core/region';
 import { complaintGroupLabel, fuelLabel, recallComponentLabel, recallGist } from '@/core/vehicle/labels';
 import { mergeReport } from '@/core/vehicle/mergeReport';
 import type { ComplaintGroupStat, Recall, VehicleReport } from '@/core/vehicle/types';
@@ -40,7 +41,7 @@ import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media
 import { getFlags } from '@/state/appFlags';
 import { useCar, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { tr, trGen } from '@/core/i18n/i18n';
+import { quoted, tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
@@ -155,7 +156,7 @@ function ProblemAreasCard({ report }: { report: VehicleReport }) {
               {openGroup === g.group
                 ? g.samples.map((sample, i) => (
                     <AppText key={i} variant="caption" tone="muted" style={styles.quote}>
-                      “{sample}”
+                      {quoted(sample)}
                     </AppText>
                   ))
                 : null}
@@ -198,6 +199,8 @@ const OVERALL = {
   possible_scam: { label: 'Possible scam', color: 'stop', icon: 'warning' },
 } as const;
 
+type ListingFill = { askingPrice?: number; mileage?: number; mileageUnit?: 'mi' | 'km' };
+
 /** Listing check, pasted text (CLAUDE.md §6.6): instant, on-device matching against our red-flag list. */
 function ListingCard({
   car,
@@ -212,7 +215,7 @@ function ListingCard({
   premium: boolean;
   onSave: (text: string | null) => void;
   /** Asking price / mileage read from screenshots, for the fields the user hasn't filled in. */
-  onFill: (fields: { askingPrice?: number; mileage?: number }) => void;
+  onFill: (fields: ListingFill) => void;
   /** The listing box got the keyboard: bring the card into view. */
   onTyping: () => void;
 }) {
@@ -220,6 +223,7 @@ function ListingCard({
   const [text, setText] = useState(car.listingText ?? '');
   const [reading, setReading] = useState(false);
   const [readFrom, setReadFrom] = useState<'ai' | 'sample' | null>(null);
+  const [filled, setFilled] = useState<ListingFill | null>(null);
   const matches = listingFlagsForCar(car, priceResult);
   const overall = OVERALL[listingOverall(matches)];
 
@@ -238,7 +242,7 @@ function ListingCard({
       setText(r.extracted_text);
       setReadFrom(aiIsSample() ? 'sample' : 'ai');
       setEditing(true);
-      const fill: { askingPrice?: number; mileage?: number } = {};
+      const fill: ListingFill = {};
       if (car.askingPrice == null && r.fields.price) fill.askingPrice = r.fields.price;
       if (car.mileage == null && r.fields.mileage) fill.mileage = r.fields.mileage;
       if (Object.keys(fill).length) onFill(fill);
@@ -299,6 +303,13 @@ function ListingCard({
               });
               onSave(saved);
               setEditing(false);
+              const facts = listingFacts(saved, currencySymbol());
+              const fill: ListingFill = {};
+              if (car.askingPrice == null && facts.price) fill.askingPrice = facts.price;
+              if (car.mileage == null && facts.mileage) Object.assign(fill, { mileage: facts.mileage, mileageUnit: facts.mileageUnit });
+              const any = Object.keys(fill).length > 0;
+              if (any) onFill(fill);
+              setFilled(any ? fill : null);
             }}
           />
           {car.listingText ? (
@@ -319,6 +330,18 @@ function ListingCard({
       ) : (
         <>
           <Tag label={overall.label} color={overall.color} icon={overall.icon} />
+          {filled ? (
+            <AppText variant="label" tone="muted">
+              {tr('Filled in from the ad: {facts}', {
+                facts: [
+                  filled.askingPrice != null ? money(filled.askingPrice) : null,
+                  filled.mileage != null ? `${formatNumber(filled.mileage)} ${filled.mileageUnit}` : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+              })}
+            </AppText>
+          ) : null}
           {matches.length === 0 ? (
             <AppText variant="label" tone="muted">
               No common warning signs in the listing text. Still meet in a safe place and see the title before you pay.
@@ -328,7 +351,7 @@ function ListingCard({
               <View key={m.flag.id} style={{ gap: space.xs }}>
                 <Divider />
                 <Tag label={flagTagLabel(m)} color={FLAG_COLOR[m.flag.severity]} />
-                {m.matched.length ? <AppText variant="bodyStrong">“{m.matched.join('”, “')}”</AppText> : null}
+                {m.matched.length ? <AppText variant="bodyStrong">{m.matched.map(quoted).join(', ')}</AppText> : null}
                 <AppText variant="label">{m.flag.explanation}</AppText>
                 <AppText variant="label" tone="brand">
                   {tr('Ask: {question}', { question: tr(m.flag.ask_seller) })}
@@ -336,10 +359,19 @@ function ListingCard({
               </View>
             ))
           )}
-          <AppText variant="caption" tone="muted">
-            These are common warning signs, not proof of anything. Ask the seller about them.
-          </AppText>
-          <Button label="Edit the listing text" kind="ghost" onPress={() => setEditing(true)} />
+          {matches.length ? (
+            <AppText variant="caption" tone="muted">
+              These are common warning signs, not proof of anything. Ask the seller about them.
+            </AppText>
+          ) : null}
+          <Button
+            label="Edit the listing text"
+            kind="ghost"
+            onPress={() => {
+              setFilled(null);
+              setEditing(true);
+            }}
+          />
         </>
       )}
     </Card>
@@ -646,8 +678,7 @@ export default function CarReport() {
             {listing}
             <AppText variant="caption" tone="muted">
               Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA), as of{' '}
-              {formatDate(report.fetchedAt, region)}. Not a vehicle history report. Not affiliated with NHTSA or any
-              manufacturer.
+              {formatDate(report.fetchedAt, region)}. Not a vehicle history report. Not affiliated with NHTSA or any manufacturer.
             </AppText>
           </>
         ) : (

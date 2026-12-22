@@ -95,6 +95,23 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
@@ -259,6 +276,27 @@
      ],
      "complaint_group": "hybrid_ev",
      "repair_cost_id": "hybrid_battery"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2006,
+      2013
+     ]
     }
    ],
    "buying_tips": [
@@ -684,6 +722,23 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -2013,6 +2068,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2003,
+      2007
+     ]
     }
    ],
    "buying_tips": [],
@@ -2132,6 +2208,30 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "shocks_struts_pair",
+     "cars": [
+      "Hilux"
+     ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2005,
+      2015
+     ],
      "cars": [
       "Hilux"
      ]
@@ -2330,6 +2430,23 @@
      ],
      "complaint_group": "hybrid_ev",
      "repair_cost_id": "hybrid_battery"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -2435,6 +2552,27 @@
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -2682,6 +2820,23 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -2796,6 +2951,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "cam_phasers"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -2914,6 +3090,23 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -3037,6 +3230,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_replacement"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -3259,6 +3473,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2008,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -3990,6 +4225,27 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2007,
+      2012
+     ]
     }
    ],
    "buying_tips": [],
@@ -4797,6 +5053,23 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -5122,6 +5395,23 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -7181,6 +7471,27 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "wheel_bearing"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2008,
+      2014
+     ]
     }
    ],
    "buying_tips": [],
@@ -7468,6 +7779,23 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -7569,6 +7897,30 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "head_gasket"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2015
+     ],
+     "cars": [
+      "Aveo"
+     ]
     }
    ],
    "buying_tips": [],
@@ -7868,7 +8220,7 @@
    "generation": "8th/9th gen",
    "years": [
     2013,
-    2024
+    2025
    ],
    "markets": [
     "us"
@@ -7941,7 +8293,8 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "jeep_grand_cherokee_wk2",
@@ -8260,6 +8613,27 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2007,
+      2016
+     ]
     }
    ],
    "buying_tips": [
@@ -8649,6 +9023,27 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2016
+     ]
     }
    ],
    "buying_tips": [],
@@ -12224,7 +12619,27 @@
    "buying_tips": [
     "Many hybrids were taxis: check real mileage"
    ],
-   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Prius+",
+     "generation": "ZVW40 (Prius v)",
+     "years": [
+      2012,
+      2021
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Prius v",
+     "generation": "ZVW41",
+     "years": [
+      2011,
+      2017
+     ]
+    }
+   ]
   },
   {
    "id": "honda_civic_7",
@@ -12304,6 +12719,23 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [

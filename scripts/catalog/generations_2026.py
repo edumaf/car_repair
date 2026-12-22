@@ -1057,7 +1057,7 @@ NAMES = {
     "mb_ml_w164": [("Mercedes-Benz", "M-Class", "W164", 2005, 2011), ("Mercedes-Benz", "GL", "X164", 2006, 2012)],
     "mb_ml_w166": [("Mercedes-Benz", "M-Class", "W166", 2011, 2015), ("Mercedes-Benz", "GLE", "W166", 2015, 2019), ("Mercedes-Benz", "GLE Coupe", "C292", 2015, 2019)],
     "mb_gle_w167": [("Mercedes-Benz", "GLE", "W167", 2019, 2026), ("Mercedes-Benz", "GLE Coupe", "C167", 2019, 2026)],
-    "mb_gl_x166": [("Mercedes-Benz", "GL", "X166", 2012, 2015), ("Mercedes-Benz", "GLS", "X166", 2016, 2019)],
+    "mb_gl_x166": [("Mercedes-Benz", "GL", "X166", 2012, 2016), ("Mercedes-Benz", "GLS", "X166", 2016, 2019)],
     "mb_glc_x253": [("Mercedes-Benz", "GLC", "X253", 2015, 2022), ("Mercedes-Benz", "GLC Coupe", "C253", 2016, 2022)],
     "mb_glc_x254": [("Mercedes-Benz", "GLC", "X254", 2022, 2026), ("Mercedes-Benz", "GLC Coupe", "C254", 2023, 2026)],
     "volvo_xc60_1": [("Volvo", "XC60", "1st gen", 2008, 2017), ("Volvo", "S60", "2nd gen", 2010, 2018), ("Volvo", "V60", "1st gen", 2010, 2018)],
@@ -1126,6 +1126,7 @@ VIN = {
 
 # Generations still on sale: extend their years (and mark for review).
 EXTEND = {
+    "chevrolet_malibu_8": 2025,
     "hyundai_santa_fe_dm": 2020,
     "ford_focus_3": 2019,
     "volvo_xc90_2": 2026,

@@ -2,6 +2,7 @@
 // nothing when tapped; removing one was a hidden long press.)
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
+import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,6 +13,7 @@ import { minTouch, space, themes } from '@/design/tokens';
 
 export function PhotoViewer({ uri, onClose, onRemove }: { uri: string | null; onClose: () => void; onRemove: () => void }) {
   const { width, height } = useWindowDimensions();
+  const [broken, setBroken] = useState<string | null>(null);
   const t = themes.dark; // photos are looked at on the night color in both themes
   const confirmRemove = () =>
     showAlert('Remove this photo?', 'It will be deleted from this phone.', [
@@ -22,7 +24,13 @@ export function PhotoViewer({ uri, onClose, onRemove }: { uri: string | null; on
     <Modal visible={!!uri} animationType="fade" onRequestClose={onClose} supportedOrientations={['portrait', 'landscape']}>
       <SafeAreaProvider>
         <View style={[styles.fill, { backgroundColor: t.night }]}>
-          {uri ? (
+          {uri && uri === broken ? (
+            <View style={[styles.fill, styles.center, { padding: space.xl }]}>
+              <AppText tone="onNight" align="center">
+                This photo can’t be opened. Remove it and take it again.
+              </AppText>
+            </View>
+          ) : uri ? (
             <ScrollView
               style={styles.fill}
               contentContainerStyle={styles.center}
@@ -33,6 +41,7 @@ export function PhotoViewer({ uri, onClose, onRemove }: { uri: string | null; on
               showsVerticalScrollIndicator={false}>
               <Image
                 source={{ uri }}
+                onError={() => setBroken(uri)}
                 style={{ width, height: height * 0.8 }}
                 contentFit="contain"
                 accessible

@@ -1,6 +1,6 @@
 import { missing } from '../../../scripts/i18n-extract';
 import ro from './ro.json';
-import { getLang, langFromLocale, plural, setLang, tr } from './i18n';
+import { curlyQuotes, getLang, langFromLocale, plural, setLang, tr } from './i18n';
 
 describe('i18n', () => {
   afterEach(() => setLang('en'));
@@ -32,6 +32,15 @@ describe('i18n', () => {
     expect(plural(25, '{n} recall', '{n} recalls', '{n} de rechemări')).toBe('25 de rechemări');
     setLang('en');
     expect(plural(25, '{n} recall', '{n} recalls', '{n} de rechemări')).toBe('25 recalls');
+  });
+
+  it('groups thousands in counts and shows printed quotes', () => {
+    setLang('en');
+    expect(plural(2315, '{n} recall', '{n} recalls', '{n} de rechemări')).toBe('2,315 recalls');
+    expect(curlyQuotes("VINs don't match")).toBe('VINs don’t match');
+    expect(curlyQuotes('Chrysler 200 "look at the transmission".')).toBe('Chrysler 200 “look at the transmission”.');
+    expect(curlyQuotes("a 'protection' service, the seller's 'easy fix'")).toBe('a ‘protection’ service, the seller’s ‘easy fix’');
+    expect(curlyQuotes('17" or 18" wheels, under 2/32": worn')).toBe('17" or 18" wheels, under 2/32": worn');
   });
 
   it('picks Romanian only for ro locales', () => {

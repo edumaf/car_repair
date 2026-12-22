@@ -5,6 +5,7 @@ import { MODELS } from '../data/knowledge';
 import type { CarModel, Engine, ModelProblem } from '../data/knowledgeSchema';
 import { tr } from '../i18n/i18n';
 import type { Powertrain } from '../types';
+import { otherNamesFor } from './decodedNames';
 
 const YEAR_CODES = 'ABCDEFGHJKLMNPRSTVWXY123456789';
 
@@ -163,7 +164,6 @@ export function otherModelsForMake(
   const seen = new Set<string>();
   const out: CatalogModel[] = [];
   for (const c of catalog) {
-    // (Catalog makes can be grouped too: "KGM / SsangYong".)
     if (!names(c.make).some((n) => wanted.includes(n))) continue;
     for (const entry of c.models) {
       const m = catalogModel(entry);
@@ -378,8 +378,16 @@ export function findModelsByName(
   const known =
     CATALOG.some((c) => names(c.make).some(makeFits) && c.models.some((m) => norm(m.name) === md)) ||
     models.some((page) => carsOnPage(page).some((c) => makeFits(norm(c.make)) && norm(c.model) === md));
-  const nameFits = (n: string) => (known ? n === md : prefixMatch(md, n));
-  return models.filter((page) => carsOnPage(page).some((c) => makeFits(norm(c.make)) && nameFits(norm(c.model)) && inYears(c, year, 0)));
+  const pagesWhere = (nameFits: (n: string) => boolean, slack = 0) =>
+    models.filter((page) => carsOnPage(page).some((c) => makeFits(norm(c.make)) && nameFits(norm(c.model)) && inYears(c, year, slack)));
+  const found = pagesWhere((n) => (known ? n === md : prefixMatch(md, n)));
+  if (found.length) return found;
+  // NHTSA files Scions under both makes ("Toyota Scion tC").
+  if (mk === 'toyota' && md.startsWith('scion') && md.length > 5) return findModelsByName('Scion', md.slice(5), year, models);
+  const others = otherNamesFor(make, model);
+  const byOther = others.length ? pagesWhere((n) => others.includes(n)) : [];
+  // A US model year can be one off the years a car was built (a 2015 Jaguar XK was built in 2014).
+  return byOther.length ? byOther : pagesWhere((n) => n === md || others.includes(n), 1);
 }
 
 /**
@@ -389,6 +397,7 @@ export function findModelsByName(
 function prefixMatch(decoded: string, pageName: string): boolean {
   if (!decoded.startsWith(pageName)) return false;
   const rest = decoded.slice(pageName.length);
+  if (/\d$/.test(pageName) && /^\d/.test(rest)) return false; // an M340i is no M3
   return pageName.length >= 4 || !/^[a-z]/.test(rest) || rest === 'class';
 }
 

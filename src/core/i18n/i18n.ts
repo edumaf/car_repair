@@ -7,7 +7,7 @@
 // Mark static strings that are shown later (e.g. in a lookup table) with tk() so the extractor finds them.
 // `npm run i18n` lists strings without a Romanian translation; a Jest test fails if any are missing.
 import roData from '../../../data/i18n/ro.json';
-import { getRegion } from '../region';
+import { formatNumber, getRegion } from '../region';
 import ro from './ro.json';
 
 export const LANGS = ['en', 'ro'] as const;
@@ -121,6 +121,19 @@ export function trGen(text: string, to: Lang = lang): string {
 /** Picks the right plural form: plural(n, '{n} recall', '{n} recalls'). Romanian uses "de" from 20 up. */
 export function plural(n: number, one: string, other: string, roOther20?: string): string {
   if (n === 1) return tr(one, { n });
-  if (lang === 'ro' && roOther20 && (n === 0 || n % 100 >= 20)) return tr(roOther20, { n });
-  return tr(other, { n });
+  const shown = n >= 1000 ? formatNumber(n) : n; // "2,315 complaints"
+  if (lang === 'ro' && roOther20 && (n === 0 || n % 100 === 0 || n % 100 >= 20)) return tr(roOther20, { n: shown });
+  return tr(other, { n: shown });
+}
+
+/** Someone's words in the current language's quotes: “TMU” / „TMU”. */
+export const quoted = (text: string): string => (lang === 'ro' ? `„${text}”` : `“${text}”`);
+
+/** Printed quotes and apostrophes: the data files have typewriter ones ("don't"), the app's own texts don't. */
+export function curlyQuotes(text: string): string {
+  if (!/['"]/.test(text)) return text;
+  return text
+    .replace(/(^|[\s(])'(\p{L}[^']*[^'\s])'(?!\p{L})/gu, '$1‘$2’')
+    .replace(/([\p{L}\d])'(?=\p{L})/gu, '$1’')
+    .replace(/(^|[\s(/])"(?=\p{L})([^"]*[^"\s\d])"/gu, '$1“$2”');
 }

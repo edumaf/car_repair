@@ -8,10 +8,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { complaintGroupLabel } from '@/core/vehicle/labels';
-import { negotiationScript, sellerQuestions, suggestedOffer, type Tone } from '@/core/verdict/negotiation';
+import { negotiationScript, politeNo, sellerQuestions, suggestedOffer, type Tone } from '@/core/verdict/negotiation';
 import { REPAIR_COST_DISCLAIMER, SELF_CHECK_DISCLAIMER } from '@/core/verdict/strings';
 import { assessCar } from '@/core/verdict/carVerdict';
-import { INCOMPLETE_COVERAGE } from '@/core/verdict/verdict';
+import { INCOMPLETE_COVERAGE, problemNames } from '@/core/verdict/verdict';
 import { confirmedAnswers } from '@/db/answersRepository';
 import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
@@ -35,8 +35,8 @@ import { useUpdateCar } from '@/hooks/useCars';
 import { useInspection } from '@/hooks/useInspection';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
-import { showRepairCosts } from '@/core/region';
-import { tr } from '@/core/i18n/i18n';
+import { formatNumber, showRepairCosts } from '@/core/region';
+import { quoted, tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
 import { coverageBucket } from '@/core/analyticsEvents';
 import { router } from '@/navigation';
@@ -99,8 +99,7 @@ export default function VerdictScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature, car?.id, inspection.answers.isPending]);
 
-  if (inspection.car.isPending || inspection.answers.isPending || comps.isPending)
-    return <LoadingState label="Working out the verdict…" />;
+  if (inspection.car.isPending || inspection.answers.isPending || comps.isPending) return <LoadingState label="Working out the verdict…" />;
   if (!car || !assessment || !result) return <ErrorState title="Car not found" message="It may have been removed." />;
 
   const { listing: listingMatches, price: priceResult } = assessment;
@@ -113,14 +112,12 @@ export default function VerdictScreen() {
   const offer = costs ? suggestedOffer(car.askingPrice, result.repairEstimate, fairLow) : null;
   // Repairs would push the offer under what similar cars sell for: the offer stops there, so say that instead.
   const atFairLow = offer != null && fairLow != null && offer > (suggestedOffer(car.askingPrice, result.repairEstimate) ?? 0);
-  const issueNames = result.repairs.map((r) => tr(r.cost.name));
-  const script = negotiationScript(tone, {
-    issues: issueNames.length ? issueNames : result.problemItems.map((i) => i.title),
-    estimate: costs ? result.repairEstimate : null,
-    offer,
-  });
+  const issues = problemNames(result);
+  // "Walk away" and an offer for the same car would contradict each other: there it's a polite way to say no.
+  const walkAway = result.verdict === 'WALK_AWAY';
+  const script = walkAway ? politeNo(issues) : negotiationScript(tone, { issues, estimate: costs ? result.repairEstimate : null, offer });
   const checked = Math.round(result.coverage * inspection.entries.length);
-  const showScript = result.problemItems.length > 0 && result.verdict !== 'INCOMPLETE';
+  const showScript = walkAway ? !result.possibleScam : result.problemItems.length > 0 && result.verdict !== 'INCOMPLETE';
   const scriptNeeds = Math.ceil(INCOMPLETE_COVERAGE * inspection.entries.length);
 
   const copy = async (text: string, what: 'questions' | 'script') => {
@@ -139,7 +136,7 @@ export default function VerdictScreen() {
       <NightPanel style={styles.signal}>
         <VerdictSignal key={signature ?? ''} verdict={result.verdict} possibleScam={result.possibleScam} reveal night />
         <FuelGauge checked={checked} total={inspection.entries.length} label="Based on" flush />
-        {car.listingText ? (
+        {listingMatches.length ? (
           <AppText variant="caption" tone="onNightMuted">
             Also counts the warning signs in the listing text.
           </AppText>
@@ -158,7 +155,7 @@ export default function VerdictScreen() {
             {listingMatches.map((m) => (
               <View key={m.flag.id} style={styles.flag}>
                 <Tag label={flagTagLabel(m)} color={FLAG_COLOR[m.flag.severity]} icon="alert-circle" />
-                {m.matched.length ? <AppText variant="bodyStrong">“{m.matched.join('”, “')}”</AppText> : null}
+                {m.matched.length ? <AppText variant="bodyStrong">{m.matched.map(quoted).join(', ')}</AppText> : null}
                 <AppText variant="label">{m.flag.explanation}</AppText>
               </View>
             ))}
@@ -223,12 +220,17 @@ export default function VerdictScreen() {
       </Card>
 
       {showScript || (result.verdict === 'INCOMPLETE' && result.problemItems.length > 0) ? (
-        <SectionHead style={styles.head} icon="megaphone-outline" color={t.lane} title="Negotiation script" />
+        <SectionHead
+          style={styles.head}
+          icon="megaphone-outline"
+          color={t.lane}
+          title={walkAway ? 'How to say no' : 'Negotiation script'}
+        />
       ) : null}
       {showScript ? (
         <Card>
-          <ChoiceChips choices={TONES} value={tone} onChange={setTone} />
-          {costs && car.askingPrice == null ? (
+          {walkAway ? null : <ChoiceChips choices={TONES} value={tone} onChange={setTone} />}
+          {walkAway ? null : costs && car.askingPrice == null ? (
             <View style={{ gap: space.sm }}>
               <TextField
                 label="Asking price (for a suggested offer)"
@@ -236,7 +238,7 @@ export default function VerdictScreen() {
                 keyboardType="number-pad"
                 value={price}
                 onChangeText={setPrice}
-                placeholder={tr('e.g. 8500')}
+                placeholder={tr('e.g. {n}', { n: formatNumber(8500, 'us') })}
               />
               <Button
                 label="Save price"
@@ -254,14 +256,14 @@ export default function VerdictScreen() {
             </AppText>
           ) : null}
           <View style={[styles.script, { backgroundColor: t.sunken }]}>
-            <AppText>“{script}”</AppText>
+            <AppText raw>{quoted(script)}</AppText>
           </View>
           <Button
-            label="Copy the script"
+            label={walkAway ? 'Copy the text' : 'Copy the script'}
             icon="copy-outline"
             kind="secondary"
             onPress={() => {
-              track('script_copied', { tone });
+              track('script_copied', { tone: walkAway ? 'polite_no' : tone });
               copy(script, 'script');
             }}
           />

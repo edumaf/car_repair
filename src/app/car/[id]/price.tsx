@@ -10,7 +10,7 @@ import { aiIsSample } from '@/core/api/mode';
 import { FIELD_FLAGS } from '@/core/data/seed';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 
-import { currencySymbol, formatNumber, money, type Region } from '@/core/region';
+import { currencyAffix, formatNumber, money, type Region } from '@/core/region';
 import type { PricePosition } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
@@ -104,7 +104,6 @@ export default function PriceCheckScreen() {
   if (car.isPending || comps.isPending) return <LoadingState label="Loading…" />;
   if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
   const c = car.data;
-  const symbolFirst = region !== 'ro' && region !== 'eu';
   const unit = c.mileageUnit;
   const price = parseNumber(form.price);
 
@@ -239,12 +238,11 @@ export default function PriceCheckScreen() {
         ) : null}
         <TextField
           label="Price"
-          prefix={symbolFirst ? currencySymbol(region) || undefined : undefined}
-          suffix={symbolFirst ? undefined : currencySymbol(region)}
+          {...currencyAffix(region)}
           keyboardType="number-pad"
           value={form.price}
           onChangeText={(v) => setForm({ ...form, price: v })}
-          placeholder={tr('e.g. 7900')}
+          placeholder={tr('e.g. {n}', { n: formatNumber(7900, region) })}
         />
         <View style={styles.twoCols}>
           <View style={{ flex: 1 }}>

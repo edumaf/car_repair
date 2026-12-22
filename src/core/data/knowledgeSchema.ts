@@ -204,7 +204,9 @@ export function validateKnowledge(
         for (const e of p.engines) if (e !== 'all' && !engineIds.has(e)) problems.push(`${where}.${p.id}: unknown engine "${e}"`);
         if (p.engines.includes('all') && p.engines.length > 1)
           problems.push(`${where}.${p.id}: "all" must not be combined with engine ids`);
-        if (p.years && (p.years[0] > p.years[1] || p.years[1] < model.years[0] || p.years[0] > model.years[1])) {
+        // A page can cover a car that was sold later than its first one (the Audi 80 page and the Cabriolet).
+        const spans = model.names?.map((n) => n.years) ?? [model.years];
+        if (p.years && (p.years[0] > p.years[1] || !spans.some((y) => p.years![0] <= y[1] && p.years![1] >= y[0]))) {
           problems.push(`${where}.${p.id}: years outside the model's years`);
         }
         if (p.complaint_group && !refs.complaintGroups.has(p.complaint_group))

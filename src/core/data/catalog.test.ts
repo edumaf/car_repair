@@ -56,11 +56,10 @@ describe('catalog of makes and models (pick any car)', () => {
       .filter((m) => !m.partial)
       .map((m) => m.name);
     expect(vw).not.toContain('Golf'); // has full pages (only years no page covers come back, as `partial`)
-    expect(vw).toEqual(expect.arrayContaining(['Atlas', 'Taos']));
+    expect(vw).not.toContain('Atlas');
     expect(otherModelsForMake('Chery').map((m) => m.name)).toEqual(expect.arrayContaining(['Tiggo 7 Pro']));
-    // "Ka" has pages now; "Ka+" is a car of its own and must not be swallowed by it.
-    expect(modelPagesForMake('Ford').map((m) => m.model)).toContain('Ka');
-    expect(otherModelsForMake('Ford').map((m) => m.name)).toContain('Ka+');
+    // "Ka+" is a car of its own and must not be swallowed by "Ka".
+    expect(modelPagesForMake('Ford').map((m) => m.model)).toEqual(expect.arrayContaining(['Ka', 'Ka+']));
   });
 
   it('knows each model’s body type, and lists several only where the model came in several', () => {
@@ -85,8 +84,9 @@ describe('catalog of makes and models (pick any car)', () => {
       }
   });
 
-  it('grouped catalog makes still list their models (KGM / SsangYong was empty)', () => {
-    expect(otherModelsForMake('KGM / SsangYong').map((m) => m.name)).toEqual(expect.arrayContaining(['Tivoli', 'Korando']));
+  it('every make has something to pick (SsangYong and KGM are two makes)', () => {
+    expect(modelPagesForMake('SsangYong').map((m) => m.model)).toEqual(expect.arrayContaining(['Tivoli', 'Korando']));
+    expect(modelPagesForMake('KGM').map((m) => m.model)).toEqual(expect.arrayContaining(['Torres', 'Tivoli']));
     for (const make of listAllMakes())
       expect({ make, n: modelPagesForMake(make).length + otherModelsForMake(make).length }).not.toEqual({ make, n: 0 });
   });

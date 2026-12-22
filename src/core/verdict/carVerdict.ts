@@ -31,9 +31,7 @@ export function knowledgeOfCar(car: AssessedCar): CarKnowledge {
   return {
     model,
     problems: model ? problemsFor(model, engineId, car.year).relevant : [],
-    topGroups: [
-      ...new Set([...topComplaintGroups(car.report?.complaints ?? null), ...modelComplaintGroups(model, engineId, car.year)]),
-    ],
+    topGroups: [...new Set([...topComplaintGroups(car.report?.complaints ?? null), ...modelComplaintGroups(model, engineId, car.year)])],
   };
 }
 

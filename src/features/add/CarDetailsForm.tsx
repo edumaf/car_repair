@@ -1,7 +1,7 @@
 // Optional details when adding a car: asking price, mileage (in the region's unit), seller type.
 import { View } from 'react-native';
 
-import { currencySymbol, defaultMileageUnit, formatNumber } from '@/core/region';
+import { currencyAffix, defaultMileageUnit, formatNumber } from '@/core/region';
 import type { MileageUnit, SellerType } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
@@ -59,11 +59,11 @@ export function CarDetailsForm({
       {heading ? <AppText variant="heading">{heading}</AppText> : null}
       <TextField
         label="Asking price"
-        prefix={currencySymbol(region) || undefined}
+        {...currencyAffix(region)}
         keyboardType="number-pad"
         value={value.price}
         onChangeText={(price) => onChange({ ...value, price })}
-        placeholder={region === 'us' ? '15,900' : tr('e.g. 8500')}
+        placeholder={tr('e.g. {n}', { n: formatNumber(region === 'us' ? 15900 : 8500, region) })}
       />
       <TextField
         label="Mileage"
@@ -71,7 +71,7 @@ export function CarDetailsForm({
         keyboardType="number-pad"
         value={value.mileage}
         onChangeText={(mileage) => onChange({ ...value, mileage })}
-        placeholder={unit === 'mi' ? '62,000' : formatNumber(120000, region)}
+        placeholder={tr('e.g. {n}', { n: formatNumber(unit === 'mi' ? 62000 : 120000, region) })}
       />
       <ChoiceChips
         label="Who’s selling?"

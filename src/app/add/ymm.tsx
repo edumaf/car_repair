@@ -8,6 +8,7 @@ import { vehicleClient } from '@/core/api/clients';
 import type { Powertrain } from '@/core/types';
 import { displayMake, displayModel } from '@/core/vehicle/normalize';
 import { orderMakes } from '@/core/vehicle/popularMakes';
+import { errorText } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
@@ -190,7 +191,7 @@ export default function PickYmm() {
           <LoadingState label={step === 'make' ? 'Loading makes from NHTSA…' : 'Loading models from NHTSA…'} />
         ) : q.isError ? (
           <View>
-            <ErrorState title="Couldn’t load the list" message={(q.error as Error).message} onRetry={() => q.refetch()} />
+            <ErrorState title="Couldn’t load the list" message={errorText(q.error)} onRetry={() => q.refetch()} />
             {/* NHTSA's list needs the internet; ours doesn't. */}
             <Button label="Pick make and model instead" kind="ghost" icon="list-outline" onPress={() => router.replace('/add/model')} />
           </View>

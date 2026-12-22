@@ -22,6 +22,8 @@ import re
 import unicodedata
 
 from generations_more import ALSO, CHANGED, DOUBLE, LINES_MORE, NEW_MORE, NOT_SOLD_MORE, P_MORE, TOO_NEW_MORE, YEARS_MORE
+from generations_rest import (ALSO_REST, ENGINES_REST, FAULTS_REST, LINES_REST, NAMES_REST, NEW_REST, NOT_SOLD_REST, P_REST, TAKATA, TAKATA_SKIP, TAKATA_STOP,
+                              TOO_NEW_REST, YEARS_REST)
 
 REVIEW = "2026-12 classics: AI-drafted, needs the mechanic review"
 OUT = "data/models/classic.json"
@@ -237,7 +239,7 @@ Mercedes-Benz | Vito~W638~1996-2003, V-Class~W638~1996-2003 | van,mpv | 2.0-2.8 
 Mercedes-Benz | Vito~W639~2003-2014, Viano~W639~2003-2014 | van,mpv | 3.0-3.7 V6 petrol (190-258 hp)~g; 109-116 CDI (88-163 hp)~d; 120-122 CDI V6 (204-224 hp)~d | rustvan,cdi@2,om642@3 | prac
 Mercedes-Benz | S-Class~W140~1991-1998 | sedan | S 280-S 600 (193-394 hp)~g; S 300/S 350 TD (150-177 hp)~d | rust,harness@1 | comf
 Mercedes-Benz | S-Class~W220~1998-2005 | sedan | S 280-S 600 (204-500 hp)~g; S 320/S 400 CDI (197-260 hp)~d | airm,rust,cdi@2 | comf
-Audi | 80~B3 / B4~1986-1996, 90~B3~1987-1991, Cabriolet~B4~1991-2000, Coupe~B3 / B4~1988-1996 | sedan,estate,coupe,convertible | 1.6-2.0 (70-140 hp)~g; 2.3-2.8 (133-174 hp)~g; 1.9 D/TD/TDI (68-90 hp)~d | belt,rust | simple,cheap
+Audi | 80~B3 / B4~1986-1996, 90~B3 / B4~1987-1995, Cabriolet~B4~1991-2000, Coupe~B3 / B4~1988-1996 | sedan,estate,coupe,convertible | 1.6-2.0 (70-140 hp)~g; 2.3-2.8 (133-174 hp)~g; 1.9 D/TD/TDI (68-90 hp)~d | belt,rust | simple,cheap
 Audi | A6~C4~1994-1997, 100~C4~1990-1994 | sedan,estate | 1.8/2.0 (101-140 hp)~g; 2.3-2.8 (133-193 hp)~g; 1.9 TDI (90 hp)~d; 2.5 TDI five-cylinder (115-140 hp)~d | belt,rust | comf
 Audi | A8~D2~1994-2002 | sedan | 2.8/3.7/4.2 (174-310 hp)~g; 2.5/3.3 TDI (150-224 hp)~d | v6tdi@2,arms,belt | comf
 Audi | TT~8N~1998-2006 | coupe,convertible | 1.8 T (150-240 hp)~g; 3.2 VR6 (250 hp)~g | coils18t@1,cluster,beltvw@1 | drive
@@ -345,7 +347,7 @@ Toyota | Camry~XV10 / XV20~1991-2001 | sedan,estate | 2.2 (125-136 hp)~g; 3.0 V6
 Toyota | Camry~XV30~2001-2006 | sedan | 2.4 (152-160 hp)~g; 3.0/3.3 V6 (186-225 hp)~g | belt@2 | rel,comf
 Toyota | RAV4~XA10~1994-2000 | suv | 2.0 (120-178 hp)~g | rust,belt | rel,prac
 Toyota | RAV4~XA20~2000-2005 | suv | 1.8/2.0/2.4 (125-161 hp)~g; 2.0 D-4D (116 hp)~d | rust,belt@2 | rel,prac
-Toyota | Yaris~XP10~1999-2005 | hatchback,sedan | 1.0-1.5 (65-106 hp)~g; 1.4 D-4D (75 hp)~d | |
+Toyota | Yaris~XP10~1999-2005 | hatchback,sedan | 1.0-1.5 (65-106 hp)~g; 1.4 D-4D (75 hp)~d | | rel,eco
 Toyota | Hilux~5th / 6th gen~1988-2005 | pickup | 2.0-3.4 petrol (79-190 hp)~g; 2.4/2.5/2.8/3.0 diesel (78-125 hp)~d | rustframe | tough,4x4
 Toyota | Tacoma~1st gen~1995-2004 | pickup | 2.4/2.7 (142-150 hp)~g; 3.4 V6 (190 hp)~g | tacoma,belt@2 | tough,rel
 Toyota | Prius~XW10~1997-2003 | sedan | 1.5 hybrid (72-98 hp)~h | hybridbat | eco
@@ -803,7 +805,7 @@ def parse(line, too_new=False):
         "make": make, "model": first["model"], "generation": first["generation"], "years": first["years"],
         "markets": ["us"] if make in US_ONLY else ["eu"] if make in EU_MAKES else ["eu", "us"],
         "body": bodies.split(","), "engines": eng,
-        "strengths": [S[x.strip()] for x in strengths.split(",") if x.strip()] if problems else [],
+        "strengths": [S[x.strip()] for x in strengths.split(",") if x.strip()],
         "problems": problems,
         "buying_tips": [TIP] if problems and max(n["years"][1] for n in names) <= 2010 else [],
     }
@@ -823,31 +825,90 @@ def parse(line, too_new=False):
     return m
 
 
-NEW.update(NEW_MORE)
-P.update(P_MORE)
-CATALOG_YEARS.update(YEARS_MORE)
-NOT_SOLD.update(NOT_SOLD_MORE)
+NEW.update({**NEW_MORE, **NEW_REST})
+P.update({**P_MORE, **P_REST})
+CATALOG_YEARS.update({**YEARS_MORE, **YEARS_REST})
+NOT_SOLD.update({**NOT_SOLD_MORE, **NOT_SOLD_REST})
+for page, cars in ALSO_REST.items():
+    ALSO.setdefault(page, []).extend(cars)
 for old, new in CHANGED.items():
     if LINES.count(old) != 1:
         raise SystemExit(f"CHANGED matches {LINES.count(old)} lines: {old}")
     LINES = LINES.replace(old, new)
 LINES += LINES_MORE
 TOO_NEW += TOO_NEW_MORE
+LINES += LINES_REST
+TOO_NEW += TOO_NEW_REST
+split = len(LINES.split("\n"))
+all_lines = LINES.split("\n") + TOO_NEW.split("\n")
+for start, extra in NAMES_REST.items():
+    at = [i for i, x in enumerate(all_lines) if x.startswith(start)]
+    if len(at) != 1:
+        raise SystemExit(f"NAMES_REST matches {len(at)} lines: {start}")
+    cols = all_lines[at[0]].split(" | ")
+    all_lines[at[0]] = " | ".join([cols[0], f"{cols[1]}, {extra}", *cols[2:]])
+LINES = "\n".join(all_lines[:split])
+TOO_NEW = "\n".join(all_lines[split:])
 
 models = [parse(x) for x in LINES.strip().splitlines() if x.strip() and not x.startswith("#")]
 models += [parse(x, True) for x in TOO_NEW.strip().splitlines() if x.strip()]
 note = ("Older generations back to 1992 (owner request 2026-12-21), written by scripts/catalog/generations_classic.py. AI-drafted from general"
         " automotive knowledge (commonly reported issues). NOT a diagnosis and not exhaustive. A mechanic must review before launch.")
+
+
+def add_faults(m):
+    """FAULTS_REST and the Takata air bag recall on a page, whichever script wrote it. Running it twice changes nothing."""
+    own = {"takata_air_bag", "takata_air_bag_2", "takata_stop_drive", *(P[code] for code, _, _ in FAULTS_REST.get(m["id"], []))}
+    m["problems"] = [p for p in m["problems"] if p["id"] not in own]
+    found = [(P[code], yrs, only) for code, yrs, only in FAULTS_REST.get(m["id"], [])]
+    if m["id"] in TAKATA_STOP:
+        found.append(("takata_stop_drive", TAKATA_STOP[m["id"]], None))
+    elif m["id"] not in TAKATA_SKIP:
+        cars = m.get("names") or [m]
+        spans = {}
+        for n in cars:
+            make = "Opel / Vauxhall" if n["make"] in ("Opel", "Vauxhall") else n["make"]
+            for a, b in TAKATA.get(make, {}).get(n["model"], []):
+                lo, hi = max(a, n["years"][0]), min(b, n["years"][1])
+                # One shared year is the changeover to the next generation, not a recall of this one.
+                if hi > lo or (hi == lo and a == b):
+                    spans.setdefault(n["model"], []).append((lo, hi))
+        everyone = {n["model"] for n in cars}
+        years = sorted({x for v in spans.values() for x in v})
+        if years:
+            found.append(("takata_air_bag", [min(a for a, _ in years), max(b for _, b in years)], None if set(spans) == everyone else sorted(spans)))
+    for pid, yrs, only in found:
+        p = {k: v for k, v in copy.deepcopy(NEW[pid]).items() if v is not None}
+        p = {"id": pid, **p, "engines": ["all"]}
+        if yrs and (yrs[0] > m["years"][0] or yrs[1] < m["years"][1] or m.get("names")):
+            p["years"] = list(yrs)
+        if only:
+            p["cars"] = only
+        m["problems"].append(p)
+        takata_pages.append((m["id"], pid, yrs, only))
+    if found and m["problems"]:
+        m.pop("not_listed", None)
+    if m.get("not_listed"):
+        m["strengths"] = []
+
+
+takata_pages = []
+for m in models:
+    add_faults(m)
 json.dump({"_meta": {"version": 1, "note": note}, "models": models}, open(OUT, "w"), ensure_ascii=False, indent=1)
 open(OUT, "a").write("\n")
 
 extra_done = set()
+other_pages = {}
+all_ids = {m["id"] for m in models}
 for f in sorted(glob.glob("data/models/*.json")):
     if f == OUT:
         continue
     d = json.load(open(f))
     hit = False
     for m in d["models"]:
+        all_ids.add(m["id"])
+        other_pages[m["id"]] = m
         if m["id"] in EXTRA_NAMES:
             m["names"] = [{"make": a, "model": b, "generation": g, "years": [y0, y1], **({"engines": e} if e else {})}
                           for a, b, g, y0, y1, e in EXTRA_NAMES[m["id"]]]
@@ -863,12 +924,17 @@ for f in sorted(glob.glob("data/models/*.json")):
         if m["id"] in GENERATIONS:
             m["generation"] = GENERATIONS[m["id"]]
             hit = True
+        before = json.dumps(m["problems"], ensure_ascii=False)
+        add_faults(m)
+        hit = hit or json.dumps(m["problems"], ensure_ascii=False) != before
     if hit:
         open(f, "w").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
 
 
 if extra_done != {*EXTRA_NAMES, *ALSO}:
     raise SystemExit(f"no page for { {*EXTRA_NAMES, *ALSO} - extra_done}")
+if lost := {*FAULTS_REST, *TAKATA_STOP, *TAKATA_SKIP} - all_ids:
+    raise SystemExit(f"no page for {lost}")
 
 
 def catalog_entries(spec):
@@ -882,6 +948,10 @@ def catalog_entries(spec):
 
 
 cat = json.load(open("data/catalog.json"))
+# SsangYong has been called KGM since 2023: two makes, each with the cars sold under that name.
+for m in cat["makes"]:
+    if m["make"] == "KGM / SsangYong":
+        m["make"] = "SsangYong"
 by_make = {m["make"]: m for m in cat["makes"]}
 for make, spec in {**CATALOG_90S, **NEW_MAKES}.items():
     if make not in by_make:
@@ -905,6 +975,13 @@ for m in models:
             continue
         eng = [e for e in m["engines"] if not isinstance((n.get("engines") or [None])[0], str) or e["id"] in n["engines"]]
         mk["models"].append({"name": n["model"], "body": m["body"], "years": list(n["years"]), "engines": [[e["name"], e["fuel"]] for e in eng]})
+for page, cars in ALSO_REST.items():
+    for make, name, _, a, b, only in cars:
+        if any(key(x["name"]) == key(name) for x in by_make[make]["models"]):
+            continue
+        m = other_pages[page]
+        by_make[make]["models"].append({"name": name, "body": m["body"], "years": [min(c[3] for c in cars if c[1] == name), max(c[4] for c in cars if c[1] == name)],
+                                        "engines": [[e["name"], e["fuel"]] for e in m["engines"] if not only or e["id"] in only]})
 for make, name in DOUBLE:
     by_make[make]["models"] = [x for x in by_make[make]["models"] if x["name"] != name]
 cat["makes"].sort(key=lambda m: slug(m["make"]))
@@ -912,9 +989,11 @@ for (make, name), to in CATALOG_YEARS.items():
     for m in by_make[make]["models"]:
         if m["name"] == name and to:
             m["years"] = to if isinstance(to, list) else [m["years"][0], to]
+for (make, name), engines in ENGINES_REST.items():
+    next(m for m in by_make[make]["models"] if m["name"] == name)["engines"] = engines
 for (make, name), gap in NOT_SOLD.items():
     for m in by_make.get(make, {"models": []})["models"]:
-        if m["name"] == name:
+        if m["name"] == name and gap:
             m["not_sold"] = gap
 lines = ["{", ' "_meta": ' + json.dumps(cat["_meta"], ensure_ascii=False) + ",", ' "makes": [']
 for i, mk in enumerate(cat["makes"]):

@@ -51,19 +51,18 @@ const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 
 export type Tone = 'friendly' | 'firm';
 
-/** The script the buyer can read or copy. `issues` are plain names, most expensive first. */
+const listed = (issues: readonly string[]) => {
+  const [a, b] = issues.map((s) => tr(s));
+  if (issues.length > 2) return tr('{a}, {b} and other issues', { a, b });
+  return b ? tr('{a} and {b}', { a, b }) : a;
+};
+
+/** The script the buyer can read or copy. `issues`: names of the found problems (problemNames), most serious first. */
 export function negotiationScript(
   tone: Tone,
   input: { issues: readonly string[]; estimate: CostRange | null; offer: number | null },
 ): string {
-  // Plain names in the sentence: "timing belt + water pump", not "… (interference engines: critical if overdue)".
-  const top = input.issues.slice(0, 2).map((s) =>
-    tr(s)
-      .replace(/\s*\([^)]*\)/g, '')
-      .trim()
-      .toLowerCase(),
-  );
-  const issues = top.length === 2 ? tr('{a} and {b}', { a: top[0], b: top[1] }) : (top[0] ?? tr('a few issues'));
+  const issues = listed(input.issues);
   const cost = input.estimate
     ? tr(', which typically cost {low}–{high} to fix', { low: usd(input.estimate.low), high: usd(input.estimate.high) })
     : '';
@@ -79,4 +78,11 @@ export function negotiationScript(
       ? tr(' My offer is {offer}, and I can do it today.', { offer: usd(input.offer) })
       : tr(' I need the price to reflect that.');
   return tr('I’m interested, but the inspection showed {issues}{cost}.', { issues, cost }) + offer;
+}
+
+/** "Walk away" gets no offer, only a polite way out. */
+export function politeNo(issues: readonly string[]): string {
+  return issues.length
+    ? tr('Thanks for showing me the car. The inspection showed {issues}, so it isn’t the right one for me.', { issues: listed(issues) })
+    : tr('Thanks for your time, but this isn’t the right car for me.');
 }

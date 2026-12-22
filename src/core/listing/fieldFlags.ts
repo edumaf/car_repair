@@ -15,11 +15,7 @@ export function priceFarBelowSimilar(askingPrice: number | null, price: PriceChe
   return reference != null && reference > 0 && askingPrice < reference * FAR_BELOW_SHARE;
 }
 
-const fold = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 const MILEAGE_PATTERNS = [
   /\b\d{1,3}(?:[,. ]\d{3})+\s*(?:mi|miles|km|kms|kilomet\w*)\b/, // 112,000 miles · 180.000 km
@@ -34,7 +30,13 @@ export function mentionsMileage(text: string): boolean {
   return MILEAGE_PATTERNS.some((re) => re.test(t));
 }
 
-const asListingFlag = (f: FieldFlag): ListingFlag => ({ id: f.id, match: [], severity: f.severity, explanation: f.explanation, ask_seller: f.ask_seller });
+const asListingFlag = (f: FieldFlag): ListingFlag => ({
+  id: f.id,
+  match: [],
+  severity: f.severity,
+  explanation: f.explanation,
+  ask_seller: f.ask_seller,
+});
 
 export interface ListingInput {
   listingText: string | null;

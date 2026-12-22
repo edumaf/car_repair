@@ -19,11 +19,13 @@ export const SELF_CHECK_DISCLAIMER =
 
 export const REPAIR_COST_DISCLAIMER = 'Typical US range at an independent shop. Your price will vary.';
 
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 /** "Why" lines, one per rule that fired (CLAUDE.md §8.2). Built when shown, in the current language. */
 export const REASON = {
   scamFlag: (n: number) =>
     n === 1 ? tr('The listing has a classic scam warning sign.') : tr('The listing has {n} classic scam warning signs.', { n }),
-  criticalProblem: (title: string) => tr('{title}: serious problem found.', { title: tr(title) }),
+  criticalProblem: (problem: string) => tr('{problem}: a serious problem.', { problem: capital(tr(problem)) }),
   criticalFlag: (n: number) =>
     n === 1
       ? tr('The listing has a serious warning sign (title, legal or structural).')
@@ -37,13 +39,13 @@ export const REASON = {
     pct === 0
       ? tr('No checks done yet, so there may be more to find.')
       : tr('Only {pct}% of the checks are done, so there may be more to find.', { pct }),
-  majorProblem: (title: string) => tr('{title}: problem found, can be costly.', { title: tr(title) }),
+  majorProblem: (problem: string) => tr('{problem}: can be costly.', { problem: capital(tr(problem)) }),
   notSureCritical: (title: string) => tr('{title}: important, and you weren’t sure.', { title: tr(title) }),
   majorFlag: (n: number) =>
     n === 1
       ? tr('The listing has a warning sign that needs proof from the seller.')
       : tr('The listing has {n} warning signs that need proof from the seller.', { n }),
-  minorProblem: (title: string) => tr('{title}: small problem found.', { title: tr(title) }),
+  minorProblem: (problem: string) => tr('{problem}: a small problem.', { problem: capital(tr(problem)) }),
   get priceAbove() {
     return tr('The asking price is above similar cars you compared.');
   },

@@ -17,6 +17,8 @@ export const checklistItemSchema = z.object({
   section: id,
   powertrain: z.array(z.enum(['all', 'gas', 'diesel', 'hybrid', 'ev'])).min(1),
   title: z.string().min(1),
+  /** What was found when it's marked as a problem ("worn tires"): reads well alone and after "The inspection showed". */
+  problem: z.string().regex(/^[a-z0-9A-Z].*[^.:]$/),
   how_to_check: z.array(z.string().min(1)).min(1),
   bad_signs: z.array(z.string().min(1)).min(1),
   /** What to ask the seller when this check is marked as a problem: a full sentence that never accuses them. */

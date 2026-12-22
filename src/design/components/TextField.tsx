@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     minHeight: minTouch + 4,
   },
-  input: { flex: 1, paddingVertical: space.sm },
+  input: { flex: 1, minWidth: 0, paddingVertical: space.sm },
   multi: { alignItems: 'flex-start', paddingVertical: space.xs },
   multiInput: { minHeight: 88, textAlignVertical: 'top' },
 });

@@ -1,5 +1,5 @@
 import { CHECKLIST_ITEMS, LISTING_FLAGS } from '../data/seed';
-import { PPI_QUESTION, negotiationScript, roundTo50, sellerQuestions, suggestedOffer } from './negotiation';
+import { PPI_QUESTION, negotiationScript, politeNo, roundTo50, sellerQuestions, suggestedOffer } from './negotiation';
 
 describe('sellerQuestions', () => {
   it('combines flags, problem items, recalls and always the PPI question (deduped)', () => {
@@ -56,31 +56,35 @@ describe('suggestedOffer', () => {
 });
 
 describe('negotiationScript', () => {
-  const base = { issues: ['Worn tires', 'Brake pads', 'Dent'], estimate: { low: 700, high: 1500 }, offer: 9350 };
-  it('friendly and firm tones mention the top 2 issues, the range and the offer', () => {
+  const base = { issues: ['worn tires', 'brake problems'], estimate: { low: 700, high: 1500 }, offer: 9350 };
+  it('friendly and firm tones mention the issues, the range and the offer', () => {
     const f = negotiationScript('friendly', base);
     const m = negotiationScript('firm', base);
     for (const s of [f, m]) {
-      expect(s).toContain('worn tires and brake pads');
+      expect(s).toContain('worn tires and brake problems, which');
       expect(s).toContain('$700–$1,500');
       expect(s).toContain('$9,350');
-      expect(s).not.toContain('dent');
     }
     expect(f).not.toEqual(m);
   });
 
-  it('leaves the notes in brackets out of the sentence', () => {
-    const s = negotiationScript('friendly', {
-      issues: ['Timing belt + water pump (interference engines: critical if overdue)', 'Rust repair (localized)'],
-      estimate: null,
-      offer: null,
-    });
-    expect(s).toContain('timing belt + water pump and rust repair.');
-    expect(s).not.toContain('(');
+  it('says there is more when the price range covers more than the two it names', () => {
+    expect(negotiationScript('firm', { ...base, issues: [...base.issues, 'dents and scratches'] })).toContain(
+      'worn tires, brake problems and other issues, which',
+    );
+  });
+
+  it('names every problem so that it reads well in the sentence and on its own', () => {
+    for (const i of CHECKLIST_ITEMS) {
+      expect(i.problem).toMatch(/^(?:[a-z]|VIN |12V |EV )/); // no capital inside a sentence
+      expect(i.problem).not.toMatch(/\bno problem|normal|\bOK\b|plausible/);
+      expect(politeNo([i.problem])).toContain(`showed ${i.problem}, so`);
+    }
+    expect(politeNo([])).toBe('Thanks for your time, but this isn’t the right car for me.');
   });
 
   it('works without an offer or estimate', () => {
-    expect(negotiationScript('friendly', { issues: ['Worn tires'], estimate: null, offer: null })).toMatch(
+    expect(negotiationScript('friendly', { issues: ['worn tires'], estimate: null, offer: null })).toMatch(
       /worn tires\. Is there some room on the price\?$/,
     );
   });

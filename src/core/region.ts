@@ -130,9 +130,15 @@ export function formatDate(when: number | string, r: Region = region): string {
   return [day, month, year].join(r === 'ro' || r === 'eu' ? '.' : '/');
 }
 
+/** Where the currency goes in a price field: before the number for $ and £, after it for € (like money() below). */
+export function currencyAffix(r: Region = region): { prefix?: string; suffix?: string } {
+  const sym = currencySymbol(r);
+  if (!sym) return {};
+  return sym === '€' ? { suffix: sym } : { prefix: sym };
+}
+
 /** "$15,900" / "£8,500" / "8.500 €" (Romania, Europe) / "8,500" (no symbol for "other"). */
 export function money(n: number, r: Region = region): string {
-  const sym = currencySymbol(r);
-  const v = formatNumber(n, r);
-  return r === 'ro' || r === 'eu' ? `${v} ${sym}` : `${sym}${v}`;
+  const { prefix = '', suffix } = currencyAffix(r);
+  return `${prefix}${formatNumber(n, r)}${suffix ? ` ${suffix}` : ''}`;
 }

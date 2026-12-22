@@ -42,9 +42,8 @@ describe('mentionsMileage', () => {
     'Rulaj 210000, carte service',
     'kilometraj: 145000',
   ])('finds it in "%s"', (text) => expect(mentionsMileage(text)).toBe(true));
-  it.each(['Runs great, cold AC, new tires. $4,900 OBO', 'Vând Logan 2012, stare foarte bună, acte la zi'])(
-    'finds none in "%s"',
-    (text) => expect(mentionsMileage(text)).toBe(false),
+  it.each(['Runs great, cold AC, new tires. $4,900 OBO', 'Vând Logan 2012, stare foarte bună, acte la zi'])('finds none in "%s"', (text) =>
+    expect(mentionsMileage(text)).toBe(false),
   );
 });
 
@@ -52,7 +51,9 @@ describe('listingFlagsForCar', () => {
   const ids = (m: { flag: { id: string } }[]) => m.map((x) => x.flag.id);
 
   it('adds the price flag even without listing text', () => {
-    expect(ids(listingFlagsForCar({ listingText: null, askingPrice: 5000, mileage: 100000 }, fit(10000)))).toEqual(['price_far_below_similar']);
+    expect(ids(listingFlagsForCar({ listingText: null, askingPrice: 5000, mileage: 100000 }, fit(10000)))).toEqual([
+      'price_far_below_similar',
+    ]);
   });
 
   it('flags missing mileage only with listing text and no mileage entered', () => {

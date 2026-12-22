@@ -305,3 +305,29 @@ describe('adviceFor (strengths and tips for this engine only)', () => {
     expect(adviceFor(texts, null, 'hybrid')).toContain('Reliable petrol');
   });
 });
+
+describe('findModelsByName: NHTSA’s own names find our page (a scanned US BMW found none)', () => {
+  it.each([
+    ['BMW', '328i', 2012, 'bmw_3_e90'],
+    ['BMW', 'M340i', 2016, 'bmw_3_f30'],
+    ['BMW', 'M3', 2016, 'bmw_m3_f80_c'],
+    ['BMW', '750i, B7', 2018, 'bmw_7_series_g11_g12_c'],
+    ['MINI', 'Cooper', 2010, 'mini_cooper_hatch_r56_c'],
+    ['MINI', 'Cooper Countryman', 2014, 'mini_cooper_hatch_r56_c'],
+    ['Ford', 'F-250', 2005, 'ford_f_250_super_duty_1st_2nd_gen_c'],
+    ['Chrysler', 'Town and Country', 2010, 'chrysler_town_country_5th_gen_c'],
+    ['Dodge', 'Ram', 2005, 'dodge_ram_1500_2nd_3rd_gen_c'],
+    ['Toyota', 'Scion tC', 2009, 'scion_tc_1st_gen_c'],
+    ['Volvo', 'V60CC', 2017, 'volvo_xc60_1'],
+    ['Infiniti', 'M35', 2008, 'infiniti_m_y50_c'],
+    ['Jaguar', 'XK', 2015, 'jaguar_xk_x150_c'], // the last US model year, built in 2014
+  ] as const)('%s %s %i', (make, model, year, id) => {
+    expect(findModelsByName(make, model, year).map((m) => m.id)).toContain(id);
+  });
+
+  it('never takes one car for another with a shorter name', () => {
+    expect(findModelsByName('BMW', 'M340i', 2021).map((m) => m.model)).not.toContain('M3');
+    expect(findModelsByName('BMW', 'M550i', 2019).map((m) => m.model)).not.toContain('M5');
+    expect(findModelsByName('BMW', 'X9', 2020)).toEqual([]);
+  });
+});

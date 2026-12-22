@@ -42,6 +42,16 @@ export interface VerdictResult {
 
 export const INCOMPLETE_COVERAGE = 0.4;
 
+const SEVERITY_ORDER: Severity[] = ['critical', 'major', 'minor', 'info'];
+
+/** The found problems by name ("worn tires"), most serious first, then the most expensive to fix. */
+export function problemNames(result: Pick<VerdictResult, 'problemItems'>): string[] {
+  const cost = (i: ChecklistItem) => (i.repair_cost_id ? (getRepairCost(i.repair_cost_id)?.high ?? 0) : 0);
+  return [...result.problemItems]
+    .sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) || cost(b) - cost(a))
+    .map((i) => i.problem);
+}
+
 const bySeverity = (items: ChecklistItem[], s: Severity) => items.filter((i) => i.severity === s);
 
 export function computeVerdict(input: VerdictInput): VerdictResult {
@@ -65,13 +75,13 @@ export function computeVerdict(input: VerdictInput): VerdictResult {
   // Reasons for every rule that holds, most serious first (the verdict comes from the first one).
   const reasons: string[] = [];
   if (scam.length) reasons.push(REASON.scamFlag(scam.length));
-  critical.forEach((i) => reasons.push(REASON.criticalProblem(i.title)));
+  critical.forEach((i) => reasons.push(REASON.criticalProblem(i.problem)));
   if (criticalFlags.length) reasons.push(REASON.criticalFlag(criticalFlags.length));
   if (coverage < INCOMPLETE_COVERAGE) reasons.push(REASON.lowCoverage(Math.round(coverage * 100)));
-  major.forEach((i) => reasons.push(REASON.majorProblem(i.title)));
+  major.forEach((i) => reasons.push(REASON.majorProblem(i.problem)));
   notSureCritical.forEach((i) => reasons.push(REASON.notSureCritical(i.title)));
   if (majorFlags.length) reasons.push(REASON.majorFlag(majorFlags.length));
-  minor.forEach((i) => reasons.push(REASON.minorProblem(i.title)));
+  minor.forEach((i) => reasons.push(REASON.minorProblem(i.problem)));
   if (input.pricePosition === 'above') reasons.push(REASON.priceAbove);
 
   let verdict: Verdict;

@@ -92,8 +92,8 @@ describe('reasons and extras', () => {
         listingFlags: [flag('as_is')],
       }),
     );
-    expect(r.reasons[0]).toMatch(/shift.*: serious problem found\.$/i);
-    expect(r.reasons.some((x) => /: small problem found\.$/.test(x))).toBe(true);
+    expect(r.reasons[0]).toMatch(/^Rough or slipping gear shifts: a serious problem\.$/);
+    expect(r.reasons.some((x) => /^Dents and scratches: a small problem\.$/.test(x))).toBe(true);
     expect(r.reasons[r.reasons.length - 1]).toMatch(/2 recalls/);
     expect(r.knownIssueOverlap).toEqual(['transmission']);
   });
