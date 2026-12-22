@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **642 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **646 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -283,7 +283,8 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
     serious ones come first; a scanned US VIN finds its page when NHTSA names it differently (328i, Cooper, F-250).
   - **Search from the first step:** "golf 6", "bmw e36", "vw", "Seria 3" on **Which make?** (used to find nothing). US list:
     "f150" finds F-150.
-  - **Verdict "Walk away" / "Possible scam": "How to say no"**, a short polite refusal instead of a negotiation script.
+  - **Verdict "Walk away" (a serious problem): "How to say no"**, a short polite refusal instead of a negotiation script.
+    "Possible scam" shows no text to send at all.
   - **Bugs fixed:** very quick taps in the inspection could lose or change an answer (24 of 30 kept, now 30 of 30); notes and
     photos could overwrite each other; photos disappeared after an app update; double taps opened two screens; a car
     already priced under the fair range got an offer with no repairs taken off; settings were lost by "Delete my data"; "7.900 €" was
@@ -298,7 +299,14 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
     copied Expo Router's functions (`...expoRouter`) before the first screen was drawn; on the phone the copies only
     throw. The browser preview loads files in another order, so it didn't show. `navigationReal.test.tsx` now runs the
     real router the phone's way.
-  - **Checked only in a browser preview** (SE + Pro Max, EN + RO, light + dark, larger text), not on a phone.
+  - **New test `src/appWalk.test.tsx`:** the whole app in its iPhone version (real screens, router and database code),
+    used like a person does: welcome → car from the list → US car by VIN → 24 quick checks → verdict → scam ad → every page
+    in English and Romanian → delete all data. Any console error fails it. Also run once by hand: about 390 presses, every
+    button on every page. Left out (they need a real phone): camera, photos, sharing.
+  - **Last polish:** section lamps sit next to their title; facts break between items ("12 rechemări" stays together); known
+    issues in the verdict are a line with a flag, not a two-line pill; tighter chips on small phones; no lone pencil under
+    the price/mileage chips (each chip opens the form); a note that recall texts are NHTSA's own, in English.
+  - **Looks checked only in a browser preview** (SE + Pro Max, EN + RO, light + dark, larger text), not on a phone.
 - **Generators** (edit these, never the JSON; run from the repo root, in this order, twice gives the same result):
   `python3 scripts/catalog/generations_2026.py && python3 scripts/catalog/generations_classic.py && python3
   scripts/catalog/engines_per_car.py`. `generations_more.py`, `generations_rest.py` and `generations_us.py` hold more
@@ -652,7 +660,8 @@ Expo Go fully on the phone and scan the QR code.
    **Problem**. Verdict: traffic light on a dark panel with the gauge, "Why", a real question for the seller for each
    problem, **Negotiation script**, **Decided?** with 3 chips, Share card, "Back to the checklist" as a link. Then the
    car → Listing → paste `Car is in storage, payment by wire transfer` → Check the listing → the verdict is **Possible
-   scam** and the script became **How to say no**.
+   scam** and there is no script. On another car, answer the check **VIN matches everywhere** with **Problem** → the
+   verdict is **Walk away** with **How to say no**.
 6. **Diagnose:** a grid of 9 lamps; tap **Noises** → the list below changes. Warning lights shows the code-reader tip.
    Search `P0301` → causes with the small "Most likely" gauge; "Try yourself" in black text with a tool icon.
 7. **Premium tools:** Settings → Developer → Simulate Premium on. Garage → Compare cars → pick 2 → both fit, no sideways

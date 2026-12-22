@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { isRunningInExpoGo } from 'expo';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { LogBox, ScrollView, StyleSheet } from 'react-native';
 
 import { rawSeed } from '@/core/data/seed';
 import { rawParts } from '@/core/data/parts';
@@ -19,7 +20,10 @@ import { tr } from '@/core/i18n/i18n';
 import { useLang } from '@/hooks/useLang';
 
 SplashScreen.preventAutoHideAsync();
-SplashScreen.setOptions({ fade: true, duration: 300 });
+// Expo Go shows its own splash screen and only warns about ours.
+if (!isRunningInExpoGo()) SplashScreen.setOptions({ fade: true, duration: 300 });
+// The "Done" bar over number keyboards still needs it; the notice would only cover the screen while testing.
+LogBox.ignoreLogs([/^InputAccessoryView is deprecated/]);
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
 

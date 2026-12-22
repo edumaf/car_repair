@@ -28,7 +28,8 @@ export function SectionHead({
   // disappear on it, so they're lit for the night instead (a dim lamp stays visible, amber stays amber).
   const lamp = color === t.faint ? 'rgba(244,247,251,0.45)' : color === '#B45309' ? t.lane : color;
   return (
-    <View style={[styles.sectionHead, style]}>
+    // With a line of text under the title, the lamp stays next to the title instead of floating in the middle.
+    <View style={[styles.sectionHead, sub ? styles.withSub : null, style]}>
       <View style={[styles.sectionLamp, { backgroundColor: t.night, borderColor: t.nightRaised }]}>
         <Ionicons name={icon} size={17} color={lamp} />
       </View>
@@ -49,5 +50,6 @@ export function SectionHead({
 
 const styles = StyleSheet.create({
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  withSub: { alignItems: 'flex-start' },
   sectionLamp: { width: 32, height: 32, borderRadius: 9, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

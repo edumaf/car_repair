@@ -41,7 +41,7 @@ import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media
 import { getFlags } from '@/state/appFlags';
 import { useCar, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { infoLine, quoted, tr, trGen } from '@/core/i18n/i18n';
+import { getLang, infoLine, quoted, tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
@@ -122,6 +122,12 @@ function RecallsCard({ recalls }: { recalls: Recall[] | null }) {
               onPress={() => setAll((x) => !x)}
             />
           ) : null}
+          {/* We never translate or shorten the meaning of an official text; say why it's in English. */}
+          {getLang() === 'en' ? null : (
+            <AppText variant="caption" tone="muted">
+              Official NHTSA text, only available in English.
+            </AppText>
+          )}
         </>
       )}
     </Card>

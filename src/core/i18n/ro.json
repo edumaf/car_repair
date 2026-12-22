@@ -803,7 +803,7 @@
   "Pasted text is checked on your phone. Nothing is uploaded.": "Textul lipit e verificat pe telefonul tău. Nu se trimite nimic.",
   "Common warning signs in the ad: scams, missing papers, hidden damage.": "Semne de alarmă frecvente în anunț: țepe, acte lipsă, daune ascunse.",
   "Still deciding": "Mă mai gândesc",
-  "Bought it": "Am cumpărat-o",
+  "Bought it": "Cumpărată",
   "Fair price": "Preț corect",
   "Same model, ±1 year. Open a site, then add 3 to 6 listings below.": "Același model, ±1 an. Deschide un site, apoi adaugă mai jos 3–6 anunțuri.",
   "Similar listings": "Anunțuri similare",
@@ -868,5 +868,6 @@
   "Paste them into a message to the seller.": "Lipește-le într-un mesaj către vânzător.",
   "Serious warning": "Avertisment grav",
   "Make, model or code, e.g. BMW E36": "Marcă, model sau cod, ex. BMW E36",
-  "No car matches “{search}”.": "Nicio mașină nu se potrivește cu „{search}”."
+  "No car matches “{search}”.": "Nicio mașină nu se potrivește cu „{search}”.",
+  "Official NHTSA text, only available in English.": "Text oficial NHTSA, disponibil doar în engleză."
 }

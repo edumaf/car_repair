@@ -138,7 +138,9 @@ function CarCard({
     car.askingPrice != null ? money(car.askingPrice) : null,
     car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null,
     recalls != null ? plural(recalls, '{n} recall', '{n} recalls', '{n} de rechemări') : null,
-  ].filter(Boolean);
+  ]
+    .filter((x) => x !== null)
+    .map((x) => x.replace(/ /g, '\u00a0')); // a long line breaks between facts, never "12 / recalls"
   return (
     <View style={[styles.card, { backgroundColor: t.surface, borderColor: selected ? t.brand : t.border }]}>
       <Pressable

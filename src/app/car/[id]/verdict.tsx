@@ -157,14 +157,14 @@ export default function VerdictScreen() {
           </View>
         ) : null}
         {result.knownIssueOverlap.length ? (
-          <View style={styles.tags}>
+          <View style={{ gap: space.xs, marginTop: space.xs }}>
             {result.knownIssueOverlap.map((g) => (
-              <Tag
-                key={g}
-                label={tr('Known issue for this model: {area}', { area: tr(complaintGroupLabel(g)) })}
-                color="brand"
-                icon="flag"
-              />
+              <View key={g} style={styles.known}>
+                <Ionicons name="flag" size={16} color={t.brand} style={{ marginTop: 2 }} />
+                <AppText variant="label" tone="brand" style={{ flex: 1 }}>
+                  {tr('Known issue for this model: {area}', { area: tr(complaintGroupLabel(g)) })}
+                </AppText>
+              </View>
             ))}
           </View>
         ) : null}
@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
   head: { marginTop: space.md },
   copy: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   bullet: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xs },
+  known: { flexDirection: 'row', gap: space.sm },
   flags: { gap: space.sm, marginTop: space.xs },
   flag: { gap: space.xs, alignItems: 'flex-start' },
   repairRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },

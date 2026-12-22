@@ -50,7 +50,6 @@ function DetailChip({ value, empty, onPress }: { value: string | null; empty: st
 /** `hint` explains why the details matter here (e.g. the price check needs both). `variant="chips"`: the car report's
  *  compact row of chips under the dashboard instead of a card. */
 export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarRecord; hint?: string; variant?: 'card' | 'chips' }) {
-  const t = useTheme();
   const update = useUpdateCar(car.id);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<CarDetails>(() => fromCar(car));
@@ -61,22 +60,12 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
   };
 
   if (!editing && variant === 'chips') {
-    const anySet = car.askingPrice != null || car.mileage != null || car.sellerType !== 'unknown';
+    // Each chip opens the form, filled in or not.
     return (
       <View style={styles.chips}>
         <DetailChip value={car.askingPrice != null ? money(car.askingPrice) : null} empty="Asking price" onPress={edit} />
         <DetailChip value={car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null} empty="Mileage" onPress={edit} />
         <DetailChip value={car.sellerType !== 'unknown' ? tr(SELLER_LABELS[car.sellerType]) : null} empty="Seller" onPress={edit} />
-        {anySet ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr('Edit price and mileage')}
-            onPress={edit}
-            style={styles.pencil}
-            hitSlop={6}>
-            <Ionicons name="create-outline" size={18} color={t.brand} />
-          </Pressable>
-        ) : null}
       </View>
     );
   }
@@ -135,5 +124,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  pencil: { minHeight: minTouch, minWidth: minTouch, alignItems: 'center', justifyContent: 'center' },
 });

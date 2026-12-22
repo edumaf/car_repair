@@ -182,7 +182,14 @@ function SimulatePremium() {
       icon="star-outline"
       title="Simulate Premium"
       subtitle="Test Premium features in Expo Go"
-      right={<Switch value={premium} onValueChange={(v) => saveFlag('simulatePremium', v)} trackColor={{ true: t.brand }} />}
+      right={
+        <Switch
+          value={premium}
+          onValueChange={(v) => saveFlag('simulatePremium', v)}
+          trackColor={{ true: t.brand }}
+          accessibilityLabel={tr('Simulate Premium')}
+        />
+      }
     />
   );
 }
