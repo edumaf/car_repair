@@ -54,7 +54,8 @@ export function useDeleteCar() {
   return useMutation({
     // The car's photos are files next to the database: they go with it.
     mutationFn: async (id: string) => {
-      const photos = await photosOfCar(getDb(), id);
+      const own = (await getCar(getDb(), id))?.photoUri;
+      const photos = [...(await photosOfCar(getDb(), id)), ...(own ? [own] : [])];
       await deleteCar(getDb(), id);
       photos.forEach(deletePhotoFile);
     },

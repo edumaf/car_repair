@@ -16,11 +16,16 @@ import { useRegion } from '@/hooks/useRegion';
 import { tr } from '@/core/i18n/i18n';
 import { SectionHead } from '@/design/components/SectionHead';
 
-type Urgency = 'stop_now' | 'soon' | 'monitor' | 'ok' | 'caution' | 'stop';
+type Urgency = 'stop_now' | 'not_starting' | 'soon' | 'monitor' | 'ok' | 'caution' | 'stop';
 
 const URGENCY: Record<
   Urgency,
-  { color: SignalColor; icon: 'warning' | 'time-outline' | 'eye-outline' | 'checkmark-circle-outline'; title: string; text: string }
+  {
+    color: SignalColor;
+    icon: 'warning' | 'key-outline' | 'time-outline' | 'eye-outline' | 'checkmark-circle-outline';
+    title: string;
+    text: string;
+  }
 > = {
   stop_now: {
     color: 'stop',
@@ -33,6 +38,12 @@ const URGENCY: Record<
     icon: 'warning',
     title: 'Don’t drive',
     text: 'Driving could cause more damage or be unsafe. Have it checked or towed.',
+  },
+  not_starting: {
+    color: 'warn',
+    icon: 'key-outline',
+    title: 'Try the checks below first',
+    text: 'If it still won’t start, call a mechanic or roadside assistance.',
   },
   soon: {
     color: 'warn',

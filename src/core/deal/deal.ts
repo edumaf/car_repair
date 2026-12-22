@@ -39,6 +39,11 @@ export function stageOf(car: Pick<Car, 'status' | 'purpose' | 'soldPrice' | 'sol
 /** The user's own car (bought, or added to sell): buyer's advice ("ask the seller") makes no sense there. */
 export const isMine = (car: Pick<Car, 'status' | 'purpose' | 'soldPrice' | 'soldOn'>): boolean => ['stock', 'sold'].includes(stageOf(car));
 
+/** Does the user buy cars to sell them on? Then money comes first on every car. (One car of their own says nothing.) */
+export const resellsCars = (cars: readonly MoneyCar[]): boolean =>
+  cars.some((c) => stageOf(c) === 'looking' && c.targetPrice !== null) ||
+  cars.filter((c) => c.purpose === 'buy' && isMine(c) && c.paidPrice !== null).length > 1;
+
 /** What the user wants for it. For a car they added to sell that's its asking price; for one they bought, the asking price was the seller's. */
 export const priceWanted = (car: Pick<Car, 'purpose' | 'askingPrice' | 'targetPrice'>): number | null =>
   car.purpose === 'sell' ? car.askingPrice : car.targetPrice;

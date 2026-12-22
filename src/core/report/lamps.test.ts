@@ -78,9 +78,16 @@ describe('reportLamps', () => {
   });
 
   it('a US car picked by name: the official lamps ask for the VIN', () => {
-    const l = byId(reportLamps({ report: { ...base, coverage: 'none' }, knownProblems: 1, modelPageMayFit: true }));
+    const report = { ...base, coverage: 'none' as const, decode: { ...base.decode, vin: null } };
+    const l = byId(reportLamps({ report, knownProblems: 1, modelPageMayFit: true }));
     for (const id of ['recalls', 'complaints', 'crash'] as const) expect(l[id]).toMatchObject({ state: 'off', note: 'Needs the VIN' });
     expect(l.problems).toMatchObject({ state: 'lit', badge: '1' });
+  });
+
+  it('a car added by VIN that NHTSA doesn’t know: says so, never "add the VIN"', () => {
+    const report = { ...base, coverage: 'none' as const, decode: { ...base.decode, vin: 'WVWZZZ1KZBW123456' } };
+    const l = byId(reportLamps({ report, knownProblems: 1, modelPageMayFit: true }));
+    for (const id of ['recalls', 'complaints', 'crash'] as const) expect(l[id]).toMatchObject({ state: 'off', note: 'No US data' });
   });
 
   describe('a car outside the US uses the European data', () => {

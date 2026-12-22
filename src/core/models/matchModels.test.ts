@@ -15,13 +15,11 @@ import {
   problemsFor,
   listAllMakes,
   modelGroupsForMake,
-  searchAllMakes,
-  searchGroups,
-  searchMakes,
   carsOnPage,
   modelOfCar,
   adviceFor,
 } from './matchModels';
+import { searchAllMakes, searchGroups, searchMakes } from './searchCars';
 
 describe('modelYearFromVin', () => {
   it.each([
@@ -41,6 +39,16 @@ describe('modelYearFromVin', () => {
 });
 
 describe('findModelsByVin', () => {
+  it.each([
+    ['5YJ3E1EA5KF123456', ['tesla_model_3']],
+    ['5YJSA1E26HF123456', ['tesla_model_s']],
+    ['5YJXCBE24KF123456', ['tesla_model_x_2015_c']],
+    ['LRWYGCEK5NC123456', ['tesla_model_y']],
+    ['LRW3E7EK5RC123456', ['tesla_model3_highland']],
+  ])('a Tesla’s 4th character tells the model: %s', (vin, ids) =>
+    expect(findModelsByVin(vin, MODELS, 2026).candidates.map((m) => m.id)).toEqual(ids),
+  );
+
   it('recognises a European VW Golf 6 from the model code and year', () => {
     const r = findModelsByVin('WVWZZZ1KZBW123456', MODELS, 2026);
     expect(r.make).toBe('Volkswagen');
@@ -248,6 +256,67 @@ describe('the model picker: every model once, then its generations', () => {
     expect(searchMakes('chevy', ['ACURA', 'CHEVROLET'])).toEqual(['CHEVROLET']); // the US list, from NHTSA
     expect(searchMakes('golf')).toEqual([]);
     expect(searchMakes(' ')).toEqual(listAllMakes());
+  });
+
+  describe('understands how people write a car', () => {
+    const names = (q: string, uk = false) =>
+      searchAllMakes(q, 30, uk, 2026).map(
+        (x) => `${x.make} ${x.entry.kind === 'page' ? `${x.entry.model.model} ${x.entry.model.generation}` : x.entry.name.name}`,
+      );
+    // Typed → the car that must come first.
+    it.each([
+      ['golf 5 gti', 'Volkswagen Golf Mk5'],
+      ['golf 5 1.9 tdi', 'Volkswagen Golf Mk5'],
+      ['golf 5 1,9tdi', 'Volkswagen Golf Mk5'],
+      ['golf4', 'Volkswagen Golf Mk4'],
+      ['golf iv', 'Volkswagen Golf Mk4'],
+      ['Vând VW Golf 6 1.6 TDI 2011 euro 5', 'Volkswagen Golf Mk6'],
+      ['c220 cdi 2010', 'Mercedes-Benz C-Class W204'],
+      ['mercedes clasa c 2012', 'Mercedes-Benz C-Class W204'],
+      ['mercedes clasa e w211', 'Mercedes-Benz E-Class W211'],
+      ['320d 2008', 'BMW 3 Series E90/E91/E92/E93'],
+      ['bmw 520d 2012', 'BMW 5 Series F10/F11'],
+      ['audi a4 b7 avant', 'Audi A4 B7'],
+      ['skoda fabia 2 1.2', 'Skoda Fabia 2nd gen (5J)'],
+      ['ford focus 2 1.6 tdci', 'Ford Focus Mk2'],
+      ['opel corsa d 1.3 cdti', 'Opel Corsa D'],
+      ['vw passat b6 2.0 tdi 2007', 'Volkswagen Passat B6'],
+      ['ford f-150 2015', 'Ford F-150 13th gen'],
+      ['corola 2010', 'Toyota Corolla E150'],
+      ['wolkswagen pasat b6', 'Volkswagen Passat B6'],
+      ['scoda octavia 2', 'Skoda Octavia 2nd gen (1Z)'],
+      ['mini cooper s r56', 'Mini Cooper (Hatch) R56'],
+      ['trabant 601', 'Trabant 601'],
+    ])('"%s" → %s', (q, first) => expect(names(q)[0]).toBe(first));
+
+    it('puts the generations with the typed engine first, and only shows what was asked', () => {
+      expect(names('bmw 320d').every((x) => x.startsWith('BMW 3 Series'))).toBe(true);
+      expect(names('octavia rs combi').every((x) => x.startsWith('Skoda Octavia'))).toBe(true);
+      expect(names('mercedes e class').every((x) => /E-Class/.test(x))).toBe(true);
+      expect(names('toyota corolla hybrid')[0]).toBe('Toyota Corolla E210');
+      expect(names('golf 6')).toEqual(['Volkswagen Golf Mk6', 'Volkswagen Golf Variant Mk6']);
+    });
+
+    it('shows a car sold under two makes once, with the make of the country', () => {
+      expect(names('astra j')).toEqual(['Opel Astra J']);
+      expect(names('astra j', true)).toEqual(['Vauxhall Astra J']);
+      expect(names('vauxhall astra j')).toEqual(['Vauxhall Astra J']);
+    });
+
+    it('forgives a slip in the make', () => {
+      expect(searchMakes('wolkswagen')).toEqual(['Volkswagen']);
+      expect(searchMakes('mercedez')).toEqual(['Mercedes-Benz']);
+      expect(searchMakes('hiundai')).toEqual(['Hyundai']);
+      expect(searchMakes('zzzzz')).toEqual([]);
+    });
+
+    it('finds every car on the list by its own name', () => {
+      const lost: string[] = [];
+      for (const make of listAllMakes())
+        for (const g of modelGroupsForMake(make))
+          if (!searchGroups(modelGroupsForMake(make), g.name).length) lost.push(`${make} ${g.name}`);
+      expect(lost).toEqual([]);
+    });
   });
 
   it('only offers model pages when linking a saved car', () => {

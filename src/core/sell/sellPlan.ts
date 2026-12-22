@@ -12,8 +12,11 @@ import { getRegion, type Region } from '../region';
 import type { Answer } from '../types';
 import { checklistForCar, knowledgeOfCar, type AssessedCar } from '../verdict/carVerdict';
 
-/** first: serious, before anyone comes to see it; easy: cheap to put right; say: get a price, then fix it or say it. */
-export type FixGroup = 'first' | 'easy' | 'say';
+/**
+ * first: serious, before anyone comes to see it; easy: cheap to put right; say: get a price, then fix it or say it;
+ * tell: what no repair puts right, only honesty (a mileage or VIN that doesn't add up).
+ */
+export type FixGroup = 'first' | 'tell' | 'easy' | 'say';
 
 export interface FixItem {
   item: ChecklistItem;
@@ -24,7 +27,11 @@ export interface FixItem {
 /** A repair up to this many dollars is "cheap to put right" (only sorts the list; prices show only in the US). */
 const EASY_UP_TO = 500;
 
+/** Found when the user bought it. "Sort this before anyone sees the car" would sound like changing the mileage. */
+const ONLY_TELL = new Set(['odometer_plausible', 'vin_match']);
+
 const groupOf = (item: ChecklistItem, cost: RepairCost | null): FixGroup => {
+  if (ONLY_TELL.has(item.id)) return 'tell';
   if (item.severity === 'critical') return 'first';
   // Recall repairs are free at the dealer.
   if (item.id === 'open_recalls' || (cost && cost.high <= EASY_UP_TO)) return 'easy';
@@ -43,7 +50,7 @@ export interface SellPlan {
   recalls: number | null;
 }
 
-const ORDER: FixGroup[] = ['first', 'easy', 'say'];
+export const FIX_GROUPS: readonly FixGroup[] = ['first', 'tell', 'easy', 'say'];
 const KNOWN_SHOWN = 4;
 
 export function sellPlan(car: AssessedCar, answers: Readonly<Record<string, Answer | undefined>>): SellPlan {
@@ -57,7 +64,7 @@ export function sellPlan(car: AssessedCar, answers: Readonly<Record<string, Answ
       return { item, cost, group: groupOf(item, cost) };
     });
   return {
-    fixes: ORDER.flatMap((g) => fixes.filter((f) => f.group === g)),
+    fixes: FIX_GROUPS.flatMap((g) => fixes.filter((f) => f.group === g)),
     unsure: items.filter((i) => answers[i.id] === 'not_sure'),
     checked: items.filter((i) => ['ok', 'problem', 'not_sure'].includes(answers[i.id] ?? '')).length,
     total: items.length,

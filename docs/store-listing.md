@@ -8,7 +8,7 @@ change any text. Rules that apply (CLAUDE.md §15): no "guaranteed", no "certifi
 
 | Field | Limit | Draft |
 |---|---|---|
-| Name | 30 | **Used Car Check** (working name) · alternatives: *Lemon Check: Used Car Guide*, *Car Check Before You Buy*, *VIN & Inspection Guide* |
+| Name | 30 | **Owner to choose**: *Rust or Trust* (favourite) or *Motorspect*. Not *Used Car Check* (two US apps already have it) or *Lemon Check* (taken) |
 | Subtitle | 30 | **Inspect any car in 15 minutes** (29) · alt: *VIN check, recalls, checklist* (29) |
 
 ## Promotional text (170, can change without a new review)

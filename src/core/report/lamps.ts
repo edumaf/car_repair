@@ -49,6 +49,8 @@ export function compactCount(n: number, decimal: '.' | ',' = '.'): string {
 
 /** A US buyer who picked the car by name: the official US data needs the VIN. */
 export const NEEDS_VIN = 'Needs the VIN';
+/** Added by VIN, but not a car NHTSA knows (built for another country). */
+export const NO_US_DATA = 'No US data';
 
 const severeRecall = (r: Recall) => r.parkIt || r.parkOutside;
 
@@ -84,7 +86,12 @@ function europeLamps(europe: EuropeData, modelPageMayFit: boolean): Lamp[] {
 export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = '.', tooNew = false, europe = null }: LampInput): Lamp[] {
   // The report, only when its recall/complaint/rating data can exist (US-market car).
   const us = report && report.coverage !== 'none' ? report : null;
-  const usOnly = (id: LampId): Lamp => ({ id, state: 'off', badge: null, note: report ? NEEDS_VIN : null });
+  const usOnly = (id: LampId): Lamp => ({
+    id,
+    state: 'off',
+    badge: null,
+    note: report ? (report.decode.vin ? NO_US_DATA : NEEDS_VIN) : null,
+  });
 
   const problems: Lamp =
     knownProblems === null

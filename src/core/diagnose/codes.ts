@@ -3,6 +3,7 @@
 import { OBD_CODES, SYMPTOMS } from '../data/knowledge';
 import { tr } from '../i18n/i18n';
 import type { ObdCode, Symptom } from '../data/knowledgeSchema';
+import { FILLER, SYMPTOM_WORDS } from './symptomWords';
 
 export const CODE_PATTERN = /^[PCBU][0-3][0-9A-F]{3}$/;
 
@@ -46,10 +47,13 @@ export function searchCodes(query: string, codes: readonly ObdCode[] = OBD_CODES
     if (byCode.length) return byCode.slice(0, limit);
   }
   // Words match the English text and, in Romanian, the translation too; accents don't matter ("rateu" = "rateu").
-  const words = fold(q).split(/\s+/).filter(Boolean);
+  const words = fold(q).split(/\s+/).filter(Boolean).map(stem);
   const haystack = (c: ObdCode) => fold(`${c.title} ${c.system} ${tr(c.title)} ${tr(c.system)}`);
   return codes.filter((c) => words.every((w) => haystack(c).includes(w))).slice(0, limit);
 }
+
+/** Without its ending: "catalizatorului", "catalizatorul" → catalizator; "sensors" → sensor. */
+const stem = (w: string) => w.replace(/(?<=.{4})(ului|ilor|elor|urile|uri|ele|ul|ii|s)$/, '');
 
 const fold = (s: string) =>
   s
@@ -57,72 +61,79 @@ const fold = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
-/** Everyday words for the same thing, folded (en + ro). A word that starts like one of a group finds the whole group. */
-const SAME_THING: readonly (readonly string[])[] = [
-  ['shak', 'vibrat', 'wobbl', 'judder', 'shudder', 'trembl', 'tremur', 'vibr', 'scutur', 'trepid'],
-  [
-    'nois',
-    'sound',
-    'squeal',
-    'squeak',
-    'grind',
-    'rattl',
-    'knock',
-    'clunk',
-    'hum',
-    'zgomot',
-    'sunet',
-    'scartai',
-    'bate',
-    'batai',
-    'bufn',
-    'vajai',
-    'tacan',
-    'tiui',
-  ],
-  ['smell', 'odor', 'stink', 'miros', 'miroase', 'pute'],
-  ['smok', 'fum'],
-  ['leak', 'drip', 'fluid', 'puddle', 'curge', 'picur', 'scurg', 'lichid', 'balta'],
-  ['overheat', 'hot', 'temperat', 'incalz', 'supraincalz', 'fierbe'],
-  ['brak', 'fran'],
-  ['steer', 'volan', 'directi'],
-  ['gear', 'transmission', 'cuti', 'viteze'],
-  ['clutch', 'ambreiaj'],
-  ['start', 'crank', 'porn'],
-  ['idle', 'ralanti', 'rough'],
-  ['power', 'weak', 'slow', 'putere', 'limp', 'avarie'],
-  ['consum', 'mpg', 'thirst'],
-  ['light', 'lamp', 'warning', 'martor', 'bec'],
-  ['conditioning', 'conditionat', 'clima', 'racest'],
-];
-/** The word as typed plus the ones that mean the same. */
-const alike = (word: string): readonly string[] => {
-  const group = SAME_THING.find((g) => g.some((x) => word.startsWith(x)));
-  return group ? [word, ...group] : [word];
-};
+/** What was typed, word by word, folded; every way of saying no becomes "not" ("won't start", "nu porneste"). */
+function saidWords(query: string): string[] {
+  const s = fold(query)
+    .replace(/[’‘`]/g, "'")
+    .replace(/\ba\s?\/\s?c\b/g, 'ac')
+    .replace(/\b(will|do|does|did|is|are|can|could|has|have)\s+not\b/g, 'not')
+    .replace(/\b(won|don|doesn|didn|isn|aren|can|couldn|hasn|haven|wasn)'?t\b/g, 'not')
+    .replace(/\b(cannot|no|nu|fara|without|n)\b/g, 'not');
+  return [...new Set(s.split(/[^a-z0-9]+/).filter(Boolean))];
+}
+/** The phrases of a symptom, ready to compare: "bec* motor*" → starts with bec, starts with motor. */
+const PHRASES: readonly [string, { word: string; open: boolean }[][]][] = Object.entries(SYMPTOM_WORDS).map(([id, text]) => [
+  id,
+  text.split(', ').map((phrase) => phrase.split(' ').map((w) => ({ word: w.replace('*', ''), open: w.endsWith('*') }))),
+]);
+
+/** How many words of the best phrase were typed (0 = none fits), with a little extra for every other word it explains. */
+function saidScore(phrases: { word: string; open: boolean }[][], words: readonly string[]): number {
+  const hit = (p: { word: string; open: boolean }) => words.find((w) => (p.open ? w.startsWith(p.word) : w === p.word));
+  const fits = phrases.map((phrase) => phrase.map(hit)).filter((found) => found.every(Boolean));
+  if (!fits.length) return 0;
+  // Two stars on one word ("schimb* schimb*") don't count twice.
+  const longest = Math.max(...fits.map((f) => new Set(f).size));
+  return longest + new Set(fits.flat()).size / 100;
+}
 
 /**
- * Symptom flows whose title, category or outcomes contain every word ("shakes idle", "scartaie franare") or one
- * that means the same, in English and, in Romanian, the translation. The best title match first. Short words (≤ 2 letters) are ignored.
+ * The symptoms that match how people describe a fault ("won't start", "scoate fum negru", "steering wheel shakes"), best
+ * first. Everyday words in both languages first (see symptomWords.ts), then the words of the symptoms themselves.
  */
 export function searchSymptoms(query: string, symptoms: readonly Symptom[] = SYMPTOMS, limit = 5): Symptom[] {
-  const words = fold(query)
-    .split(/[^a-z0-9]+/)
-    .filter((w) => w.length > 2);
-  if (!words.length) return [];
+  const words = saidWords(query);
+  const scored = PHRASES.flatMap(([id, phrases]) => {
+    const symptom = symptoms.find((s) => s.id === id);
+    const score = symptom ? saidScore(phrases, words) : 0;
+    return symptom && score ? [{ symptom, score }] : [];
+  }).sort((a, b) => b.score - a.score);
+  if (scored.length) {
+    const top = Math.floor(scored[0].score);
+    // "Black smoke" isn't about every other smoke: only what fits as well (or nearly, for long descriptions).
+    return scored
+      .filter((x) => Math.floor(x.score) >= (top > 2 ? top - 1 : top))
+      .slice(0, limit)
+      .map((x) => x.symptom);
+  }
+
+  const told = words.filter((w) => w.length > 2 && w !== 'not' && !FILLER.has(w));
+  if (!told.length) return [];
   const both = (texts: string[]) => fold([...texts, ...texts.map((x) => tr(x))].join(' '));
-  const has = (text: string, w: string) => alike(w).some((x) => new RegExp(`\\b${x}`).test(text)) || (w.length > 3 && text.includes(w));
   return symptoms
-    .map((s) => {
-      const title = both([s.title]);
-      const all = both([s.title, s.category, ...s.outcomes.map((o) => o.title)]);
-      return { s, hit: words.every((w) => has(all, w)), inTitle: words.filter((w) => has(title, w)).length };
+    .map((symptom) => {
+      const title = both([symptom.title]);
+      const all = both([
+        symptom.title,
+        symptom.category,
+        ...symptom.questions.flatMap((q) => q.options.map((o) => o.label)),
+        ...symptom.outcomes.flatMap((o) => [o.title, ...o.causes.map((c) => c.text)]),
+      ]);
+      const has = (text: string, w: string) => new RegExp(`\\b${w}`).test(text);
+      return { symptom, hit: told.every((w) => has(all, w)), inTitle: told.filter((w) => has(title, w)).length };
     })
     .filter((x) => x.hit)
     .sort((a, b) => b.inTitle - a.inTitle)
     .slice(0, limit)
-    .map((x) => x.s);
+    .map((x) => x.symptom);
 }
+
+/**
+ * How urgent an outcome is for the driver. A car that won't start gets its own answer: "fine for short trips" makes no
+ * sense when it isn't going anywhere.
+ */
+export const outcomeUrgency = (symptomId: string, urgency: Symptom['outcomes'][number]['urgency']) =>
+  symptomId === 'wont_start' ? ('not_starting' as const) : urgency;
 
 const LIKELIHOOD_ORDER = { common: 0, possible: 1, rare: 2 } as const;
 export const sortCauses = <T extends { likelihood: keyof typeof LIKELIHOOD_ORDER }>(causes: readonly T[]): T[] =>

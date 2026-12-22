@@ -14,7 +14,7 @@ import { priceWanted, stageOf } from '@/core/deal/deal';
 import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
 import { engineOfCar, modelOfCar } from '@/core/models/matchModels';
 import { formatNumber, money, showRepairCosts } from '@/core/region';
-import { adText, readySteps, sellPlan, type FixGroup, type FixItem } from '@/core/sell/sellPlan';
+import { adText, FIX_GROUPS, readySteps, sellPlan, type FixGroup, type FixItem } from '@/core/sell/sellPlan';
 import { fuelLabel } from '@/core/vehicle/labels';
 import { carTitle } from '@/db/carsRepository';
 import { showAlert } from '@/design/alert';
@@ -42,6 +42,7 @@ import { router } from '@/navigation';
 
 const GROUP_LABEL: Record<FixGroup, string> = {
   first: 'Sort these before anyone sees the car',
+  tell: 'Tell every buyer, in writing',
   easy: 'Cheap to put right',
   say: 'Get a price: fix it, or say it in the ad',
 };
@@ -63,7 +64,7 @@ function Figure({ value, label }: { value: string; label: string }) {
 }
 
 function FixCard({ fixes, unsure, checked, costs }: { fixes: FixItem[]; unsure: string[]; checked: number; costs: boolean }) {
-  const groups = (['first', 'easy', 'say'] as const).filter((g) => fixes.some((f) => f.group === g));
+  const groups = FIX_GROUPS.filter((g) => fixes.some((f) => f.group === g));
   return (
     <Card>
       {fixes.length === 0 ? (

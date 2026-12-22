@@ -282,7 +282,7 @@
       }
      ],
      "see_mechanic_if": [],
-     "see_mechanic": "Never open the radiator cap when hot: boiling coolant can burn you"
+     "see_mechanic": "Overheating can destroy the engine. Never open the radiator cap when hot: boiling coolant can burn you"
     },
     {
      "id": "fan",
@@ -301,9 +301,8 @@
        "repair_cost_id": "coolant_leak_minor"
       }
      ],
-     "see_mechanic_if": [
-      "The gauge goes into the red"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Overheating can destroy the engine"
     },
     {
      "id": "overheat_flow",
@@ -1473,7 +1472,7 @@
       }
      ],
      "see_mechanic_if": [],
-     "see_mechanic": "Stop, switch off and get out if you see smoke"
+     "see_mechanic": "Hot wiring can start a fire. Switch off and get out if you see smoke"
     },
     {
      "id": "smell_oil",
@@ -1969,6 +1968,108 @@
    ]
   },
   {
+   "id": "stalls",
+   "title": "The engine cuts out (stalls)",
+   "category": "Driving",
+   "questions": [
+    {
+     "id": "when",
+     "text": "When does it cut out?",
+     "options": [
+      {
+       "label": "When I slow down or stop",
+       "outcome": "stall_idle"
+      },
+      {
+       "label": "While driving",
+       "outcome": "stall_driving"
+      },
+      {
+       "label": "When pulling away",
+       "outcome": "stall_pull"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "stall_idle",
+     "title": "Idle or air supply problem",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Dirty throttle body / idle control",
+       "likelihood": "common",
+       "repair_cost_id": "throttle_body"
+      },
+      {
+       "text": "Vacuum leak",
+       "likelihood": "possible",
+       "repair_cost_id": "vacuum_leak"
+      },
+      {
+       "text": "Clogged EGR valve",
+       "likelihood": "possible",
+       "repair_cost_id": "egr_valve"
+      }
+     ],
+     "see_mechanic_if": [
+      "It also cuts out while driving"
+     ]
+    },
+    {
+     "id": "stall_driving",
+     "title": "Fuel, sensor or power supply problem",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Crankshaft sensor",
+       "likelihood": "common",
+       "repair_cost_id": "camshaft_sensor"
+      },
+      {
+       "text": "Failed fuel pump or relay",
+       "likelihood": "common"
+      },
+      {
+       "text": "Loose battery cable",
+       "likelihood": "possible"
+      },
+      {
+       "text": "Fuel filter clogged",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "When the engine cuts out, the steering and the brakes get heavy"
+    },
+    {
+     "id": "stall_pull",
+     "title": "Air, fuel or spark problem",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Dirty throttle body or air leak",
+       "likelihood": "common",
+       "repair_cost_id": "throttle_body"
+      },
+      {
+       "text": "Worn spark plugs or failed coil",
+       "likelihood": "possible",
+       "repair_cost_id": "spark_plugs_coils"
+      },
+      {
+       "text": "Fuel filter clogged",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "It also cuts out while driving"
+     ]
+    }
+   ]
+  },
+  {
    "id": "pulls_side",
    "title": "The car pulls to one side",
    "category": "Driving",
@@ -2031,6 +2132,116 @@
       }
      ],
      "see_mechanic_if": []
+    }
+   ]
+  },
+  {
+   "id": "brake_pedal",
+   "title": "Brake pedal or handbrake feels wrong",
+   "category": "Driving",
+   "questions": [
+    {
+     "id": "type",
+     "text": "What do you notice?",
+     "options": [
+      {
+       "label": "The pedal is soft or sinks to the floor",
+       "outcome": "pedal_soft"
+      },
+      {
+       "label": "The pedal is very hard and the car brakes badly",
+       "outcome": "pedal_hard"
+      },
+      {
+       "label": "The pedal shakes when braking",
+       "outcome": "pedal_shakes"
+      },
+      {
+       "label": "The handbrake doesn’t hold",
+       "outcome": "handbrake"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "pedal_soft",
+     "title": "Air or a leak in the brake system",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Brake fluid leak or worn brake hose",
+       "likelihood": "common"
+      },
+      {
+       "text": "Air in the brake lines",
+       "likelihood": "possible"
+      },
+      {
+       "text": "Failing brake master cylinder",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Do not drive, braking can fail"
+    },
+    {
+     "id": "pedal_hard",
+     "title": "Brake assistance lost",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Failed brake booster (servo) or its vacuum hose",
+       "likelihood": "common"
+      },
+      {
+       "text": "Failed vacuum pump (many diesels and turbo engines)",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Do not drive, braking can fail"
+    },
+    {
+     "id": "pedal_shakes",
+     "title": "Brake discs are likely warped or worn",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Warped or worn brake discs (rotors)",
+       "likelihood": "common",
+       "repair_cost_id": "brake_pads_rotors_axle"
+      },
+      {
+       "text": "ABS working on a slippery road (normal)",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Brakes are a job for a mechanic"
+    },
+    {
+     "id": "handbrake",
+     "title": "Handbrake worn or out of adjustment",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Handbrake cable stretched or out of adjustment",
+       "likelihood": "common"
+      },
+      {
+       "text": "Worn rear pads or brake shoes",
+       "likelihood": "common",
+       "repair_cost_id": "brake_pads_axle"
+      },
+      {
+       "text": "Electric parking brake motor fault",
+       "likelihood": "possible",
+       "repair_cost_id": "electrical_diagnosis"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Brakes are a job for a mechanic"
     }
    ]
   },
@@ -2379,6 +2590,94 @@
    ]
   },
   {
+   "id": "gear_manual",
+   "title": "Hard to change gear (manual)",
+   "category": "Gearbox",
+   "questions": [
+    {
+     "id": "type",
+     "text": "What happens?",
+     "options": [
+      {
+       "label": "All gears are hard to select",
+       "outcome": "gear_all"
+      },
+      {
+       "label": "It grinds going into one gear",
+       "outcome": "gear_grind"
+      },
+      {
+       "label": "It jumps out of gear",
+       "outcome": "gear_jump"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "gear_all",
+     "title": "The clutch may not release fully",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Low clutch fluid / air in the system",
+       "likelihood": "common",
+       "diy_check": "Check the clutch fluid reservoir (often shared with the brake fluid)"
+      },
+      {
+       "text": "Worn clutch",
+       "likelihood": "common",
+       "repair_cost_id": "clutch"
+      },
+      {
+       "text": "Shift cable or linkage worn or out of adjustment",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": []
+    },
+    {
+     "id": "gear_grind",
+     "title": "Worn synchro ring in that gear",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Worn synchro ring",
+       "likelihood": "common",
+       "repair_cost_id": "transmission_repair"
+      },
+      {
+       "text": "Old or low gearbox oil",
+       "likelihood": "possible",
+       "repair_cost_id": "transmission_service"
+      }
+     ],
+     "see_mechanic_if": [
+      "More gears start to grind"
+     ]
+    },
+    {
+     "id": "gear_jump",
+     "title": "Worn parts in the gearbox",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Worn gear selector or bearings",
+       "likelihood": "common",
+       "repair_cost_id": "transmission_repair"
+      },
+      {
+       "text": "Worn engine/gearbox mounts",
+       "likelihood": "possible",
+       "repair_cost_id": "engine_mounts"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "It can jump out of gear when you need engine braking"
+    }
+   ]
+  },
+  {
    "id": "ac_not_cold",
    "title": "Air conditioning does not cool",
    "category": "Climate & electrical",
@@ -2472,6 +2771,90 @@
       }
      ],
      "see_mechanic_if": []
+    }
+   ]
+  },
+  {
+   "id": "heater_cold",
+   "title": "The heater does not get warm",
+   "category": "Climate & electrical",
+   "questions": [
+    {
+     "id": "temp",
+     "text": "With the engine warmed up, where is the temperature gauge?",
+     "options": [
+      {
+       "label": "In the middle, as usual",
+       "outcome": "heat_core"
+      },
+      {
+       "label": "It stays low",
+       "outcome": "heat_thermostat"
+      },
+      {
+       "label": "Higher than usual",
+       "outcome": "heat_overheat"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "heat_core",
+     "title": "Low coolant or a blocked heater",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Low coolant or air in the cooling system",
+       "likelihood": "common",
+       "diy_check": "Check the coolant level when cold"
+      },
+      {
+       "text": "Blocked heater core",
+       "likelihood": "possible",
+       "repair_cost_id": "heater_core"
+      },
+      {
+       "text": "Stuck heater flap or valve",
+       "likelihood": "possible",
+       "repair_cost_id": "heater_core"
+      }
+     ],
+     "see_mechanic_if": [
+      "The level keeps dropping or the engine overheats"
+     ]
+    },
+    {
+     "id": "heat_thermostat",
+     "title": "Thermostat stuck open",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "Thermostat stuck open (engine stays cold)",
+       "likelihood": "common",
+       "repair_cost_id": "thermostat"
+      }
+     ],
+     "see_mechanic_if": []
+    },
+    {
+     "id": "heat_overheat",
+     "title": "Coolant is not reaching the heater",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Very low coolant",
+       "likelihood": "common",
+       "diy_check": "Check the coolant level only when the engine is cold"
+      },
+      {
+       "text": "Failing water pump",
+       "likelihood": "possible",
+       "repair_cost_id": "water_pump"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Overheating can destroy the engine"
     }
    ]
   },

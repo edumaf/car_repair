@@ -1,0 +1,390 @@
+// Finds a car the way people type it: "golf 5 1.9 tdi", "bmw 320d", "octavia rs combi", "wolkswagen pasat b6".
+// Every word has to mean something (a name, a generation, a year, an engine, a trim or body word); when nothing fits,
+// unknown words are let go, then small typing mistakes are forgiven.
+import type { Engine } from '../data/knowledgeSchema';
+import { listAllMakes, modelGroupsForMake, modelKey, sizesIn, type ModelGroup } from './matchModels';
+
+type Entry = ModelGroup['entries'][number];
+
+const plain = (x: string) =>
+  x
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+/** How people shorten or say a make when it isn't the start of its name ("mercedes" and "alfa" already are). */
+const MAKE_SHORT: Record<string, string> = { vw: 'volkswagen', chevy: 'chevrolet', merc: 'mercedes', mb: 'mercedes' };
+/** Romanian model words, and generations written in Roman numerals ("golf iv"; "v" and "i" are left alone: Variant, i30). */
+const SAME: Record<string, string> = {
+  seria: 'series',
+  clasa: 'class',
+  klasse: 'class',
+  klass: 'class',
+  ii: '2',
+  iii: '3',
+  iv: '4',
+  vi: '6',
+  vii: '7',
+  viii: '8',
+};
+
+/** Trims, bodies, gearboxes and other words from an ad that don't tell which car it is. They never rule a car out. */
+const DETAIL_WORDS = new Set(
+  (
+    'rs gti gtd gtc fr si st ss gt opc amg jcw line sline rline nline xline mline m sport style ambition ambiente ' +
+    'elegance elegant laurin comfort comfortline highline trendline titanium trend ghia zetec sel se le lx ex sx ' +
+    'limited platinum premium luxury business executive cosmo enjoy edition editie full options ' +
+    'laureate prestige avantgarde classic exclusive dynamic dynamique privilege expression initiale bose ' +
+    'combi kombi break variant estate avant touring caravan wagon sw sedan berlina limuzina limousine hatchback hatch ' +
+    'coupe cabrio cabriolet convertible saloon van duba suv pickup truck usi locuri doors door seats ' +
+    'quattro 4x4 4wd awd 2wd fwd rwd 4motion xdrive sdrive 4matic allgrip haldex ' +
+    'automat automata automatic manual manuala dsg stronic tiptronic cvt steptronic ' +
+    'an anul din cu si facelift lci masina car second hand sh km cai cp hp ps kw bhp euro unic proprietar de vanzare'
+  ).split(' '),
+);
+/** Words that name an engine. They put the generations that had it first. */
+const ENGINE_WORDS =
+  /^(tdi|sdi|tsi|etsi|tfsi|fsi|hdi|bluehdi|dci|dti|cdti|dtec|crdi|tdci|tddi|cdi|bluetec|d4d|jtd|jtdm|multijet|mjet|mpi|gdi|tgdi|vvti|vtec|ivtec|tce|sce|ecoboost|ecoblue|puretech|thp|skyactiv|turbo|tb|td|tds|v6|v8|r6|vr6|16v|8v)$/;
+const FUEL_WORDS: Record<string, Engine['fuel']> = {
+  diesel: 'diesel',
+  motorina: 'diesel',
+  petrol: 'gas',
+  gas: 'gas',
+  gasoline: 'gas',
+  benzina: 'gas',
+  benzin: 'gas',
+  hybrid: 'hybrid',
+  hibrid: 'hybrid',
+  phev: 'hybrid',
+  plugin: 'hybrid',
+  electric: 'ev',
+  electrica: 'ev',
+  ev: 'ev',
+};
+const ANY_WORD = /^(gpl|lpg|cng|gnv)$/;
+/** An engine's badge: "320d", "c220", "e350cdi", "ml320", "118". */
+const BADGE = /^([a-z]{0,3})(\d{3})(cdi|bluetec|[a-z]{0,2})$/;
+
+/** What was typed, word by word: sizes stay whole ("1,9tdi" → 1.9, tdi), Romanian and Roman-numeral words are read. */
+function wordsOf(query: string): string[] {
+  return (
+    plain(query)
+      .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(/(\d\.\d)(?=[a-z])/g, '$1 ')
+      // "2.0 d", "320 d": the letter belongs to the engine, it isn't a word of its own.
+      .replace(/(\d\.\d) d\b/g, '$1 diesel')
+      .replace(/\b(\d{3}) ([dei])\b/g, '$1$2')
+      .replace(/\b([a-z])[-\s]?line\b/g, '$1line')
+      .replace(/\bplug[-\s]in\b/g, 'plugin')
+      .replace(/\bs[-\s]tronic\b/g, 'stronic')
+      .replace(/\bd-4d\b/g, 'd4d')
+      .split(/[^a-z0-9+!.]+/)
+      .map((w) => (/^\d\.\d$/.test(w) ? w : w.replace(/\./g, '')))
+      .filter(Boolean)
+      .map((w) => SAME[w] ?? w)
+  );
+}
+
+interface Searchable {
+  /** The model name as a key ("3series"). */
+  key: string;
+  /** Words of the model name, then of the generation ("3", "series" · "e90", "e91"). */
+  name: string[];
+  generation: string[];
+  engines: {
+    fuel: Engine['fuel'];
+    sizes: Set<number>;
+    words: Set<string>;
+    badges: { pre: string; from: number; to: number; end: string }[];
+  }[];
+}
+
+const badgesIn = (s: string): Searchable['engines'][number]['badges'] =>
+  // "C180-C300", "316d-320d", "320i/328i", "C 200/C 220 CDI"
+  [...s.matchAll(/\b([a-z]{0,3}) ?(\d{3})([a-z]{0,2})(?: ?[-–] ?([a-z]{0,3}) ?(\d{3})([a-z]{0,2}))?\b/g)].map((m) => ({
+    pre: m[1] ?? '',
+    from: Number(m[2]),
+    to: Number(m[5] ?? m[2]),
+    end: m[6] ?? m[3] ?? '',
+  }));
+
+/** Worked out once per car: the search runs over every car at each letter typed. */
+const known = new WeakMap<Entry, Searchable>();
+function searchableOf(e: Entry): Searchable {
+  const done = known.get(e);
+  if (done) return done;
+  const split = (s: string) =>
+    plain(s)
+      .split(/[^a-z0-9+!]+/)
+      .filter(Boolean);
+  const name = e.kind === 'page' ? e.model.model : e.name.name;
+  const generation = split(e.kind === 'page' ? e.model.generation : '');
+  // "Mk6" is found by "6" too.
+  generation.push(...generation.map((x) => /^mk(\d+)$/.exec(x)?.[1] ?? '').filter(Boolean));
+  const list =
+    e.kind === 'page' ? e.model.engines.map((x) => [x.name, x.fuel] as const) : e.name.engines.map((x) => [x.name, x.fuel] as const);
+  const engines = list.map(([text, fuel]) => {
+    // Without the power: "(184-204 hp)" would read as badges.
+    const s = plain(text)
+      .replace(/[\d-]+ ?hp/g, '')
+      .replace(/d-4d/g, 'd4d');
+    // Bare numbers and letters say nothing ("1.6" isn't a 6, "C 300 e" isn't an E-Class); a Cooper S is an S.
+    const words = split(s).filter((x) => (x.length > 1 && !/^\d+$/.test(x)) || (x === 's' && /cooper s\b/.test(s)));
+    return { fuel, sizes: new Set(sizesIn(s)), words: new Set(words), badges: badgesIn(s) };
+  });
+  const out = { key: modelKey(name), name: split(name), generation, engines };
+  known.set(e, out);
+  return out;
+}
+
+/** Does this engine fit the word? "1.9", "tdi", "diesel", "320d". */
+function engineHas(engine: Searchable['engines'][number], word: string, model: Searchable, makeTyped: boolean): boolean {
+  if (/^\d\.\d$/.test(word)) return engine.sizes.has(Math.round(Number(word) * 10));
+  if (FUEL_WORDS[word]) return engine.fuel === FUEL_WORDS[word];
+  const badge = BADGE.exec(word);
+  if (badge) {
+    const [, pre, number, end] = badge;
+    const n = Number(number);
+    return engine.badges.some((b) => {
+      if (n < b.from || n > b.to) return false;
+      if (pre ? pre !== b.pre && pre !== model.name[0] : b.pre && !makeTyped) return false; // "320d" is a BMW, "c220" a Mercedes
+      if (!end || end === b.end) return true;
+      return /^(d|cdi|td|tds|bl)/.test(end)
+        ? engine.fuel === 'diesel'
+        : end === 'e'
+          ? engine.fuel === 'hybrid'
+          : /^i/.test(end) && engine.fuel === 'gas';
+    });
+  }
+  return engine.words.has(word) || (word.length > 2 && [...engine.words].some((x) => x.startsWith(word)));
+}
+
+/** Letters to change, add, drop or swap to get from one word to the other, up to `max`. */
+function typos(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let before: number[] = [];
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const same = a[i - 1] === b[j - 1] ? 0 : 1;
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + same);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+    }
+    before = row;
+    row = next;
+  }
+  return row[b.length];
+}
+/** "wolkswagen", "corola", "scoda": one slip in a short word, two in a long one; also while it's still being typed. */
+const nearly = (typed: string, real: string): boolean => {
+  if (typed.length < 4 || real.length < 4 || /\d/.test(typed)) return false;
+  const max = typed.length >= 7 ? 2 : 1;
+  return (
+    typos(typed, real, max) <= max || (typed.length >= 5 && typed.length < real.length && typos(typed, real.slice(0, typed.length), 1) <= 1)
+  );
+};
+
+/** Best first: the most words found, then the exact name. */
+const byFit = (a: { hit: Hit }, b: { hit: Hit }) => b.hit.found - a.hit.found || a.hit.rank - b.hit.rank || b.hit.named - a.hit.named;
+
+type Mode = 'strict' | 'loose' | 'typos';
+interface Hit {
+  /** Words that meant nothing for this car (loose search only). */
+  unknown: number;
+  /** Words found in its name, and engine words that fit one of its engines. */
+  found: number;
+  named: number;
+  /** 0 the exact model name, 1 a name that starts like it, 2 anything else. */
+  rank: number;
+}
+
+/** How well a car fits the words, or null when it doesn't. `makeTyped`: the make is known, so an engine alone is enough. */
+function fit(e: Entry, words: readonly string[], makeTyped: boolean, mode: Mode, thisYear: number): Hit | null {
+  const car = searchableOf(e);
+  const [from, to] = e.kind === 'page' ? e.model.years : e.name.years;
+  const free = [...car.name.map((x) => ({ x, name: true })), ...car.generation.map((x) => ({ x, name: false }))];
+  const named: string[] = [];
+  let strong = false;
+  let years = 0;
+  const engineWords: string[] = [];
+  let unknown = 0;
+
+  // Each word takes a word of its own ("clasa c" isn't the A-Class because "class" starts with a c): exact ones first.
+  const take = (w: string, test: (x: string) => boolean): boolean => {
+    const i = free.findIndex((f) => test(f.x));
+    if (i < 0) return false;
+    if (free[i].name) named.push(w);
+    // "Mk6" is listed as "6" too: one word uses both up.
+    const { x } = free[i];
+    free.splice(i, 1);
+    const twin = free.findIndex((f) => f.x === `mk${x}` || `mk${f.x}` === x);
+    if (twin >= 0) free.splice(twin, 1);
+    strong = true;
+    return true;
+  };
+
+  // The name typed as one word, or with its own dashes: "cclass", "f150", "cx5", "3series 320d".
+  const rest: string[] = [];
+  const joined = words.join('').replace(/\./g, '');
+  if (joined && car.key.startsWith(joined))
+    return { unknown: 0, found: words.length, named: words.length, rank: car.key === joined ? 0 : 1 };
+  for (const w of words) {
+    if (take(w, (x) => x === w)) continue;
+    if (w.length > 2 && car.key.length > 2 && w === car.key) {
+      named.push(w);
+      strong = true;
+      continue;
+    }
+    rest.push(w);
+  }
+  const last = words[words.length - 1];
+  for (const w of rest.sort((a, b) => b.length - a.length)) {
+    if (/^(19|20)\d\d$/.test(w)) {
+      if (Number(w) < from || Number(w) > (to ?? thisYear)) return null;
+      years++;
+      continue;
+    }
+    // One letter is the start of a word only while it's being typed ("golf v…").
+    if (!/^\d\.\d$/.test(w) && (w.length > 1 || w === last || /\d/.test(w)) && take(w, (x) => x.startsWith(w))) continue;
+    // "golf4", "astra2", "passatb6"
+    const glued = /^([a-z]{3,})(\d|[a-z]?\d{1,3})$/.exec(w);
+    if (glued && free.some((f) => f.x === glued[1]) && free.some((f) => f.x === glued[2] || f.x.startsWith(glued[2]))) {
+      take(glued[1], (x) => x === glued[1]);
+      take(glued[2], (x) => x.startsWith(glued[2]));
+      continue;
+    }
+    if (car.engines.some((x) => engineHas(x, w, car, makeTyped))) {
+      engineWords.push(w);
+      continue;
+    }
+    if (/^\d\.\d$/.test(w) || ENGINE_WORDS.test(w) || FUEL_WORDS[w] || ANY_WORD.test(w) || DETAIL_WORDS.has(w)) continue;
+    // "is220", "ml270": the model's own letters with an engine we don't list.
+    const badge = BADGE.exec(w);
+    if (mode !== 'strict' && badge?.[1] && badge[1] === car.name[0] && take(badge[1], (x) => x === badge[1])) continue;
+    if (mode === 'typos' && take(w, (x) => nearly(w, x))) continue;
+    if (mode === 'strict') return null;
+    unknown++;
+  }
+  // The words have to fit one engine together: a 1.9 and a TDI, not a 1.9 petrol and another TDI.
+  const engine = Math.max(0, ...car.engines.map((x) => engineWords.filter((w) => engineHas(x, w, car, makeTyped)).length));
+  const badgeAlone = engineWords.some((w) => BADGE.test(w) && /[a-z]/.test(w));
+  if (!strong && !badgeAlone && !(makeTyped && (engine > 0 || years > 0))) return null;
+  // When words were let go, what's left must be more than a letter or a number.
+  if (unknown && !named.some((w) => w.length > 1 && /[a-z]/.test(w))) return null;
+  const typedName = named.join('');
+  const rank =
+    typedName && car.key === typedName ? 0 : named.length === car.name.length ? 0 : typedName && car.key.startsWith(typedName) ? 1 : 2;
+  return { unknown, found: named.length + engine, named: named.length, rank };
+}
+
+/** The best way of reading the words that finds something: exactly, then without the unknown ones, then with typing slips. */
+function best<T extends { entry: Entry }>(cars: readonly T[], words: readonly string[], makeTyped: boolean, thisYear: number): T[] {
+  for (const mode of ['strict', 'typos', 'loose'] as const) {
+    const hits = cars.flatMap((c) => {
+      const hit = fit(c.entry, words, makeTyped, mode, thisYear);
+      return hit ? [{ c, hit }] : [];
+    });
+    if (!hits.length) continue;
+    const least = Math.min(...hits.map((x) => x.hit.unknown));
+    return hits
+      .filter((x) => x.hit.unknown === least)
+      .sort(byFit)
+      .map((x) => x.c);
+  }
+  return [];
+}
+
+/** Finds a car within a make's list: "e36", "golf 6" (the Mk6, not every Golf sold in 2006), "w124", "320d 2010". */
+export function searchGroups(groups: readonly ModelGroup[], query: string, thisYear: number = new Date().getFullYear()): Entry[] {
+  const words = wordsOf(query);
+  if (!words.length) return [];
+  return best(
+    groups.flatMap((g) => g.entries.map((entry) => ({ entry }))),
+    words,
+    true,
+    thisYear,
+  ).map((x) => x.entry);
+}
+
+let everyGroup: { make: string; words: string[]; cars: { make: string; entry: Entry }[] }[] | null = null;
+const allMakes = () =>
+  (everyGroup ??= listAllMakes().map((make) => ({
+    make,
+    words: plain(make)
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean),
+    cars: modelGroupsForMake(make).flatMap((g) => g.entries.map((entry) => ({ make, entry }))),
+  })));
+
+const makeWords = (query: string) => wordsOf(query).map((w) => MAKE_SHORT[w] ?? w);
+
+/** Makes as people type them ("vw", "mercedes benz", "rover", "wolkswagen"): names that start like it first. */
+export function searchMakes(query: string, makes: readonly string[] = listAllMakes()): string[] {
+  const words = makeWords(query);
+  if (!words.length) return [...makes];
+  const typed = words.join(' ');
+  const starts = (m: string) => plain(m).startsWith(typed);
+  const own = (m: string) =>
+    plain(m)
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean);
+  const found = makes.filter((m) => words.every((w) => own(m).some((x) => x.startsWith(w))));
+  const list = found.length ? found : makes.filter((m) => words.every((w) => own(m).some((x) => x.startsWith(w) || nearly(w, x))));
+  return list.sort((a, b) => Number(starts(b)) - Number(starts(a)));
+}
+
+/** The same car sold under two names: only the one from this country is shown, unless the other was typed. */
+const TWIN: Record<string, string> = { Opel: 'Vauxhall', Vauxhall: 'Opel' };
+
+/**
+ * The same search before a make is picked: "golf 6", "bmw 320d", "vw polo 2010". Words that are the make's name only
+ * choose the make; the rest must match the model. A make alone finds nothing here (the list shows the make itself).
+ */
+export function searchAllMakes(
+  query: string,
+  limit = 30,
+  uk = false,
+  thisYear: number = new Date().getFullYear(),
+): { make: string; entry: Entry }[] {
+  const words = makeWords(query);
+  if (words.join('').length < 2) return [];
+  const all = allMakes();
+  // Which makes were typed? "wolkswagen golf" counts too, when no make is spelled like that.
+  const isMake = (w: string, m: { words: string[] }, slips: boolean) =>
+    w.length > 1 && m.words.some((x) => x.startsWith(w) || (slips && nearly(w, x)));
+  const inName = (w: string) => all.some((m) => m.cars.some((c) => searchableOf(c.entry).name.some((x) => x.startsWith(w))));
+  const slip = words.filter((w) => w.length > 3 && !all.some((m) => isMake(w, m, false)) && !inName(w));
+
+  // 1. A make was typed: its own cars. 2. Otherwise every car. (A make word that is also a model, "mini", tries both.)
+  const typed = all.flatMap((m) => {
+    const rest = words.filter((w) => !isMake(w, m, slip.includes(w)));
+    return rest.length && rest.length < words.length ? [{ m, rest }] : [];
+  });
+  const out: { make: string; entry: Entry }[] = [];
+  const seen = new Set<Entry>();
+  const push = (list: { make: string; entry: Entry }[]) => {
+    for (const x of list) {
+      if (seen.has(x.entry)) continue;
+      seen.add(x.entry);
+      out.push(x);
+    }
+  };
+  // The make that takes the most words is the one meant ("land rover discovery", not Rover).
+  const most = Math.min(...typed.map((x) => x.rest.length));
+  for (const { m, rest } of typed) if (rest.length === most) push(best(m.cars, rest, true, thisYear));
+  const everywhere = all.flatMap((m) => m.cars);
+  if (!out.length || most > 0) {
+    const strict = everywhere.flatMap((c) => {
+      const hit = fit(c.entry, words, false, 'strict', thisYear);
+      return hit ? [{ c, hit }] : [];
+    });
+    if (strict.length || !out.length)
+      push(strict.length ? strict.sort(byFit).map((x) => x.c) : typed.length ? [] : best(everywhere, words, false, thisYear));
+  }
+  const home = uk ? 'Vauxhall' : 'Opel';
+  const asked = (make: string) => words.some((w) => plain(make).startsWith(w));
+  const twinShown = (x: { make: string; entry: Entry }) =>
+    out.some((y) => y.make === TWIN[x.make] && searchableOf(y.entry).key === searchableOf(x.entry).key);
+  return out.filter((x) => !TWIN[x.make] || x.make === home || asked(x.make) || !twinShown(x)).slice(0, limit);
+}

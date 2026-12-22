@@ -97,3 +97,7 @@ export function checklistProgress(
   }
   return { checked, total };
 }
+
+/** Parts of the car nobody looked at yet (no real answer; "Skip" is not one), in checklist order. */
+export const sectionsNotChecked = (sections: readonly ChecklistSection[], answers: ConfirmedAnswers): Section[] =>
+  sections.filter((s) => progress(s.entries, answers).checked === 0).map((s) => s.section);

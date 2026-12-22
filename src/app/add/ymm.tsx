@@ -4,10 +4,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { vehicleClient } from '@/core/api/clients';
-import { searchMakes } from '@/core/models/matchModels';
+import { searchMakes } from '@/core/models/searchCars';
 import type { Powertrain } from '@/core/types';
 import { displayMake, displayModel } from '@/core/vehicle/normalize';
 import { orderMakes } from '@/core/vehicle/popularMakes';
@@ -16,8 +16,8 @@ import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { ErrorState, LoadingState } from '@/design/components/States';
+import { SearchBox } from '@/design/components/SearchBox';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
-import { type } from '@/design/typography';
 import { tr } from '@/core/i18n/i18n';
 import { router } from '@/navigation';
 
@@ -46,26 +46,6 @@ function ListRow({ label, onPress }: { label: string; onPress: () => void }) {
       </AppText>
       <Ionicons name="chevron-forward" size={18} color={t.faint} />
     </Pressable>
-  );
-}
-
-function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
-  const t = useTheme();
-  return (
-    <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.border }]}>
-      <Ionicons name="search" size={18} color={t.muted} />
-      <TextInput
-        returnKeyType="search"
-        submitBehavior="blurAndSubmit"
-        value={value}
-        onChangeText={onChange}
-        placeholder={tr(placeholder)}
-        placeholderTextColor={t.faint}
-        autoCorrect={false}
-        accessibilityLabel={tr(placeholder)}
-        style={[type.body, { flex: 1, color: t.ink, paddingVertical: space.sm }]}
-      />
-    </View>
   );
 }
 
@@ -262,13 +242,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space.sm,
-  },
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    paddingHorizontal: space.md,
   },
 });

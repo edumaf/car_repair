@@ -138,3 +138,29 @@ it('no service papers and a car just brought into the country are worth a questi
   expect(ids('Adus recent din Germania, unic proprietar în țară')).toContain('fresh_import');
   expect(ids('Adusă recent la service pentru revizie')).not.toContain('fresh_import');
 });
+
+describe('British listings (Auto Trader, Gumtree, Facebook)', () => {
+  const ids = (text: string) => matchListingFlags(text).map((m) => m.flag.id);
+  it.each([
+    ['Ford Focus 1.6, no V5, MOT expired, quick sale needed, deposit secures, text only', 'no_title'],
+    ['Corsa D, V5C applied for', 'no_title'],
+    ['Cat S repaired to a high standard', 'salvage_rebuilt'],
+    ['Previously a CAT N, all repaired', 'salvage_rebuilt'],
+    ['Spares or repair, engine management light on', 'needs_work'],
+    ['Small deposit secures the car', 'deposit_first'],
+    ['Text only please, no calls', 'no_calls'],
+    ['Selling on behalf of my neighbour', 'curbstoner'],
+  ])('"%s" → %s', (text, id) => expect(ids(text)).toContain(id));
+
+  it('finds every warning sign in one ad', () => {
+    expect(ids('Focus, no V5, MOT expired, quick sale needed, deposit secures, text only').sort()).toEqual(
+      ['deposit_first', 'inspection_expired', 'no_calls', 'no_title', 'too_cheap_story'].sort(),
+    );
+  });
+
+  it('a clean ad stays clean', () => {
+    expect(ids('Full V5C in my name, 12 months MOT, no MOT advisories, never written off, not Cat S or Cat N, headlights fine.')).toEqual(
+      [],
+    );
+  });
+});

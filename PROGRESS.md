@@ -23,7 +23,7 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-22** (final sweep, 7 rounds: every screen polished, cars from 1992 to 2026; PR
+Last updated: **2026-12-22** (final sweep, 8 rounds: every screen polished, cars from 1992 to 2026; PR
 edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-12-21: interface pass
 (dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
@@ -33,13 +33,13 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 7, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **760 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 8, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **903 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
   (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
   check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
-- **App name: owner to choose** (search done 2026-12-22, see round 7). Then the **share card** (nicer + the app name), then
+- **App name and icon: owner to choose** (name search in round 7, 4 icons in round 8). Then the **share card** (nicer + the app name), then
   the owner's accounts.
 - **After any package update:** restart with `npx expo start --clear` and fully close Expo Go on the phone. On
   2026-12-20 all pictures vanished after the Expo update until the owner did that (stale cache, not an app bug).
@@ -413,6 +413,29 @@ replaces the welcome questions and the roles described above (`core/role.ts`, `f
   - Carfident: no app, but a used-car dealer in Canada has the name, and "Carfidant" was a US trademark (lapsed 2024).
   - Taken or too close: Car Verdict, Lemon Check, Tire Kicker, CarProof, Autoscop, Motorscan, Carly, NoLemon, Clunker, Revizo.
 
+**Round 8 (2026-12-22, owner: "20 critics, 2 or 3 for each kind of person: the picture, the name, absolutely everything"):**
+Claude played all 20 (4 buyers, 3 private sellers, 3 dealers, 3 owners with a fault, 2 curious, 2 experts, 3 about trust), each
+with their own phone size, language and goal. No errors in any walk. Fixed from what they found:
+- **Search:** cars by engine, size, badge or with typos ("320d", "golf4", "wolkswagen pasat"), in `core/models/searchCars.ts`;
+  Diagnose by everyday words, English and Romanian, in `core/diagnose/symptomWords.ts` (about 80 typed descriptions tested).
+- **4 new symptoms:** brake pedal, engine stalls, manual gears, heater stays cold (30 now). A car that won't start no longer
+  says "stop when it's safe" but "Try the checks below first".
+- **31 more makes** in the picker (Trabant, Moskvich, Aixam, Changan…): 129 makes, 1,707 models.
+- **British English outside the US** (`core/i18n/british.ts`): tyre, bonnet, V5C logbook. The US texts stay the translation keys.
+- **Listing check** knows British ads: no V5, Cat S/N, spares or repair, deposit secures, text only.
+- **Verdict** says what nobody checked yet ("Not checked yet: Test drive"). Clearer Romanian for "get an inspection first".
+- **Your own photo of a car** (its page and the garage card; migration 5; stays on the phone, not on the share card). The garage
+  gets a search box from 8 cars.
+- **Money** sits at the bottom of the report until you own the car or have shown you resell (`resellsCars`).
+- **Selling plan:** a mileage or VIN that doesn't add up is "Tell every buyer, in writing", never "sort this".
+- **Smaller:** a Tesla VIN gives the exact model; an electric-only car isn't asked for its engine; Duster 2 and Astra G got
+  their missing engines; no "0 recalls" on garage cards; report lamps fit with large text.
+- **Icon:** the yellow one looks like a taxi app next to real ones in the Romanian App Store. Four options in
+  `docs/icon-options/` (Claude's pick: 2, half rusty, half clean). **Owner to choose**, then put it in `assets/`.
+- **Name:** "Used Car Check" is already the name of two apps in the US App Store, so it can't stay.
+- **Open, owner decides:** icon, name, and when the paywall first shows (now on the first report; Claude suggests after the
+  first verdict).
+
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked
   for the best possible version plus a pass over the whole app.
@@ -648,6 +671,7 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
    trial yes/no; Apple Developer account in good standing.
 4. **Expo account** (for EAS builds) → dev build on the iPhone.
 5. **App name + bundle ID** (§18.1); options from the 2026-12-22 search are under "Round 7" above; favourite: **Rust or Trust**.
+   **App icon:** choose one of the 4 in `docs/icon-options/`.
 6. **Privacy policy + terms**: fill in the [brackets] in `docs/legal/*.md`, have them checked, publish them (e.g. GitHub
    Pages), send me the URLs + a **support email**.
 7. **PostHog** (optional): EU project key, if you want analytics at launch.
@@ -748,12 +772,15 @@ Expo Go fully on the phone and scan the QR code.
 0. **New on 2026-12-22, for dealers, sellers and the curious:**
    a. Settings → Developer → **Show the welcome again** → one screen → Get started → the Garage, with **Buying / Selling** on top.
    b. On **Buying**: add a car with an asking price → **Quick check** → answer the 10 checks, one with Problem → See the verdict.
-   c. The car → **Buying it to resell?** → fill "I can sell it for" and "The profit I want" → the most you can pay. Add a
+   c. The car, at the bottom → **Buying it to resell?** → fill "I can sell it for" and "The profit I want" → the most you can pay. Add a
       cost. **I bought it** → price and day → Save. Garage: the car is now on **Selling**, with the money in stock. Then
       **I sold it** → the profit.
    d. On **Selling**: add your own car → **Get it ready to sell** → quick check → the plan: what to sort, papers (tick one,
       close the app, open it: still ticked), **Copy the ad** → paste it in Notes.
    e. Check → **Look up a model** → `golf 7` → problems, recalls, yearly test. Nothing is added to the garage.
+   f. The car → tap the small **camera** on the car drawing → Take a photo → it shows on the car's page and in the Garage. Tap it
+      again → **Remove the photo** → the drawing is back.
+   g. Diagnose → type what you'd say, e.g. `masina nu porneste` or `scartaie la frane` → the right symptom is first.
 1. **Garage:** "Your list" on Buying, "Your cars" on Selling (no capitals anywhere except the welcome screen). The car you last
    answered checks on is first. The yellow **Continue** button reopens it; its card shows the gauge without a second
    "Continue". With Premium off, **Compare cars** shows a lock.

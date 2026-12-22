@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Image } from 'expo-image';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -24,6 +25,7 @@ import { NightPanel } from '@/design/components/NightPanel';
 import { RoadScene } from '@/design/components/RoadScene';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { Screen } from '@/design/components/Screen';
+import { SearchBox } from '@/design/components/SearchBox';
 import { Tag } from '@/design/components/Tag';
 import { minTouch, radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { carKeys, useCars } from '@/hooks/useCars';
@@ -38,6 +40,7 @@ import { StockPanel } from '@/features/deal/StockPanel';
 import { openLookUp } from '@/features/model/openLookUp';
 import { useAllCosts } from '@/hooks/useCosts';
 import { useFlags } from '@/hooks/useFlags';
+import { photoFileUri } from '@/media/photos';
 import { gaugeSegments } from '@/core/report/lamps';
 import { router } from '@/navigation';
 import { setFlags } from '@/state/appFlags';
@@ -202,7 +205,7 @@ function CarCard({
     !owned && car.askingPrice != null ? money(car.askingPrice) : null,
     owned && deal.days !== null ? (deal.stage === 'sold' ? tr('Sold') + ' ' + soldInText(deal.days) : boughtAgoText(deal.days)) : null,
     car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null,
-    recalls != null ? plural(recalls, '{n} recall', '{n} recalls', '{n} de rechemări') : null,
+    recalls ? plural(recalls, '{n} recall', '{n} recalls', '{n} de rechemări') : null,
   ]
     .filter((x) => x !== null)
     .map((x) => x.replace(/ /g, '\u00a0')); // a long line breaks between facts, never "12 / recalls"
@@ -217,7 +220,11 @@ function CarCard({
         onPress={() => (selecting ? onSelect?.() : router.push({ pathname: '/car/[id]', params: { id: car.id } }))}
         style={({ pressed }) => [styles.cardMain, { opacity: pressed ? 0.85 : 1 }]}>
         <View style={[styles.art, { backgroundColor: t.night }]}>
-          <CarArt kind={bodyKind(car.body, car.modelId ? getModel(car.modelId)?.body[0] : null)} width={70} color={t.onNight} />
+          {car.photoUri ? (
+            <Image source={{ uri: photoFileUri(car.photoUri) }} style={StyleSheet.absoluteFill} contentFit="cover" />
+          ) : (
+            <CarArt kind={bodyKind(car.body, car.modelId ? getModel(car.modelId)?.body[0] : null)} width={70} color={t.onNight} />
+          )}
           <View style={[styles.artLane, { backgroundColor: verdict ? t[verdictColor[verdict]] : t.lane }]} />
         </View>
         <View style={styles.text}>
@@ -251,6 +258,8 @@ function CarCard({
 
 /** Where a car stands, as filters inside one half of the garage. */
 const FILTER_LABEL: Record<Stage, string> = { looking: 'Considering', passed: 'Passed', stock: 'Mine', sold: 'Sold' };
+/** This many cars in one half of the garage and it gets a search box. */
+const SEARCH_FROM = 8;
 /** Done with: at the end of the list. */
 const DONE: readonly Stage[] = ['sold', 'passed'];
 
@@ -283,6 +292,7 @@ export default function GarageScreen() {
   const resume = list
     .filter((c) => stageOf(c) === 'looking' && !shownVerdicts[c.id] && progressOf(c).checked > 0)
     .sort((a, b) => (summaries.data?.[b.id]?.lastAt ?? 0) - (summaries.data?.[a.id]?.lastAt ?? 0))[0];
+  const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'all' | Stage>('all');
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
@@ -316,7 +326,11 @@ export default function GarageScreen() {
     const stages = (Object.keys(FILTER_LABEL) as Stage[]).filter((x) => list.some((c) => stageOf(c) === x));
     const filters = list.length > 2 && stages.length > 1;
     const wanted = filters && filter !== 'all' && stages.includes(filter) ? filter : 'all';
-    const shown = sorted.filter((c) => wanted === 'all' || stageOf(c) === wanted);
+    // Many cars: a search box finds one by any words of its name.
+    const searching = list.length >= SEARCH_FROM ? search.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
+    const shown = sorted.filter(
+      (c) => (wanted === 'all' || stageOf(c) === wanted) && searching.every((w) => carTitle(c).toLowerCase().includes(w)),
+    );
     const dealOfCar = (c: CarRecord) => dealOf(c, costs.data?.[c.id] ?? []);
     const nextOf = (c: CarRecord): Next => {
       const stage = stageOf(c);
@@ -373,6 +387,7 @@ export default function GarageScreen() {
             <Button label={side === 'buy' ? 'Check another car' : 'Add another car'} kind="road" icon="add" onPress={addCar} />
           ) : null}
         </NightPanel>
+        {list.length >= SEARCH_FROM ? <SearchBox value={search} onChange={setSearch} placeholder="Search your cars" /> : null}
         {filters ? (
           <ChoiceChips
             choices={[{ value: 'all', label: 'All' }, ...stages.map((x) => ({ value: x, label: FILTER_LABEL[x] }))]}
@@ -385,6 +400,7 @@ export default function GarageScreen() {
             Pick 2 or 3 cars to compare ({selected.length}/3).
           </AppText>
         ) : null}
+        {searching.length && !shown.length ? <AppText tone="muted">No car with that name.</AppText> : null}
         {shown.map((c) => (
           <CarCard
             key={c.id}

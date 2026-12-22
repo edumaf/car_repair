@@ -38,12 +38,15 @@ interface CarRow {
   sold_price: number | null;
   sold_on: string | null;
   ready_json: string;
+  photo_uri: string | null;
 }
 
 export interface CarRecord extends Car {
   report: VehicleReport | null;
   verdict: string | null;
   verdictJson: string | null;
+  /** The user's own photo of the car (a file on the phone). */
+  photoUri: string | null;
 }
 
 const fromRow = (r: CarRow): CarRecord => ({
@@ -79,6 +82,7 @@ const fromRow = (r: CarRow): CarRecord => ({
   report: r.vehicle_report_json ? (JSON.parse(r.vehicle_report_json) as VehicleReport) : null,
   verdict: r.verdict,
   verdictJson: r.verdict_json,
+  photoUri: r.photo_uri,
 });
 
 export interface NewCar {
@@ -159,6 +163,7 @@ export interface CarPatch {
   soldPrice?: number | null;
   soldOn?: string | null;
   ready?: string[];
+  photoUri?: string | null;
 }
 
 const COLUMNS: Record<keyof CarPatch, string> = {
@@ -183,6 +188,7 @@ const COLUMNS: Record<keyof CarPatch, string> = {
   soldPrice: 'sold_price',
   soldOn: 'sold_on',
   ready: 'ready_json',
+  photoUri: 'photo_uri',
 };
 
 export async function updateCar(db: SqlDb, id: string, patch: CarPatch, now = Date.now()): Promise<void> {

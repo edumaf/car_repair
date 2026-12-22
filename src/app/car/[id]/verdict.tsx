@@ -37,7 +37,7 @@ import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
 import { formatNumber, showRepairCosts } from '@/core/region';
 import { plural, quoted, tr } from '@/core/i18n/i18n';
-import { progress } from '@/core/checklist/buildChecklist';
+import { progress, sectionsNotChecked } from '@/core/checklist/buildChecklist';
 import { track } from '@/analytics/analytics';
 import { coverageBucket } from '@/core/analyticsEvents';
 import { router } from '@/navigation';
@@ -53,7 +53,15 @@ const TONES = [
   { value: 'firm', label: 'Firm' },
 ] as const;
 
-function Bullet({ children, icon = 'ellipse', color }: { children: string; icon?: 'ellipse' | 'help-circle-outline'; color?: string }) {
+function Bullet({
+  children,
+  icon = 'ellipse',
+  color,
+}: {
+  children: string;
+  icon?: 'ellipse' | 'ellipse-outline' | 'help-circle-outline';
+  color?: string;
+}) {
   const t = useTheme();
   return (
     <View style={styles.bullet}>
@@ -123,6 +131,8 @@ export default function VerdictScreen() {
   const quick = progress(inspection.quick, answers);
   const allTouched = progress(inspection.entries, answers).touched;
   const quickDone = result.verdict === 'INCOMPLETE' && quick.touched === quick.total && quick.checked > 0;
+  // A good verdict says which parts of the car it doesn't cover ("Test drive").
+  const notChecked = walkAway || result.verdict === 'INCOMPLETE' ? [] : sectionsNotChecked(inspection.sections, answers);
   const showScript = walkAway ? !result.possibleScam : result.problemItems.length > 0 && (result.verdict !== 'INCOMPLETE' || quickDone);
   const scriptNeeds = Math.ceil(INCOMPLETE_COVERAGE * inspection.entries.length);
 
@@ -164,6 +174,11 @@ export default function VerdictScreen() {
         {result.reasons.map((r, i) => (
           <Bullet key={i}>{r}</Bullet>
         ))}
+        {notChecked.length ? (
+          <Bullet icon="ellipse-outline" color={t.faint}>
+            {tr('Not checked yet: {parts}.', { parts: notChecked.map((s) => tr(s.title)).join(', ') })}
+          </Bullet>
+        ) : null}
         {listingMatches.length ? (
           <View style={styles.flags}>
             <Divider />

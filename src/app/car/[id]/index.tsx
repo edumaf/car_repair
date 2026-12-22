@@ -37,7 +37,7 @@ import { usePremium } from '@/hooks/usePremium';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media/photos';
 import { getFlags } from '@/state/appFlags';
-import { useCar, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
+import { useCar, useCars, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
 import { infoLine, quoted, tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
@@ -48,10 +48,11 @@ import { europeOfCar } from '@/core/europe/europe';
 import { reportLamps, type LampId } from '@/core/report/lamps';
 import { PartLamp } from '@/design/components/PartLamp';
 import { CrashCard, EuRecallsCard, YearlyTestCard } from '@/features/car/EuropeCards';
+import { useCarPhoto } from '@/features/car/useCarPhoto';
 import { ReportCluster, ToolLamp } from '@/features/car/ReportCluster';
 import { SectionHead } from '@/design/components/SectionHead';
 import { router } from '@/navigation';
-import { isMine, stageOf } from '@/core/deal/deal';
+import { isMine, resellsCars, stageOf } from '@/core/deal/deal';
 import { MoneyRow } from '@/features/deal/MoneyRow';
 import { CheckStart } from '@/features/inspection/CheckStart';
 import { useCheckProgress, useStartInspection } from '@/features/inspection/useStartInspection';
@@ -294,6 +295,8 @@ export default function CarReport() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const car = useCar(id);
   const update = useUpdateCar(id);
+  const askPhoto = useCarPhoto(car.data);
+  const resells = resellsCars(useCars().data ?? []);
   const remove = useDeleteCar();
   const [refreshing, setRefreshing] = useState(false);
   const premium = usePremium();
@@ -411,6 +414,24 @@ export default function CarReport() {
       ? router.push({ pathname: '/car/[id]/price', params: { id: c.id } })
       : router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
   const openPlan = () => router.push({ pathname: '/car/[id]/sell', params: { id: c.id } });
+  // Money: the most to pay for one to resell, or what a car of yours cost and brings. Bought and not sold: how to sell it.
+  // Someone buying a car to drive never needs it, so it waits at the bottom until they own the car or used it before.
+  const moneyFirst = stage !== 'looking' || resells;
+  const moneyCard =
+    stage === 'passed' ? null : (
+      <Card>
+        <MoneyRow car={c} onPress={() => router.push({ pathname: '/car/[id]/money', params: { id: c.id } })} />
+        {planRow ? <Divider /> : null}
+        {planRow ? (
+          <Row
+            icon="pricetags-outline"
+            title={stage === 'sold' ? 'After the sale' : 'Get it ready to sell'}
+            subtitle={stage === 'sold' ? 'The last papers to sort' : 'What to sort first, papers, questions and your ad'}
+            onPress={openPlan}
+          />
+        ) : null}
+      </Card>
+    );
   const fuel = tr(fuelLabel(c.powertrain, region));
   const engineName = engine ? trGen(engine.name) : c.engineDesc ? tr(trGen(c.engineDesc)) : null;
   const spec = infoLine(
@@ -466,6 +487,8 @@ export default function CarReport() {
           spec={spec}
           vin={c.vin}
           kind={bodyKind(c.body, model?.body[0] ?? null)}
+          photo={c.photoUri}
+          onPhoto={askPhoto}
           lamps={lamps}
           checked={progress.checked}
           total={progress.total}
@@ -503,21 +526,7 @@ export default function CarReport() {
             </>
           )}
         </View>
-        {/* Money: the most to pay for one to resell, or what a car of yours cost and brings. Bought and not sold: how to sell it. */}
-        {stage !== 'passed' ? (
-          <Card>
-            <MoneyRow car={c} onPress={() => router.push({ pathname: '/car/[id]/money', params: { id: c.id } })} />
-            {planRow ? <Divider /> : null}
-            {planRow ? (
-              <Row
-                icon="pricetags-outline"
-                title={stage === 'sold' ? 'After the sale' : 'Get it ready to sell'}
-                subtitle={stage === 'sold' ? 'The last papers to sort' : 'What to sort first, papers, questions and your ad'}
-                onPress={openPlan}
-              />
-            ) : null}
-          </Card>
-        ) : null}
+        {moneyFirst ? moneyCard : null}
 
         {report && report.coverage === 'none' ? (
           <>
@@ -624,6 +633,7 @@ export default function CarReport() {
         ) : (
           <AppText tone="muted">No report saved yet. Pull down to load it.</AppText>
         )}
+        {moneyFirst ? null : moneyCard}
         <Pressable accessibilityRole="button" onPress={confirmDelete} style={({ pressed }) => [styles.remove, pressed && { opacity: 0.6 }]}>
           <Ionicons name="trash-outline" size={16} color={t.faint} />
           <AppText variant="label" tone="faint">

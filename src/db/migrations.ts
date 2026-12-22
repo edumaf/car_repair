@@ -106,4 +106,8 @@ export const MIGRATIONS: readonly string[] = [
   );
   CREATE INDEX costs_car ON costs (car_id);
   `,
+  // 5: the user's own photo of the car (a file on the phone).
+  `
+  ALTER TABLE cars ADD COLUMN photo_uri TEXT;
+  `,
 ];

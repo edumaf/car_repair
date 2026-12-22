@@ -3,11 +3,12 @@
 // the inspection shown as a fuel gauge. Lamps do a short "bulb check" when the page opens, like a real dashboard at
 // ignition (skipped with Reduce Motion). Lamp states come from core/report/lamps.ts.
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Image } from 'expo-image';
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { tr } from '@/core/i18n/i18n';
-import { gaugeSegments, NEEDS_VIN, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
+import { gaugeSegments, NEEDS_VIN, NO_US_DATA, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
 import type { BodyKind } from '@/core/vehicle/bodyKind';
 import { AppText } from '@/design/components/AppText';
 import { CarArt } from '@/design/components/CarArt';
@@ -15,6 +16,7 @@ import { NightPanel } from '@/design/components/NightPanel';
 import { VinText } from '@/design/components/VinText';
 import { minTouch, space, useTheme, withAlpha } from '@/design/tokens';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
+import { photoFileUri } from '@/media/photos';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -103,7 +105,7 @@ function ClusterLamp({ lamp, testing, onPress, hideNote }: { lamp: Lamp; testing
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={0.75}
-        maxFontSizeMultiplier={1.4}
+        maxFontSizeMultiplier={1.15}
         align="center">
         {meta.label}
       </AppText>
@@ -112,7 +114,9 @@ function ClusterLamp({ lamp, testing, onPress, hideNote }: { lamp: Lamp; testing
           variant="caption"
           style={[styles.note, { color: t.onNightMuted }]}
           numberOfLines={1}
-          maxFontSizeMultiplier={1.4}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          maxFontSizeMultiplier={1.15}
           align="center">
           {lamp.note && !testing ? lamp.note : ' '}
         </AppText>
@@ -187,6 +191,8 @@ export function ReportCluster({
   spec,
   vin,
   kind,
+  photo,
+  onPhoto,
   lamps,
   checked,
   total,
@@ -197,6 +203,10 @@ export function ReportCluster({
   spec: string;
   vin: string | null;
   kind: BodyKind;
+  /** The user's own photo of the car, instead of the drawing. */
+  photo?: string | null;
+  /** Adds or changes the photo; left out when the car is only being looked at. */
+  onPhoto?: () => void;
   lamps: Lamp[];
   /** The inspection's progress; left out when the car is only being looked at. */
   checked?: number;
@@ -214,8 +224,8 @@ export function ReportCluster({
   const testing = bulbCheck && !reduce;
   const { width } = useWindowDimensions();
   const small = width < 400;
-  // A US car picked by name: three lamps would each say "Needs the VIN", so say it once under the row instead.
-  const needsVin = lamps.filter((l) => l.note === NEEDS_VIN).length > 1;
+  // Three lamps dark for the same reason ("Needs the VIN"): say it once under the row instead.
+  const shared = [NEEDS_VIN, NO_US_DATA].find((n) => lamps.filter((l) => l.note === n).length > 1);
 
   return (
     <NightPanel style={styles.panel}>
@@ -230,7 +240,25 @@ export function ReportCluster({
             </AppText>
           ) : null}
         </View>
-        <CarArt kind={kind} width={small ? 84 : 104} color={t.onNight} style={{ marginTop: space.xs }} />
+        {onPhoto ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr(photo ? 'Change the photo' : 'Add a photo of the car')}
+            onPress={onPhoto}
+            hitSlop={8}
+            style={({ pressed }) => [styles.photoBox, { width: small ? 88 : 108 }, pressed && { opacity: 0.7 }]}>
+            {photo ? (
+              <Image source={{ uri: photoFileUri(photo) }} style={styles.photo} contentFit="cover" />
+            ) : (
+              <CarArt kind={kind} width={small ? 84 : 104} color={t.onNight} />
+            )}
+            <View style={[styles.photoBadge, { backgroundColor: t.nightRaised, borderColor: t.night }]}>
+              <Ionicons name="camera" size={13} color={t.onNight} />
+            </View>
+          </Pressable>
+        ) : (
+          <CarArt kind={kind} width={small ? 84 : 104} color={t.onNight} style={{ marginTop: space.xs }} />
+        )}
       </View>
       {/* Full width, so the 17 characters stay on one line on small phones. */}
       {vin ? (
@@ -240,12 +268,14 @@ export function ReportCluster({
       ) : null}
       <View style={styles.lamps}>
         {lamps.map((l) => (
-          <ClusterLamp key={l.id} lamp={l} testing={testing} hideNote={needsVin && l.note === NEEDS_VIN} onPress={() => onLamp(l.id)} />
+          <ClusterLamp key={l.id} lamp={l} testing={testing} hideNote={!!shared && l.note === shared} onPress={() => onLamp(l.id)} />
         ))}
       </View>
-      {needsVin ? (
+      {shared ? (
         <AppText variant="caption" tone="onNightMuted" align="center" style={styles.usOnly}>
-          Recalls, complaints and crash test: add the car by VIN
+          {shared === NEEDS_VIN
+            ? 'Recalls, complaints and crash test: add the car by VIN'
+            : 'Recalls, complaints and crash test: no US data for this car'}
         </AppText>
       ) : null}
       {checked !== undefined && total !== undefined ? (
@@ -303,6 +333,19 @@ export function ToolLamp({
 
 const styles = StyleSheet.create({
   panel: { padding: 0, gap: 0 },
+  photoBox: { alignSelf: 'flex-start', marginTop: space.xs, minHeight: minTouch, justifyContent: 'center' },
+  photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: 12 },
+  photoBadge: {
+    position: 'absolute',
+    right: -6,
+    bottom: -8,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   top: { flexDirection: 'row', gap: space.sm, paddingHorizontal: space.xl, paddingTop: space.xl },
   lamps: { flexDirection: 'row', paddingHorizontal: space.sm, paddingTop: space.lg, paddingBottom: space.sm },
   lampCell: { flex: 1, alignItems: 'center', gap: 6, minHeight: minTouch },

@@ -753,9 +753,22 @@
      ]
     },
     {
+     "id": "dci15old",
+     "name": "1.5 dCi (90-109 hp, to 2018)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2018
+     ]
+    },
+    {
      "id": "dci15",
      "name": "1.5 Blue dCi (95-115 hp)",
-     "fuel": "diesel"
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2024
+     ]
     },
     {
      "id": "sce16",
@@ -776,6 +789,7 @@
      "id": "dci_egr_dpf",
      "title": "EGR valve and DPF clogging (diesel, short trips)",
      "engines": [
+      "dci15old",
       "dci15"
      ],
      "frequency": "common",
@@ -9551,8 +9565,13 @@
    ],
    "engines": [
     {
+     "id": "z12",
+     "name": "1.2 16v (65-75 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "i14",
-     "name": "1.4/1.6 16v (90-103 hp)",
+     "name": "1.4/1.6 8v/16v (75-103 hp)",
      "fuel": "gas"
     },
     {
@@ -9561,8 +9580,26 @@
      "fuel": "gas"
     },
     {
+     "id": "z22",
+     "name": "2.2 16v (147 hp)",
+     "fuel": "gas",
+     "years": [
+      2000,
+      2004
+     ]
+    },
+    {
+     "id": "turbo20",
+     "name": "2.0 Turbo (190-200 hp)",
+     "fuel": "gas",
+     "years": [
+      2000,
+      2004
+     ]
+    },
+    {
      "id": "dti",
-     "name": "1.7/2.0/2.2 DTI (65-125 hp)",
+     "name": "1.7/2.0/2.2 TD/DTI/CDTI (68-125 hp)",
      "fuel": "diesel"
     }
    ],
@@ -9575,8 +9612,11 @@
      "id": "ignition_coils",
      "title": "Ignition coil failures",
      "engines": [
+      "z12",
       "i14",
-      "i18"
+      "i18",
+      "z22",
+      "turbo20"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -9594,7 +9634,8 @@
      "title": "Timing belt replacement due",
      "engines": [
       "i14",
-      "i18"
+      "i18",
+      "turbo20"
      ],
      "frequency": "common",
      "severity": "critical",

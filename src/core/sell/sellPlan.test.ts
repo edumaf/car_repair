@@ -1,7 +1,7 @@
 import { MODELS } from '../data/knowledge';
 import { getChecklistItem } from '../data/seed';
 import { manualReport } from '../models/manualReport';
-import { AD_GOOD_TEXT, adText, readySteps, sellPlan } from './sellPlan';
+import { AD_GOOD_TEXT, adText, FIX_GROUPS, readySteps, sellPlan } from './sellPlan';
 
 const golf = MODELS.find((m) => m.id === 'vw_golf_mk6')!;
 const car = {
@@ -25,11 +25,22 @@ describe('selling plan', () => {
       keys_count: 'not_sure',
     });
     const groups = plan.fixes.map((f) => f.group);
-    expect(groups).toEqual([...groups].sort((a, b) => ['first', 'easy', 'say'].indexOf(a) - ['first', 'easy', 'say'].indexOf(b)));
+    expect(groups).toEqual([...groups].sort((a, b) => FIX_GROUPS.indexOf(a) - FIX_GROUPS.indexOf(b)));
     expect(plan.fixes[0]).toMatchObject({ group: 'first', item: { id: 'frame_damage' } });
     expect(plan.unsure.map((i) => i.id)).toEqual(['keys_count']);
     expect(plan.checked).toBe(6);
     expect(plan.total).toBeGreaterThan(40);
+  });
+
+  it('never says to "sort" a mileage or VIN that doesn’t add up: only to tell buyers', () => {
+    const { fixes } = sellPlan(car, {
+      odometer_plausible: 'problem',
+      vin_match: 'problem',
+      title_status: 'problem',
+      brakes_drive: 'problem',
+    });
+    const group = Object.fromEntries(fixes.map((f) => [f.item.id, f.group]));
+    expect(group).toMatchObject({ odometer_plausible: 'tell', vin_match: 'tell', title_status: 'first' });
   });
 
   it('names the problems buyers read about, the common ones first', () => {

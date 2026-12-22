@@ -1,7 +1,7 @@
 import { MODELS } from '../data/knowledge';
 import type { ModelProblem } from '../data/knowledgeSchema';
 import { CHECKLIST_ITEMS } from '../data/seed';
-import { appliesTo, buildChecklist, checklistProgress, flattenChecklist, progress } from './buildChecklist';
+import { appliesTo, buildChecklist, checklistProgress, flattenChecklist, progress, sectionsNotChecked } from './buildChecklist';
 import { problemsAbout, RULE_IDS } from './problemsAbout';
 
 const ids = (pt: 'gas' | 'diesel' | 'hybrid' | 'ev') => flattenChecklist(buildChecklist({ powertrain: pt }, [])).map((e) => e.item.id);
@@ -126,4 +126,13 @@ describe('checklistProgress', () => {
     expect(checklistProgress({ powertrain: 'gas' }, answers)).toEqual({ checked: 2, total: entries.length });
     expect(progress(entries, answers).checked).toBe(2);
   });
+});
+
+it('says which parts of the car nobody checked; skipping one is not checking it', () => {
+  const sections = buildChecklist({ powertrain: 'gas' }, []);
+  const all = sections.map((s) => s.section.id);
+  expect(sectionsNotChecked(sections, {}).map((s) => s.id)).toEqual(all);
+  const first = Object.fromEntries(sections.slice(0, 3).map((s) => [s.entries[0].item.id, 'ok' as const]));
+  const skipped = { [sections[3].entries[0].item.id]: 'skip' as const };
+  expect(sectionsNotChecked(sections, { ...first, ...skipped }).map((s) => s.id)).toEqual(all.slice(3));
 });

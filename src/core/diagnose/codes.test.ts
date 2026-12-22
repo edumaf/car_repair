@@ -1,5 +1,7 @@
 import { setLang } from '../i18n/i18n';
-import { lookupCode, normalizeCode, searchCodes, searchSymptoms, sortCauses } from './codes';
+import { SYMPTOMS } from '../data/knowledge';
+import { lookupCode, normalizeCode, outcomeUrgency, searchCodes, searchSymptoms, sortCauses } from './codes';
+import { SYMPTOM_WORDS } from './symptomWords';
 
 describe('normalizeCode', () => {
   it.each([
@@ -60,30 +62,118 @@ it('sorts causes by likelihood', () => {
 });
 
 describe('searchSymptoms', () => {
-  it('finds symptom flows by words', () => {
-    expect(searchSymptoms('shakes idle').map((s) => s.id)).toContain('shakes_idle');
-    expect(searchSymptoms('noise braking').length).toBeGreaterThan(0);
-    expect(searchSymptoms('P0')).toEqual([]);
-    expect(searchSymptoms('')).toEqual([]);
+  const ids = (q: string) => searchSymptoms(q).map((s) => s.id);
+
+  it('has everyday words for every symptom, and only for symptoms that exist', () => {
+    expect(Object.keys(SYMPTOM_WORDS).sort()).toEqual(SYMPTOMS.map((s) => s.id).sort());
   });
-  it('finds the same thing said in other words', () => {
-    const ids = (q: string) => searchSymptoms(q).map((s) => s.id);
+
+  it('finds nothing for codes, nothing and nonsense', () => {
+    for (const q of ['P0', '', '  ', 'zebra', 'my car']) expect(ids(q)).toEqual([]);
+  });
+
+  // What people type → the symptom that must come first.
+  it.each([
+    ["won't start", 'wont_start'],
+    ['won’t start', 'wont_start'],
+    ['car wont start in the morning', 'wont_start'],
+    ['does not start', 'wont_start'],
+    ['click when starting', 'wont_start'],
+    ['battery dead', 'wont_start'],
+    ['engine light', 'check_engine_light'],
+    ['check engine', 'check_engine_light'],
+    ['black smoke', 'smoke'],
+    ['burning oil', 'smoke'],
+    ['burning smell', 'smell'],
+    ['smells like gas', 'smell'],
+    ['overheating', 'temp_high'],
+    ['running hot', 'temp_high'],
+    ['loses power', 'loss_of_power'],
+    ['no power', 'loss_of_power'],
+    ['stalls at lights', 'stalls'],
+    ['engine cuts out', 'stalls'],
+    ['shakes idle', 'shakes_idle'],
+    ['shakes at speed', 'shake_driving'],
+    ['steering wheel shakes', 'steering_feel'],
+    ['squeaking when I brake', 'noise_brakes'],
+    ['squealing brakes', 'noise_brakes'],
+    ['clicking when turning', 'noise_turning'],
+    ['clunk over bumps', 'noise_bumps'],
+    ['wheel bearing noise', 'noise_hum'],
+    ['engine knocking', 'noise_engine'],
+    ['a/c not cold', 'ac_not_cold'],
+    ['no heat', 'heater_cold'],
+    ['oil leak', 'leak'],
+    ['puddle under car', 'leak'],
+    ['clutch slipping', 'clutch'],
+    ['gearbox slipping', 'gearbox_auto'],
+    ['won’t go into gear', 'gear_manual'],
+    ['brake pedal soft', 'brake_pedal'],
+    ['spongy brakes', 'brake_pedal'],
+    ['pulls to the right', 'pulls_side'],
+    ['flat tyre', 'tpms_light'],
+    ['tire pressure', 'tpms_light'],
+    ['window not working', 'electrical'],
+    ['bad mpg', 'high_fuel_use'],
+    ['abs', 'abs_light'],
+    // Romanian, without accents, whatever language the app is in
+    ['nu porneste', 'wont_start'],
+    ['masina nu porneste dimineata', 'wont_start'],
+    ['nu mai pornește', 'wont_start'],
+    ['s-a descarcat bateria', 'wont_start'],
+    ['nu trage', 'loss_of_power'],
+    ['nu are putere', 'loss_of_power'],
+    ['trage dreapta', 'pulls_side'],
+    ['scoate fum', 'smoke'],
+    ['scoate fum negru', 'smoke'],
+    ['consuma ulei', 'smoke'],
+    ['becul de motor', 'check_engine_light'],
+    ['martor motor aprins', 'check_engine_light'],
+    ['tremura pe loc', 'shakes_idle'],
+    ['volanul vibreaza', 'steering_feel'],
+    ['vibreaza la franare', 'shake_driving'],
+    ['scartaie la franare', 'noise_brakes'],
+    ['bate la denivelari', 'noise_bumps'],
+    ['bate in fata', 'noise_bumps'],
+    ['huruie', 'noise_hum'],
+    ['pierde ulei', 'leak'],
+    ['pierde antigel', 'leak'],
+    ['curge apa', 'leak'],
+    ['se incalzeste motorul', 'temp_high'],
+    ['consuma mult', 'high_fuel_use'],
+    ['nu merge ac', 'ac_not_cold'],
+    ['nu raceste clima', 'ac_not_cold'],
+    ['nu da caldura', 'heater_cold'],
+    ['nu intra in viteza', 'gear_manual'],
+    ['patineaza ambreiajul', 'clutch'],
+    ['se opreste in mers', 'stalls'],
+    ['miroase a benzina', 'smell'],
+    ['miroase a ars', 'smell'],
+    ['geamul nu merge', 'electrical'],
+    ['frana moale', 'brake_pedal'],
+    ['presiune roti', 'tpms_light'],
+    ['dpf infundat', 'loss_of_power'],
+    ['intra in avarie', 'loss_of_power'],
+  ])('"%s" → %s', (q, id) => expect(ids(q)[0]).toBe(id));
+
+  it('shows only what fits: an engine light isn’t also about tires', () => {
+    expect(ids('engine light')).toEqual(['check_engine_light']);
+    expect(ids('nu trage')).toEqual(['loss_of_power']);
+  });
+
+  it('a word that several faults share lists them all', () => {
     expect(ids('vibrates')).toEqual(expect.arrayContaining(['shakes_idle', 'shake_driving']));
-    expect(ids('squealing brakes')[0]).toBe('noise_brakes');
-    expect(ids('engine')).not.toEqual([]);
-    expect(ids('zebra')).toEqual([]);
+    expect(ids('tremură')).toEqual(expect.arrayContaining(['shakes_idle', 'shake_driving', 'steering_feel']));
+    expect(ids('zgomot').length).toBeGreaterThan(3);
   });
-  it('in Romanian, by Romanian words without diacritics', () => {
-    setLang('ro');
-    try {
-      // The search box's own example.
-      expect(searchSymptoms('tremură').map((s) => s.id)).toEqual(expect.arrayContaining(['shakes_idle', 'shake_driving', 'steering_feel']));
-      expect(searchSymptoms('volanul vibreaza').map((s) => s.id)[0]).toBe('steering_feel');
-      expect(searchSymptoms('miroase').map((s) => s.id)).toContain('smell');
-      expect(searchSymptoms('nu porneste').length).toBeGreaterThan(0);
-      expect(searchSymptoms('zgomot franare').length).toBeGreaterThan(0);
-    } finally {
-      setLang('en');
-    }
+
+  it('falls back to the words of the flows themselves', () => {
+    expect(ids('refrigerant')).toContain('ac_not_cold');
+    expect(ids('flywheel')).toContain('clutch');
   });
+});
+
+it('a car that won’t start is never told it’s fine for short trips', () => {
+  for (const s of SYMPTOMS)
+    for (const o of s.outcomes) expect(outcomeUrgency(s.id, o.urgency)).toBe(s.id === 'wont_start' ? 'not_starting' : o.urgency);
 });

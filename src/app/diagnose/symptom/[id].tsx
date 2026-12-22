@@ -6,6 +6,7 @@ import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { getSymptom } from '@/core/data/knowledge';
+import { outcomeUrgency } from '@/core/diagnose/codes';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
@@ -55,12 +56,12 @@ export default function SymptomFlow() {
       {outcome ? (
         <>
           <AppText variant="heading">{outcome.title}</AppText>
-          <UrgencyBanner urgency={outcome.urgency} />
+          <UrgencyBanner urgency={outcomeUrgency(symptom.id, outcome.urgency)} />
           <CauseList causes={outcome.causes} />
           {outcome.see_mechanic ? (
             <Card>
               <AppText variant="overline" tone="muted">
-                See a mechanic either way
+                A mechanic should look at this
               </AppText>
               <MechanicNote text={outcome.see_mechanic} />
             </Card>

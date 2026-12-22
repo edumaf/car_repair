@@ -8,6 +8,7 @@
 // `npm run i18n` lists strings without a Romanian translation; a Jest test fails if any are missing.
 import roData from '../../../data/i18n/ro.json';
 import { formatNumber, getRegion } from '../region';
+import { englishFor } from './british';
 import ro from './ro.json';
 
 export const LANGS = ['en', 'ro'] as const;
@@ -45,13 +46,14 @@ export function onLangChange(listener: (l: Lang) => void): () => void {
   return () => listeners.delete(listener);
 }
 
-type Vars = Record<string, string | number>;
+export type Vars = Record<string, string | number>;
 
 const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s);
 
 /** Translates English source text to the current language. Surrounding whitespace is kept (JSX fragments). */
 export function tr(source: string, vars?: Vars, to: Lang = lang): string {
-  if (to === 'en' || !source) return fill(source, vars);
+  if (!source) return source;
+  if (to === 'en') return fill(englishFor(source, getRegion()), vars);
   const trimmed = source.trim();
   const hit = DICTS[to][trimmed];
   if (hit === undefined) return fill(source, vars);

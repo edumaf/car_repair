@@ -7,7 +7,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { CarModel, Engine } from '@/core/data/knowledgeSchema';
 import { manualReport } from '@/core/models/manualReport';
@@ -18,9 +18,6 @@ import {
   findModelsByVin,
   isCatalogModel,
   modelGroupsForMake,
-  searchAllMakes,
-  searchGroups,
-  searchMakes,
   carsOnPageById,
   entryKey,
   isFuelOnlyEngine,
@@ -29,6 +26,7 @@ import {
   yearsFor,
   type ModelGroup,
 } from '@/core/models/matchModels';
+import { searchAllMakes, searchGroups, searchMakes } from '@/core/models/searchCars';
 import { partsCarToParams } from '@/core/parts/params';
 import { partsCarTitle, type PartsCar } from '@/core/parts/parts';
 import type { Powertrain } from '@/core/types';
@@ -46,8 +44,8 @@ import { FormScroll } from '@/design/components/FormScroll';
 import { Button } from '@/design/components/Button';
 import { CarHeader } from '@/design/components/CarHeader';
 import { TextField } from '@/design/components/TextField';
+import { SearchBox } from '@/design/components/SearchBox';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
-import { type } from '@/design/typography';
 import { CarDetailsForm, newDetails, useDetailsValues } from '@/features/add/CarDetailsForm';
 import { useCar, useCars, useCreateCar, useUpdateCar } from '@/hooks/useCars';
 import { infoLine, tr, trGen } from '@/core/i18n/i18n';
@@ -208,6 +206,9 @@ export default function PickModel() {
   // "Not sure" of the engine on a model with petrol and diesel (etc.): the fuel decides which parts apply.
   const needsFuel = (m: CarModel, e: Engine | null) => !e && new Set(m.engines.map((x) => x.fuel)).size > 1;
 
+  // One engine: nothing to ask. (A page may leave out a rare petrol version, so only when it's electric.)
+  const oneEngine = (m: CarModel) => m.engines.length === 1 && (isCatalogModel(m) || m.engines[0].fuel === 'ev');
+
   const pickYear = (m: CarModel, e: Engine | null) => {
     if (attaching) {
       update.mutate({ modelId: m.id, engineId: e?.id ?? null, ...(e ? { powertrain: e.fuel } : {}) }, { onSuccess: () => router.back() });
@@ -286,8 +287,7 @@ export default function PickModel() {
     // A car-list model goes through the same screens as a model page (engine → year → save), without known problems.
     const m = e.kind === 'page' ? e.model : catalogAsModel((of ?? '').split(' / ')[0], e.name);
     setModel(m);
-    if (e.kind === 'name' && m.engines.length === 1) {
-      // One engine (e.g. electric only): nothing to ask.
+    if (oneEngine(m)) {
       setEngine(m.engines[0]);
       pickYear(m, m.engines[0]);
     } else {
@@ -317,20 +317,7 @@ export default function PickModel() {
   );
 
   const searchBox = (placeholder: string, params?: Record<string, string>) => (
-    <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.border }]}>
-      <Ionicons name="search" size={18} color={t.muted} />
-      <TextInput
-        returnKeyType="search"
-        submitBehavior="blurAndSubmit"
-        value={search}
-        onChangeText={setSearch}
-        placeholder={tr(placeholder, params)}
-        placeholderTextColor={t.faint}
-        autoCorrect={false}
-        accessibilityLabel={tr(placeholder, params)}
-        style={[type.body, { flex: 1, color: t.ink, paddingVertical: space.sm }]}
-      />
-    </View>
+    <SearchBox value={search} onChange={setSearch} placeholder={placeholder} vars={params} />
   );
 
   const notListed = (
@@ -388,7 +375,7 @@ export default function PickModel() {
   if (step === 'make') {
     // A search finds makes and, straight away, cars: "golf 6", "bmw e36" (when linking a saved car, pages only).
     const makes = searchMakes(search);
-    const cars = searchAllMakes(search).filter((x) => !attaching || x.entry.kind === 'page');
+    const cars = searchAllMakes(search, 30, region === 'uk').filter((x) => !attaching || x.entry.kind === 'page');
     const items = [
       ...makes.map((name) => ({ key: name, title: name, make: name, entry: null as Entry | null })),
       ...cars.map((x) => ({
@@ -541,6 +528,58 @@ export default function PickModel() {
     );
   }
 
+  /** The way back from the year (or fuel): to the engine, or past it when there was nothing to choose. */
+  const changeEngine =
+    model && oneEngine(model) ? (
+      <Button label="Change the model" kind="ghost" onPress={() => setStep(make ? 'model' : 'make')} />
+    ) : (
+      <Button label="Change the engine" kind="ghost" onPress={() => setStep('engine')} />
+    );
+
+  const engineList = (model: CarModel, fromVin: boolean) => (
+    <>
+      {fromVin ? (
+        <AppText variant="title" accessibilityRole="header">
+          Which engine?
+        </AppText>
+      ) : (
+        header('Which engine?', titleOf(model))
+      )}
+      <AppText variant="label" tone="muted">
+        {isCatalogModel(model)
+          ? 'It’s on the registration document, the listing, or the back of the car.'
+          : 'It’s on the registration document, the listing, or the back of the car. Not sure? Pick “Not sure”: you’ll see the problems for all engines.'}
+      </AppText>
+      <View>
+        {model.engines.map((e, i) => (
+          <Row
+            key={e.id}
+            pos={posOf(i, model.engines.length + 1)}
+            title={isFuelOnlyEngine(e.name) ? fuelLabel(e.fuel, region) : trGen(e.name)}
+            subtitle={[
+              isFuelOnlyEngine(e.name) ? null : tr(fuelLabel(e.fuel, region)),
+              e.years ? engineYearsLabel(e.years, model.years) : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+            onPress={() => {
+              setEngine(e);
+              pickYear(model, e);
+            }}
+          />
+        ))}
+        <Row
+          pos="last"
+          title="Not sure"
+          onPress={() => {
+            setEngine(null);
+            pickYear(model, null);
+          }}
+        />
+      </View>
+    </>
+  );
+
   if (step === 'engine' && model) {
     // The VIN pointed to exactly this model, so we skipped the model list: say so clearly, with a way out.
     const fromVin = !!only && only.id === model.id;
@@ -557,48 +596,19 @@ export default function PickModel() {
                 ? tr('Built {years} · probably {year}', { years: yearsLabel(model), year: vinMatch.year })
                 : yearsLabel(model)}
             </AppText>
+            {oneEngine(model) ? (
+              <Button
+                label="Yes, that’s the car"
+                onPress={() => {
+                  setEngine(model.engines[0]);
+                  pickYear(model, model.engines[0]);
+                }}
+              />
+            ) : null}
             <Button label="Not this car? Change the model" kind="ghost" onPress={() => setStep('model')} />
           </View>
         ) : null}
-        {fromVin ? (
-          <AppText variant="title" accessibilityRole="header">
-            Which engine?
-          </AppText>
-        ) : (
-          header('Which engine?', titleOf(model))
-        )}
-        <AppText variant="label" tone="muted">
-          {isCatalogModel(model)
-            ? 'It’s on the registration document, the listing, or the back of the car.'
-            : 'It’s on the registration document, the listing, or the back of the car. Not sure? Pick “Not sure”: you’ll see the problems for all engines.'}
-        </AppText>
-        <View>
-          {model.engines.map((e, i) => (
-            <Row
-              key={e.id}
-              pos={posOf(i, model.engines.length + 1)}
-              title={isFuelOnlyEngine(e.name) ? fuelLabel(e.fuel, region) : trGen(e.name)}
-              subtitle={[
-                isFuelOnlyEngine(e.name) ? null : tr(fuelLabel(e.fuel, region)),
-                e.years ? engineYearsLabel(e.years, model.years) : null,
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-              onPress={() => {
-                setEngine(e);
-                pickYear(model, e);
-              }}
-            />
-          ))}
-          <Row
-            pos="last"
-            title="Not sure"
-            onPress={() => {
-              setEngine(null);
-              pickYear(model, null);
-            }}
-          />
-        </View>
+        {oneEngine(model) ? null : engineList(model, fromVin)}
         {/* From the VIN, the box at the top already offers "Not this car? Change the model". */}
         {fromVin ? null : <Button label="Change the model" kind="ghost" onPress={() => setStep(make ? 'model' : 'make')} />}
       </ScrollView>
@@ -615,7 +625,7 @@ export default function PickModel() {
         style={{ backgroundColor: t.bg }}
         contentContainerStyle={styles.list}
         ListHeaderComponent={header('Which year?', titleOf(model))}
-        ListFooterComponent={<Button label="Change the engine" kind="ghost" onPress={() => setStep('engine')} />}
+        ListFooterComponent={changeEngine}
         data={years}
         numColumns={3}
         columnWrapperStyle={{ gap: space.sm }}
@@ -655,7 +665,7 @@ export default function PickModel() {
             />
           ))}
         </View>
-        <Button label="Change the engine" kind="ghost" onPress={() => setStep('engine')} />
+        {changeEngine}
       </ScrollView>
     );
   }
@@ -803,13 +813,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space.sm,
-  },
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    paddingHorizontal: space.md,
   },
 });

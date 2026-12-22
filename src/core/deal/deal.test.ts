@@ -1,5 +1,5 @@
 import { daysBetween, formatDay, monthGrid, today } from './day';
-import { dealOf, isMine, priceWanted, stageOf, stockOf } from './deal';
+import { dealOf, isMine, priceWanted, resellsCars, stageOf, stockOf } from './deal';
 
 const base = {
   id: 'a',
@@ -28,6 +28,16 @@ describe('stage', () => {
     expect(stageOf(car)).toBe(stage);
     expect(isMine(car)).toBe(stage === 'stock' || stage === 'sold');
   });
+});
+
+describe('buying to resell', () => {
+  it.each([
+    ['nothing yet', [], false],
+    ['one car to drive', [bought, base], false],
+    ['a car for sale of their own', [{ ...base, purpose: 'sell' as const }, base], false],
+    ['wants a profit on one', [{ ...base, targetPrice: 7000 }], true],
+    ['bought two', [bought, { ...bought, soldPrice: 6000 }], true],
+  ])('%s', (_n, cars, resells) => expect(resellsCars(cars)).toBe(resells));
 });
 
 describe('the money in a car', () => {
