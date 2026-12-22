@@ -69,9 +69,8 @@
        "repair_cost_id": "fuel_injectors"
       }
      ],
-     "see_mechanic_if": [
-      "Always: a flashing light can destroy the catalytic converter within minutes"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "A flashing light can destroy the catalytic converter within minutes"
     },
     {
      "id": "misfire",
@@ -282,9 +281,8 @@
        "repair_cost_id": "head_gasket"
       }
      ],
-     "see_mechanic_if": [
-      "Always. Never open the radiator cap when hot: boiling coolant can burn you"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Never open the radiator cap when hot: boiling coolant can burn you"
     },
     {
      "id": "fan",
@@ -299,7 +297,7 @@
       {
        "text": "Low coolant",
        "likelihood": "possible",
-       "diy_check": "Check the level with the engine COLD",
+       "diy_check": "Check the level with the engine cold",
        "repair_cost_id": "coolant_leak_minor"
       }
      ],
@@ -333,9 +331,8 @@
        "repair_cost_id": "head_gasket"
       }
      ],
-     "see_mechanic_if": [
-      "Always: overheating can destroy the engine"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Overheating can destroy the engine"
     }
    ],
    "urgency_hint": "stop_now"
@@ -383,16 +380,15 @@
       {
        "text": "Worn or broken auxiliary belt",
        "likelihood": "common",
-       "diy_check": "With the engine OFF, look at the belt for cracks or if it is missing"
+       "diy_check": "With the engine off, look at the belt for cracks or if it is missing"
       },
       {
        "text": "Failed belt tensioner",
        "likelihood": "possible"
       }
      ],
-     "see_mechanic_if": [
-      "Always: on many cars the same belt drives the water pump"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "On many cars the same belt drives the water pump"
     },
     {
      "id": "alternator",
@@ -435,7 +431,7 @@
    "questions": [
     {
      "id": "brake",
-     "text": "Is the red BRAKE light also on?",
+     "text": "Is the red brake light also on?",
      "options": [
       {
        "label": "Yes",
@@ -465,9 +461,8 @@
        "repair_cost_id": "brake_caliper"
       }
      ],
-     "see_mechanic_if": [
-      "Always: brakes are not a DIY job"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Brakes are a job for a mechanic"
     },
     {
      "id": "abs_only",
@@ -528,9 +523,8 @@
        "repair_cost_id": "airbag_srs"
       }
      ],
-     "see_mechanic_if": [
-      "Always: airbag systems must be checked by a mechanic; do not unplug or probe airbag parts yourself"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Airbag systems must be checked by a mechanic; do not unplug or probe airbag parts yourself"
     },
     {
      "id": "airbag_fault",
@@ -553,9 +547,8 @@
        "repair_cost_id": "airbag_srs"
       }
      ],
-     "see_mechanic_if": [
-      "Always: the airbags may not work in a crash"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "The airbags may not work in a crash"
     }
    ]
   },
@@ -669,9 +662,8 @@
        "repair_cost_id": "fuel_injectors"
       }
      ],
-     "see_mechanic_if": [
-      "Always"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Unburned fuel can destroy the catalytic converter"
     },
     {
      "id": "rough_misfire",
@@ -838,9 +830,8 @@
        "repair_cost_id": "brake_caliper"
       }
      ],
-     "see_mechanic_if": [
-      "Always: brakes are a job for a mechanic"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Brakes are a job for a mechanic"
     },
     {
      "id": "vib_accel",
@@ -927,9 +918,8 @@
        "likelihood": "possible"
       }
      ],
-     "see_mechanic_if": [
-      "Always have brakes checked by a mechanic"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Brakes are a job for a mechanic"
     },
     {
      "id": "brake_grind",
@@ -942,9 +932,8 @@
        "repair_cost_id": "brake_pads_rotors_axle"
       }
      ],
-     "see_mechanic_if": [
-      "Always: braking power is reduced"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Braking power is reduced"
     },
     {
      "id": "brake_clunk",
@@ -957,9 +946,8 @@
        "repair_cost_id": "control_arm_bushings"
       }
      ],
-     "see_mechanic_if": [
-      "Always"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Brakes and suspension keep the car under control"
     }
    ]
   },
@@ -1019,7 +1007,7 @@
       }
      ],
      "see_mechanic_if": [
-      "Steering gets heavy: steering is not a DIY job"
+      "Steering gets heavy: steering is a job for a mechanic"
      ]
     },
     {
@@ -1218,9 +1206,8 @@
        "likelihood": "possible"
       }
      ],
-     "see_mechanic_if": [
-      "Always ask a mechanic soon: a failed chain can destroy the engine"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "A failed chain can destroy the engine"
     },
     {
      "id": "belt_squeal",
@@ -1230,7 +1217,7 @@
       {
        "text": "Worn or loose drive belt",
        "likelihood": "common",
-       "diy_check": "With the engine OFF, look for cracks and glazing on the belt"
+       "diy_check": "With the engine off, look for cracks and glazing on the belt"
       },
       {
        "text": "Worn tensioner or pulley",
@@ -1277,9 +1264,8 @@
        "repair_cost_id": "engine_replacement"
       }
      ],
-     "see_mechanic_if": [
-      "Always: continuing to drive can wreck the engine"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Continuing to drive can wreck the engine"
     }
    ]
   },
@@ -1346,7 +1332,7 @@
       {
        "text": "Head gasket failure",
        "likelihood": "common",
-       "diy_check": "Check the coolant level with the engine COLD",
+       "diy_check": "Check the coolant level with the engine cold",
        "repair_cost_id": "head_gasket"
       },
       {
@@ -1360,9 +1346,8 @@
        "repair_cost_id": "head_gasket"
       }
      ],
-     "see_mechanic_if": [
-      "Always: the engine can overheat"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "The engine can overheat"
     },
     {
      "id": "smoke_black",
@@ -1452,9 +1437,8 @@
        "repair_cost_id": "fuel_injectors"
       }
      ],
-     "see_mechanic_if": [
-      "Always: fuel leaks are a fire risk"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Fuel leaks are a fire risk"
     },
     {
      "id": "smell_coolant",
@@ -1488,9 +1472,8 @@
        "repair_cost_id": "electrical_diagnosis"
       }
      ],
-     "see_mechanic_if": [
-      "Always: stop, switch off and get out if you see smoke"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Stop, switch off and get out if you see smoke"
     },
     {
      "id": "smell_oil",
@@ -1670,9 +1653,8 @@
        "repair_cost_id": "brake_caliper"
       }
      ],
-     "see_mechanic_if": [
-      "Always: do not drive, braking can fail"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Do not drive, braking can fail"
     },
     {
      "id": "leak_fuel",
@@ -1684,9 +1666,8 @@
        "likelihood": "common"
       }
      ],
-     "see_mechanic_if": [
-      "Always: fire risk"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Fire risk"
     }
    ]
   },
@@ -1925,7 +1906,7 @@
       {
        "text": "Split intercooler hose / boost leak",
        "likelihood": "common",
-       "diy_check": "With the engine OFF, check the big hoses around the turbo for oil or splits",
+       "diy_check": "With the engine off, check the big hoses around the turbo for oil or splits",
        "repair_cost_id": "vacuum_leak"
       },
       {
@@ -1982,9 +1963,8 @@
        "repair_cost_id": "hybrid_battery"
       }
      ],
-     "see_mechanic_if": [
-      "Always: high-voltage systems are not DIY"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "High-voltage systems are never a do-it-yourself job"
     }
    ]
   },
@@ -2026,9 +2006,8 @@
        "repair_cost_id": "brake_pads_axle"
       }
      ],
-     "see_mechanic_if": [
-      "Always: brakes are a mechanic job"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Brakes are a job for a mechanic"
     },
     {
      "id": "pull_always",
@@ -2170,9 +2149,8 @@
        "likelihood": "possible"
       }
      ],
-     "see_mechanic_if": [
-      "Always: steering is a mechanic job"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Steering is a job for a mechanic"
     },
     {
      "id": "steer_loose",
@@ -2190,9 +2168,8 @@
        "repair_cost_id": "power_steering"
       }
      ],
-     "see_mechanic_if": [
-      "Always"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Worn joints can come apart while driving"
     },
     {
      "id": "steer_shake",
@@ -2261,9 +2238,8 @@
        "repair_cost_id": "transmission_service"
       }
      ],
-     "see_mechanic_if": [
-      "Always: slipping gets worse quickly"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "Slipping gets worse quickly"
     },
     {
      "id": "auto_harsh",
@@ -2321,9 +2297,8 @@
        "repair_cost_id": "transmission_service"
       }
      ],
-     "see_mechanic_if": [
-      "Always"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "The gearbox protects itself from more damage"
     }
    ]
   },

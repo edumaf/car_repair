@@ -25,7 +25,7 @@ import { Tag } from '@/design/components/Tag';
 import { minTouch, radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { carKeys, useCars } from '@/hooks/useCars';
 import { usePremium } from '@/hooks/usePremium';
-import { plural, tr, trGen } from '@/core/i18n/i18n';
+import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
 import { openCarStep } from '@/features/car/openCar';
 import { gaugeSegments } from '@/core/report/lamps';
 import { router } from '@/navigation';
@@ -155,7 +155,7 @@ function CarCard({
           <AppText variant="heading">{carTitle(car)}</AppText>
           {car.trim || car.engineDesc ? (
             <AppText variant="caption" tone="muted" numberOfLines={1}>
-              {[car.trim ? trGen(car.trim) : null, car.engineDesc ? trGen(car.engineDesc) : null].filter(Boolean).join(' · ')}
+              {infoLine(car.trim ? trGen(car.trim) : null, car.engineDesc ? trGen(car.engineDesc) : null)}
             </AppText>
           ) : null}
           {facts.length ? (
@@ -375,6 +375,7 @@ const styles = StyleSheet.create({
     gap: space.md,
     minHeight: minTouch + 4,
     paddingHorizontal: space.lg,
+    paddingVertical: space.sm,
     borderTopWidth: 1,
   },
   nextAction: { flexDirection: 'row', alignItems: 'center', gap: 2 },

@@ -274,9 +274,16 @@ function sizesIn(s: string): number[] {
 }
 
 /** Strengths and buying tips worth showing for this car: "1.9 TDI is durable" says nothing about a 1.4 petrol. */
-export function adviceFor(texts: readonly string[], engine: Engine | null | undefined, fuel: Powertrain | null): string[] {
+export function adviceFor(
+  texts: readonly string[],
+  engine: Engine | null | undefined,
+  fuel: Powertrain | null,
+  /** The page's engines: when the car's own isn't known yet, the ones with its fuel say which sizes fit. */
+  engines: readonly Engine[] = [],
+): string[] {
   const own = engine?.fuel ?? fuel;
-  const ownSizes = engine ? sizesIn(engine.name) : [];
+  const mayBe = engine ? [engine] : own ? engines.filter((e) => e.fuel === own) : [];
+  const ownSizes = mayBe.every((e) => sizesIn(e.name).length) ? mayBe.flatMap((e) => sizesIn(e.name)) : [];
   return texts.filter((x) => {
     const about = (Object.keys(FUEL_WORDS) as Powertrain[]).filter((f) => FUEL_WORDS[f].test(x));
     // A hybrid has a petrol engine too.
@@ -448,24 +455,36 @@ export interface ProblemsForCar {
 const FREQ = { common: 0, occasional: 1 } as const;
 const SEV = { critical: 0, major: 1, minor: 2, info: 3 } as const;
 
-export function problemsFor(model: CarModel, engineId: string | null, year: number | null): ProblemsForCar {
+/** Engine not known yet: its fuel still rules problems out (a diesel has no petrol timing-chain problem). */
+export function problemsFor(model: CarModel, engineId: string | null, year: number | null, fuel: Powertrain | null = null): ProblemsForCar {
+  const sameFuel = fuel === null ? [] : model.engines.filter((e) => e.fuel === fuel).map((e) => e.id);
+  const fits = (id: string) => (engineId !== null ? id === engineId : !sameFuel.length || sameFuel.includes(id));
   const relevant: ModelProblem[] = [];
   const other: ModelProblem[] = [];
   for (const p of model.problems) {
-    const engineOk = engineId === null || p.engines.includes('all') || p.engines.includes(engineId);
+    const engineOk = p.engines.includes('all') || p.engines.some(fits);
     const yearOk = !p.years || year === null || (year >= p.years[0] && year <= p.years[1]);
     (engineOk && yearOk ? relevant : other).push(p);
   }
-  const order = (a: ModelProblem, b: ModelProblem) => FREQ[a.frequency] - FREQ[b.frequency] || SEV[a.severity] - SEV[b.severity];
+  // Serious ones (fire, airbags, brakes) first even when rare, then the common ones.
+  const order = (a: ModelProblem, b: ModelProblem) =>
+    Number(b.severity === 'critical') - Number(a.severity === 'critical') ||
+    FREQ[a.frequency] - FREQ[b.frequency] ||
+    SEV[a.severity] - SEV[b.severity];
   return { relevant: relevant.sort(order), other: other.sort(order) };
 }
 
 /** Complaint groups our data says matter for this car (pushes those checklist items first). */
-export function modelComplaintGroups(model: CarModel | null | undefined, engineId: string | null, year: number | null): string[] {
+export function modelComplaintGroups(
+  model: CarModel | null | undefined,
+  engineId: string | null,
+  year: number | null,
+  fuel: Powertrain | null = null,
+): string[] {
   if (!model) return [];
   return [
     ...new Set(
-      problemsFor(model, engineId, year)
+      problemsFor(model, engineId, year, fuel)
         .relevant.map((p) => p.complaint_group)
         .filter((g): g is string => !!g),
     ),

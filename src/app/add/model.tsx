@@ -46,7 +46,7 @@ import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
 import { CarDetailsForm, EMPTY_DETAILS, useDetailsValues } from '@/features/add/CarDetailsForm';
 import { useCar, useCars, useCreateCar, useUpdateCar } from '@/hooks/useCars';
-import { tr, trGen } from '@/core/i18n/i18n';
+import { infoLine, tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { track } from '@/analytics/analytics';
 import { router } from '@/navigation';
@@ -118,8 +118,7 @@ const posBetween = (before: boolean, after: boolean): Pos => (before ? (after ? 
 const entryYears = (e: Entry): [number, number | null] => (e.kind === 'page' ? e.model.years : e.name.years);
 const entryName = (e: Entry) => (e.kind === 'page' ? e.model.model : e.name.name);
 const entryKey = (e: Entry) => (e.kind === 'page' ? `${e.model.id}:${e.model.model}` : `${e.name.name}:${e.name.years[0]}`);
-const entryDetail = (e: Entry) =>
-  [e.kind === 'page' ? trGen(e.model.generation) : null, yearsText(entryYears(e))].filter(Boolean).join(' · ');
+const entryDetail = (e: Entry) => infoLine(e.kind === 'page' ? trGen(e.model.generation) : null, yearsText(entryYears(e)));
 /** A model of this make with its code, as the search hint ("3 Series E46"). */
 const searchExample = (groups: ModelGroup[]) => {
   const e = groups.flatMap((g) => g.entries).find((x) => x.kind === 'page' && x.model.generation.length <= 6 && x.model.generation);
@@ -342,10 +341,7 @@ export default function PickModel() {
           <Row
             pos={posOf(0, garage.length + 1)}
             title={partsCarTitle(last)}
-            subtitle={
-              [last.generation ? trGen(last.generation) : null, last.engine ? trGen(last.engine) : null].filter(Boolean).join(' · ') ||
-              undefined
-            }
+            subtitle={infoLine(last.generation ? trGen(last.generation) : null, last.engine ? trGen(last.engine) : null) || undefined}
             highlight
             onPress={() => router.replace({ pathname: '/parts', params: partsCarToParams(last) })}
           />
@@ -355,7 +351,7 @@ export default function PickModel() {
             key={c.id}
             pos={posOf(i + (last && !lastIsSaved ? 1 : 0), garage.length + (last && !lastIsSaved ? 1 : 0))}
             title={carTitle({ year: c.year, make: c.make, model: c.model })}
-            subtitle={[c.trim ? trGen(c.trim) : null, c.engineDesc ? trGen(c.engineDesc) : null].filter(Boolean).join(' · ') || undefined}
+            subtitle={infoLine(c.trim ? trGen(c.trim) : null, c.engineDesc ? trGen(c.engineDesc) : null) || undefined}
             onPress={() => router.replace({ pathname: '/parts', params: { carId: c.id } })}
           />
         ))}
@@ -490,7 +486,7 @@ export default function PickModel() {
               key={entryKey(e)}
               pos={posOf(i, group.entries.length)}
               title={yearsText(entryYears(e))}
-              subtitle={e.kind === 'page' && e.model.generation ? trGen(e.model.generation) : undefined}
+              subtitle={e.kind === 'page' && e.model.generation ? infoLine(trGen(e.model.generation)) : undefined}
               onPress={() => pickEntry(e)}
             />
           ))}

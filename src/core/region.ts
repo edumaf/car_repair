@@ -142,3 +142,9 @@ export function money(n: number, r: Region = region): string {
   const { prefix = '', suffix } = currencyAffix(r);
   return `${prefix}${formatNumber(n, r)}${suffix ? ` ${suffix}` : ''}`;
 }
+
+/** "$500–$1,400" / "7.900–8.750 €": the € is written once, at the end. */
+export function moneyRange(low: number, high: number, r: Region = region): string {
+  const { suffix } = currencyAffix(r);
+  return suffix ? `${formatNumber(low, r)}–${money(high, r)}` : `${money(low, r)}–${money(high, r)}`;
+}

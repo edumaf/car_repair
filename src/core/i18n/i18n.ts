@@ -93,12 +93,15 @@ export function trGen(text: string, to: Lang = lang): string {
         /(mild|full) $/.test(all.slice(0, at + before.length)) ? m : `${before}hibrid`,
       )
       .replace(/\bflat-six\b/g, '6 cilindri boxer')
-      .replace(/\b(three|four|five|six)-cylinder\b/g, (_m, w: string) => `${{ three: 3, four: 4, five: 5, six: 6 }[w]} cilindri`)
-      .replace(/\b(four|six)\b/g, (_m, w: string) => `${{ four: 4, six: 6 }[w]} cilindri`)
+      .replace(/\b(three|four|five|six)-cylinder\b/g, (_m, w: string) => `cu ${{ three: 3, four: 4, five: 5, six: 6 }[w]} cilindri`)
+      .replace(/\b(four|six)\b/g, (_m, w: string) => `cu ${{ four: 4, six: 6 }[w]} cilindri`)
+      .replace(/^cu (\d cilindri)/, '$1')
       .replace(/\btwin-rotor\b/g, 'birotor')
       .replace(/\btwin[- ]turbo\b/g, 'biturbo')
       .replace(/\bsupercharged\b/g, 'cu compresor')
+      .replace(/\b[Rr]otary range extender\b/g, 'Generator rotativ pe benzină')
       .replace(/\brotary\b/g, 'rotativ')
+      .replace(/\b(\d{4}) facelift\b/g, 'facelift $1')
       .replace(/\bolder diesels\b/g, 'diesel mai vechi')
       .replace(/\bpetrol\b/g, 'benzină')
       .replace(/\ball-wheel drive\b/g, 'tracțiune integrală')
@@ -116,6 +119,12 @@ export function trGen(text: string, to: Lang = lang): string {
       // NHTSA engine text ("2.5L 4-cyl") goes through here too.
       .replace(/\b(\d+)-cyl\b/g, '$1 cil.')
   );
+}
+
+/** Facts about a car on one line, starting with a capital: "Generația a 5-a · Benzină". Empty ones are left out. */
+export function infoLine(...parts: (string | null | undefined | false)[]): string {
+  const line = parts.filter(Boolean).join(' · ');
+  return line.charAt(0).toUpperCase() + line.slice(1);
 }
 
 /** Picks the right plural form: plural(n, '{n} recall', '{n} recalls'). Romanian uses "de" from 20 up. */

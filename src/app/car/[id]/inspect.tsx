@@ -223,7 +223,9 @@ function PhotoResults({
               <PhotoFindingChip
                 key={`${s.light}-${s.itemId}`}
                 title={tr('{light} light is on', { light: tr(LIGHT_LABEL[s.light]) })}
-                detail={tr('Confirm adds this to the problems: {problem}.', { problem: tr(getChecklistItem(s.itemId)?.problem ?? s.itemId) })}
+                detail={tr('Confirm adds this to the problems: {problem}.', {
+                  problem: tr(getChecklistItem(s.itemId)?.problem ?? s.itemId),
+                })}
                 decision={pc.decisions[`light:${s.light}:${s.itemId}`]}
                 onConfirm={() =>
                   inspection.decide.mutate({
@@ -404,7 +406,7 @@ function ItemCard({
         return notes.length ? (
           <View style={[styles.modelNotes, { backgroundColor: t.tint.brand }]}>
             <AppText variant="overline" tone="brand">
-              Known for this model
+              Known problems of this model
             </AppText>
             {notes.map((p) => (
               <View key={p.id} style={{ gap: 2 }}>
@@ -557,13 +559,18 @@ export default function Inspect() {
   const firstOpen = entries.findIndex((e) => !answers[e.item.id]);
   const index = chosen ?? (inspection.answers.isSuccess && entries.length ? (firstOpen === -1 ? 0 : firstOpen) : null);
   const [listOpen, setListOpen] = useState(false);
+  // Where a button is scrolling to: the page it passes on the way must not become the current one (tapping quickly
+  // could then answer the check before it).
+  const target = useRef<number | null>(null);
   // The check on screen after a swipe settles (more than half visible for a moment) becomes the current one, so
   // the answer bar always answers the check you see. Must stay the same object for the list's lifetime.
   const [pageWatch] = useState(() => ({
     viewabilityConfig: { itemVisiblePercentThreshold: 60, minimumViewTime: 120 },
     onViewableItemsChanged: ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
       const shown = viewableItems.find((v) => v.isViewable && v.index != null);
-      if (shown?.index != null) setChosen(shown.index);
+      if (shown?.index == null || (target.current !== null && shown.index !== target.current)) return;
+      target.current = null;
+      setChosen(shown.index);
     },
   }));
 
@@ -576,8 +583,13 @@ export default function Inspect() {
     if (index !== null && next === index) return;
     Keyboard.dismiss(); // saves an open note (on blur) before the page moves away
     setChosen(next);
-    if (index !== null && Math.abs(next - index) === 1) pager.current?.scrollToIndex({ index: next, animated: true });
-    else setPagerKey((k) => k + 1);
+    if (index !== null && Math.abs(next - index) === 1) {
+      target.current = next;
+      pager.current?.scrollToIndex({ index: next, animated: true });
+    } else {
+      target.current = null;
+      setPagerKey((k) => k + 1);
+    }
   };
 
   if (inspection.car.isPending || inspection.answers.isPending) return <LoadingState label="Building your checklist…" />;
@@ -654,6 +666,9 @@ export default function Inspect() {
         keyboardDismissMode="on-drag"
         viewabilityConfig={pageWatch.viewabilityConfig}
         onViewableItemsChanged={pageWatch.onViewableItemsChanged}
+        onScrollBeginDrag={() => {
+          target.current = null;
+        }}
         onScrollToIndexFailed={() => {}}
         renderItem={({ item: e, index: i }) => {
           const s = sections.find((x) => x.entries.some((y) => y.item.id === e.item.id))!;

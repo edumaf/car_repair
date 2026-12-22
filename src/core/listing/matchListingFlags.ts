@@ -5,7 +5,7 @@ import type { ListingFlag } from '../data/seedSchema';
 
 export interface ListingFlagMatch {
   flag: ListingFlag;
-  /** The phrases from flag.match that were found (empty for field-based flags, see fieldFlags.ts). */
+  /** The words found, as the ad wrote them (empty for field-based flags, see fieldFlags.ts). */
   matched: string[];
 }
 
@@ -40,9 +40,19 @@ function isDenied(phrase: string, before: string): boolean {
   return m !== null && !EXCEPTION.test(m[1]);
 }
 
-function contains(hay: string, phrase: string): boolean {
+/** Which mention of the phrase counts (0 = the first one), or -1 when there is none or each one is denied. */
+function mention(hay: string, phrase: string): number {
   const re = new RegExp(`(?<![a-z0-9])${escape(phrase).replace(/ /g, '\\s')}(?![a-z0-9])`, 'g');
-  return [...hay.matchAll(re)].some((m) => !isDenied(phrase, hay.slice(Math.max(0, m.index - 60), m.index)));
+  return [...hay.matchAll(re)].findIndex((m) => !isDenied(phrase, hay.slice(Math.max(0, m.index - 60), m.index)));
+}
+
+/** That mention as the ad wrote it ("Mașina e în depozit"), not cleaned up like the text we search. */
+function asWritten(text: string, phrase: string, nth: number): string {
+  const loose = [...phrase]
+    .map((c) => (c === ' ' ? '\\s+' : c === "'" ? "['‘’]" : c === '-' ? '[-‐-―]' : /[a-z]/.test(c) ? `${c}[\u0300-\u036f]*` : escape(c)))
+    .join('');
+  const found = [...text.normalize('NFD').matchAll(new RegExp(`(?<![\\p{L}\\p{N}\u0300-\u036f])${loose}(?![\\p{L}\\p{N}])`, 'giu'))][nth];
+  return found ? found[0].normalize('NFC').replace(/\s+/g, ' ') : phrase;
 }
 
 const SEVERITY_ORDER = { scam: 0, critical: 1, major: 2, caution: 3 } as const;
@@ -51,7 +61,11 @@ export function matchListingFlags(text: string, flags: readonly ListingFlag[] = 
   const hay = clean(text);
   const out: ListingFlagMatch[] = [];
   for (const flag of flags) {
-    const matched = flag.match.filter((phrase) => contains(hay, clean(phrase)));
+    const matched = flag.match.flatMap((m) => {
+      const phrase = clean(m);
+      const nth = mention(hay, phrase);
+      return nth < 0 ? [] : [asWritten(text, phrase, nth)];
+    });
     if (matched.length) out.push({ flag, matched });
   }
   return sortMatches(out);

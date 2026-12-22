@@ -6,8 +6,15 @@ describe('matchListingFlags', () => {
   it('flags "wire transfer, car in storage" as a possible scam, offline (M4 acceptance)', () => {
     const m = matchListingFlags('Great car. Payment by Wire Transfer only, car in storage.');
     expect(m[0].flag.id).toBe('wire_or_gift_cards');
-    expect(m[0].matched).toEqual(['wire transfer']);
+    expect(m[0].matched).toEqual(['Wire Transfer']);
     expect(listingOverall(m)).toBe('possible_scam');
+  });
+
+  it('quotes the ad in its own words, accents and capitals included', () => {
+    const words = (text: string) => matchListingFlags(text).flatMap((m) => m.matched);
+    expect(words('Mașina e în  depozit, plata prin Western Union.')).toEqual(['Western Union', 'Mașina e în depozit']);
+    expect(words('Never flooded. The basement and the car Flooded in 2021')).toEqual(['Flooded']);
+    expect(words('Sold as‑is')).toEqual(['as‑is']);
   });
 
   it.each([

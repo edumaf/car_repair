@@ -2,7 +2,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useCameraPermissions } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
-import { useState, type ComponentProps } from 'react';
+import { type ComponentProps, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -80,7 +80,10 @@ export default function Onboarding() {
   const [step, setStep] = useState(0); // 0 welcome, 1..4 questions, 5 camera
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
+  const finished = useRef(false);
   const finish = async (final: Record<string, string>) => {
+    if (finished.current) return; // a double tap
+    finished.current = true;
     // Only the options picked (CLAUDE.md §11), never free text.
     track('onboarding_completed', {
       stage: final.stage ?? null,
@@ -88,8 +91,12 @@ export default function Onboarding() {
       confidence: final.confidence ?? null,
       worry: final.worry ?? null,
     });
-    await setMeta(getDb(), META.onboardingAnswers, JSON.stringify(final));
-    await saveFlag('onboardingDone', true);
+    try {
+      await setMeta(getDb(), META.onboardingAnswers, JSON.stringify(final));
+      await saveFlag('onboardingDone', true);
+    } catch {
+      // Not saved: at worst the questions come back next time. Never stuck on this screen.
+    }
     router.replace(final.stage === 'owner' ? '/diagnose' : '/check');
   };
 
@@ -206,7 +213,12 @@ export default function Onboarding() {
       <SafeAreaView style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { flexGrow: 1 }]}>
           <View style={styles.topBar}>
-            <Pressable accessibilityRole="button" accessibilityLabel={tr('Back')} onPress={() => setStep(step - 1)} hitSlop={8} style={styles.back}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tr('Back')}
+              onPress={() => setStep(step - 1)}
+              hitSlop={8}
+              style={styles.back}>
               <Ionicons name="chevron-back" size={26} color={t.onNight} />
             </Pressable>
           </View>

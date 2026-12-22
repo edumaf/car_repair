@@ -211,6 +211,18 @@ for m in pages.values():
             p["engines"] = fits
             changed_faults += 1
 
+# Strengths that say the same thing twice: keep the first of each pair.
+SAME = [
+    ("Tough and capable", "Capable 4x4"), ("Capable 4x4, comfortable", "Comfortable"), ("Capable 4x4, comfortable", "Capable 4x4"),
+    ("Very safe, comfortable", "Comfortable long-distance car"), ("Very safe, comfortable", "Roomy and comfortable"),
+    ("Very safe, comfortable", "Comfortable premium SUV"), ("Comfortable long-distance car", "Roomy and comfortable"),
+    ("Roomy and comfortable", "Comfortable"), ("Comfortable premium SUV", "Comfortable, strong diesels"),
+    ("Rear-wheel drive handling", "Fun rear-wheel drive"), ("Rear-wheel drive handling", "Good to drive"),
+]
+for m in pages.values():
+    drop = {b for a, b in SAME if a in m["strengths"] and b in m["strengths"]}
+    m["strengths"] = [x for x in m["strengths"] if x not in drop]
+
 for f, d in files.items():
     with open(f, "w") as out:
         out.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")

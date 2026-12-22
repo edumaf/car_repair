@@ -67,6 +67,7 @@ export default function Paywall() {
   const { height, fontScale } = useWindowDimensions();
   // iPhone SE / mini size or big text: no road, tighter spacing, so it still fits without scrolling.
   const compact = height < 760 || fontScale > 1.2;
+  const roomy = height >= 880 && fontScale <= 1.1;
   const answers = useQuery({
     queryKey: ['meta', 'onboarding'],
     queryFn: async () => JSON.parse((await getMeta(getDb(), META.onboardingAnswers)) ?? '{}') as Record<string, string>,
@@ -126,16 +127,22 @@ export default function Paywall() {
             style={[styles.headline, compact && styles.headlineCompact]}>
             {paywallHeadline(answers.data?.worry)}
           </AppText>
-          {compact ? null : <RoadScene hero="suv" heroWidth={88} height={52} />}
+          {compact ? null : <RoadScene hero="suv" heroWidth={roomy ? 120 : 88} height={roomy ? 84 : 52} />}
         </View>
         <View style={[styles.content, compact && styles.contentCompact, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
-          <View style={compact ? styles.benefitsCompact : styles.benefits}>
+          <View style={compact ? styles.benefitsCompact : roomy ? styles.benefitsRoomy : styles.benefits}>
             {BENEFITS.map((b) => (
               <View key={b.text} style={styles.benefit}>
-                <View style={[styles.benefitIcon, compact && styles.benefitIconCompact, { backgroundColor: t.night }]}>
-                  <Ionicons name={b.icon} size={15} color={t.lane} />
+                <View
+                  style={[
+                    styles.benefitIcon,
+                    compact && styles.benefitIconCompact,
+                    roomy && styles.benefitIconRoomy,
+                    { backgroundColor: t.night },
+                  ]}>
+                  <Ionicons name={b.icon} size={roomy ? 20 : 15} color={t.lane} />
                 </View>
-                <AppText variant="label" style={{ flex: 1 }}>
+                <AppText variant={roomy ? 'bodyStrong' : 'label'} style={{ flex: 1 }}>
                   {b.text}
                 </AppText>
               </View>
@@ -172,7 +179,7 @@ export default function Paywall() {
                     </View>
                     {p.badge ? (
                       <View style={[styles.badge, { backgroundColor: t.brand }]}>
-                        <AppText variant="overline" style={{ color: t.onBrand }}>
+                        <AppText variant="overline" maxFontSizeMultiplier={1.1} style={{ color: t.onBrand }}>
                           {p.badge}
                         </AppText>
                       </View>
@@ -219,9 +226,12 @@ const styles = StyleSheet.create({
   contentCompact: { paddingTop: space.md, gap: space.md },
   benefits: { gap: 6 },
   benefitsCompact: { gap: space.xxs },
+  // Tall phones: the list fills the space instead of leaving a hole in the middle of the screen.
+  benefitsRoomy: { flexGrow: 1, maxHeight: 290, justifyContent: 'space-evenly' },
   benefit: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   benefitIcon: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   benefitIconCompact: { width: 24, height: 24, borderRadius: 12 },
+  benefitIconRoomy: { width: 40, height: 40, borderRadius: 12 },
   plans: { gap: space.md, paddingTop: space.sm },
   plan: {
     flexDirection: 'row',

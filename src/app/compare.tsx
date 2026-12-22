@@ -6,7 +6,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
-import { formatNumber, money, showRepairCosts } from '@/core/region';
+import { formatNumber, money, moneyRange, showRepairCosts } from '@/core/region';
 import type { CostRange, Verdict } from '@/core/types';
 import { complaintGroupLabel } from '@/core/vehicle/labels';
 import { assessCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
@@ -52,7 +52,8 @@ async function loadColumn(id: string): Promise<Column | null> {
     car,
     price,
     farBelow: priceFarBelowSimilar(car.askingPrice, price),
-    verdict: car.verdict || result.coverage > 0 ? result.verdict : null,
+    // Nothing checked and nothing wrong in the listing: "Not inspected", like in the garage.
+    verdict: result.coverage > 0 || result.verdict !== 'INCOMPLETE' ? result.verdict : null,
     repairEstimate: result.repairEstimate,
     possibleScam: result.possibleScam,
     problemAreas: topGroups.slice(0, 3).map((g) => tr(complaintGroupLabel(g))),
@@ -79,8 +80,7 @@ export default function CompareScreen() {
 
   if (q.isPending) return <LoadingState label="Comparing…" />;
   const cols = q.data ?? [];
-  if (cols.length < 2)
-    return <ErrorState title="Pick two cars to compare" message="Go to your garage and choose 2 or 3 cars." />;
+  if (cols.length < 2) return <ErrorState title="Pick two cars to compare" message="Go to your garage and choose 2 or 3 cars." />;
 
   const rows: { label: string; render: (c: Column) => React.ReactNode }[] = [
     {
@@ -101,9 +101,7 @@ export default function CompareScreen() {
           {
             label: 'Likely repairs',
             render: (c: Column) => (
-              <AppText variant="label">
-                {c.repairEstimate ? `${money(c.repairEstimate.low, 'us')}–${money(c.repairEstimate.high, 'us')}` : '—'}
-              </AppText>
+              <AppText variant="label">{c.repairEstimate ? moneyRange(c.repairEstimate.low, c.repairEstimate.high, 'us') : '—'}</AppText>
             ),
           },
         ]
@@ -132,7 +130,15 @@ export default function CompareScreen() {
       label: 'Recalls',
       render: (c) => <AppText variant="label">{c.car.report?.recalls ? String(c.car.report.recalls.length) : '—'}</AppText>,
     },
-    { label: 'Known problem areas', render: (c) => <AppText variant="label">{c.problemAreas.join(', ') || '—'}</AppText> },
+    {
+      label: 'Known problem areas',
+      // Three narrow columns: large text would break "Transmission" in the middle.
+      render: (c) => (
+        <AppText variant="label" maxFontSizeMultiplier={cols.length > 2 ? 1.15 : undefined}>
+          {c.problemAreas.join(', ') || '—'}
+        </AppText>
+      ),
+    },
     {
       label: 'Common model problems',
       render: (c) => (
@@ -177,7 +183,7 @@ export default function CompareScreen() {
             <AppText variant="overline" tone="muted">
               {r.label}
             </AppText>
-            <View style={styles.cols}>
+            <View style={styles.values}>
               {cols.map((c) => (
                 <View key={c.car.id} style={styles.cell}>
                   {r.render(c)}
@@ -197,6 +203,7 @@ export default function CompareScreen() {
 const styles = StyleSheet.create({
   content: { padding: space.lg, gap: space.md, paddingBottom: space.xxxl },
   cols: { flexDirection: 'row', gap: space.sm },
+  values: { flexDirection: 'row', gap: space.md },
   head: { flex: 1, borderRadius: radius.md, borderWidth: 1, padding: space.md, gap: 2, minHeight: 44 },
   open: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   row: { gap: space.xs },

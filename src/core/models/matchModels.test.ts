@@ -97,8 +97,18 @@ describe('problems and engines', () => {
     expect(all.other).toEqual([]);
   });
 
-  it('orders common before occasional, then by severity', () => {
-    const { relevant } = problemsFor(golf6, 'tdi20', 2011);
+  it('leaves out the other fuel’s problems when only the fuel is known', () => {
+    const diesel = problemsFor(golf6, null, 2010, 'diesel');
+    expect(diesel.relevant.map((p) => p.id)).toContain('egr_dpf');
+    expect(diesel.relevant.map((p) => p.id)).not.toContain('timing_chain_tsi');
+    expect(diesel.other.map((p) => p.id)).toContain('timing_chain_tsi');
+  });
+
+  it('puts serious problems first, then common before occasional', () => {
+    const all = problemsFor(golf6, null, null).relevant;
+    const serious = all.map((p) => p.severity === 'critical');
+    expect(serious).toEqual([...serious].sort((a, b) => Number(b) - Number(a)));
+    const relevant = all.filter((p) => p.severity !== 'critical');
     const freqs = relevant.map((p) => p.frequency);
     expect(freqs.indexOf('occasional') === -1 || freqs.lastIndexOf('common') < freqs.indexOf('occasional')).toBe(true);
   });
@@ -293,14 +303,27 @@ describe('every generation since 1992 (owner, 2026-12-21)', () => {
 describe('adviceFor (strengths and tips for this engine only)', () => {
   const gas = { id: 'a', name: '1.2-1.4 TSI (85-140 hp)', fuel: 'gas' } as const;
   const diesel = { id: 'b', name: '1.6 TDI (90-105 hp)', fuel: 'diesel' } as const;
-  const texts = ['Comfortable', '1.9 TDI is famously durable', '2.5 (US) is simple and durable', 'Durable diesels', 'Avoid the 1.3 TSI', 'Reliable petrol'];
+  const texts = [
+    'Comfortable',
+    '1.9 TDI is famously durable',
+    '2.5 (US) is simple and durable',
+    'Durable diesels',
+    'Avoid the 1.3 TSI',
+    'Reliable petrol',
+  ];
 
   it('keeps what is about this engine or the whole car', () => {
     expect(adviceFor(texts, gas, null)).toEqual(['Comfortable', 'Avoid the 1.3 TSI', 'Reliable petrol']);
     expect(adviceFor(texts, diesel, null)).toEqual(['Comfortable', 'Durable diesels']);
   });
   it('uses the fuel when the engine is not known, and keeps everything when neither is', () => {
-    expect(adviceFor(texts, null, 'diesel')).toEqual(['Comfortable', '1.9 TDI is famously durable', '2.5 (US) is simple and durable', 'Durable diesels']);
+    expect(adviceFor(texts, null, 'diesel')).toEqual([
+      'Comfortable',
+      '1.9 TDI is famously durable',
+      '2.5 (US) is simple and durable',
+      'Durable diesels',
+    ]);
+    expect(adviceFor(texts, null, 'diesel', [gas, diesel])).not.toContain('2.5 (US) is simple and durable');
     expect(adviceFor(texts, null, null)).toEqual(texts);
     expect(adviceFor(texts, null, 'hybrid')).toContain('Reliable petrol');
   });

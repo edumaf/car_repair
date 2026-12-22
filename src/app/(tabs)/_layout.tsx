@@ -45,6 +45,8 @@ export default function TabLayout() {
         tabBarInactiveTintColor: t.faint,
         // The default 49 pt cuts the labels on phones without a home bar (iPhone SE).
         tabBarStyle: { backgroundColor: t.surface, borderTopColor: t.border, height: 56 + insets.bottom },
+        // Like iOS's own tab bars: the names keep their size with large text (they'd be cut otherwise).
+        tabBarAllowFontScaling: false,
         tabBarLabelStyle: { fontFamily: fonts.sansMedium, fontSize: 11 },
       }}>
       <Tabs.Screen name="index" options={{ title: tr('Garage'), tabBarIcon: icon('car-sport', 'car-sport-outline') }} />

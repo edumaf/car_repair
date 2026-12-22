@@ -50,7 +50,7 @@ export function Button({ label, onPress, kind = 'primary', icon, loading, disabl
       ]}>
       <View style={styles.row}>
         {loading ? <ActivityIndicator color={fg} /> : icon ? <Ionicons name={icon} size={20} color={fg} /> : null}
-        <AppText variant="bodyStrong" style={{ color: fg }}>
+        <AppText variant="bodyStrong" style={{ color: fg, flexShrink: 1 }}>
           {label}
         </AppText>
       </View>
@@ -59,7 +59,14 @@ export function Button({ label, onPress, kind = 'primary', icon, loading, disabl
 }
 
 const styles = StyleSheet.create({
-  base: { minHeight: minTouch + 8, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: space.xl, justifyContent: 'center' },
+  base: {
+    minHeight: minTouch + 8,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    paddingHorizontal: space.xl,
+    paddingVertical: space.sm,
+    justifyContent: 'center',
+  },
   compact: { paddingHorizontal: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
 });

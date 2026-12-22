@@ -10,7 +10,7 @@ import { aiIsSample } from '@/core/api/mode';
 import { FIELD_FLAGS } from '@/core/data/seed';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 
-import { currencyAffix, formatNumber, money, type Region } from '@/core/region';
+import { currencyAffix, formatNumber, money, moneyRange, type Region } from '@/core/region';
 import type { PricePosition } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
@@ -130,9 +130,7 @@ export default function PriceCheckScreen() {
         <Tag label={farBelow ? 'Far below typical' : pos.label} color={farBelow ? 'warn' : pos.color} />
         {result?.fairRange ? (
           <>
-            <AppText variant="number">
-              {money(result.fairRange.low, region)}–{money(result.fairRange.high, region)}
-            </AppText>
+            <AppText variant="number">{moneyRange(result.fairRange.low, result.fairRange.high, region)}</AppText>
             <AppText variant="label" tone="muted">
               Estimated fair range at {c.mileage != null ? formatNumber(c.mileage) : ''} {unit}, from {result.compsUsed} similar listings.
             </AppText>

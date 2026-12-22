@@ -123,12 +123,7 @@ export default function VerdictScreen() {
   const copy = async (text: string, what: 'questions' | 'script') => {
     await Clipboard.setStringAsync(text);
     Haptics.selectionAsync().catch(() => {});
-    showAlert(
-      'Copied',
-      what === 'script'
-        ? 'Script copied. Paste it into a message to the seller.'
-        : 'Questions copied. Paste them into a message to the seller.',
-    );
+    showAlert('Copied', what === 'script' ? 'Paste it into a message to the seller.' : 'Paste them into a message to the seller.');
   };
 
   return (

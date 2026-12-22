@@ -41,7 +41,7 @@ import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media
 import { getFlags } from '@/state/appFlags';
 import { useCar, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { quoted, tr, trGen } from '@/core/i18n/i18n';
+import { infoLine, quoted, tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
@@ -529,7 +529,7 @@ export default function CarReport() {
   // Instrument cluster (design B): the model's known problems for this engine/year + NHTSA's recalls, complaints, rating.
   const model = modelOfCar(c);
   const engine = engineOfCar(c, model);
-  const known = model && !model.not_listed ? problemsFor(model, engine?.id ?? null, c.year).relevant : null;
+  const known = model && !model.not_listed ? problemsFor(model, engine?.id ?? null, c.year, c.powertrain).relevant : null;
   const lamps = reportLamps({
     report: report ?? null,
     knownProblems: known ? known.length : null,
@@ -540,15 +540,14 @@ export default function CarReport() {
   const us = !!report && report.coverage !== 'none';
   const onLamp = (id: LampId) => jump(id === 'problems' ? 'model' : !us ? 'history' : id === 'crash' ? 'safety' : id);
   const progress = checklistProgress(c.powertrain, confirmedAnswers(answers.data ?? {}));
-  const spec = [
+  const fuel = tr(fuelLabel(c.powertrain, region));
+  const engineName = engine ? trGen(engine.name) : c.engineDesc ? tr(trGen(c.engineDesc)) : null;
+  const spec = infoLine(
     model ? trGen(model.generation) : c.trim ? trGen(c.trim) : null,
-    engine ? trGen(engine.name) : c.engineDesc ? trGen(c.engineDesc) : null,
-    c.drive,
-    fuelLabel(c.powertrain, region),
-  ]
-    .filter(Boolean)
-    .map((x) => tr(String(x)))
-    .join(' · ');
+    engineName,
+    c.drive ? tr(c.drive) : null,
+    engineName?.toLowerCase().includes(fuel.toLowerCase()) ? null : fuel,
+  );
   const recallColor =
     lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? (t.scheme === 'light' ? '#B45309' : t.lane) : t.faint;
   const listing = (

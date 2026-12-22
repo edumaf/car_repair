@@ -28,7 +28,7 @@ describe('knowledge files', () => {
   it('keeps safety rules: urgent outcomes always tell you to see a mechanic or stop', () => {
     for (const s of SYMPTOMS) {
       for (const o of s.outcomes) {
-        if (o.urgency === 'stop_now') expect(o.see_mechanic_if.length).toBeGreaterThan(0);
+        if (o.urgency === 'stop_now') expect(o.see_mechanic ?? o.see_mechanic_if[0]).toBeTruthy();
       }
     }
     for (const c of OBD_CODES.filter((x) => x.drive === 'stop')) expect(c.notes).toBeTruthy();

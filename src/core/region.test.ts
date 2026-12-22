@@ -1,4 +1,4 @@
-import { defaultMileageUnit, formatDate, formatNumber, historyLinks, money, regionFromLocale, showRepairCosts } from './region';
+import { defaultMileageUnit, formatDate, formatNumber, historyLinks, money, moneyRange, regionFromLocale, showRepairCosts } from './region';
 
 describe('region', () => {
   it.each([
@@ -32,6 +32,8 @@ it('formats prices in the region currency', () => {
   expect(money(8500, 'ro')).toBe('8.500 €');
   expect(money(12500, 'eu')).toBe('12.500 €');
   expect(money(8500, 'other')).toBe('8,500');
+  expect(moneyRange(500, 1400, 'us')).toBe('$500–$1,400');
+  expect(moneyRange(7900, 8750, 'ro')).toBe('7.900–8.750 €');
 });
 
 it('groups thousands the local way', () => {

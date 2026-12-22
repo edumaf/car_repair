@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { PartBrand, PartFitting } from '@/core/data/partsSchema';
-import { plural, tr, trGen } from '@/core/i18n/i18n';
+import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
 import { TIER_LEVEL, type Gearbox, type PartsCar, type ShownCategory } from '@/core/parts/parts';
 import { partsCarTitle } from '@/core/parts/parts';
 import { bodyKind } from '@/core/vehicle/bodyKind';
@@ -30,7 +30,7 @@ const PT_ICON = { gas: 'flame', diesel: 'water', hybrid: 'leaf', ev: 'flash' } a
 export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: () => void }) {
   const t = useTheme();
   const region = useRegion();
-  const details = [car.generation ? trGen(car.generation) : null, car.engine ? trGen(car.engine) : null].filter(Boolean).join(' · ');
+  const details = infoLine(car.generation ? trGen(car.generation) : null, car.engine ? trGen(car.engine) : null);
   const small = useWindowDimensions().width < 400;
   return (
     <NightPanel style={styles.hero}>

@@ -57,18 +57,20 @@ export default function SymptomFlow() {
           <AppText variant="heading">{outcome.title}</AppText>
           <UrgencyBanner urgency={outcome.urgency} />
           <CauseList causes={outcome.causes} />
-          {outcome.see_mechanic_if.length ? (
+          {outcome.see_mechanic ? (
+            <Card>
+              <AppText variant="overline" tone="muted">
+                See a mechanic either way
+              </AppText>
+              <MechanicNote text={outcome.see_mechanic} />
+            </Card>
+          ) : outcome.see_mechanic_if.length ? (
             <Card>
               <AppText variant="overline" tone="muted">
                 See a mechanic if
               </AppText>
               {outcome.see_mechanic_if.map((x, i) => (
-                <View key={i} style={styles.bullet}>
-                  <Ionicons name="construct-outline" size={16} color={t.warn} style={{ marginTop: 2 }} />
-                  <AppText variant="label" style={{ flex: 1 }}>
-                    {x}
-                  </AppText>
-                </View>
+                <MechanicNote key={i} text={x} />
               ))}
             </Card>
           ) : null}
@@ -101,6 +103,18 @@ export default function SymptomFlow() {
         </>
       ) : null}
     </ScrollView>
+  );
+}
+
+function MechanicNote({ text }: { text: string }) {
+  const t = useTheme();
+  return (
+    <View style={styles.bullet}>
+      <Ionicons name="construct-outline" size={16} color={t.warn} style={{ marginTop: 2 }} />
+      <AppText variant="label" style={{ flex: 1 }}>
+        {text}
+      </AppText>
+    </View>
   );
 }
 

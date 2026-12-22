@@ -162,7 +162,7 @@ export default function DiagnoseScreen() {
           ))}
           {openCat === 'Warning lights' ? (
             <AppText variant="caption" tone="muted">
-              Check-engine light on? A cheap OBD2 reader (about $20 / 100 lei) or any parts store can read the code. Then search it above.
+              Check-engine light on? A cheap OBD2 reader (about $20) or any parts store can read the code. Then search it above.
             </AppText>
           ) : null}
         </Card>

@@ -151,10 +151,10 @@ export function ModelCard({ car }: { car: CarRecord }) {
 
   const engine = engineOfCar(car, model);
   const fromVin = !!engine && engine.id !== car.engineId;
-  const { relevant, other } = problemsFor(model, engine?.id ?? null, car.year);
+  const { relevant, other } = problemsFor(model, engine?.id ?? null, car.year, car.powertrain);
   const fuelEngines = model.engines.filter((e) => e.fuel === car.powertrain);
   const chooseFrom = fuelEngines.length ? fuelEngines : model.engines;
-  const strengths = adviceFor(model.strengths, engine, car.powertrain);
+  const strengths = adviceFor(model.strengths, engine, car.powertrain, model.engines);
   const showCost = showRepairCosts(region);
   // Only ask "which engine?" when the answer changes the problems we show.
   const engineMatters = engineChangesProblems(model);
@@ -167,7 +167,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
         <SectionHead
           icon="construct-outline"
           color={relevant.length ? amber : t.faint}
-          title={engine ? 'Known for this engine' : 'Known for this model'}
+          title="Known problems"
           sub={tr('{model}: commonly reported, not a diagnosis of this car', {
             model: `${model.make} ${model.model} ${trGen(model.generation)}`.trim(),
           })}
@@ -252,7 +252,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
         </View>
       ) : null}
 
-      <BuyingTips tips={adviceFor(model.buying_tips, engine, car.powertrain)} />
+      <BuyingTips tips={adviceFor(model.buying_tips, engine, car.powertrain, model.engines)} />
     </View>
   );
 }

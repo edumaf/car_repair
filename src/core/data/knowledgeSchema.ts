@@ -129,6 +129,8 @@ export const symptomSchema = z.object({
         urgency: z.enum(['stop_now', 'soon', 'monitor']),
         causes: z.array(causeSchema).min(1),
         see_mechanic_if: z.array(text).default([]),
+        /** Why a mechanic is needed whatever you find (used instead of "see a mechanic if…"). */
+        see_mechanic: text.optional(),
       }),
     )
     .min(1),
