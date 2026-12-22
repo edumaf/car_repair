@@ -19,9 +19,9 @@ describe('region', () => {
     expect(defaultMileageUnit('ro')).toBe('km');
   });
 
-  it('links to official history checks for the UK and Romania only', () => {
+  it('links to an official history check for the UK only (owner: no RAR link)', () => {
     expect(historyLinks('uk')[0].url).toContain('gov.uk');
-    expect(historyLinks('ro')[0].url).toContain('rarom.ro');
+    expect(historyLinks('ro')).toEqual([]);
     expect(historyLinks('us')).toEqual([]);
   });
 });

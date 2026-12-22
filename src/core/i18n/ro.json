@@ -364,7 +364,6 @@
   "Purchases will be available soon.": "Achizițiile vor fi disponibile în curând.",
   "Question": "Întrebarea",
   "Questions to ask the seller": "Întrebări pentru vânzător",
-  "RAR offers mileage and damage history by VIN (Auto-Pass is paid).": "RAR oferă istoricul kilometrajului și al daunelor după VIN (Auto-Pass e cu plată).",
   "Real NHTSA (dev)": "NHTSA real (dev)",
   "Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA), as of": "Date despre rechemări, reclamații și evaluări: U.S. National Highway Traffic Safety Administration (NHTSA), la data de",
   "Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA). Not affiliated with NHTSA or any manufacturer.": "Date despre rechemări, reclamații și evaluări: U.S. National Highway Traffic Safety Administration (NHTSA). Nu suntem afiliați cu NHTSA sau cu vreun producător.",
@@ -497,7 +496,6 @@
   "VIN, 17 characters": "VIN, 17 caractere",
   "VINs never use the letters I, O or Q. Did you mean 1 or 0?": "VIN-urile nu folosesc niciodată literele I, O sau Q. Te-ai gândit la 1 sau 0?",
   "Valid": "Valid",
-  "Vehicle history on RAR (Registrul Auto Român)": "Istoricul vehiculului la RAR (Registrul Auto Român)",
   "Report": "Raport",
   "Verdict": "Verdict",
   "Verdict signal": "Semnalul verdictului",
@@ -869,5 +867,7 @@
   "Serious warning": "Avertisment grav",
   "Make, model or code, e.g. BMW E36": "Marcă, model sau cod, ex. BMW E36",
   "No car matches “{search}”.": "Nicio mașină nu se potrivește cu „{search}”.",
-  "Official NHTSA text, only available in English.": "Text oficial NHTSA, disponibil doar în engleză."
+  "Official NHTSA text, only available in English.": "Text oficial NHTSA, disponibil doar în engleză.",
+  "This is only a link, and the app can’t open it. Open the ad, copy its text and paste it here.": "E doar un link, iar aplicația nu îl poate deschide. Deschide anunțul, copiază textul și lipește-l aici.",
+  "Recalls and ratings": "Rechemări și teste"
 }

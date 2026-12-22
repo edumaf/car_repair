@@ -119,5 +119,4 @@ First release. Scan a VIN, see recalls and known problem areas, inspect the car 
 - Text promoțional: Nu cumpăra o rablă. Scanează VIN-ul, vezi problemele cunoscute ale modelului și verifică mașina
   pas cu pas în 15 minute. Primești un verdict clar.
 - Cuvinte cheie: `masina second hand,verificare,vin,inspectie,anunt,teapa,test drive,obd,mecanic,pret,istoric`
-- Descriere: tradusă din cea de mai sus de proprietar (fără date NHTSA pentru mașini din România: în app apare
-  linkul spre istoricul RAR).
+- Descriere: tradusă din cea de mai sus de proprietar (fără date NHTSA pentru mașini din România).

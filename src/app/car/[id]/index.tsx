@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { listingClient, vehicleClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { ApiError, type VehicleLookup } from '@/core/api/types';
+import { isOnlyLink } from '@/core/listing/onlyLink';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingFacts } from '@/core/listing/listingFacts';
 import { listingOverall } from '@/core/listing/matchListingFlags';
@@ -225,13 +226,15 @@ function ListingCard({
   /** The listing box got the keyboard: bring the card into view. */
   onTyping: () => void;
 }) {
-  const [editing, setEditing] = useState(!car.listingText);
+  // A saved link was never an ad we could check: open the box again instead of a verdict on it.
+  const [editing, setEditing] = useState(!car.listingText || isOnlyLink(car.listingText));
   const [text, setText] = useState(car.listingText ?? '');
   const [reading, setReading] = useState(false);
   const [readFrom, setReadFrom] = useState<'ai' | 'sample' | null>(null);
   const [filled, setFilled] = useState<ListingFill | null>(null);
   const matches = listingFlagsForCar(car, priceResult);
   const overall = OVERALL[listingOverall(matches)];
+  const onlyLink = isOnlyLink(text);
 
   // Screenshots of the ad → our server reads the text (Premium, CLAUDE.md §9) → the user checks it, then we match.
   const readScreenshots = async () => {
@@ -291,11 +294,16 @@ function ListingCard({
             onFocus={onTyping}
             placeholder={tr('Copy the ad’s description from Facebook Marketplace, Craigslist or a dealer site and paste it here.')}
           />
+          {onlyLink ? (
+            <AppText variant="label" tone="caution">
+              This is only a link, and the app can’t open it. Open the ad, copy its text and paste it here.
+            </AppText>
+          ) : null}
           <Button
             label={!text.trim() && car.listingText ? 'Remove the listing text' : 'Check the listing'}
             icon={!text.trim() && car.listingText ? 'trash-outline' : 'search'}
             kind="secondary"
-            disabled={!text.trim() && !car.listingText}
+            disabled={onlyLink || (!text.trim() && !car.listingText)}
             onPress={() => {
               const saved = text.trim() || null;
               if (!saved) {
@@ -635,7 +643,11 @@ export default function CarReport() {
               <ModelCard car={c} />
             </View>
             <View onLayout={mark.history} style={styles.section}>
-              <SectionHead icon="document-text-outline" color={t.brand} title="History" />
+              <SectionHead
+                icon="document-text-outline"
+                color={t.brand}
+                title={historyLinks(region).length ? 'History' : 'Recalls and ratings'}
+              />
               <HistoryCard hasVin={!!c.vin} us={false} />
             </View>
             {listing}
@@ -674,7 +686,7 @@ export default function CarReport() {
               <SafetyCard report={report} />
             </View>
             {historyLinks(region).length ? (
-              // A car imported from the US still has a history here (RAR, MOT).
+              // A car imported from the US still has a history here (MOT).
               <View style={styles.section}>
                 <SectionHead icon="document-text-outline" color={t.brand} title="History" />
                 <HistoryCard hasVin={!!c.vin} us />

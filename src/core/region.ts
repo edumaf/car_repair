@@ -95,14 +95,6 @@ export function historyLinks(r: Region = region): { label: string; url: string; 
         note: 'Free: past mileage readings and failed tests, by number plate.',
       },
     ];
-  if (r === 'ro')
-    return [
-      {
-        label: 'Vehicle history on RAR (Registrul Auto Român)',
-        url: 'https://www.rarom.ro',
-        note: 'RAR offers mileage and damage history by VIN (Auto-Pass is paid).',
-      },
-    ];
   return [];
 }
 

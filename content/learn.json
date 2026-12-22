@@ -44,7 +44,7 @@
         { "text": ["The paperwork tells you who really owns the car and whether it has a hidden past. Rules differ by country: this is general guidance, not legal advice."] },
         { "heading": "Everywhere", "bullets": ["The VIN on the papers matches the windshield and the door sticker.", "The seller’s name matches the ownership document and their ID.", "Service records: dates and mileage should rise steadily.", "Any recalls were done (ask for the dealer paperwork)."] },
         { "heading": "United States", "bullets": ["Look at the title for brands like salvage, rebuilt, flood, lemon or junk.", "Check there’s no lien (money owed on the car).", "Be careful with titles from another state that were issued very recently."] },
-        { "heading": "Romania and Europe", "bullets": ["Registration certificate (talon) and, in Romania, the CIV (vehicle identity card) with the same VIN.", "A valid technical inspection (ITP in Romania) helps, but isn’t a full check.", "For imports: ask for the foreign registration papers and service history.", "In Romania, RAR offers a vehicle history check by VIN."] }
+        { "heading": "Romania and Europe", "bullets": ["Registration certificate (talon) and, in Romania, the CIV (vehicle identity card) with the same VIN.", "A valid technical inspection (ITP in Romania) helps, but isn’t a full check.", "For imports: ask for the foreign registration papers and service history."] }
       ]
     },
     {

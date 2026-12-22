@@ -29,6 +29,20 @@ describe('matchListingFlags', () => {
     expect(ids(text).sort()).toEqual([...expected].sort());
   });
 
+  // How Romanian ads really say it (first-visit check, 2026-12-22): these all came out as "Looks normal".
+  it.each<[string, string[]]>([
+    ['Rezerv mașina doar cu avans 500 euro în cont, o aduc la comandă din Germania.', ['deposit_first']],
+    ['Nu necesită investiții, numere roșii, fiscal pe loc, contract pe firmă străină.', ['contract_other_name', 'temporary_plates']],
+    ['Avans înainte de vizionare', ['wire_or_gift_cards']],
+    ['$300 Zelle deposit holds it', ['deposit_first']],
+    ['Open title, never registered in my name', ['contract_other_name']],
+    // Ordinary ads stay quiet.
+    ['Vând Golf 6 2.0 TDI 2011, 198.000 km reali, unic proprietar, adus din Germania, fără accident. Accept orice test.', []],
+    ['Înmatriculată în România, RCA și ITP valabile, contract pe loc.', []],
+    ['Nu cer avans, nu este neînmatriculată.', []],
+    ['No deposit required. Clean title in hand.', []],
+  ])('Romanian and US wording: %j', (text, expected) => expect(ids(text).sort()).toEqual(expected));
+
   it.each([
     'No accidents, never flooded, no water damage.',
     'Not salvage. Never overheats, no rust on frame.',

@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **646 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **665 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -313,6 +313,17 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
   lists and are imported by the classic one.
 - Not changed on purpose: share card (waits for the app name), onboarding flow, paywall layout.
 
+**First-visit check (2026-12-22):** the app used as a Romanian buyer, a US buyer and a car dealer (played by Claude, not
+real users).
+- **Listing check bug fixed:** a pasted link (Autovit, OLX, Facebook) came out as "Looks normal". Now it says it's only a
+  link and asks for the ad's text. Real Romanian wording is caught: "rezerv doar cu avans", "contract pe firmă străină",
+  "numere roșii" (new flags `contract_other_name`, `temporary_plates`).
+- **RAR history link removed** (owner), and no ITP link. The RAR *approval* note for lowered suspension stays: it's a rule.
+- App Store picture and icon ideas shown to the owner (yellow icon with one broken headlight; "Nu cumpăra o rablă.").
+  Not in the repo yet, waiting for the owner's choice. The final ones need the app name and live data.
+- The App Store already has "Car Inspector: Used Car Check", so the working name has to change.
+- Waiting for the owner: hide the three grey US-only icons on non-US cars; a report to send as PDF; dealer mode (later).
+
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked
   for the best possible version plus a pass over the whole app.
@@ -475,7 +486,7 @@ questions and a 2-tone script; offline listing check; garage list. See git histo
   linked to our model automatically when it's unambiguous.
 - **Report:** "About this model" card (engine picker, strengths, common problems for that engine/year with signs and
   what to check, buying tips). Non-US cars: clear "official recall data not available for this market" + links to
-  **GOV.UK MOT history** (UK) or **RAR** (Romania).
+  **GOV.UK MOT history** (UK). (The RAR link for Romania was removed on 2026-12-22, owner decision.)
 - **Inspection:** the model's problem areas are pushed first, and each matching check shows a "Known for this model"
   box (e.g. the timing-chain cold-start check on a 1.4 TSI).
 - **Diagnose tab** (new, between Garage and Check): search codes (by code or words; manufacturer-specific codes get an
@@ -594,7 +605,7 @@ bars, crash rating. The **paywall** appears once after the first report: close i
 
 **E. European car by VIN** — Check → Type the VIN of a car on the street (VW/Skoda/Dacia) or `WVWZZZ1KZBW123456`.
 A check-digit warning is normal for EU cars → Look it up → the app asks to confirm make/model (pre-filled) and the
-engine → Save. Report shows **About this model** (tap a problem: signs + what to check) and a **RAR** history button.
+engine → Save. Report shows **About this model** (tap a problem: signs + what to check).
 
 **F. Pick make and model** — Check → Pick make and model → Dacia → Duster → engine → year → Save.
 

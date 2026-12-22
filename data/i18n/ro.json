@@ -1521,7 +1521,6 @@
  "Immobiliser not recognising the key": "Imobilizatorul nu recunoaște cheia",
  "In 3rd/4th gear at low speed, press the gas: revs and speed should rise together.": "În treapta a 3-a/a 4-a la viteză mică, apasă accelerația: turația și viteza ar trebui să crească împreună.",
  "In Europe, good flat blades usually cope with winter fine.": "În Europa, lamelele flat bune se descurcă de obicei bine și iarna.",
- "In Romania, RAR offers a vehicle history check by VIN.": "În România, RAR oferă o verificare a istoricului vehiculului după VIN.",
  "In much of Europe, lowering springs and coilovers need approval papers (e.g. TÜV/ABE in Germany). Check your country's rules.": "În mare parte din Europa, arcurile de coborâre și coiloverele au nevoie de acte de omologare (de ex. TÜV/ABE în Germania). Verifică regulile din țara ta.",
  "In traffic or at idle": "În trafic sau la ralanti",
  "Incorrect gear ratio": "Raport de transmisie incorect",
@@ -3816,5 +3815,9 @@
  "With the engine off, check the big hoses around the turbo for oil or splits": "Cu motorul oprit, verifică furtunurile mari din jurul turbinei după ulei sau crăpături",
  "With the engine off, look at the belt for cracks or if it is missing": "Cu motorul oprit, uită-te la curea: dacă e crăpată sau lipsește",
  "With the engine off, look for cracks and glazing on the belt": "Cu motorul oprit, caută crăpături și porțiuni lucioase pe curea",
- "Worn joints can come apart while driving": "Articulațiile uzate se pot desprinde în mers"
+ "Worn joints can come apart while driving": "Articulațiile uzate se pot desprinde în mers",
+ "The contract or title may name someone other than the person you pay. If something is wrong later, it's hard to hold anyone responsible.": "Contractul poate fi pe alt nume decât al celui căruia îi dai banii. Dacă apare o problemă, e greu să tragi pe cineva la răspundere.",
+ "Can you sign the contract in your own name, with your ID next to it?": "Puteți semna contractul pe numele dumneavoastră, cu buletinul lângă?",
+ "The car may not be registered yet. A missing paper can block the registration, and the buyer often pays for it.": "Mașina poate să nu fie înmatriculată încă. Un act lipsă poate bloca înmatricularea, iar costul îl plătește adesea cumpărătorul.",
+ "Are all the registration papers here, and who pays for the registration?": "Aveți toate actele pentru înmatriculare și cine plătește înmatricularea?"
 }
