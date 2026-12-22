@@ -60,7 +60,9 @@ export type Tone = 'friendly' | 'firm';
 const listed = (issues: readonly string[]) => {
   const [a, b] = issues.map((s) => curlyQuotes(tr(s)));
   if (issues.length > 2) return tr('{a}, {b} and other issues', { a, b });
-  return b ? tr('{a} and {b}', { a, b }) : a;
+  // "dents and scratches" already has its "and".
+  const twoAnds = /\s(and|și)\s/.test(`${a} ${b ?? ''}`);
+  return b ? tr(twoAnds ? '{a}, plus {b}' : '{a} and {b}', { a, b }) : a;
 };
 
 /** The script the buyer can read or copy. `issues`: names of the found problems (problemNames), most serious first. */

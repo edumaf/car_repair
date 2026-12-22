@@ -56,6 +56,11 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
   const [form, setForm] = useState<CarDetails>(() => fromCar(car));
   const seller = sellerOf(car);
   const missing = car.askingPrice == null || car.mileage == null;
+  const change = (d: CarDetails) => {
+    // "I'm selling it" on a car they bought: the price in the box was what its seller asked, not what they want.
+    const nowMine = d.seller === 'me' && form.seller !== 'me' && car.status === 'bought' && d.price === fromCar(car).price;
+    setForm(nowMine ? { ...d, price: car.targetPrice != null ? String(car.targetPrice) : '' } : d);
+  };
   const edit = () => {
     setForm(fromCar(car));
     setEditing(true);
@@ -103,7 +108,7 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
 
   return (
     <Card>
-      <CarDetailsForm value={form} onChange={setForm} heading={null} unit={car.mileageUnit} />
+      <CarDetailsForm value={form} onChange={change} heading={null} unit={car.mileageUnit} />
       <Button
         label="Save"
         icon="checkmark"

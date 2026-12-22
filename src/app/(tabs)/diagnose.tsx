@@ -19,6 +19,7 @@ import { partsCarToParams } from '@/core/parts/params';
 import { partsCarTitle } from '@/core/parts/parts';
 import { PartsEntryCard } from '@/features/parts/PartsUi';
 import { useLastPartsCar } from '@/features/parts/usePartsCar';
+import { openLookUp } from '@/features/model/openLookUp';
 import { router } from '@/navigation';
 
 const CATEGORY_ICON: Record<
@@ -78,7 +79,7 @@ export default function DiagnoseScreen() {
             submitBehavior="blurAndSubmit"
             onSubmitEditing={() => CODE_PATTERN.test(exact) && openCode(exact)}
             accessibilityLabel={tr('Search error codes')}
-            style={[query ? type.mono : type.body, { flex: 1, color: t.onNight, paddingVertical: space.md, minHeight: 48 }]}
+            style={[query ? type.mono : type.body, { flex: 1, minWidth: 0, color: t.onNight, paddingVertical: space.md, minHeight: 48 }]}
           />
         </View>
       </NightPanel>
@@ -168,6 +169,9 @@ export default function DiagnoseScreen() {
         </Card>
       </View>
 
+      <Card>
+        <Row icon="book-outline" title="Look up a model" subtitle="See if your car is known for it" onPress={openLookUp} />
+      </Card>
       <PartsEntryCard
         title="Parts for my car"
         subtitle={

@@ -1,6 +1,7 @@
 // Every reviewed data string shown in the app has a Romanian translation (data/i18n/ro.json).
 import learn from '../../../content/learn.json';
 import roData from '../../../data/i18n/ro.json';
+import uiData from './ro.json';
 import { MODELS, OBD_CODES, SYMPTOMS } from '../data/knowledge';
 import { rawParts } from '../data/parts';
 import { partsTexts, type PartsFile } from '../data/partsSchema';
@@ -11,9 +12,27 @@ const ro = roData as Record<string, string>;
 const missing = (strings: (string | undefined)[]) => [...new Set(strings.filter((s): s is string => !!s && !(s in ro)))];
 
 describe('Romanian data translations', () => {
+  it('never translates the same text in two ways (the screens would show the wrong one)', () => {
+    const ui = uiData as Record<string, string>;
+    const data = roData as Record<string, string>;
+    expect(Object.keys(ui).filter((k) => k in data && data[k] !== ui[k])).toEqual([]);
+  });
+
   it('inspection checklist', () => {
     expect(missing(SECTIONS.map((s) => s.title))).toEqual([]);
-    expect(missing(CHECKLIST_ITEMS.flatMap((i) => [i.title, i.problem, ...i.how_to_check, ...i.bad_signs, i.ask_seller]))).toEqual([]);
+    expect(
+      missing(
+        CHECKLIST_ITEMS.flatMap((i) => [
+          i.title,
+          i.problem,
+          ...i.how_to_check,
+          ...i.bad_signs,
+          ...(i.own_car?.how_to_check ?? []),
+          ...(i.own_car?.bad_signs ?? []),
+          i.ask_seller,
+        ]),
+      ),
+    ).toEqual([]);
   });
 
   it('repair cost names', () => {

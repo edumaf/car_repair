@@ -19,7 +19,7 @@
       "minutes": 2,
       "sections": [
         { "text": ["Tread depth tells you how soon the tires need replacing, and uneven wear can point to suspension or alignment problems."] },
-        { "heading": "Quick check", "bullets": ["US: put a penny into the tread with Lincoln’s head upside down. If you can see all of his head, the tread is below about 2/32 in: the tires need replacing.", "Europe: the legal minimum is usually 1.6 mm. Many tires have small wear bars in the grooves: if the tread is level with them, it’s worn out.", "Check the inner, middle and outer part of each tire."] },
+        { "heading": "How to do it", "bullets": ["US: put a penny into the tread with Lincoln’s head upside down. If you can see all of his head, the tread is below about 2/32 in: the tires need replacing.", "Europe: the legal minimum is usually 1.6 mm. Many tires have small wear bars in the grooves: if the tread is level with them, it’s worn out.", "Check the inner, middle and outer part of each tire."] },
         { "heading": "Uneven wear", "bullets": ["Worn more on the inside or outside edge: often alignment or worn suspension parts.", "Wavy, scalloped wear (cupping): often worn shock absorbers.", "Worn in the middle: usually over-inflated."] }
       ]
     },

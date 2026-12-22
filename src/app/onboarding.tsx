@@ -9,9 +9,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
-import { META, setMeta } from '@/db/appMeta';
-import { getDb, saveFlag, saveRole } from '@/db/db';
-import { roleOfStage } from '@/core/role';
+import { saveWelcome } from '@/db/db';
 import { openLookUp } from '@/features/model/openLookUp';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
@@ -98,9 +96,7 @@ export default function Onboarding() {
       worry: final.worry ?? null,
     });
     try {
-      await setMeta(getDb(), META.onboardingAnswers, JSON.stringify(final));
-      await saveRole(roleOfStage(final.stage));
-      await saveFlag('onboardingDone', true);
+      await saveWelcome(final);
     } catch {
       // Not saved: at worst the questions come back next time. Never stuck on this screen.
     }

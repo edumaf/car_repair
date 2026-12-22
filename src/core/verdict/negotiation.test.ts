@@ -89,4 +89,10 @@ describe('negotiationScript', () => {
       /worn tires\. Is there some room on the price\?$/,
     );
   });
+
+  it('never says "and" twice in a row', () => {
+    const say = (issues: string[]) => negotiationScript('friendly', { issues, estimate: null, offer: null });
+    expect(say(['worn tires', 'dents and scratches'])).toContain('worn tires, plus dents and scratches');
+    expect(say(['worn tires', 'worn brakes'])).toContain('worn tires and worn brakes');
+  });
 });

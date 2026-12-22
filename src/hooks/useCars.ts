@@ -5,6 +5,7 @@ import { type CarPatch, createCar, deleteCar, getCar, listCars, type NewCar, upd
 import { photosOfCar } from '@/db/answersRepository';
 import { getDb } from '@/db/db';
 import { deletePhotoFile } from '@/media/photos';
+import { setFlags } from '@/state/appFlags';
 
 export const carKeys = {
   all: ['cars'] as const,
@@ -23,7 +24,10 @@ export function useCreateCar() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (input: NewCar) => createCar(getDb(), input),
-    onSuccess: () => qc.invalidateQueries({ queryKey: carKeys.all }),
+    onSuccess: () => {
+      setFlags({ firstSeller: 'unknown' }); // the welcome's answer was about the first car
+      return qc.invalidateQueries({ queryKey: carKeys.all });
+    },
   });
 }
 

@@ -23,7 +23,7 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-22** (final sweep, 5 rounds: every screen polished, cars from 1992 to 2026; PR
+Last updated: **2026-12-22** (final sweep, 6 rounds: every screen polished, cars from 1992 to 2026; PR
 edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-12-21: interface pass
 (dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
@@ -33,8 +33,10 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **747 Jest tests**, 24 Deno tests ·
-  `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 6, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **764 Jest tests**, 24 Deno tests ·
+  `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
+  (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
+  check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
 - After the sweep: **share card** (nicer + the app name, once the owner has chosen the name), then the owner's accounts.
@@ -370,6 +372,26 @@ and a welcome that speaks to more than buyers. The owner chose to build all of i
   second of seeing the report. It now waits for the report to be in front (tested).
 - **Selling papers: general guidance, not legal advice.** Sources are in `data/selling_guide.json`. The Romanian list
   (contract ITL 054 model 2026, 4 copies, 90 days) needs a check by someone who sold a car recently or a local tax office.
+
+**Round 6 (2026-12-22, owner: "full sweep again, bugs and looks, 5 critics again"):** the critics (played by Claude, not real
+users) were a buyer, a seller, someone curious, a dealer and an owner whose engine light came on. Each walked the whole app.
+- **Known problems sit on the right check** (`core/checklist/problemsAbout.ts`): they were matched by area only, so "Timing
+  belt" showed EGR and DPF problems. Now matched by what the problem is about; 95%+ of the known problems have a check (tested).
+- **Your own car has its own checks:** no "is the title in the seller's name?"; the how-to texts speak to the owner
+  (`own_car` in `inspection_checklist.json`), and the quick check starts with what buyers look at first.
+- **The welcome answers do something:** "Who's selling?" is filled in for the first car; "What worries you most?" puts one row
+  first on the report until it's done (`core/report/firstForYou.ts`). The paywall headline fits sellers and dealers too.
+- **Listing check:** two new warnings, no service history and a car just brought from another country. Two "questions for the
+  seller" were statements; all are questions now (tested).
+- **Diagnose:** search understands everyday words (the box's own example "tremură" missed the shaking engine), links to Look up
+  a model. Romanian error codes about the ignition were filed under "Contact"; now "Aprindere". No text may have two
+  translations (tested).
+- **Money:** "Not bought after all"; buying and selling days can't be in the wrong order; the page goes back to the number on
+  top after saving; no green "the price fits" on a car whose verdict is "Walk away". "I sold it" works from the selling plan.
+- **Smaller:** a Golf Variant is always an estate; look-up no longer says "from the VIN" and passes the chosen engine on;
+  sold cars drop the recall count in the garage; "After the sale", "Add another car", no double "and" in the script.
+- **Random tapping** as each kind of user (6 runs, about 470 taps, 5 screen sizes) and a scroll through every screen looking
+  for cut-off text: no errors.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked

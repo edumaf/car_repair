@@ -19,8 +19,12 @@ export interface CarDetails {
   seller: SellerType | 'me';
 }
 
-/** Nothing filled in yet; someone who came to sell their car is the seller. */
-export const newDetails = (): CarDetails => ({ price: '', mileage: '', seller: getFlags().role === 'seller' ? 'me' : 'unknown' });
+/** Nothing filled in yet, except who is selling when the welcome already asked (someone selling their car is the seller). */
+export const newDetails = (): CarDetails => ({
+  price: '',
+  mileage: '',
+  seller: getFlags().role === 'seller' ? 'me' : getFlags().firstSeller,
+});
 
 /** The seller choice as it is saved with the car. */
 export const sellerValues = (seller: CarDetails['seller']): { sellerType: SellerType; purpose: CarPurpose } =>

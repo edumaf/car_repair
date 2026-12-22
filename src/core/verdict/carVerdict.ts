@@ -16,33 +16,35 @@ import { computeVerdict, type VerdictResult } from './verdict';
 export type AssessedCar = Pick<
   Car,
   'make' | 'model' | 'year' | 'powertrain' | 'engineDesc' | 'modelId' | 'engineId' | 'askingPrice' | 'mileage' | 'listingText'
-> & { report: VehicleReport | null };
+> &
+  Partial<Pick<Car, 'purpose'>> & { report: VehicleReport | null };
 
 export interface CarKnowledge {
   model: CarModel | undefined;
   /** The model page's problems for this car's engine and year. */
   problems: ModelProblem[];
-  /** Known problem areas: NHTSA's top complaint groups, then the ones the model page lists. */
+  /** The areas owners complain about most (NHTSA). */
+  reported: string[];
+  /** Known problem areas: the ones owners report, then the ones the model page lists. */
   topGroups: string[];
 }
 
 export function knowledgeOfCar(car: AssessedCar): CarKnowledge {
   const model = modelOfCar(car);
   const engineId = engineOfCar(car, model)?.id ?? null;
+  const reported = topComplaintGroups(car.report?.complaints ?? null);
   return {
     model,
     problems: model ? problemsFor(model, engineId, car.year, car.powertrain).relevant : [],
-    topGroups: [
-      ...new Set([
-        ...topComplaintGroups(car.report?.complaints ?? null),
-        ...modelComplaintGroups(model, engineId, car.year, car.powertrain),
-      ]),
-    ],
+    reported,
+    topGroups: [...new Set([...reported, ...modelComplaintGroups(model, engineId, car.year, car.powertrain)])],
   };
 }
 
-export const checklistForCar = (car: AssessedCar, topGroups = knowledgeOfCar(car).topGroups): ChecklistSection[] =>
-  buildChecklist({ powertrain: car.powertrain }, topGroups);
+export const checklistForCar = (
+  car: AssessedCar,
+  known: Pick<CarKnowledge, 'reported' | 'problems'> = knowledgeOfCar(car),
+): ChecklistSection[] => buildChecklist(car, known.reported, known.problems);
 
 export interface CarAssessment {
   result: VerdictResult;
@@ -55,14 +57,14 @@ export function assessCar(
   answers: Readonly<Record<string, Answer | undefined>>,
   comps: readonly Comparable[],
 ): CarAssessment {
-  const { topGroups } = knowledgeOfCar(car);
+  const known = knowledgeOfCar(car);
   const price = priceCheck({ askingPrice: car.askingPrice, mileage: car.mileage, year: car.year }, comps);
   const listing = listingFlagsForCar(car, price);
   const result = computeVerdict({
-    items: flattenChecklist(checklistForCar(car, topGroups)).map((e) => e.item),
+    items: flattenChecklist(checklistForCar(car, known)).map((e) => e.item),
     answers,
     openRecallCount: recallCountOf(car) ?? 0,
-    topComplaintGroups: topGroups,
+    topComplaintGroups: known.topGroups,
     listingFlags: listing.map((m) => m.flag),
     pricePosition: price.position,
   });

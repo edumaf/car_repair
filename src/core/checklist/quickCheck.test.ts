@@ -1,5 +1,6 @@
 import { getChecklistItem } from '../data/seed';
 import { MODELS } from '../data/knowledge';
+import type { ModelProblem } from '../data/knowledgeSchema';
 import seed from '../../../data/inspection_checklist.json';
 import { modelComplaintGroups } from '../models/matchModels';
 import { POWERTRAINS } from '../types';
@@ -7,7 +8,7 @@ import { buildChecklist, flattenChecklist } from './buildChecklist';
 import { inQuickCheck, QUICK_AREAS, QUICK_IDS, QUICK_SIZE, quickEntries } from './quickCheck';
 
 const quick = (powertrain: (typeof POWERTRAINS)[number], groups: string[] = []) =>
-  quickEntries(buildChecklist({ powertrain }, groups), powertrain, groups).map((e) => e.item.id);
+  quickEntries(buildChecklist({ powertrain }, groups), { powertrain }, groups).map((e) => e.item.id);
 
 describe('quick check', () => {
   it('only names checks and problem areas that exist', () => {
@@ -51,8 +52,24 @@ describe('quick check', () => {
     expect(ids).toEqual(full.filter((id) => ids.includes(id)));
   });
 
+  it('on your own car, checks what buyers look at first', () => {
+    for (const p of POWERTRAINS) {
+      const own = { powertrain: p, purpose: 'sell' as const };
+      const ids = quickEntries(buildChecklist(own, []), own, []).map((e) => e.item.id);
+      expect(ids).toHaveLength(QUICK_SIZE);
+      expect(ids).toEqual(expect.arrayContaining(['service_records', 'lights_work', 'tire_tread', 'dash_lights_startup']));
+      expect(ids).not.toContain('title_status');
+    }
+  });
+
+  it('picks the check that fits the model’s own problem', () => {
+    const egr = [{ title: 'EGR valve and DPF clogging', complaint_group: 'engine' } as ModelProblem];
+    const ids = quickEntries(buildChecklist({ powertrain: 'diesel' }, [], egr), { powertrain: 'diesel' }, ['engine']).map((e) => e.item.id);
+    expect(ids).toContain('diesel_smoke_dpf');
+  });
+
   it('knows when someone is in the middle of it', () => {
-    const entries = quickEntries(buildChecklist({ powertrain: 'gas' }, []), 'gas', []);
+    const entries = quickEntries(buildChecklist({ powertrain: 'gas' }, []), { powertrain: 'gas' }, []);
     expect(inQuickCheck(entries, {})).toBe(false);
     expect(inQuickCheck(entries, { vin_match: 'ok' })).toBe(true);
     expect(inQuickCheck(entries, { vin_match: 'ok', keys_count: 'ok' })).toBe(false);

@@ -71,7 +71,7 @@ export const RECALL_PART_LABEL: Record<string, string> = {
   battery_12v: '12-volt battery',
   starter: 'Starter motor',
   alternator: 'Alternator',
-  ignition: 'Ignition',
+  ignition: 'Ignition switch',
   fuse_box: 'Fuse box and relays',
   fan: 'Cooling fan',
   heater: 'Heater',

@@ -16,5 +16,7 @@ describe('free tier', () => {
   it('personalises the headline', () => {
     expect(paywallHeadline('scams')).toMatch(/scams/);
     expect(paywallHeadline(undefined)).toMatch(/every car/);
+    expect(paywallHeadline('scams', 'seller')).toBe('Know your car before the buyer does');
+    expect(paywallHeadline(undefined, 'dealer')).not.toMatch(/hand over the money/);
   });
 });

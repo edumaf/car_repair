@@ -1,5 +1,8 @@
+import { MODELS } from '../data/knowledge';
+import type { ModelProblem } from '../data/knowledgeSchema';
 import { CHECKLIST_ITEMS } from '../data/seed';
-import { buildChecklist, checklistProgress, flattenChecklist, progress } from './buildChecklist';
+import { appliesTo, buildChecklist, checklistProgress, flattenChecklist, progress } from './buildChecklist';
+import { problemsAbout, RULE_IDS } from './problemsAbout';
 
 const ids = (pt: 'gas' | 'diesel' | 'hybrid' | 'ev') => flattenChecklist(buildChecklist({ powertrain: pt }, [])).map((e) => e.item.id);
 
@@ -48,6 +51,53 @@ describe('buildChecklist', () => {
   });
 });
 
+describe('your own car, before selling it', () => {
+  const own = flattenChecklist(buildChecklist({ powertrain: 'diesel', purpose: 'sell' }, [])).map((e) => e.item);
+  it('skips the questions about a stranger’s car', () => {
+    for (const id of ['vin_match', 'title_status', 'odometer_plausible', 'engine_cold_start'])
+      expect(own.map((i) => i.id)).not.toContain(id);
+    expect(checklistProgress({ powertrain: 'diesel', purpose: 'sell' }, {}).total).toBe(own.length);
+  });
+  it('never tells the owner to ask the seller', () => {
+    const texts = CHECKLIST_ITEMS.filter((i) =>
+      appliesTo(i, { powertrain: i.powertrain[0] === 'all' ? 'gas' : (i.powertrain[0] as 'gas'), purpose: 'sell' }),
+    )
+      .map((i) => ({ ...i, ...i.own_car }))
+      .flatMap((i) => [i.title, ...i.how_to_check, ...i.bad_signs]);
+    expect(texts.length).toBeGreaterThan(100);
+    expect(texts.filter((x) => /seller|listing|^ask /i.test(x))).toEqual([]);
+  });
+});
+
+describe('known problems on the right check', () => {
+  const flagged = (p: ModelProblem[]) =>
+    flattenChecklist(buildChecklist({ powertrain: 'diesel' }, [], p))
+      .filter((e) => e.knownProblemArea)
+      .map((e) => e.item.id);
+  const problem = (title: string, complaint_group: string) => ({ title, complaint_group }) as ModelProblem;
+
+  it('has rules only for checks that exist', () => {
+    expect(RULE_IDS.filter((id) => !CHECKLIST_ITEMS.some((i) => i.id === id))).toEqual([]);
+  });
+  it('a clogged EGR valve is not about the timing belt', () => {
+    const ids = flagged([problem('EGR valve and DPF (soot filter) clogging, worse with short trips', 'engine')]);
+    expect(ids).toEqual(expect.arrayContaining(['engine_power', 'diesel_smoke_dpf']));
+    expect(ids).not.toContain('timing_belt_due');
+    expect(flagged([problem('Timing belt replacement overdue', 'engine')])).toContain('timing_belt_due');
+  });
+  it('a clutch check is about the clutch pedal, not a dual-clutch automatic', () => {
+    const dsg = flagged([problem('7-speed DSG (dry clutch) faults', 'transmission')]);
+    expect(dsg).toContain('transmission_shifts');
+    expect(dsg).not.toContain('clutch_feel');
+    expect(flagged([problem('Dual-mass flywheel wear (manual diesel)', 'transmission')])).toContain('clutch_feel');
+  });
+  it('nearly every known problem of the model pages has a check that finds it', () => {
+    const all = [...new Map(MODELS.flatMap((m) => m.problems).map((p) => [p.title, p])).values()].filter((p) => p.complaint_group);
+    const lost = all.filter((p) => !CHECKLIST_ITEMS.some((i) => problemsAbout(i, [p]).length));
+    expect(lost.length / all.length).toBeLessThan(0.05);
+  });
+});
+
 describe('progress', () => {
   it('counts ok/problem/not_sure as checked; skip only as touched', () => {
     const entries = flattenChecklist(buildChecklist({ powertrain: 'ev' }, []));
@@ -62,14 +112,18 @@ describe('progress', () => {
 
 describe('checklistProgress', () => {
   it('counts checked items that apply to the powertrain, like progress()', () => {
-    const ev = checklistProgress('ev', {});
-    const gas = checklistProgress('gas', {});
+    const ev = checklistProgress({ powertrain: 'ev' }, {});
+    const gas = checklistProgress({ powertrain: 'gas' }, {});
     expect(ev.total).toBeGreaterThan(0);
     expect(ev.total).not.toBe(gas.total);
     const sections = buildChecklist({ powertrain: 'gas' }, []);
     const entries = flattenChecklist(sections);
-    const answers = { [entries[0].item.id]: 'ok' as const, [entries[1].item.id]: 'skip' as const, [entries[2].item.id]: 'problem' as const };
-    expect(checklistProgress('gas', answers)).toEqual({ checked: 2, total: entries.length });
+    const answers = {
+      [entries[0].item.id]: 'ok' as const,
+      [entries[1].item.id]: 'skip' as const,
+      [entries[2].item.id]: 'problem' as const,
+    };
+    expect(checklistProgress({ powertrain: 'gas' }, answers)).toEqual({ checked: 2, total: entries.length });
     expect(progress(entries, answers).checked).toBe(2);
   });
 });

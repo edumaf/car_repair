@@ -127,7 +127,7 @@
       {
        "text": "Many possible causes: sensors, emissions parts, small leaks",
        "likelihood": "common",
-       "diy_check": "Read the code with a cheap OBD2 reader (plugs in under the dashboard) or at a parts store/mechanic, then look it up in the Codes section"
+       "diy_check": "Read the code with a cheap OBD2 reader (plugs in under the dashboard) or at a parts store/mechanic, then search for it on the Diagnose tab"
       }
      ],
      "see_mechanic_if": [

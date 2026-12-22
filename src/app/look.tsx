@@ -40,6 +40,7 @@ type LookCar = ModelCardCar & { body: string | null; report: VehicleReport };
 /** The report's facts as a car that isn't saved anywhere. */
 const carOf = (report: VehicleReport, modelId: string | null, powertrain: Powertrain): LookCar => ({
   ...report.decode,
+  vin: null, // a model, not one car: nothing here comes from a VIN
   powertrain,
   modelId,
   engineId: null,
@@ -126,7 +127,10 @@ function Look({ found, params }: { found: LookCar; params: Params }) {
   const fuels = [...new Set(listed?.engines.map((e) => e.fuel) ?? [])];
   const add = () =>
     params.entry
-      ? router.push({ pathname: '/add/model', params: { make: params.make!, entry: params.entry } })
+      ? router.push({
+          pathname: '/add/model',
+          params: { make: params.make!, entry: params.entry, ...(pick.engineId ? { engine: pick.engineId } : {}) },
+        })
       : router.push({
           pathname: '/add/confirm',
           params: { year: params.year!, make: params.make!, model: params.model!, powertrain: car.powertrain, method: 'ymm' },

@@ -57,20 +57,71 @@ const fold = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
+/** Everyday words for the same thing, folded (en + ro). A word that starts like one of a group finds the whole group. */
+const SAME_THING: readonly (readonly string[])[] = [
+  ['shak', 'vibrat', 'wobbl', 'judder', 'shudder', 'trembl', 'tremur', 'vibr', 'scutur', 'trepid'],
+  [
+    'nois',
+    'sound',
+    'squeal',
+    'squeak',
+    'grind',
+    'rattl',
+    'knock',
+    'clunk',
+    'hum',
+    'zgomot',
+    'sunet',
+    'scartai',
+    'bate',
+    'batai',
+    'bufn',
+    'vajai',
+    'tacan',
+    'tiui',
+  ],
+  ['smell', 'odor', 'stink', 'miros', 'miroase', 'pute'],
+  ['smok', 'fum'],
+  ['leak', 'drip', 'fluid', 'puddle', 'curge', 'picur', 'scurg', 'lichid', 'balta'],
+  ['overheat', 'hot', 'temperat', 'incalz', 'supraincalz', 'fierbe'],
+  ['brak', 'fran'],
+  ['steer', 'volan', 'directi'],
+  ['gear', 'transmission', 'cuti', 'viteze'],
+  ['clutch', 'ambreiaj'],
+  ['start', 'crank', 'porn'],
+  ['idle', 'ralanti', 'rough'],
+  ['power', 'weak', 'slow', 'putere', 'limp', 'avarie'],
+  ['consum', 'mpg', 'thirst'],
+  ['light', 'lamp', 'warning', 'martor', 'bec'],
+  ['conditioning', 'conditionat', 'clima', 'racest'],
+];
+/** The word as typed plus the ones that mean the same. */
+const alike = (word: string): readonly string[] => {
+  const group = SAME_THING.find((g) => g.some((x) => word.startsWith(x)));
+  return group ? [word, ...group] : [word];
+};
+
 /**
- * Symptom flows whose title, category or outcomes contain every word ("shakes idle", "scartaie franare"), in English
- * and, in Romanian, the translation. Short words (≤ 2 letters) are ignored.
+ * Symptom flows whose title, category or outcomes contain every word ("shakes idle", "scartaie franare") or one
+ * that means the same, in English and, in Romanian, the translation. The best title match first. Short words (≤ 2 letters) are ignored.
  */
 export function searchSymptoms(query: string, symptoms: readonly Symptom[] = SYMPTOMS, limit = 5): Symptom[] {
   const words = fold(query)
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 2);
   if (!words.length) return [];
-  const haystack = (s: Symptom) => {
-    const texts = [s.title, s.category, ...s.outcomes.map((o) => o.title)];
-    return fold([...texts, ...texts.map((x) => tr(x))].join(' '));
-  };
-  return symptoms.filter((s) => words.every((w) => haystack(s).includes(w))).slice(0, limit);
+  const both = (texts: string[]) => fold([...texts, ...texts.map((x) => tr(x))].join(' '));
+  const has = (text: string, w: string) => alike(w).some((x) => new RegExp(`\\b${x}`).test(text)) || (w.length > 3 && text.includes(w));
+  return symptoms
+    .map((s) => {
+      const title = both([s.title]);
+      const all = both([s.title, s.category, ...s.outcomes.map((o) => o.title)]);
+      return { s, hit: words.every((w) => has(all, w)), inTitle: words.filter((w) => has(title, w)).length };
+    })
+    .filter((x) => x.hit)
+    .sort((a, b) => b.inTitle - a.inTitle)
+    .slice(0, limit)
+    .map((x) => x.s);
 }
 
 const LIKELIHOOD_ORDER = { common: 0, possible: 1, rare: 2 } as const;

@@ -151,7 +151,7 @@ export function FuelGauge({
         <AppText variant="overline" tone="lane">
           {label}
         </AppText>
-        <AppText variant="mono" style={{ color: t.onNightMuted, fontSize: 13 }}>
+        <AppText variant="mono" align="right" style={{ flexShrink: 1, color: t.onNightMuted, fontSize: 13 }}>
           {checked || label !== 'Inspection'
             ? tr('{checked} / {total} checks', { checked, total })
             : tr('Not started · {total} checks', { total })}
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
   note: { fontSize: 11, lineHeight: 14, marginTop: -4 },
   gauge: { marginHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.lg, borderTopWidth: 1, gap: space.sm },
   gaugeFlush: { marginHorizontal: 0, paddingBottom: 0 },
-  gaugeHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  gaugeHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md },
   segments: { flexDirection: 'row', gap: 3 },
   segment: { flex: 1, height: 10, borderRadius: 2 },
   tool: { flex: 1, alignItems: 'center', gap: 7 },

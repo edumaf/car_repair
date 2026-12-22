@@ -97,7 +97,7 @@ function NextStep({
     else if (next.kind === 'checking') onContinue();
     else router.push({ pathname: '/car/[id]', params: { id: car.id } }); // the report gates the free inspection
   };
-  const action = NEXT_ACTION_LABEL[next.kind];
+  const action = next.kind === 'sell' && next.sold ? 'After the sale' : NEXT_ACTION_LABEL[next.kind];
   const gauge = next.kind === 'checking' || (next.kind === 'sell' && !next.sold && progress.checked > 0);
   return (
     <Pressable
@@ -191,11 +191,11 @@ function CarCard({
   resumed?: boolean;
 }) {
   const t = useTheme();
-  const recalls = recallCountOf(car);
   const verdict = shown?.verdict ?? null;
   const verdictLabel = shown ? (shown.possibleScam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[shown.verdict]) : null;
   // Once it's bought, what was asked for it no longer matters; how long it's been there does.
   const owned = car.purpose === 'buy' && (deal.stage === 'stock' || deal.stage === 'sold');
+  const recalls = owned || deal.stage === 'sold' ? null : recallCountOf(car); // a reason to buy or not; once it's bought, the car's own page has them
   const facts = [
     !owned && car.askingPrice != null ? money(car.askingPrice) : null,
     owned && dealer && deal.days !== null ? (deal.stage === 'sold' ? tr('Sold') + ' ' + soldInText(deal.days) : daysText(deal.days)) : null,
@@ -277,7 +277,7 @@ export default function GarageScreen() {
   const dealer = role === 'dealer';
   const costs = useAllCosts();
   const summaries = useQuery({ queryKey: [...carKeys.all, 'progress'], queryFn: () => answerSummaries(getDb()) });
-  const progressOf = (c: CarRecord): Progress => checklistProgress(c.powertrain, summaries.data?.[c.id]?.answers ?? {});
+  const progressOf = (c: CarRecord): Progress => checklistProgress(c, summaries.data?.[c.id]?.answers ?? {});
   const comps = useQuery({ queryKey: [...carKeys.all, 'comparables'], queryFn: () => comparablesByCar(getDb()) });
   // Worked out from the current answers, listing and price, so a card never shows a verdict from before a change.
   const shownVerdicts = useMemo(() => {
@@ -286,7 +286,7 @@ export default function GarageScreen() {
       if (c.purpose === 'sell') continue; // nothing to buy: it has a selling plan
       const answers = summaries.data?.[c.id]?.answers ?? {};
       const { result } = assessCar(c, answers, comps.data?.[c.id] ?? []);
-      if (verdictIsNext(c.verdict, result.verdict, checklistProgress(c.powertrain, answers)))
+      if (verdictIsNext(c.verdict, result.verdict, checklistProgress(c, answers)))
         out[c.id] = { verdict: result.verdict, possibleScam: result.possibleScam };
     }
     return out;
@@ -333,8 +333,8 @@ export default function GarageScreen() {
       return { kind: progressOf(c).checked > 0 ? 'checking' : 'new' };
     };
     const carryOn = (c: CarRecord) => {
-      const { topGroups } = knowledgeOfCar(c);
-      const quick = quickEntries(checklistForCar(c, topGroups), c.powertrain, topGroups);
+      const known = knowledgeOfCar(c);
+      const quick = quickEntries(checklistForCar(c, known), c, known.topGroups);
       openCarStep(c.id, 'inspect', dealer && inQuickCheck(quick, summaries.data?.[c.id]?.answers ?? {}));
     };
     const stock = dealer ? stockOf(list, costs.data ?? {}) : null;
@@ -365,10 +365,20 @@ export default function GarageScreen() {
           {!selecting && resume ? (
             <>
               <Button label={tr('Continue: {car}', { car: carTitle(resume) })} kind="road" icon="play" onPress={() => carryOn(resume)} />
-              <Button label="Check another car" kind="roadGhost" icon="add" onPress={() => router.navigate('/check')} />
+              <Button
+                label={role === 'buyer' ? 'Check another car' : 'Add another car'}
+                kind="roadGhost"
+                icon="add"
+                onPress={() => router.navigate('/check')}
+              />
             </>
           ) : !selecting ? (
-            <Button label="Check another car" kind="road" icon="add" onPress={() => router.navigate('/check')} />
+            <Button
+              label={role === 'buyer' ? 'Check another car' : 'Add another car'}
+              kind="road"
+              icon="add"
+              onPress={() => router.navigate('/check')}
+            />
           ) : null}
         </NightPanel>
         {filters ? (

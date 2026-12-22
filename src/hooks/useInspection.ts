@@ -42,10 +42,10 @@ export function useInspection(carId: string) {
   const model = known?.model;
   const topGroups = useMemo(() => known?.topGroups ?? [], [known]);
   const modelProblems = useMemo(() => known?.problems ?? [], [known]);
-  const sections = useMemo(() => (car.data ? checklistForCar(car.data, topGroups) : []), [car.data, topGroups]);
+  const sections = useMemo(() => (car.data && known ? checklistForCar(car.data, known) : []), [car.data, known]);
   const entries = useMemo(() => flattenChecklist(sections), [sections]);
   /** The 10 checks of the quick check. */
-  const quick = useMemo(() => (car.data ? quickEntries(sections, car.data.powertrain, topGroups) : []), [car.data, sections, topGroups]);
+  const quick = useMemo(() => (car.data ? quickEntries(sections, car.data, topGroups) : []), [car.data, sections, topGroups]);
 
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: inspectionKeys.answers(carId) });

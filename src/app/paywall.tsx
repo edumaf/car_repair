@@ -1,7 +1,6 @@
 // Paywall (CLAUDE.md §9). The 30-day pass is pre-selected. Real purchases arrive with RevenueCat in the dev build;
 // until then this screen explains that and, in dev builds, offers the "simulate premium" switch.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -9,8 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { paywallHeadline, type PaywallPlacement } from '@/core/limits';
-import { META, getMeta } from '@/db/appMeta';
-import { getDb, saveFlag } from '@/db/db';
+import { saveFlag } from '@/db/db';
 import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
@@ -18,6 +16,7 @@ import { RoadScene } from '@/design/components/RoadScene';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
+import { useFlags } from '@/hooks/useFlags';
 import { router } from '@/navigation';
 
 const PLANS = [
@@ -68,10 +67,7 @@ export default function Paywall() {
   // iPhone SE / mini size or big text: no road, tighter spacing, so it still fits without scrolling.
   const compact = height < 760 || fontScale > 1.2;
   const roomy = height >= 880 && fontScale <= 1.1;
-  const answers = useQuery({
-    queryKey: ['meta', 'onboarding'],
-    queryFn: async () => JSON.parse((await getMeta(getDb(), META.onboardingAnswers)) ?? '{}') as Record<string, string>,
-  });
+  const { worry, role } = useFlags();
 
   useEffect(() => track('paywall_shown', { placement }), [placement]);
 
@@ -125,7 +121,7 @@ export default function Paywall() {
             adjustsFontSizeToFit
             minimumFontScale={0.7}
             style={[styles.headline, compact && styles.headlineCompact]}>
-            {paywallHeadline(answers.data?.worry)}
+            {paywallHeadline(worry ?? undefined, role)}
           </AppText>
           {compact ? null : <RoadScene hero="suv" heroWidth={roomy ? 120 : 88} height={roomy ? 84 : 52} />}
         </View>

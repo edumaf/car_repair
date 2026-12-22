@@ -133,7 +133,7 @@ const yearsLabel = (m: CarModel) => `${m.years[0]}–${m.years[1] >= new Date().
 export default function PickModel() {
   const t = useTheme();
   const region = useRegion();
-  const p = useLocalSearchParams<{ vin?: string; carId?: string; for?: string; make?: string; entry?: string }>();
+  const p = useLocalSearchParams<{ vin?: string; carId?: string; for?: string; make?: string; entry?: string; engine?: string }>();
   const attachCar = useCar(p.carId);
   const attaching = !!p.carId;
   const forParts = p.for === 'parts';
@@ -155,13 +155,14 @@ export default function PickModel() {
   const vinMatch = useMemo(() => (p.vin ? findModelsByVin(p.vin) : null), [p.vin]);
 
   const only = vinMatch && vinMatch.candidates.length === 1 ? vinMatch.candidates[0] : null;
-  // Coming from a model's own page: the model is already picked.
+  // Coming from a model's own page: the model (and the engine, if they picked one there) is already picked.
   const [preset] = useState(() => (p.make && p.entry ? modelByEntryKey(p.make, p.entry) : null));
-  const [step, setStep] = useState<Step>(only || preset ? 'engine' : vinMatch?.make ? 'model' : 'make');
+  const [presetEngine] = useState(() => preset?.engines.find((e) => e.id === p.engine) ?? null);
+  const [step, setStep] = useState<Step>(presetEngine ? 'year' : only || preset ? 'engine' : vinMatch?.make ? 'model' : 'make');
   const [make, setMake] = useState<string | null>(only?.make ?? vinMatch?.make ?? (preset ? p.make! : null));
   const [model, setModel] = useState<CarModel | null>(only ?? preset);
   const [group, setGroup] = useState<ModelGroup | null>(null);
-  const [engine, setEngine] = useState<Engine | null>(null);
+  const [engine, setEngine] = useState<Engine | null>(presetEngine);
   const [year, setYear] = useState<number | null>(null);
   const [search, setSearch] = useState('');
   const [details, setDetails] = useState(newDetails);
@@ -262,7 +263,13 @@ export default function PickModel() {
       body: manual.body,
       vin: p.vin ?? null,
     });
-    const id = await create.mutateAsync({ report, ...values });
+    let id: string;
+    try {
+      id = await create.mutateAsync({ report, ...values });
+    } catch (e) {
+      showAlert('Couldn’t save the car', errorText(e));
+      return;
+    }
     track('car_added', { method: 'model_list', powertrain: report.decode.powertrain, has_report: false });
     openCar(id);
   };
@@ -715,7 +722,7 @@ export default function PickModel() {
     return (
       <FormScroll contentContainerStyle={styles.list}>
         <CarHeader
-          overline="Your car"
+          overline="You picked"
           title={[year, model.make, model.model].filter(Boolean).join(' ')}
           trim={model.generation || null}
           engineDesc={engine ? (isFuelOnlyEngine(engine.name) ? fuelLabel(engine.fuel, region) : engine.name) : tr('Engine not chosen')}

@@ -48,6 +48,19 @@ export function listAllMakes(catalog: readonly CatalogMake[] = CATALOG, models: 
   return [...out.values()].sort((a, b) => a.localeCompare(b));
 }
 
+/** Names that say what the body is: a Golf Variant is an estate, whatever else the page covers. */
+const NAMED_BODIES: readonly [RegExp, string][] = [
+  [/\b(variant|estate|touring|avant|allroad|alltrack|kombi|combi|wagon|sw)\b/i, 'estate'],
+  [/\b(cabriolet|cabrio|convertible|roadster|spider|spyder)\b/i, 'convertible'],
+  [/\bgran coup[eé]/i, 'sedan'],
+  [/\bcoup[eé]\b/i, 'coupe'],
+  [/\b(active|gran) tourer\b/i, 'mpv'],
+];
+const bodiesOf = (model: string, page: readonly string[]): string[] => {
+  const body = NAMED_BODIES.find(([re]) => re.test(model))?.[1];
+  return body && page.includes(body) ? [body] : [...page];
+};
+
 /**
  * A page as one of the cars it covers: "Volkswagen up!" read as "Skoda Citigo", 2011-2020, with the engines that car
  * had and only the problems it can have. Same page id, so its problems are found; the car keeps its own make, name and
@@ -66,6 +79,7 @@ function asNamed(page: CarModel, n: NonNullable<CarModel['names']>[number]): Car
     model: n.model,
     generation: n.generation,
     years: n.years,
+    body: bodiesOf(n.model, page.body),
     engines,
     problems: page.problems.filter(
       (p) =>

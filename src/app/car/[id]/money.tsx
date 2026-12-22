@@ -2,11 +2,10 @@
 // and spent, the price wanted, and the profit once it's sold. Only the user's own numbers; they never leave the phone.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { type ComponentRef, useRef, useState } from 'react';
+import { Pressable, type ScrollView, StyleSheet, View } from 'react-native';
 
 import { track } from '@/analytics/analytics';
-import { today } from '@/core/deal/day';
 import { COST_KIND_LABEL, COST_KINDS, dealOf, priceWanted, type Cost, type CostKind } from '@/core/deal/deal';
 import { tr } from '@/core/i18n/i18n';
 import { parseNumber } from '@/core/parseNumber';
@@ -24,6 +23,7 @@ import { SectionHead } from '@/design/components/SectionHead';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { TextField } from '@/design/components/TextField';
 import { minTouch, space, useTheme } from '@/design/tokens';
+import { DealForm } from '@/features/deal/DealForm';
 import { MoneyField } from '@/features/deal/MoneyField';
 import { MoneyPanel } from '@/features/deal/MoneyPanel';
 import { useCar, useUpdateCar } from '@/hooks/useCars';
@@ -122,44 +122,6 @@ function CostsCard({ costs, onAdd, onRemove }: { costs: Cost[]; onAdd: (c: Omit<
   );
 }
 
-/** "I bought it" / "I sold it": a price and a day, saved together. */
-function DealForm({
-  priceLabel,
-  dayLabel,
-  action,
-  start,
-  onSave,
-  onCancel,
-}: {
-  priceLabel: string;
-  dayLabel: string;
-  action: string;
-  /** The price it starts with (the asking price, the price wanted). */
-  start: number | null;
-  onSave: (price: number, day: string) => void;
-  onCancel: () => void;
-}) {
-  const region = useRegion();
-  const [price, setPrice] = useState(start === null ? '' : String(start));
-  const [day, setDay] = useState(today());
-  const value = parseNumber(price);
-  return (
-    <Card style={{ gap: space.md }}>
-      <TextField
-        label={priceLabel}
-        {...currencyAffix(region)}
-        keyboardType="number-pad"
-        value={price}
-        onChangeText={setPrice}
-        placeholder={example(region === 'us' ? 14500 : 7800, region)}
-      />
-      <DayField label={dayLabel} value={day} onChange={setDay} />
-      <Button label={action} icon="checkmark" disabled={!value} onPress={() => onSave(value!, day)} />
-      <Button label="Cancel" kind="ghost" onPress={onCancel} />
-    </Card>
-  );
-}
-
 export default function MoneyScreen() {
   const t = useTheme();
   const region = useRegion();
@@ -168,6 +130,7 @@ export default function MoneyScreen() {
   const update = useUpdateCar(id);
   const { isPending, costs, add, remove } = useCosts(id);
   const [form, setForm] = useState<'buy' | 'sell' | null>(null);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
   if (car.isPending || isPending) return <LoadingState label="Loading…" />;
   if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
@@ -175,11 +138,16 @@ export default function MoneyScreen() {
   const deal = dealOf(c, costs);
   const looking = deal.stage === 'looking' || deal.stage === 'passed';
   const save = (patch: CarPatch) => update.mutate(patch);
+  /** The form is at the bottom; what it changed is the number at the top. */
+  const done = () => {
+    setForm(null);
+    scroll.current?.scrollTo({ y: 0, animated: true });
+  };
   // What is entered, never how much (CLAUDE.md §14: no prices in analytics).
   const saved = (what: 'bought' | 'cost' | 'sold') => track('money_saved', { what });
 
   return (
-    <FormScroll contentContainerStyle={styles.content}>
+    <FormScroll ref={scroll} contentContainerStyle={styles.content}>
       <AppText variant="title" accessibilityRole="header">
         {carTitle(c)}
       </AppText>
@@ -210,7 +178,20 @@ export default function MoneyScreen() {
           <SectionHead icon="key-outline" color={t.lane} title="Bought" style={styles.head} />
           <Card style={{ gap: space.md }}>
             <MoneyField key="paid" label="I paid" value={c.paidPrice} onSave={(paidPrice) => save({ paidPrice })} />
-            <DayField label="Bought on" value={c.paidOn} onChange={(paidOn) => save({ paidOn })} />
+            <DayField label="Bought on" value={c.paidOn} max={c.soldOn} onChange={(paidOn) => save({ paidOn })} />
+            {deal.stage === 'stock' && c.purpose === 'buy' ? (
+              <Button
+                label="Not bought after all"
+                kind="ghost"
+                icon="arrow-undo-outline"
+                onPress={() =>
+                  showAlert('Not bought after all?', 'The price you paid and the day will be cleared.', [
+                    { text: 'Cancel', style: 'cancel' },
+                    { text: 'Not bought', onPress: () => save({ status: 'considering', paidPrice: null, paidOn: null }) },
+                  ])
+                }
+              />
+            ) : null}
           </Card>
         </>
       )}
@@ -234,15 +215,14 @@ export default function MoneyScreen() {
       {looking ? (
         form === 'buy' ? (
           <DealForm
-            priceLabel="I paid"
-            dayLabel="Bought on"
-            action="Save"
+            kind="buy"
             start={c.askingPrice}
+            scroller={scroll}
             onCancel={() => setForm(null)}
             onSave={(paidPrice, paidOn) => {
               save({ paidPrice, paidOn, status: 'bought' });
               saved('bought');
-              setForm(null);
+              done();
             }}
           />
         ) : (
@@ -254,7 +234,7 @@ export default function MoneyScreen() {
           {deal.stage === 'sold' ? (
             <Card style={{ gap: space.md }}>
               <MoneyField key="sold" label="Sold for" value={c.soldPrice} onSave={(soldPrice) => save({ soldPrice })} />
-              <DayField label="Sold on" value={c.soldOn} onChange={(soldOn) => save({ soldOn })} />
+              <DayField label="Sold on" value={c.soldOn} min={c.paidOn} onChange={(soldOn) => save({ soldOn })} />
               <Button
                 label="Not sold after all"
                 kind="ghost"
@@ -280,15 +260,15 @@ export default function MoneyScreen() {
               </Card>
               {form === 'sell' ? (
                 <DealForm
-                  priceLabel="Sold for"
-                  dayLabel="Sold on"
-                  action="Save"
+                  kind="sell"
                   start={priceWanted(c)}
+                  notBefore={c.paidOn}
+                  scroller={scroll}
                   onCancel={() => setForm(null)}
                   onSave={(soldPrice, soldOn) => {
                     save({ soldPrice, soldOn });
                     saved('sold');
-                    setForm(null);
+                    done();
                   }}
                 />
               ) : (

@@ -21,6 +21,10 @@ export const checklistItemSchema = z.object({
   problem: z.string().regex(/^[a-z0-9A-Z].*[^.:]$/),
   how_to_check: z.array(z.string().min(1)).min(1),
   bad_signs: z.array(z.string().min(1)).min(1),
+  /** The same check on your own car, before you sell it: there is no seller to ask. Only what differs. */
+  own_car: z
+    .object({ how_to_check: z.array(z.string().min(1)).min(1).optional(), bad_signs: z.array(z.string().min(1)).min(1).optional() })
+    .optional(),
   /** What to ask the seller when this check is marked as a problem: a full sentence that never accuses them. */
   ask_seller: z.string().min(1),
   severity: z.enum(SEVERITIES),

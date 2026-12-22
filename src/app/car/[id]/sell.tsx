@@ -4,8 +4,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import { type ScrollView, StyleSheet, View } from 'react-native';
 
 import { track } from '@/analytics/analytics';
 import { SELLING_GUIDE } from '@/core/data/sellingGuide';
@@ -30,6 +30,8 @@ import { ErrorState, LoadingState } from '@/design/components/States';
 import { SeverityTag } from '@/design/components/Tag';
 import { radius, space, useTheme } from '@/design/tokens';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
+import { DealForm } from '@/features/deal/DealForm';
+import { MoneyRow } from '@/features/deal/MoneyRow';
 import { CheckStart } from '@/features/inspection/CheckStart';
 import { useCheckProgress, useStartInspection } from '@/features/inspection/useStartInspection';
 import { ProblemRow } from '@/features/model/ModelCard';
@@ -128,6 +130,8 @@ export default function SellPlanScreen() {
   const start = useStartInspection(car.data);
   // Ticks show at once and add up, however quickly they're tapped.
   const [ticked, setTicked] = useState<string[] | null>(null);
+  const [selling, setSelling] = useState(false);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const plan = useMemo(() => (car.data && progress ? sellPlan(car.data, progress.answers) : null), [car.data, progress]);
   const opened = !!plan;
   useEffect(() => {
@@ -161,8 +165,17 @@ export default function SellPlanScreen() {
     answers: progress.answers,
   });
 
+  // Someone who writes down the money also writes the sale price; a private seller only needs the last steps.
+  const keepsBooks = role === 'dealer' || c.paidPrice !== null;
+  const openMoney = () => router.push({ pathname: '/car/[id]/money', params: { id } });
+  const saveSale = (sale: { soldPrice?: number; soldOn: string }) => {
+    update.mutate(sale);
+    setSelling(false);
+    scroll.current?.scrollTo({ y: 0, animated: false }); // the page is now a short list of what's left
+  };
+
   return (
-    <FormScroll contentContainerStyle={styles.content}>
+    <FormScroll ref={scroll} contentContainerStyle={styles.content}>
       <NightPanel style={styles.panel}>
         <AppText variant="overline" tone="lane" raw>
           {sold ? (c.soldOn ? tr('Sold on {day}', { day: formatDay(c.soldOn, region) }) : tr('Sold')) : tr('Getting it ready to sell')}
@@ -184,6 +197,11 @@ export default function SellPlanScreen() {
 
       {sold ? (
         <>
+          {keepsBooks ? (
+            <Card>
+              <MoneyRow car={c} onPress={openMoney} />
+            </Card>
+          ) : null}
           <SectionHead icon="document-text-outline" color={t.lane} title="Still to do" style={styles.head} />
           <SellSteps region={region} ready={ready} only="after" onToggle={toggle} />
           <Button
@@ -285,16 +303,25 @@ export default function SellPlanScreen() {
             ))}
           </Card>
 
-          <Button
-            label="I sold it"
-            icon="checkmark-done-outline"
-            onPress={() =>
-              // Someone who writes down the money also writes the sale price; a private seller only needs the last steps.
-              role === 'dealer' || c.paidPrice !== null
-                ? router.push({ pathname: '/car/[id]/money', params: { id } })
-                : update.mutate({ soldOn: today() })
-            }
-          />
+          {selling ? (
+            <DealForm
+              kind="sell"
+              start={price}
+              notBefore={c.paidOn}
+              scroller={scroll}
+              onCancel={() => setSelling(false)}
+              onSave={(soldPrice, soldOn) => {
+                saveSale({ soldPrice, soldOn });
+                track('money_saved', { what: 'sold' });
+              }}
+            />
+          ) : (
+            <Button
+              label="I sold it"
+              icon="checkmark-done-outline"
+              onPress={() => (keepsBooks ? setSelling(true) : saveSale({ soldOn: today() }))}
+            />
+          )}
         </>
       )}
     </FormScroll>

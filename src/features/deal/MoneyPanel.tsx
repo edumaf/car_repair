@@ -46,6 +46,9 @@ function headline(car: CarRecord, d: Deal): { top: string; value: string | null;
   if (d.payAtMost === null)
     return { top, value: null, text: tr('What can you sell it for? Write it below and see the most you can pay.'), tone: 'plain' };
   const over = car.askingPrice === null ? null : car.askingPrice - d.payAtMost;
+  // Never a green "the price fits" on a car the checks say to leave.
+  if (car.verdict === 'WALK_AWAY')
+    return { top, value: money(d.payAtMost), text: tr('is the most you can pay, but the verdict is “Walk away”.'), tone: 'stop' };
   return {
     top,
     value: money(d.payAtMost),
@@ -65,7 +68,7 @@ export function MoneyPanel({ car, deal: d }: { car: CarRecord; deal: Deal }) {
   const color = { go: NIGHT_GO, stop: NIGHT_STOP, plain: t.onNight }[h.tone];
   const result = d.profit ?? d.expected;
   // One bar for the selling price: what was paid, what was spent, what is left (nothing left when it's a loss).
-  const paid = car.paidPrice;
+  const paid = d.invested === null ? null : car.paidPrice;
   const parts =
     paid !== null
       ? [

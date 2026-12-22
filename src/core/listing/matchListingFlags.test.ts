@@ -127,3 +127,14 @@ it('an expired inspection is worth a question', () => {
     expect(matchListingFlags(text).map((m) => m.flag.id)).toEqual(['inspection_expired']);
   expect(matchListingFlags('ITP valabil 2 ani. No MOT advisories. TÜV neu.')).toEqual([]);
 });
+
+it('no service papers and a car just brought into the country are worth a question; the good versions are not', () => {
+  const ids = (t: string) => matchListingFlags(t).map((m) => m.flag.id);
+  expect(ids('Golf 6, nu are carte service, merge perfect')).toContain('no_service_history');
+  expect(ids('No service history, runs well')).toContain('no_service_history');
+  expect(ids('Scheckheft fehlt')).toContain('no_service_history');
+  expect(ids('Carte service la zi, fără istoric de accidente')).not.toContain('no_service_history');
+  expect(ids('Full service history, no history of accidents')).not.toContain('no_service_history');
+  expect(ids('Adus recent din Germania, unic proprietar în țară')).toContain('fresh_import');
+  expect(ids('Adusă recent la service pentru revizie')).not.toContain('fresh_import');
+});

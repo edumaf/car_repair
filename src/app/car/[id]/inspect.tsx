@@ -21,6 +21,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { problemsAbout } from '@/core/checklist/problemsAbout';
 import { progress, type ChecklistEntry } from '@/core/checklist/buildChecklist';
 import { getChecklistItem } from '@/core/data/seed';
 import { LIGHT_LABEL, mapDashboardLights } from '@/core/photoCheck/dashboard';
@@ -420,9 +421,7 @@ function ItemCard({
       ))}
 
       {(() => {
-        const notes = item.complaint_group
-          ? inspection.modelProblems.filter((p) => p.complaint_group === item.complaint_group).slice(0, 2)
-          : [];
+        const notes = problemsAbout(item, inspection.modelProblems).slice(0, 2);
         return notes.length ? (
           <View style={[styles.modelNotes, { backgroundColor: t.tint.brand }]}>
             <AppText variant="overline" tone="brand">

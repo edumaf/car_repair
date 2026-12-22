@@ -67,6 +67,12 @@ describe('the money in a car', () => {
     expect(dealOf({ ...base, targetPrice: 500, goalProfit: 1000 }, [], NOW).payAtMost).toBe(0);
     expect(dealOf(base, [], NOW).payAtMost).toBeNull();
     expect(dealOf({ ...bought, targetPrice: 9000 }, [], NOW).payAtMost).toBeNull();
+    expect(dealOf({ ...base, status: 'passed', targetPrice: 9000 }, [], NOW).payAtMost).toBe(9000); // still what it was worth
+  });
+
+  it('a car put back from "bought" has no money in it', () => {
+    const d = dealOf({ ...bought, status: 'considering', targetPrice: 9000 }, [{ amount: 100 }], NOW);
+    expect(d).toMatchObject({ stage: 'looking', invested: null, expected: null, days: null, payAtMost: 8900 });
   });
 });
 

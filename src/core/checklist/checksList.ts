@@ -12,11 +12,7 @@ export interface ChecksListSection {
 }
 
 /** Lower case without accents, so "verificari" finds "verificări" and "TIRE" finds "tire". */
-const fold = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /**
  * Every word of `query` must appear in the item's title or its section's title, in the shown language (`show`, e.g.

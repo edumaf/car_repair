@@ -108,8 +108,13 @@ it('goes from the welcome questions to a verdict', async () => {
   await press(/^Volkswagen Golf, Mk6/);
   await press(/^2\.0 TDI/);
   await press('2011');
+  // Who's selling was answered in the welcome.
+  expect(
+    find('radio', 'Private seller').props.accessibilityState?.checked ?? find('radio', 'Private seller').props.accessibilityState?.selected,
+  ).toBe(true);
   await press('Save and see the report', 700);
   sees('Known problems');
+  sees('First, what usually breaks'); // "Hidden problems" is what worries them most
   // Into the inspection before the first paywall is due: it waits for the report, never on top of a check.
   await press('Full check', 2000);
   expect(at()).toMatch(/inspect$/);
@@ -195,6 +200,18 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   await type(-1, '7500');
   await press('Save');
   sees(/\+.*1,700/);
+  // A slip: put back as not bought, then bought again.
+  await press('Not bought after all');
+  alerts.at(-1)!.press('Not bought');
+  await settle();
+  sees('Before you buy');
+  expect(await mockSql.getAllAsync('SELECT status, paid_price, paid_on FROM cars WHERE id = ?', octavia)).toEqual([
+    { status: 'considering', paid_price: null, paid_on: null },
+  ]);
+  await press('I bought it');
+  await type(-1, '7500');
+  await press('Save');
+  sees(/\+.*1,700/);
   // "I paid" takes the place of "I can sell it for" on the page: it must show its own number.
   expect(shown.root!.queryAll((n) => n.type === 'TextInput').map((n) => n.props.value)).toEqual(expect.arrayContaining(['7500', '9500']));
   await press('I sold it');
@@ -227,7 +244,7 @@ it('plans the sale of your own car', async () => {
   await pick('Problem', 60);
   await press('Plan', 1000).catch(() => press('See the plan', 1000));
   expect(at()).toBe(`/car/${mine}/sell`);
-  sees('Sort these before anyone sees the car');
+  sees('Get a price: fix it, or say it in the ad'); // the first check on your own car: the service papers
   sees(/2010 Volkswagen Golf[\s\S]*5,500[\s\S]*What you should know/);
   await act(async () => void fireEvent.press(shown.getAllByRole('checkbox')[0]));
   await settle();
@@ -235,6 +252,7 @@ it('plans the sale of your own car', async () => {
   sees('Still to do');
   await go('/');
   sees('Sold');
+  find('button', 'After the sale');
 }, 60_000);
 
 it('looks up a model without adding a car', async () => {

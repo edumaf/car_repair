@@ -11,7 +11,20 @@ import { useRegion } from '@/hooks/useRegion';
 import { minTouch, radius, space, useTheme } from '../tokens';
 import { AppText } from './AppText';
 
-export function DayField({ label, value, onChange }: { label: string; value: string | null; onChange: (day: string) => void }) {
+export function DayField({
+  label,
+  value,
+  min,
+  max,
+  onChange,
+}: {
+  label: string;
+  value: string | null;
+  /** First and last day that make sense (a car isn't sold before it was bought). The last one is never after today. */
+  min?: string | null;
+  max?: string | null;
+  onChange: (day: string) => void;
+}) {
   const t = useTheme();
   const region = useRegion();
   const [open, setOpen] = useState(false);
@@ -37,6 +50,8 @@ export function DayField({ label, value, onChange }: { label: string; value: str
       {open ? (
         <Calendar
           value={value}
+          min={min ?? null}
+          max={max ?? null}
           sundayFirst={region === 'us'}
           onPick={(day) => {
             onChange(day);
@@ -48,9 +63,22 @@ export function DayField({ label, value, onChange }: { label: string; value: str
   );
 }
 
-function Calendar({ value, sundayFirst, onPick }: { value: string | null; sundayFirst: boolean; onPick: (day: string) => void }) {
+function Calendar({
+  value,
+  min,
+  max,
+  sundayFirst,
+  onPick,
+}: {
+  value: string | null;
+  min: string | null;
+  max: string | null;
+  sundayFirst: boolean;
+  onPick: (day: string) => void;
+}) {
   const t = useTheme();
   const today = todayOf();
+  const last = max && max < today ? max : today;
   const start = dateOf(value ?? today);
   const [month, setMonth] = useState({ y: start.getFullYear(), m: start.getMonth() });
   const move = (by: number) => {
@@ -59,7 +87,7 @@ function Calendar({ value, sundayFirst, onPick }: { value: string | null; sunday
   };
   const weekdays = sundayFirst ? [WEEKDAY_LABELS[6], ...WEEKDAY_LABELS.slice(0, 6)] : WEEKDAY_LABELS;
   const name = `${tr(MONTH_LABELS[month.m])} ${month.y}`;
-  const isThisMonth = `${month.y}-${String(month.m + 1).padStart(2, '0')}` === today.slice(0, 7);
+  const thisMonth = `${month.y}-${String(month.m + 1).padStart(2, '0')}`;
   const arrow = (icon: 'chevron-back' | 'chevron-forward', label: string, by: number, disabled = false) => (
     <Pressable
       accessibilityRole="button"
@@ -73,11 +101,11 @@ function Calendar({ value, sundayFirst, onPick }: { value: string | null; sunday
   return (
     <View style={[styles.calendar, { backgroundColor: t.surface, borderColor: t.border }]}>
       <View style={styles.head}>
-        {arrow('chevron-back', 'Month before', -1)}
+        {arrow('chevron-back', 'Month before', -1, !!min && thisMonth <= min.slice(0, 7))}
         <AppText variant="bodyStrong" raw>
           {name.charAt(0).toUpperCase() + name.slice(1)}
         </AppText>
-        {arrow('chevron-forward', 'Month after', 1, isThisMonth)}
+        {arrow('chevron-forward', 'Month after', 1, thisMonth >= last.slice(0, 7))}
       </View>
       <View style={styles.week}>
         {weekdays.map((d) => (
@@ -91,14 +119,14 @@ function Calendar({ value, sundayFirst, onPick }: { value: string | null; sunday
           {week.map((day, k) => {
             if (!day) return <View key={k} style={styles.day} />;
             const on = day === value;
-            const later = day > today;
+            const off = day > last || (!!min && day < min);
             return (
               <Pressable
                 key={k}
                 accessibilityRole="button"
                 accessibilityLabel={formatDay(day)}
-                accessibilityState={{ selected: on, disabled: later }}
-                disabled={later}
+                accessibilityState={{ selected: on, disabled: off }}
+                disabled={off}
                 onPress={() => onPick(day)}
                 style={({ pressed }) => [
                   styles.day,
@@ -110,7 +138,7 @@ function Calendar({ value, sundayFirst, onPick }: { value: string | null; sunday
                   variant="label"
                   raw
                   maxFontSizeMultiplier={1.2}
-                  style={{ color: on ? t.onBrand : later ? t.faint : t.ink, fontVariant: ['tabular-nums'] }}>
+                  style={{ color: on ? t.onBrand : off ? t.faint : t.ink, fontVariant: ['tabular-nums'] }}>
                   {Number(day.slice(8))}
                 </AppText>
               </Pressable>

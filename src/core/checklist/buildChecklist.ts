@@ -1,11 +1,13 @@
 // Builds the model-aware inspection checklist (CLAUDE.md §6.4).
 import { CHECKLIST_ITEMS, SECTIONS } from '../data/seed';
+import type { ModelProblem } from '../data/knowledgeSchema';
 import type { ChecklistItem, Section } from '../data/seedSchema';
-import type { Answer, Powertrain } from '../types';
+import type { Answer, CarPurpose, Powertrain } from '../types';
+import { problemsAbout } from './problemsAbout';
 
 export interface ChecklistEntry {
   item: ChecklistItem;
-  /** True when the item's complaint_group is one of the model's top complaint groups. */
+  /** Owners report this area a lot (NHTSA), or the model has a known problem this check can find. */
   knownProblemArea: boolean;
 }
 
@@ -14,16 +16,28 @@ export interface ChecklistSection {
   entries: ChecklistEntry[];
 }
 
-export const appliesTo = (item: ChecklistItem, powertrain: Powertrain): boolean =>
-  item.powertrain.includes('all') || item.powertrain.includes(powertrain);
+/** What a checklist is made for. `purpose`: "sell" = the user's own car, before selling it. */
+export interface ChecklistCar {
+  powertrain: Powertrain;
+  purpose?: CarPurpose;
+}
+
+/** Questions about a stranger's car: is it theirs, is the mileage true, did they warm it up. Not for your own. */
+const ONLY_WHEN_BUYING = new Set(['vin_match', 'title_status', 'odometer_plausible', 'engine_cold_start']);
+
+export const appliesTo = (item: ChecklistItem, car: ChecklistCar): boolean =>
+  (item.powertrain.includes('all') || item.powertrain.includes(car.powertrain)) &&
+  !(car.purpose === 'sell' && ONLY_WHEN_BUYING.has(item.id));
 
 /**
- * Filters items by powertrain ("all" always applies), keeps sections in `order` (dropping empty ones), and within
- * each section puts items whose complaint_group is in `topComplaintGroups` first, otherwise keeping data order.
+ * Filters items by the car (fuel, buying or selling), keeps sections in `order` (dropping empty ones), and within each
+ * section puts the model's weak points first, otherwise keeping data order: checks in an area owners complain about a
+ * lot (`topComplaintGroups`) and checks that can find one of the model's known `problems`.
  */
 export function buildChecklist(
-  car: { powertrain: Powertrain },
+  car: ChecklistCar,
   topComplaintGroups: readonly string[],
+  problems: readonly ModelProblem[] = [],
   items: readonly ChecklistItem[] = CHECKLIST_ITEMS,
   sections: readonly Section[] = SECTIONS,
 ): ChecklistSection[] {
@@ -32,8 +46,12 @@ export function buildChecklist(
     .sort((a, b) => a.order - b.order)
     .map((section) => {
       const entries = items
-        .filter((i) => i.section === section.id && appliesTo(i, car.powertrain))
-        .map((item) => ({ item, knownProblemArea: item.complaint_group !== null && top.has(item.complaint_group) }));
+        .filter((i) => i.section === section.id && appliesTo(i, car))
+        .map((i) => (car.purpose === 'sell' && i.own_car ? { ...i, ...i.own_car } : i))
+        .map((item) => ({
+          item,
+          knownProblemArea: (item.complaint_group !== null && top.has(item.complaint_group)) || problemsAbout(item, problems).length > 0,
+        }));
       // Array.prototype.sort is stable, so non-flagged items keep their data order.
       entries.sort((a, b) => Number(b.knownProblemArea) - Number(a.knownProblemArea));
       return { section, entries };
@@ -65,14 +83,14 @@ export function progress(
 
 /** Checked / total for a car without building its sections (garage cards). Same counting as `progress`. */
 export function checklistProgress(
-  powertrain: Powertrain,
+  car: ChecklistCar,
   answers: ConfirmedAnswers,
   items: readonly ChecklistItem[] = CHECKLIST_ITEMS,
 ): { checked: number; total: number } {
   let checked = 0;
   let total = 0;
   for (const i of items) {
-    if (!appliesTo(i, powertrain)) continue;
+    if (!appliesTo(i, car)) continue;
     total++;
     const a = answers[i.id];
     if (a === 'ok' || a === 'problem' || a === 'not_sure') checked++;

@@ -47,7 +47,7 @@ export interface Deal {
   stage: Stage;
   /** Everything spent on it besides the price. */
   costs: number;
-  /** Paid + costs; null until the price paid is known. */
+  /** Paid + costs; null until it's bought and the price paid is known. */
   invested: number | null;
   /** Sold: what it brought. */
   profit: number | null;
@@ -64,7 +64,9 @@ export interface Deal {
 export function dealOf(car: MoneyCar, costs: readonly Pick<Cost, 'amount'>[], today: string = todayOf()): Deal {
   const stage = stageOf(car);
   const spent = costs.reduce((sum, c) => sum + c.amount, 0);
-  const invested = car.paidPrice === null ? null : car.paidPrice + spent;
+  const owned = stage === 'stock' || stage === 'sold';
+  // (A car put back from "bought" keeps its price in case it was a slip, but there's no money in it.)
+  const invested = !owned || car.paidPrice === null ? null : car.paidPrice + spent;
   const brings = (price: number | null) => (price === null || invested === null ? null : price - invested);
   const profit = stage === 'sold' ? brings(car.soldPrice) : null;
   const expected = stage === 'stock' ? brings(priceWanted(car)) : null;
@@ -76,8 +78,8 @@ export function dealOf(car: MoneyCar, costs: readonly Pick<Cost, 'amount'>[], to
     profit,
     expected,
     margin: shown !== null && invested ? Math.round((shown / invested) * 100) : null,
-    days: car.paidOn && (stage === 'stock' || stage === 'sold') ? Math.max(0, daysBetween(car.paidOn, car.soldOn ?? today)) : null,
-    payAtMost: stage === 'looking' && car.targetPrice !== null ? Math.max(0, car.targetPrice - spent - (car.goalProfit ?? 0)) : null,
+    days: car.paidOn && owned ? Math.max(0, daysBetween(car.paidOn, car.soldOn ?? today)) : null,
+    payAtMost: !owned && car.targetPrice !== null ? Math.max(0, car.targetPrice - spent - (car.goalProfit ?? 0)) : null,
   };
 }
 

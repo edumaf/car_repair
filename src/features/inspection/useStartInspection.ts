@@ -33,11 +33,11 @@ export function useCheckProgress(car: CarRecord | null | undefined): CheckProgre
   const saved = useQuery({ queryKey: inspectionKeys.answers(id), queryFn: () => getAnswers(getDb(), id), enabled: !!car });
   return useMemo(() => {
     if (!car || !saved.data) return null;
-    const { topGroups } = knowledgeOfCar(car);
-    const sections = checklistForCar(car, topGroups);
+    const known = knowledgeOfCar(car);
+    const sections = checklistForCar(car, known);
     const answers = confirmedAnswers(saved.data);
     const full = progress(flattenChecklist(sections), answers);
-    const quick = progress(quickEntries(sections, car.powertrain, topGroups), answers);
+    const quick = progress(quickEntries(sections, car, known.topGroups), answers);
     return {
       answers,
       full: { checked: full.checked, total: full.total },

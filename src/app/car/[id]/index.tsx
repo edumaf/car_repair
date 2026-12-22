@@ -45,6 +45,7 @@ import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/m
 import { track } from '@/analytics/analytics';
 import { recallsBucket } from '@/core/analyticsEvents';
 import { europeOfCar } from '@/core/europe/europe';
+import { firstForYou, type FirstStep } from '@/core/report/firstForYou';
 import { reportLamps, type LampId } from '@/core/report/lamps';
 import { PartLamp } from '@/design/components/PartLamp';
 import { CrashCard, EuRecallsCard, YearlyTestCard } from '@/features/car/EuropeCards';
@@ -55,12 +56,19 @@ import { isMine, stageOf } from '@/core/deal/deal';
 import { MoneyRow } from '@/features/deal/MoneyRow';
 import { CheckStart } from '@/features/inspection/CheckStart';
 import { useCheckProgress, useStartInspection } from '@/features/inspection/useStartInspection';
-import { useRole } from '@/hooks/useRole';
+import { useFlags } from '@/hooks/useFlags';
 
 const OVERALL = {
   looks_normal: { label: 'Looks normal', color: 'go', icon: 'checkmark-circle' },
   ask_questions: { label: 'Ask questions', color: 'caution', icon: 'help-circle' },
   possible_scam: { label: 'Possible scam', color: 'stop', icon: 'warning' },
+} as const;
+
+const FIRST_ICON = {
+  listing: 'shield-outline',
+  price: 'pricetag-outline',
+  model: 'eye-outline',
+  papers: 'document-text-outline',
 } as const;
 
 type ListingFill = { askingPrice?: number; mileage?: number; mileageUnit?: 'mi' | 'km' };
@@ -297,9 +305,9 @@ export default function CarReport() {
   const remove = useDeleteCar();
   const [refreshing, setRefreshing] = useState(false);
   const premium = usePremium();
-  const priceResult = usePriceCheck(id).result;
+  const { result: priceResult, comps } = usePriceCheck(id);
   const region = useRegion();
-  const role = useRole();
+  const { role, worry } = useFlags();
   const checks = useCheckProgress(car.data);
   const startInspection = useStartInspection(car.data);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -407,6 +415,26 @@ export default function CarReport() {
   const first = role === 'dealer' || selling ? 'quick' : 'full';
   const showMoney = role === 'dealer' || c.paidPrice !== null || (mine && !selling);
   const planRow = mine && !selling; // (a car added to sell has it as the big button)
+  // What the buyer said worries them most, on top until it's done. Only for a car they're still deciding on.
+  const firstStep =
+    role === 'buyer' && !selling && stage === 'looking' && checks && comps.data
+      ? firstForYou(worry, {
+          checked: progress.checked,
+          hasListing: !!c.listingText,
+          comparables: comps.data.length,
+          knownProblems: known ? known.length : null,
+        })
+      : null;
+  const openPrice = () =>
+    premium
+      ? router.push({ pathname: '/car/[id]/price', params: { id: c.id } })
+      : router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
+  const openFirst: Record<FirstStep['id'], () => void> = {
+    listing: () => jump('listing'),
+    price: openPrice,
+    model: () => jump('model'),
+    papers: () => startInspection('full', progress.checked),
+  };
   const openPlan = () => router.push({ pathname: '/car/[id]/sell', params: { id: c.id } });
   const fuel = tr(fuelLabel(c.powertrain, region));
   const engineName = engine ? trGen(engine.name) : c.engineDesc ? tr(trGen(c.engineDesc)) : null;
@@ -470,17 +498,24 @@ export default function CarReport() {
           onInspect={() => startInspection(checks?.offerQuick ? first : 'full', progress.checked)}
         />
         <CarDetailsEditor car={c} variant="chips" />
+        {firstStep ? (
+          <Card>
+            <Row
+              icon={FIRST_ICON[firstStep.id]}
+              title={firstStep.title}
+              subtitle={firstStep.subtitle}
+              right={firstStep.id === 'price' && !premium ? <Ionicons name="lock-closed" size={16} color={t.faint} /> : undefined}
+              onPress={openFirst[firstStep.id]}
+            />
+          </Card>
+        ) : null}
         <View style={styles.tools}>
           <ToolLamp
             label="Price"
             icon="pricetag-outline"
             locked={!premium}
             hint="Compares the asking price with similar listings"
-            onPress={() =>
-              premium
-                ? router.push({ pathname: '/car/[id]/price', params: { id: c.id } })
-                : router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } })
-            }
+            onPress={openPrice}
           />
           <ToolLamp
             label="Parts"

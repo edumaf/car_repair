@@ -66,9 +66,20 @@ describe('searchSymptoms', () => {
     expect(searchSymptoms('P0')).toEqual([]);
     expect(searchSymptoms('')).toEqual([]);
   });
+  it('finds the same thing said in other words', () => {
+    const ids = (q: string) => searchSymptoms(q).map((s) => s.id);
+    expect(ids('vibrates')).toEqual(expect.arrayContaining(['shakes_idle', 'shake_driving']));
+    expect(ids('squealing brakes')[0]).toBe('noise_brakes');
+    expect(ids('engine')).not.toEqual([]);
+    expect(ids('zebra')).toEqual([]);
+  });
   it('in Romanian, by Romanian words without diacritics', () => {
     setLang('ro');
     try {
+      // The search box's own example.
+      expect(searchSymptoms('tremură').map((s) => s.id)).toEqual(expect.arrayContaining(['shakes_idle', 'shake_driving', 'steering_feel']));
+      expect(searchSymptoms('volanul vibreaza').map((s) => s.id)[0]).toBe('steering_feel');
+      expect(searchSymptoms('miroase').map((s) => s.id)).toContain('smell');
       expect(searchSymptoms('nu porneste').length).toBeGreaterThan(0);
       expect(searchSymptoms('zgomot franare').length).toBeGreaterThan(0);
     } finally {

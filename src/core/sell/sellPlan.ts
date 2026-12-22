@@ -47,8 +47,9 @@ const ORDER: FixGroup[] = ['first', 'easy', 'say'];
 const KNOWN_SHOWN = 4;
 
 export function sellPlan(car: AssessedCar, answers: Readonly<Record<string, Answer | undefined>>): SellPlan {
-  const { problems, topGroups } = knowledgeOfCar(car);
-  const items = flattenChecklist(checklistForCar(car, topGroups)).map((e) => e.item);
+  const known = knowledgeOfCar(car);
+  const { problems } = known;
+  const items = flattenChecklist(checklistForCar(car, known)).map((e) => e.item);
   const fixes = items
     .filter((i) => answers[i.id] === 'problem')
     .map((item): FixItem => {

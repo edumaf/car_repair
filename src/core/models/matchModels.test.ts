@@ -2,6 +2,7 @@ import type { CarModel } from '../data/knowledgeSchema';
 import { getModel, MODELS } from '../data/knowledge';
 import { computeCheckDigit } from '../vin/vin';
 import {
+  modelPagesForMake,
   engineChangesProblems,
   engineFromDecode,
   enginesForPowertrain,
@@ -385,4 +386,14 @@ describe('findModelsByName: NHTSA’s own names find our page (a scanned US BMW 
     expect(findModelsByName('BMW', 'M550i', 2019).map((m) => m.model)).not.toContain('M5');
     expect(findModelsByName('BMW', 'X9', 2020)).toEqual([]);
   });
+});
+
+it('a car whose name says its body has only that one', () => {
+  const variants = modelPagesForMake('Volkswagen').filter((m) => m.model === 'Golf Variant');
+  expect(variants.length).toBeGreaterThan(3);
+  for (const m of variants) expect(m.body).toEqual(['estate']);
+  const one = (make: string, model: string) => modelPagesForMake(make).find((m) => m.model === model)!.body;
+  expect(one('BMW', '2 Series Gran Coupe')).toEqual(['sedan']);
+  expect(one('Mini', 'Cooper Convertible')).toEqual(['convertible']);
+  expect(one('Volkswagen', 'Golf').length).toBeGreaterThan(0);
 });
