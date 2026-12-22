@@ -2,11 +2,16 @@
 // something to look at, like a dashboard. Pure TS: decides each lamp's state, badge and short note from the report.
 //
 // Colors are about attention, never a verdict on the car (CLAUDE.md §2.1): amber = look at this, red = NHTSA says
-// don't drive / park outside, green = a good official crash rating only, dim = nothing found, off = no data here.
+// don't drive / park outside, green = a good official crash rating only, info = something to read, dim = nothing found,
+// off = no data here.
+//
+// Outside the US (owner, 2026-12-22) the same lamps use European data: EU recall alerts, how the model does at the
+// UK's yearly inspection (instead of owner complaints), and crash tests (core/europe/europe.ts).
+import { inspectionLooksWorse, usStars, type EuropeData } from '../europe/europe';
 import type { Recall, VehicleReport } from '../vehicle/types';
 
-export type LampId = 'problems' | 'recalls' | 'complaints' | 'crash';
-export type LampState = 'lit' | 'alert' | 'good' | 'dim' | 'off';
+export type LampId = 'problems' | 'recalls' | 'complaints' | 'inspection' | 'crash';
+export type LampState = 'lit' | 'alert' | 'good' | 'info' | 'dim' | 'off';
 
 export interface Lamp {
   id: LampId;
@@ -25,6 +30,8 @@ export interface LampInput {
   modelPageMayFit: boolean;
   /** Decimal separator for the compact badge ("2.3k" / "2,3k"). */
   decimal?: '.' | ',';
+  /** European data for a car NHTSA doesn't cover; null/left out = none (then the lamps ask for the VIN: a US buyer). */
+  europe?: EuropeData | null;
   /** The car's generation is too new for known problems (model page with too_new). */
   tooNew?: boolean;
 }
@@ -40,12 +47,44 @@ export function compactCount(n: number, decimal: '.' | ',' = '.'): string {
   return `${Math.floor(n / 1000)}k`;
 }
 
+/** A US buyer who picked the car by name: the official US data needs the VIN. */
+export const NEEDS_VIN = 'Needs the VIN';
+
 const severeRecall = (r: Recall) => r.parkIt || r.parkOutside;
 
-export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = '.', tooNew = false }: LampInput): Lamp[] {
+const starsLamp = (stars: number, note: string): Lamp => ({
+  id: 'crash',
+  state: stars >= 4 ? 'good' : stars === 3 ? 'lit' : 'alert',
+  badge: `${stars}★`,
+  note,
+});
+
+/** Recalls, yearly inspection and crash test from the European sources. */
+function europeLamps(europe: EuropeData, modelPageMayFit: boolean): Lamp[] {
+  const { recalls, inspection, crash } = europe;
+  // Without a page of ours there's nothing to match the sources to.
+  const none = modelPageMayFit ? 'Pick the model' : 'Not in our data';
+  return [
+    recalls === null
+      ? { id: 'recalls', state: 'off', badge: null, note: none }
+      : recalls.length
+        ? { id: 'recalls', state: 'lit', badge: String(recalls.length), note: 'EU alerts' }
+        : { id: 'recalls', state: 'dim', badge: '0', note: 'None found' },
+    inspection
+      ? { id: 'inspection', state: inspectionLooksWorse(inspection) ? 'lit' : 'info', badge: `${inspection.fail}%`, note: 'fail' }
+      : { id: 'inspection', state: recalls === null ? 'off' : 'dim', badge: null, note: recalls === null ? none : 'Too few tests' },
+    crash?.us
+      ? starsLamp(usStars(crash.us), 'US test')
+      : crash?.eu
+        ? { id: 'crash', state: 'info', badge: String(crash.eu.year), note: 'Euro NCAP' }
+        : { id: 'crash', state: recalls === null ? 'off' : 'dim', badge: null, note: recalls === null ? none : 'Not online' },
+  ];
+}
+
+export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = '.', tooNew = false, europe = null }: LampInput): Lamp[] {
   // The report, only when its recall/complaint/rating data can exist (US-market car).
   const us = report && report.coverage !== 'none' ? report : null;
-  const usOnly = (id: LampId): Lamp => ({ id, state: 'off', badge: null, note: report ? 'US cars only' : null });
+  const usOnly = (id: LampId): Lamp => ({ id, state: 'off', badge: null, note: report ? NEEDS_VIN : null });
 
   const problems: Lamp =
     knownProblems === null
@@ -55,6 +94,8 @@ export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = 
         : knownProblems === 0
           ? { id: 'problems', state: 'dim', badge: '0', note: 'None listed' }
           : { id: 'problems', state: 'lit', badge: String(knownProblems), note: null };
+
+  if (!us && report && europe) return [problems, ...europeLamps(europe, modelPageMayFit)];
 
   let recalls: Lamp;
   if (!us) recalls = usOnly('recalls');
@@ -78,7 +119,7 @@ export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = 
   const stars = us?.safety?.overall ?? null;
   if (!us) crash = usOnly('crash');
   else if (!stars) crash = { id: 'crash', state: 'dim', badge: null, note: 'Not rated' };
-  else crash = { id: 'crash', state: stars >= 4 ? 'good' : stars === 3 ? 'lit' : 'alert', badge: `${stars}★`, note: 'out of 5' };
+  else crash = starsLamp(stars, 'out of 5');
 
   return [problems, recalls, complaints, crash];
 }

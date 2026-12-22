@@ -1,4 +1,5 @@
 import altima from '../api/mocks/fixtures/altima_2013.json';
+import type { EuropeData } from '../europe/europe';
 import type { Recall, VehicleReport } from '../vehicle/types';
 import { compactCount, gaugeSegments, reportLamps, type LampId } from './lamps';
 
@@ -76,10 +77,54 @@ describe('reportLamps', () => {
     expect(crash(null)).toMatchObject({ state: 'dim', note: 'Not rated' });
   });
 
-  it('a car outside the US: official lamps are off with "US cars only"', () => {
+  it('a US car picked by name: the official lamps ask for the VIN', () => {
     const l = byId(reportLamps({ report: { ...base, coverage: 'none' }, knownProblems: 1, modelPageMayFit: true }));
-    for (const id of ['recalls', 'complaints', 'crash'] as const) expect(l[id]).toMatchObject({ state: 'off', note: 'US cars only' });
+    for (const id of ['recalls', 'complaints', 'crash'] as const) expect(l[id]).toMatchObject({ state: 'off', note: 'Needs the VIN' });
     expect(l.problems).toMatchObject({ state: 'lit', badge: '1' });
+  });
+
+  describe('a car outside the US uses the European data', () => {
+    const recall = { id: '1', from: 2008, to: 2014, part: 'airbag', risk: 'fragments', published: 2024, en: '', ro: null, url: null };
+    const lamps = (europe: EuropeData, modelPageMayFit = false) =>
+      reportLamps({ report: { ...base, coverage: 'none' }, knownProblems: 1, modelPageMayFit, europe });
+
+    it('counts recalls, shows the share that fails the yearly inspection, and the US stars', () => {
+      const list = lamps({
+        recalls: [recall],
+        inspection: { tests: 900, fail: 38, avg: 30, worse: [['springs', 6, 3]] },
+        crash: { us: { stars: 5, year: 2015 }, eu: { year: 2019, url: 'https://www.euroncap.com/' } },
+      });
+      expect(list.map((l) => l.id)).toEqual(['problems', 'recalls', 'inspection', 'crash']);
+      expect(byId(list)).toMatchObject({
+        recalls: { state: 'lit', badge: '1' },
+        inspection: { state: 'lit', badge: '38%' },
+        crash: { state: 'good', badge: '5★' },
+      });
+    });
+
+    it('never green for the inspection, and a Euro NCAP page only says there is a test to open', () => {
+      const l = byId(
+        lamps({
+          recalls: [],
+          inspection: { tests: 900, fail: 20, avg: 30, worse: [] },
+          crash: { eu: { year: 2019, url: 'https://www.euroncap.com/' } },
+        }),
+      );
+      expect(l.recalls).toMatchObject({ state: 'dim', badge: '0', note: 'None found' });
+      expect(l.inspection).toMatchObject({ state: 'info', badge: '20%' });
+      expect(l.crash).toMatchObject({ state: 'info', badge: '2019', note: 'Euro NCAP' });
+    });
+
+    it('says plainly when a source has nothing, or when we can’t match the car', () => {
+      const nothing = byId(lamps({ recalls: [], inspection: null, crash: null }));
+      expect(nothing.inspection).toMatchObject({ state: 'dim', note: 'Too few tests' });
+      expect(nothing.crash).toMatchObject({ state: 'dim', note: 'Not online' });
+      const unknown = { recalls: null, inspection: null, crash: null };
+      for (const id of ['recalls', 'inspection', 'crash'] as const) {
+        expect(byId(lamps(unknown, true))[id]).toMatchObject({ state: 'off', note: 'Pick the model' });
+        expect(byId(lamps(unknown))[id]).toMatchObject({ state: 'off', note: 'Not in our data' });
+      }
+    });
   });
 
   it('sections that couldn’t load say so', () => {

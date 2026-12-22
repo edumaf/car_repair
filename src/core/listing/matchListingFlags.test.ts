@@ -95,3 +95,35 @@ describe('Romanian listings (OLX / Autovit)', () => {
     expect(matchListingFlags('Proprietar, mașina e inundatabila? nu')).toEqual([]);
   });
 });
+
+describe('German listings (mobile.de / AutoScout24)', () => {
+  const ids = (text: string) => matchListingFlags(text).map((m) => m.flag.id);
+
+  it('finds a broken engine, crash damage and missing papers, with or without umlauts', () => {
+    expect(ids('VW Golf 6, Motorschaden, Bastlerfahrzeug, nicht fahrbereit. Nur für Export.')).toEqual(['needs_work', 'as_is']);
+    expect(ids('Unfallwagen, Frontschaden repariert, TÜV abgelaufen, ohne Papiere.')).toEqual([
+      'no_title',
+      'accident_hint',
+      'inspection_expired',
+    ]);
+    expect(ids('Ausschluss jeglicher Gewahrleistung')).toEqual(['as_is']);
+    expect(ids('Tachostand nicht verbindlich, Verkauf nur an Händler')).toEqual(['tmu', 'as_is']);
+  });
+
+  it('paying before seeing a car abroad is a possible scam', () => {
+    const m = matchListingFlags('Fahrzeug steht im Ausland, Anzahlung per Überweisung, Lieferung nach Zahlung');
+    expect(listingOverall(m)).toBe('possible_scam');
+    expect(m.flatMap((x) => x.matched)).toContain('Anzahlung per Überweisung');
+  });
+
+  it('a clean ad stays clean', () => {
+    expect(ids('Unfallfrei, kein Unfallwagen, keine Vorschäden, ohne Rost, Scheckheft gepflegt, 1. Hand, TÜV neu.')).toEqual([]);
+    expect(ids('Finanzierung möglich: Anzahlung 2.000 €, Monatsrate 149 €. Mit Garantie.')).toEqual([]);
+  });
+});
+
+it('an expired inspection is worth a question', () => {
+  for (const text of ['Vând fără ITP', 'ITP expirat', 'MOT expired in May', 'ohne TÜV'])
+    expect(matchListingFlags(text).map((m) => m.flag.id)).toEqual(['inspection_expired']);
+  expect(matchListingFlags('ITP valabil 2 ani. No MOT advisories. TÜV neu.')).toEqual([]);
+});

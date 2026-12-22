@@ -7,7 +7,7 @@ import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { tr } from '@/core/i18n/i18n';
-import { gaugeSegments, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
+import { gaugeSegments, NEEDS_VIN, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
 import type { BodyKind } from '@/core/vehicle/bodyKind';
 import { AppText } from '@/design/components/AppText';
 import { CarArt } from '@/design/components/CarArt';
@@ -22,6 +22,8 @@ const LAMP: Record<LampId, { icon: IconName; label: string }> = {
   problems: { icon: 'construct-outline', label: 'Problems' },
   recalls: { icon: 'alert-circle-outline', label: 'Recalls' },
   complaints: { icon: 'chatbubbles-outline', label: 'Complaints' },
+  // Outside the US: how the model does at the yearly inspection (Romanian: "La ITP").
+  inspection: { icon: 'clipboard-outline', label: 'Yearly test' },
   crash: { icon: 'star-outline', label: 'Crash test' },
 };
 
@@ -30,29 +32,37 @@ const A11Y: Record<LampId, Partial<Record<LampState, string>>> = {
   problems: { lit: 'Commonly reported problems for this engine', dim: 'None listed for this engine' },
   recalls: { lit: 'Ask the seller for proof each one was fixed', alert: 'NHTSA says some must be fixed before driving' },
   complaints: { lit: 'Owner complaints filed with NHTSA' },
-  crash: { good: 'NHTSA overall crash rating', lit: 'NHTSA overall crash rating', alert: 'NHTSA overall crash rating' },
+  inspection: {
+    lit: 'How often this model fails the yearly inspection the first time',
+    info: 'How often this model fails the yearly inspection the first time',
+  },
+  crash: {
+    good: 'NHTSA overall crash rating',
+    lit: 'NHTSA overall crash rating',
+    alert: 'NHTSA overall crash rating',
+    info: 'There is an official test you can open',
+  },
 };
 
 // On the night panel, signal colors need a little more light than on white to read as lit.
 const NIGHT_STOP = '#FF6B6B';
 const NIGHT_GO = '#4ADE80';
+const NIGHT_INFO = '#7CC4FF';
 const OFF = 'rgba(244,247,251,0.26)';
 const DIM = 'rgba(244,247,251,0.5)';
 
 function lampColor(state: LampState, lane: string): string {
-  return { lit: lane, alert: NIGHT_STOP, good: NIGHT_GO, dim: DIM, off: OFF }[state];
+  return { lit: lane, alert: NIGHT_STOP, good: NIGHT_GO, info: NIGHT_INFO, dim: DIM, off: OFF }[state];
 }
 
 const glow = (color: string) =>
   Platform.OS === 'web' ? {} : { textShadowColor: color, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } };
 
-const US_ONLY = 'US cars only';
-
 function ClusterLamp({ lamp, testing, onPress, hideNote }: { lamp: Lamp; testing: boolean; onPress: () => void; hideNote?: boolean }) {
   const t = useTheme();
   // During the bulb check every lamp shows lit, like a dashboard at ignition.
   const state: LampState = testing ? 'lit' : lamp.state;
-  const on = state === 'lit' || state === 'alert' || state === 'good';
+  const on = state === 'lit' || state === 'alert' || state === 'good' || state === 'info';
   const color = lampColor(state, t.lane);
   const meta = LAMP[lamp.id];
   const spoken = [
@@ -203,8 +213,8 @@ export function ReportCluster({
   const testing = bulbCheck && !reduce;
   const { width } = useWindowDimensions();
   const small = width < 400;
-  // Outside the US three lamps would each say "US cars only": say it once under the row instead.
-  const usOnly = lamps.filter((l) => l.note === US_ONLY).length > 1;
+  // A US car picked by name: three lamps would each say "Needs the VIN", so say it once under the row instead.
+  const needsVin = lamps.filter((l) => l.note === NEEDS_VIN).length > 1;
 
   return (
     <NightPanel style={styles.panel}>
@@ -229,12 +239,12 @@ export function ReportCluster({
       ) : null}
       <View style={styles.lamps}>
         {lamps.map((l) => (
-          <ClusterLamp key={l.id} lamp={l} testing={testing} hideNote={usOnly && l.note === US_ONLY} onPress={() => onLamp(l.id)} />
+          <ClusterLamp key={l.id} lamp={l} testing={testing} hideNote={needsVin && l.note === NEEDS_VIN} onPress={() => onLamp(l.id)} />
         ))}
       </View>
-      {usOnly ? (
+      {needsVin ? (
         <AppText variant="caption" tone="onNightMuted" align="center" style={styles.usOnly}>
-          Recalls, complaints and crash test: US cars only
+          Recalls, complaints and crash test: add the car by VIN
         </AppText>
       ) : null}
       <FuelGauge checked={checked} total={total} onPress={onInspect} />

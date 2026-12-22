@@ -3,6 +3,7 @@
 // so they always agree. The verdict saved with the car only says the user has seen one. Pure TS.
 import { buildChecklist, flattenChecklist, type ChecklistSection } from '../checklist/buildChecklist';
 import type { CarModel, ModelProblem } from '../data/knowledgeSchema';
+import { recallCountOf } from '../europe/europe';
 import { listingFlagsForCar } from '../listing/fieldFlags';
 import type { ListingFlagMatch } from '../listing/matchListingFlags';
 import { engineOfCar, modelComplaintGroups, modelOfCar, problemsFor } from '../models/matchModels';
@@ -60,7 +61,7 @@ export function assessCar(
   const result = computeVerdict({
     items: flattenChecklist(checklistForCar(car, topGroups)).map((e) => e.item),
     answers,
-    openRecallCount: car.report?.recalls?.length ?? 0,
+    openRecallCount: recallCountOf(car) ?? 0,
     topComplaintGroups: topGroups,
     listingFlags: listing.map((m) => m.flag),
     pricePosition: price.position,

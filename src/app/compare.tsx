@@ -4,6 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { recallCountOf } from '@/core/europe/europe';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
 import { formatNumber, money, moneyRange, showRepairCosts } from '@/core/region';
@@ -128,7 +129,7 @@ export default function CompareScreen() {
     { label: 'Engine', render: (c) => <AppText variant="label">{c.car.engineDesc ? trGen(c.car.engineDesc) : '—'}</AppText> },
     {
       label: 'Recalls',
-      render: (c) => <AppText variant="label">{c.car.report?.recalls ? String(c.car.report.recalls.length) : '—'}</AppText>,
+      render: (c) => <AppText variant="label">{String(recallCountOf(c.car) ?? '—')}</AppText>,
     },
     {
       label: 'Known problem areas',

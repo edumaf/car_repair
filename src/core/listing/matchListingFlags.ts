@@ -27,12 +27,12 @@ const clean = (s: string) =>
     .replace(/\s*\n\s*/g, '\n')
     .replace(/[^\S\n]+/g, ' ');
 
-// "No accidents", "never flooded", "nu are rugină", "fără daună totală" say the opposite of the warning sign. The "no"
+// "No accidents", "never flooded", "nu are rugină", "fără daună totală", "kein Unfallwagen" say the opposite of the warning sign. The "no"
 // has to be in the same sentence and at most 3 words before; "nothing but", "only" and "doar" turn it around again.
 const DENIED =
-  /(?:^|[^a-z0-9'])(?:no|not|never|without|zero|nu|n-a|n-are|fara|nici|niciun|nicio|niciodata|[a-z]+n't)((?: [a-z0-9'-]+){0,3}) ?$/;
-const EXCEPTION = /\b(?:but|only|except|just|decat|doar|numai)\b/;
-const OWN_NEGATION = /^(?:no|not|nu|fara)\b/;
+  /(?:^|[^a-z0-9'])(?:no|not|never|without|zero|nu|n-a|n-are|fara|nici|niciun|nicio|niciodata|kein|keine|keinen|keinerlei|nicht|nie|niemals|ohne|[a-z]+n't)((?: [a-z0-9'-]+){0,3}) ?$/;
+const EXCEPTION = /\b(?:but|only|except|just|decat|doar|numai|nur|aber|ausser)\b/;
+const OWN_NEGATION = /^(?:no|not|nu|fara|kein|keine|ohne|nicht)\b/;
 
 function isDenied(phrase: string, before: string): boolean {
   if (OWN_NEGATION.test(phrase)) return false; // "no title", "nu porneste"

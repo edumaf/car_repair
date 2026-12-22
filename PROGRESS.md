@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **665 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **688 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -322,7 +322,33 @@ real users).
 - App Store picture and icon ideas shown to the owner (yellow icon with one broken headlight; "Nu cumpăra o rablă.").
   Not in the repo yet, waiting for the owner's choice. The final ones need the app name and live data.
 - The App Store already has "Car Inspector: Used Car Check", so the working name has to change.
-- Waiting for the owner: hide the three grey US-only icons on non-US cars; a report to send as PDF; dealer mode (later).
+- Waiting for the owner: a report to send as PDF (after launch); dealer mode; the icon.
+
+**The grey icons now work outside the US (2026-12-22, owner: "don't hide them, make them show data"):**
+- Four lamps on a non-US car: Problems, **Recalls**, **Yearly test** ("La ITP"), **Crash test**. All offline, looked up for each
+  car by model, build year and fuel. Files `data/europe/*.json`, made by `scripts/europe/*.py` (read its README before
+  adding or renaming models: run the three scripts again), used by `core/europe/europe.ts` and `features/car/EuropeCards.tsx`.
+- **Recalls:** EU Safety Gate, 2005 to now: 3,291 alerts on 1,172 car names. Unsure matches are left out; the app says the
+  list isn't complete. Own short headline per alert, official text on tap (the Romanian one is the Commission's machine
+  translation and is marked so). They also count in the verdict's facts, the seller questions, compare and the garage card.
+- **Yearly test:** UK MOT results 2024 (29.6 million tests matched): how many fail first time against cars of the same age, and
+  which parts fail more. 968 car names. Never green; amber when it does worse.
+- **Crash test:** US government stars when the same model was sold there (front/side stars before 2011), not when
+  America had another car under that name (Passat B7, Civic 2001-2017…). For cars tested by **Euro NCAP** from 2017 on only a
+  link: its terms don't allow showing its stars in a paid app. Owner could ask Euro NCAP for permission by email.
+- Complaints stay US-only (no such public data in Europe), so that lamp isn't on non-US cars. A US buyer who picked a car by
+  name now reads "Needs the VIN" instead of "US cars only".
+- **Listing check understands German ads** (mobile.de, AutoScout24): Motorschaden, Unfallwagen, ohne Papiere, nur für
+  Export… (before, such an ad came out as "Looks normal"). New flag `inspection_expired`. AI-drafted, like the rest: have
+  someone who speaks German look at the German phrases in `data/listing_red_flags.json`.
+
+**Five first-visit critics (played by Claude, not real users):** dealer, seller, buyer, curious, dealer buying in Germany.
+What they miss, in the order proposed to the owner (nothing built yet, waiting for the owner's choice):
+1. Dealer mode: per car bought for / spent / sold for / profit / days in stock; a short check (10 to 15 points); no per-car limit.
+2. "I'm selling my car" mode: check your own car, what to fix before the ad, papers list, what buyers will ask.
+3. Buying in Germany: questions for the seller in German, papers and plates to get home, total cost.
+4. Onboarding only speaks to buyers: add "I sell cars" and "I'm selling my car".
+5. A car database you can open without adding a car (for the curious).
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked

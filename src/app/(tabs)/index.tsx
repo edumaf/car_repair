@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getModel } from '@/core/data/knowledge';
+import { recallCountOf } from '@/core/europe/europe';
 import { formatNumber, money } from '@/core/region';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { checklistProgress } from '@/core/checklist/buildChecklist';
@@ -131,7 +132,7 @@ function CarCard({
   resumed?: boolean;
 }) {
   const t = useTheme();
-  const recalls = car.report?.recalls?.length;
+  const recalls = recallCountOf(car);
   const verdict = shown?.verdict ?? null;
   const verdictLabel = shown ? (shown.possibleScam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[shown.verdict]) : null;
   const facts = [

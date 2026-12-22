@@ -1,5 +1,5 @@
 // Vehicle report (CLAUDE.md §6.3): decode header, recalls, owner-complaint problem areas, crash rating, CTA.
-// Everything shown here comes from NHTSA responses stored with the car.
+// Cars sold in the US: NHTSA responses stored with the car. Other cars: European data for the model (features/car/EuropeCards).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
@@ -48,9 +48,11 @@ import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/m
 import { track } from '@/analytics/analytics';
 import { recallsBucket } from '@/core/analyticsEvents';
 import { checklistProgress } from '@/core/checklist/buildChecklist';
+import { europeOfCar } from '@/core/europe/europe';
 import { reportLamps, type LampId } from '@/core/report/lamps';
 import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
 import { PartLamp } from '@/design/components/PartLamp';
+import { CrashCard, EuRecallsCard, YearlyTestCard } from '@/features/car/EuropeCards';
 import { ReportCluster, ToolLamp } from '@/features/car/ReportCluster';
 import { SectionHead } from '@/design/components/SectionHead';
 import { inspectionKeys } from '@/hooks/useInspection';
@@ -392,7 +394,7 @@ function ListingCard({
   );
 }
 
-/** Official history checks for the region; for cars outside NHTSA's coverage also why the US lamps are off. */
+/** Official history checks for the region (the UK's MOT); for a US car picked by name, how to see its official data. */
 function HistoryCard({ hasVin, us }: { hasVin: boolean; us: boolean }) {
   const t = useTheme();
   const region = useRegion();
@@ -417,24 +419,19 @@ function HistoryCard({ hasVin, us }: { hasVin: boolean; us: boolean }) {
           </Pressable>
         </View>
       ))}
-      {us ? null : region === 'us' && !hasVin ? (
+      {!us && region === 'us' && !hasVin ? (
         <>
           <AppText variant="label">
             Is it a US car? Check it by VIN to see its official recalls, owner complaints and crash-test ratings.
           </AppText>
           <Button label="Check it by VIN" kind="secondary" icon="barcode-outline" onPress={() => router.push('/add/vin')} />
         </>
-      ) : (
-        <AppText variant="caption" tone="muted">
-          Recalls, owner complaints and crash-test ratings come from US government data (NHTSA), so they aren’t shown for cars sold outside
-          the US.
-        </AppText>
-      )}
+      ) : null}
     </Card>
   );
 }
 
-const ANCHORS = ['recalls', 'complaints', 'model', 'safety', 'listing', 'history'] as const;
+const ANCHORS = ['recalls', 'complaints', 'inspection', 'model', 'safety', 'listing', 'history'] as const;
 type Anchor = (typeof ANCHORS)[number];
 
 export default function CarReport() {
@@ -544,15 +541,20 @@ export default function CarReport() {
   const model = modelOfCar(c);
   const engine = engineOfCar(c, model);
   const known = model && !model.not_listed ? problemsFor(model, engine?.id ?? null, c.year, c.powertrain).relevant : null;
+  const us = !!report && report.coverage !== 'none';
+  // Outside NHTSA's coverage: European data for the model. A US buyer who picked the car by name gets the VIN hint instead.
+  const europe = report && !us && region !== 'us' ? europeOfCar(c) : null;
   const lamps = reportLamps({
     report: report ?? null,
+    europe,
     knownProblems: known ? known.length : null,
     tooNew: !!model?.too_new,
     modelPageMayFit: !model && findModelsByName(c.make, c.model, c.year).length > 0,
     decimal: region === 'ro' || region === 'eu' ? ',' : '.',
   });
-  const us = !!report && report.coverage !== 'none';
-  const onLamp = (id: LampId) => jump(id === 'problems' ? 'model' : !us ? 'history' : id === 'crash' ? 'safety' : id);
+  // Not on one of our pages (or a US car without its VIN): there's nothing to open but the model or the VIN hint.
+  const onLamp = (id: LampId) =>
+    jump(id === 'problems' ? 'model' : !us && !europe ? 'history' : europe && !europe.recalls ? 'model' : id === 'crash' ? 'safety' : id);
   const progress = checklistProgress(c.powertrain, confirmedAnswers(answers.data ?? {}));
   const fuel = tr(fuelLabel(c.powertrain, region));
   const engineName = engine ? trGen(engine.name) : c.engineDesc ? tr(trGen(c.engineDesc)) : null;
@@ -562,8 +564,8 @@ export default function CarReport() {
     c.drive ? tr(c.drive) : null,
     engineName?.toLowerCase().includes(fuel.toLowerCase()) ? null : fuel,
   );
-  const recallColor =
-    lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? (t.scheme === 'light' ? '#B45309' : t.lane) : t.faint;
+  const amber = t.scheme === 'light' ? '#B45309' : t.lane;
+  const recallColor = lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? amber : t.faint;
   const listing = (
     <View onLayout={mark.listing} style={styles.section}>
       <SectionHead
@@ -642,15 +644,55 @@ export default function CarReport() {
             <View onLayout={mark.model}>
               <ModelCard car={c} />
             </View>
-            <View onLayout={mark.history} style={styles.section}>
-              <SectionHead
-                icon="document-text-outline"
-                color={t.brand}
-                title={historyLinks(region).length ? 'History' : 'Recalls and ratings'}
-              />
-              <HistoryCard hasVin={!!c.vin} us={false} />
-            </View>
+            {europe?.recalls ? (
+              <>
+                <View onLayout={mark.recalls} style={styles.section}>
+                  <SectionHead
+                    icon="alert-circle-outline"
+                    color={recallColor}
+                    title="Safety recalls"
+                    sub={
+                      europe.recalls.length
+                        ? 'Official EU alerts for this model and year. Ask for proof they were fixed: recall repairs are free at dealers.'
+                        : undefined
+                    }
+                  />
+                  <EuRecallsCard recalls={europe.recalls} />
+                </View>
+                {europe.inspection ? (
+                  <View onLayout={mark.inspection} style={styles.section}>
+                    <SectionHead
+                      icon="clipboard-outline"
+                      color={lamps[2].state === 'lit' ? amber : t.brand}
+                      title="At the yearly inspection"
+                      sub="How many fail the first time, and what fails."
+                    />
+                    <YearlyTestCard stat={europe.inspection} />
+                  </View>
+                ) : null}
+                <View onLayout={mark.safety} style={styles.section}>
+                  <SectionHead icon="star-outline" color={lamps[3].state === 'good' ? t.go : t.faint} title="Crash test" />
+                  <CrashCard crash={europe.crash} />
+                </View>
+              </>
+            ) : null}
+            {historyLinks(region).length || (region === 'us' && !c.vin) ? (
+              <View onLayout={mark.history} style={styles.section}>
+                <SectionHead
+                  icon="document-text-outline"
+                  color={t.brand}
+                  title={historyLinks(region).length ? 'History' : 'Recalls and ratings'}
+                />
+                <HistoryCard hasVin={!!c.vin} us={false} />
+              </View>
+            ) : null}
             {listing}
+            {europe?.recalls ? (
+              <AppText variant="caption" tone="muted">
+                Recalls: European Commission, Safety Gate. Yearly inspection: DVSA, UK, Open Government Licence v3.0. Crash stars: NHTSA,
+                US. Not a vehicle history report. Not affiliated with any of them.
+              </AppText>
+            ) : null}
           </>
         ) : report ? (
           <>
@@ -672,7 +714,7 @@ export default function CarReport() {
             <View onLayout={mark.complaints} style={styles.section}>
               <SectionHead
                 icon="chatbubbles-outline"
-                color={report.complaints?.total ? (t.scheme === 'light' ? '#B45309' : t.lane) : t.faint}
+                color={report.complaints?.total ? amber : t.faint}
                 title="Owner complaints"
                 sub="Problem areas owners reported to NHTSA. Tap a bar to read what they wrote."
               />

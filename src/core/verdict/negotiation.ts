@@ -1,6 +1,6 @@
 // Seller questions, suggested offer and negotiation script (CLAUDE.md §8.3). Template-based; no LLM.
 import type { ChecklistItem, ListingFlag } from '../data/seedSchema';
-import { tr } from '../i18n/i18n';
+import { plural, tr } from '../i18n/i18n';
 import type { CostRange } from '../types';
 import type { Recall } from '../vehicle/types';
 
@@ -11,17 +11,23 @@ export function sellerQuestions(input: {
   listingFlags: readonly Pick<ListingFlag, 'ask_seller'>[];
   problemItems: readonly ChecklistItem[];
   recalls: readonly Pick<Recall, 'campaign'>[];
+  /** EU alerts for the model (no campaign numbers to ask about one by one). */
+  modelRecalls?: number;
 }): string[] {
+  const modelRecalls = input.recalls.length > MAX_RECALL_QUESTIONS ? input.recalls.length : (input.modelRecalls ?? 0);
   const out: string[] = [];
   for (const f of input.listingFlags) out.push(tr(f.ask_seller));
   // One question per check (data/inspection_checklist.json). The recall list below asks about recalls more exactly.
-  for (const i of input.problemItems) if (!(i.id === 'open_recalls' && input.recalls.length)) out.push(tr(i.ask_seller));
+  for (const i of input.problemItems) if (!(i.id === 'open_recalls' && (input.recalls.length || modelRecalls))) out.push(tr(i.ask_seller));
   // A few recalls get one question each; many are combined so the list stays readable.
-  if (input.recalls.length > MAX_RECALL_QUESTIONS) {
+  if (modelRecalls) {
     out.push(
-      tr('There are {n} recalls for this model. Have they all been done? Can you show me the dealer paperwork?', {
-        n: input.recalls.length,
-      }),
+      plural(
+        modelRecalls,
+        'There is a recall for this model. Has it been done? Can you show me the dealer paperwork?',
+        'There are {n} recalls for this model. Have they all been done? Can you show me the dealer paperwork?',
+        'Sunt {n} de rechemări pentru acest model. Au fost făcute toate? Îmi puteți arăta actele de la reprezentanță?',
+      ),
     );
   } else {
     for (const r of input.recalls)

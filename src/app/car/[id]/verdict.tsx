@@ -107,6 +107,7 @@ export default function VerdictScreen() {
     listingFlags: listingMatches.map((m) => m.flag),
     problemItems: result.problemItems,
     recalls: car.report?.recalls ?? [],
+    modelRecalls: car.report?.coverage === 'none' ? result.openRecallCount : 0,
   });
   const fairLow = priceResult.fairRange?.low ?? null;
   const offer = costs ? suggestedOffer(car.askingPrice, result.repairEstimate, fairLow) : null;

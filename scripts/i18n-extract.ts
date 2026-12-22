@@ -188,6 +188,8 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
           !ts.isImportDeclaration(n.parent) &&
           !ts.isExpressionStatement(n.parent) && // directives such as 'use no memo'
           !ts.isNewExpression(n.parent) &&
+          // plural(n, one, other, roOther20): the last one is already Romanian.
+          !(ts.isCallExpression(n.parent) && n.parent.expression.getText(src) === 'plural' && n.parent.arguments[3] === n) &&
           !(ts.isCallExpression(n.parent) && SKIP_CALLS.test(n.parent.expression.getText(src)))
         ) {
           add(n.text, n);
