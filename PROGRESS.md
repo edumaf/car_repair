@@ -23,17 +23,17 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-21, evening** (final sweep, 4 rounds: every screen polished, cars from 1992 to 2026; PR
-edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). Earlier on 2026-12-21: interface pass
+Last updated: **2026-12-22** (final sweep, 5 rounds: every screen polished, cars from 1992 to 2026; PR
+edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-12-21: interface pass
 (dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
 ## ▶ NEXT CHAT: START HERE
 
-**State (2026-12-21, later):**
+**State (2026-12-22):**
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 4). Quality gates: `tsc` clean · **540 Jest tests** ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **641 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -269,9 +269,35 @@ products; Expo/EAS account → dev build; app name + bundle ID; privacy/terms UR
     no way back from the year step; tab labels and the bottom button cut on phones without a home bar (iPhone SE);
     American date in the Romanian report; "hp" in Romanian engine buttons; US users who pick a car from the list are now
     told to check the VIN for recalls.
-  - **Generators** (edit these, never the JSON; run from the repo root, in this order, twice gives the same result):
-    `python3 scripts/catalog/generations_2026.py && python3 scripts/catalog/generations_classic.py && python3
-    scripts/catalog/engines_per_car.py`. `generations_more.py` holds the second list and is imported by the classic one.
+  - *(Round 5 changed the totals above.)*
+- **Round 5** (2026-12-22, owner: "one more full sweep, everything, perfect"):
+  - **Cars, new totals: 1,649 pages, 2,499 car generations, 1,620 models, 98 makes.** The model names NHTSA lists
+    since 1992 were compared with ours and the missing ones added (not the exotics below). 199 pages are "too new", 145 "not listed" (no problems on purpose).
+    **78 models have no page** (Ferrari, Lamborghini, McLaren, Rolls-Royce, Bentley, Aston Martin, Lotus, Mirai, DR, some
+    Chinese brands, Tata, Wartburg, Rivian R2…): they can be picked. **1,509 pages carry `review`** for the mechanic.
+  - **Serious recalls** as model problems: Takata air bags, the Ford cruise-control switch fire recall and others, for the
+    models and years in the official lists (NHTSA; UK government recall list, check-vehicle-recalls.service.gov.uk, read
+    2026-12-22; Citroën C3 / DS3 stop-drive, June 2025). They say to check the VIN with the maker, never that this car
+    is affected.
+  - **Problems fit the car better:** a diesel no longer lists the petrol engines' problems while the engine isn't picked;
+    serious ones come first; a scanned US VIN finds its page when NHTSA names it differently (328i, Cooper, F-250).
+  - **Search from the first step:** "golf 6", "bmw e36", "vw", "Seria 3" on **Which make?** (used to find nothing). US list:
+    "f150" finds F-150.
+  - **Verdict "Walk away" / "Possible scam": "How to say no"**, a short polite refusal instead of a negotiation script.
+  - **Bugs fixed:** very quick taps in the inspection could lose or change an answer (24 of 30 kept, now 30 of 30); notes and
+    photos could overwrite each other; photos disappeared after an app update; double taps opened two screens; a car
+    already priced under the fair range got an offer with no repairs taken off; settings were lost by "Delete my data"; "7.900 €" was
+    read as 7.9 by the server; partial NHTSA reports were cached; the listing's facts now fill in the car's form.
+  - **Wording:** severity is Minor / Major / **Serious** everywhere; "Known problems" everywhere; no capitals for emphasis in
+    the data; warnings quote the ad's own words; "See a mechanic either way" gives the reason; Compare says "Not inspected".
+  - **Large text** (iPhone text size): buttons, garage cards and tab names no longer cut.
+  - Code: `searchMakes` / `searchAllMakes` (`src/core/models/matchModels.ts`), `infoLine` (i18n), `moneyRange` (region),
+    `see_mechanic` in `data/symptoms.json`. `generations_rest.py` and `generations_us.py` hold the new car lists.
+  - **Checked only in a browser preview** (SE + Pro Max, EN + RO, light + dark, larger text), not on a phone.
+- **Generators** (edit these, never the JSON; run from the repo root, in this order, twice gives the same result):
+  `python3 scripts/catalog/generations_2026.py && python3 scripts/catalog/generations_classic.py && python3
+  scripts/catalog/engines_per_car.py`. `generations_more.py`, `generations_rest.py` and `generations_us.py` hold more
+  lists and are imported by the classic one.
 - Not changed on purpose: share card (waits for the app name), onboarding flow, paywall layout.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
@@ -602,7 +628,7 @@ Car report: tap a tile (e.g. **Known problems**) → it scrolls to that section.
 lights up the part you're checking (papers, body, wheels, bonnet, cabin…). Verdict: the lamps sweep, then stop on
 the verdict.
 
-**T. Interface pass + final sweep** (PRs #7 + #8, 2026-12-21; covers test S below). Setup on the PC:
+**T. Interface pass + final sweep** (PRs #7 + #8, updated 2026-12-22; covers test S below). Setup on the PC:
 `git fetch`, `git checkout claude/nice-davinci-o4z8bu`, `git pull`, `npm install`, `npx expo start --clear`, then close
 Expo Go fully on the phone and scan the QR code.
 1. **Garage:** title "Your garage" in normal letters (no capitals anywhere except the welcome screen). The car you last
@@ -610,18 +636,18 @@ Expo Go fully on the phone and scan the QR code.
    "Continue". With Premium off, **Compare cars** shows a lock.
 2. **Check tab:** "Start with the VIN"; under the yellow Scan button, **Type it** and **Take a photo** side by side.
    "No VIN yet?" lists Pick make and model and the US list.
-3. **Cars:** Pick make and model → **BMW** → type `e36` → 3 Series · E36 → engines → Not sure → 1996: the panel shows no
-   fuel, the button says **Pick the fuel first** → Gas → Save. Then BMW → **7 Series** → a list of generations by year.
-   Dacia → **Duster** → 2024–now → Hybrid → 2025: the report says **Too new for known problems**. Peugeot → **5008** is
-   its own row. Skoda → **Citigo**: only 1.0 petrol and electric. Look up your own car and a few you know well: right
-   years, right engines?
+3. **Cars:** Check → Pick make and model → type `bmw e36` right away → BMW 3 Series · E36 → Not sure → 1996: the panel
+   shows no fuel, the button says **Pick the fuel first** → Gas → Save. Again, type `duster` → 2024–now → Hybrid → 2025:
+   the report says **Too new for known problems**. Type `zzzz` → "No car matches" and **My car isn't listed**. Look up your
+   own car and a few you know well: right years, right engines, believable problems?
 4. **Car report** (sample Altima `1N4AL3AP4DC900001`, test S): the 4 lamps flash on at opening, then only the ones with
    something stay lit; tap a lamp → its section. VIN on one line. Chips **+ Asking price / + Mileage / + Seller**, then
    Price, Parts, Listing, Verdict. Recalls say what is wrong (not "Nissan is recalling…").
-5. **Inspection + verdict:** answer a few checks (one Problem). Above each check only "3 of 7". **Verdict** lamp button
-   on the report works now. Verdict: traffic light on a dark panel with the gauge; "Why" reads "…: problem found, can be
-   costly"; each problem has a real question for the seller; the blue "Known issue" tag stays inside its card; the script has no "(…)" notes; **Decided?** has 3
-   chips; Share card; "Back to the checklist" as a link.
+5. **Inspection + verdict:** tap **Looks OK** and **Next item** quickly 10 times: all 10 are kept (All checks). Answer one
+   **Problem**. Verdict: traffic light on a dark panel with the gauge, "Why", a real question for the seller for each
+   problem, **Negotiation script**, **Decided?** with 3 chips, Share card, "Back to the checklist" as a link. Then the
+   car → Listing → paste `Car is in storage, payment by wire transfer` → Check the listing → the verdict is **Possible
+   scam** and the script became **How to say no**.
 6. **Diagnose:** a grid of 9 lamps; tap **Noises** → the list below changes. Warning lights shows the code-reader tip.
    Search `P0301` → causes with the small "Most likely" gauge; "Try yourself" in black text with a tool icon.
 7. **Premium tools:** Settings → Developer → Simulate Premium on. Garage → Compare cars → pick 2 → both fit, no sideways
@@ -629,7 +655,8 @@ Expo Go fully on the phone and scan the QR code.
 8. **Parts:** Diagnose → Parts for my car: tags in normal letters ("Mechanic fits", "Garage job"), title fits.
 9. **Romanian + dark:** Settings → Română, iPhone in dark mode: garage, Duster report ("generația a 2-a", power in
    "CP"), Diagnose, verdict all Romanian; Settings → Developer → Show onboarding again says "Pasul 1 din 4"; panels have a faint edge; section icons visible. Back to English + light.
-10. **Large text:** iPhone Settings → Display & Brightness → Text Size bigger: report lamps and Compare still readable.
+10. **Large text:** iPhone Settings → Display & Brightness → Text Size bigger: garage, report lamps, buttons and Compare
+    still readable, nothing cut.
 
 **S. Interface pass** (PR #7, 2026-12-21)
 1. Garage → a car → the **car report**: dark panel with 4 lamps that flash on for a moment when the page opens, then
@@ -658,7 +685,7 @@ Expo Go fully on the phone and scan the QR code.
 
 ## Next steps
 
-**Today with the owner (2026-12-21/22), in this order, one step at a time:**
+**With the owner, in this order, one step at a time:**
 1. **Phone test T** (PROGRESS above) → merge PR #7, then PR #8 (base changed to `main`).
 2. **Supabase:** owner creates the project (supabase.com, region EU) → README "Backend": `supabase login`, `link`,
    `db push`, Anonymous sign-ins on, secret `ANTHROPIC_API_KEY` (owner pastes it in the dashboard, never in chat),
@@ -671,5 +698,5 @@ Expo Go fully on the phone and scan the QR code.
 5. **Expo account** → `eas login` → install `expo-dev-client` → development build on the iPhone → sandbox purchase.
 6. Privacy/terms pages + support email → paywall links; share card with the app name; App Store screenshots.
 
-Later: mechanic review (`docs/mechanic-review-newer-cars.md` first), PostHog key (optional), problems for the 63
-`not_listed` pages once a mechanic can confirm them, and pages for the 274 models without one, by demand.
+Later: mechanic review (`docs/mechanic-review-newer-cars.md` first), PostHog key (optional), problems for the 145
+`not_listed` pages once a mechanic can confirm them, and pages for the 78 models without one, by demand.
