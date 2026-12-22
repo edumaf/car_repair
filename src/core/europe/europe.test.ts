@@ -101,6 +101,9 @@ describe('europeOfCar', () => {
     expect(diesel.worse.map(([p]) => p)).toContain('driveshafts');
     expect(inspectionLooksWorse(diesel)).toBe(true);
     expect(inspectionLooksWorse({ tests: 900, fail: 20, avg: 24, worse: [] })).toBe(false);
+    // One weak part on a car that passes clearly more often than others is no reason for a yellow lamp.
+    expect(inspectionLooksWorse({ tests: 900, fail: 19, avg: 25, worse: [['shocks', 2, 1]] })).toBe(false);
+    expect(inspectionLooksWorse({ tests: 900, fail: 38, avg: 39, worse: [['springs', 6, 3]] })).toBe(true);
   });
 
   it('no US stars when America sold another car under the same name (Passat from 2011 on)', () => {

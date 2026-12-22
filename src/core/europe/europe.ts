@@ -161,5 +161,5 @@ export function recallCountOf(car: EuropeCar & { report: VehicleReport | null })
 /** The stars to show on the icon: the overall rating, or the lower of front and side. */
 export const usStars = (us: UsStars): number => us.stars ?? Math.min(us.front ?? 5, us.side ?? 5);
 
-/** Does this model do worse at the yearly inspection than cars of the same age? */
-export const inspectionLooksWorse = (s: InspectionStat): boolean => s.worse.length > 0 || s.fail >= s.avg + 3;
+/** Worth a look: it fails more than cars of the same age, or about as often but with weak spots of its own. */
+export const inspectionLooksWorse = (s: InspectionStat): boolean => s.fail >= s.avg + 3 || (s.worse.length > 0 && s.fail > s.avg - 3);
