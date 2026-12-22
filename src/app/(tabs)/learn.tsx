@@ -1,6 +1,5 @@
 // Learn (CLAUDE.md §6.9): short offline guides.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -14,6 +13,7 @@ import { Screen } from '@/design/components/Screen';
 import { CarArt } from '@/design/components/CarArt';
 import { space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
+import { router } from '@/navigation';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 

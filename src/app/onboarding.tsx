@@ -1,7 +1,6 @@
 // Onboarding (CLAUDE.md §11): welcome, 4 quick questions, camera priming, then the first car (or Diagnose for owners).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useCameraPermissions } from 'expo-camera';
-import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { useState, type ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -18,6 +17,7 @@ import { VinScanDemo } from '@/design/components/VinScanDemo';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
+import { router } from '@/navigation';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 

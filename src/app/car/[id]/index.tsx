@@ -1,9 +1,9 @@
 // Vehicle report (CLAUDE.md §6.3): decode header, recalls, owner-complaint problem areas, crash rating, CTA.
 // Everything shown here comes from NHTSA responses stored with the car.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { Alert, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { listingClient, vehicleClient } from '@/core/api/clients';
@@ -14,8 +14,10 @@ import { listingOverall } from '@/core/listing/matchListingFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
 import { formatDate, formatNumber, historyLinks } from '@/core/region';
 import { complaintGroupLabel, fuelLabel, recallComponentLabel, recallGist } from '@/core/vehicle/labels';
+import { mergeReport } from '@/core/vehicle/mergeReport';
 import type { ComplaintGroupStat, Recall, VehicleReport } from '@/core/vehicle/types';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
+import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
@@ -40,7 +42,7 @@ import { useCar, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
 import { tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
-import { modelOfCar, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
+import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
 import { recallsBucket } from '@/core/analyticsEvents';
 import { checklistProgress } from '@/core/checklist/buildChecklist';
@@ -50,6 +52,7 @@ import { PartLamp } from '@/design/components/PartLamp';
 import { ReportCluster, ToolLamp } from '@/features/car/ReportCluster';
 import { SectionHead } from '@/design/components/SectionHead';
 import { inspectionKeys } from '@/hooks/useInspection';
+import { router } from '@/navigation';
 import { useQuery } from '@tanstack/react-query';
 
 function RecallItem({ recall }: { recall: Recall }) {
@@ -59,7 +62,7 @@ function RecallItem({ recall }: { recall: Recall }) {
       accessibilityRole="button"
       accessibilityState={{ expanded: open }}
       accessibilityLabel={tr('Recall: {component}', { component: tr(recallComponentLabel(recall.component)) })}
-      accessibilityHint={open ? 'Hides details' : 'Shows details'}
+      accessibilityHint={tr(open ? 'Hides details' : 'Shows details')}
       onPress={() => setOpen((x) => !x)}
       style={styles.recall}>
       <View style={styles.recallHead}>
@@ -241,10 +244,10 @@ function ListingCard({
       if (Object.keys(fill).length) onFill(fill);
     } catch (e) {
       if (e instanceof PhotoPermissionError)
-        Alert.alert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
+        showAlert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
       else if (e instanceof ApiError && e.code === 'quota_exceeded')
         router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
-      else Alert.alert('Couldn’t read the screenshots', tr((e as Error).message));
+      else showAlert('Couldn’t read the screenshots', errorText(e));
     } finally {
       deleteTempImages(uris);
       setReading(false);
@@ -279,12 +282,17 @@ function ListingCard({
             placeholder={tr('Copy the ad’s description from Facebook Marketplace, Craigslist or a dealer site and paste it here.')}
           />
           <Button
-            label="Check the listing"
-            icon="search"
+            label={!text.trim() && car.listingText ? 'Remove the listing text' : 'Check the listing'}
+            icon={!text.trim() && car.listingText ? 'trash-outline' : 'search'}
             kind="secondary"
-            disabled={!text.trim()}
+            disabled={!text.trim() && !car.listingText}
             onPress={() => {
               const saved = text.trim() || null;
+              if (!saved) {
+                onSave(null);
+                setReadFrom(null);
+                return;
+              }
               track('listing_check_result', {
                 overall: listingOverall(listingFlagsForCar({ ...car, listingText: saved }, priceResult)),
                 source: readFrom ? 'screenshot' : 'paste',
@@ -293,6 +301,17 @@ function ListingCard({
               setEditing(false);
             }}
           />
+          {car.listingText ? (
+            <Button
+              label="Cancel"
+              kind="ghost"
+              onPress={() => {
+                setText(car.listingText ?? '');
+                setReadFrom(null);
+                setEditing(false);
+              }}
+            />
+          ) : null}
           <AppText variant="caption" tone="muted">
             Pasted text is checked on your phone. Nothing is uploaded.
           </AppText>
@@ -327,8 +346,8 @@ function ListingCard({
   );
 }
 
-/** For cars outside NHTSA's coverage: official history checks for the region, and why the US lamps are off. */
-function HistoryCard({ hasVin }: { hasVin: boolean }) {
+/** Official history checks for the region; for cars outside NHTSA's coverage also why the US lamps are off. */
+function HistoryCard({ hasVin, us }: { hasVin: boolean; us: boolean }) {
   const t = useTheme();
   const region = useRegion();
   const links = historyLinks(region);
@@ -352,7 +371,7 @@ function HistoryCard({ hasVin }: { hasVin: boolean }) {
           </Pressable>
         </View>
       ))}
-      {region === 'us' && !hasVin ? (
+      {us ? null : region === 'us' && !hasVin ? (
         <>
           <AppText variant="label">
             Is it a US car? Check it by VIN to see its official recalls, owner complaints and crash-test ratings.
@@ -431,23 +450,22 @@ export default function CarReport() {
   const report = c.report;
 
   const refresh = async () => {
-    if (report?.coverage === 'none') return; // nothing to fetch for cars outside NHTSA's coverage
     setRefreshing(true);
     try {
       const lookup: VehicleLookup = c.vin
         ? { vin: c.vin }
         : { year: c.year!, make: c.make!, model: c.model!, powertrainHint: c.powertrain };
       const fresh = await vehicleClient.getReport(lookup);
-      await update.mutateAsync({ report: fresh });
+      await update.mutateAsync({ report: mergeReport(report, fresh) });
     } catch (e) {
-      Alert.alert('Couldn’t refresh', (e as Error).message);
+      showAlert('Couldn’t refresh', errorText(e));
     } finally {
       setRefreshing(false);
     }
   };
 
   const confirmDelete = () =>
-    Alert.alert('Remove this car?', 'Its checks, notes and photos will be deleted from this phone.', [
+    showAlert('Remove this car?', 'Its checks, notes and photos will be deleted from this phone.', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Remove',
@@ -472,13 +490,13 @@ export default function CarReport() {
       return;
     }
     if (!freeId && !premium) await setMeta(getDb(), META.freeInspectionCarId, c.id);
-    if (!c.verdict) track('inspection_started', {});
+    if (progress.checked === 0) track('inspection_started', {});
     router.push({ pathname: '/car/[id]/inspect', params: { id: c.id } });
   };
 
   // Instrument cluster (design B): the model's known problems for this engine/year + NHTSA's recalls, complaints, rating.
   const model = modelOfCar(c);
-  const engine = model?.engines.find((e) => e.id === c.engineId) ?? (model ? engineFromDecode(model, c.powertrain, c.engineDesc) : null);
+  const engine = engineOfCar(c, model);
   const known = model && !model.not_listed ? problemsFor(model, engine?.id ?? null, c.year).relevant : null;
   const lamps = reportLamps({
     report: report ?? null,
@@ -529,7 +547,10 @@ export default function CarReport() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         automaticallyAdjustKeyboardInsets
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}>
+        // Nothing to fetch for cars outside NHTSA's coverage, so no pull-down there.
+        refreshControl={
+          report?.coverage === 'none' ? undefined : <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={t.brand} />
+        }>
         <ReportCluster
           title={carTitle(c)}
           spec={spec}
@@ -578,7 +599,7 @@ export default function CarReport() {
             </View>
             <View onLayout={mark.history} style={styles.section}>
               <SectionHead icon="document-text-outline" color={t.brand} title="History" />
-              <HistoryCard hasVin={!!c.vin} />
+              <HistoryCard hasVin={!!c.vin} us={false} />
             </View>
             {listing}
           </>
@@ -615,6 +636,13 @@ export default function CarReport() {
               <SectionHead icon="star-outline" color={lamps[3].state === 'good' ? t.go : t.faint} title="Crash test" />
               <SafetyCard report={report} />
             </View>
+            {historyLinks(region).length ? (
+              // A car imported from the US still has a history here (RAR, MOT).
+              <View style={styles.section}>
+                <SectionHead icon="document-text-outline" color={t.brand} title="History" />
+                <HistoryCard hasVin={!!c.vin} us />
+              </View>
+            ) : null}
             {listing}
             <AppText variant="caption" tone="muted">
               Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA), as of{' '}

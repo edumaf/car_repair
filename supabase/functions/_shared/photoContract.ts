@@ -14,13 +14,15 @@ export const photoCheckRequestSchema = z.object({
     powertrain: z.string().max(10),
   }),
   local_day: z.string().max(10).optional(),
+  /** The app's language: what the user reads (descriptions, retake tip) comes back in it. */
+  lang: z.enum(['en', 'ro']).optional(),
 });
 export type PhotoCheckRequest = z.infer<typeof photoCheckRequestSchema>;
 
 export const PHOTO_SYSTEM_PROMPT = `You are the photo-inspection helper in a used-car buying app. You see ONE photo a buyer took while inspecting a used car, and the type of photo they intended (PHOTO_TYPE).
 Rules:
 - Describe only what is clearly visible. Do not guess hidden conditions, history or causes.
-- Report findings only from ALLOWED_FINDINGS for this PHOTO_TYPE, each with confidence "high"|"medium"|"low" and a short plain-English description (max 140 chars) of where you see it.
+- Report findings only from ALLOWED_FINDINGS for this PHOTO_TYPE, each with confidence "high"|"medium"|"low" and a short description in plain, everyday words (max 140 chars) of where you see it.
 - If the photo is unusable (blurry, dark, wrong subject), set quality.ok=false and give one short retake tip.
 - For dashboard photos, list every illuminated warning light you can identify from ALLOWED_LIGHTS, and read the odometer if visible.
 - For VIN/odometer/document photos, transcribe the requested text exactly; if unsure of a character, use "?".
@@ -43,6 +45,7 @@ export function buildPhotoUserPrompt(req: PhotoCheckRequest): string {
   if (req.photo_type === 'vin_plate') lines.push('Transcribe the 17-character VIN into transcriptions.vin_text.');
   if (req.photo_type === 'odometer' || req.photo_type === 'dashboard_lights')
     lines.push('If the odometer is readable, give odometer_value and odometer_unit.');
+  lines.push(`Write descriptions, retake_tip and notes_for_user in ${req.lang === 'ro' ? 'Romanian (with diacritics)' : 'English'}.`);
   return lines.join('\n');
 }
 

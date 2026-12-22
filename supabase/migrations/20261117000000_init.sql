@@ -18,8 +18,10 @@ create table if not exists public.usage (
   photo_checks int not null default 0,
   listing_checks int not null default 0,
   vin_reads int not null default 0,
+  refunds int not null default 0,
   primary key (user_id, day)
 );
+alter table public.usage add column if not exists refunds int not null default 0;
 
 -- Lifetime counters for the free tier: AI photo checks on the one free inspection.
 create table if not exists public.lifetime_usage (
@@ -65,9 +67,9 @@ returns void
 language plpgsql security definer set search_path = public
 as $$
 begin
-  if (select coalesce(sum(photo_checks), 0) from usage where user_id = p_user and day = p_day) <= 0 then return; end if;
-  update usage set photo_checks = greatest(photo_checks - 1, 0) where user_id = p_user and day = p_day;
-  if not p_premium then
+  update usage set photo_checks = photo_checks - 1, refunds = refunds + 1
+    where user_id = p_user and day = p_day and photo_checks > 0 and refunds < 5;
+  if found and not p_premium then
     update lifetime_usage set free_photo_checks = greatest(free_photo_checks - 1, 0) where user_id = p_user;
   end if;
 end $$;

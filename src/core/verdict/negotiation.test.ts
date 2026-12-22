@@ -41,7 +41,7 @@ describe('suggestedOffer', () => {
     [10000, { low: 400, high: 900 }, null, 9350], // 10000 − 650
     [10000, { low: 410, high: 900 }, null, 9350], // 9345 → rounds to 9350
     [10000, { low: 3000, high: 5000 }, 7500, 7500], // floored at the comps' fair-range low
-    [10000, { low: 100, high: 200 }, 12000, 10000], // never above the asking price
+    [10000, { low: 100, high: 200 }, 12000, 9850], // already priced under the fair range: repairs still come off
     [500, { low: 3000, high: 5000 }, null, 0], // never negative
     [null, { low: 100, high: 200 }, null, null],
     [10000, null, null, null],

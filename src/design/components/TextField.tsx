@@ -48,12 +48,6 @@ export function TextField({ label, prefix, suffix, hint, multiline, ...rest }: T
   );
 }
 
-/** Parses "15,900" / "$15900" into 15900; empty or invalid → null. */
-export function parseNumber(text: string): number | null {
-  const n = Number(text.replace(/[^0-9.]/g, ''));
-  return text.trim() === '' || !Number.isFinite(n) ? null : n;
-}
-
 const styles = StyleSheet.create({
   wrap: { gap: space.xs },
   box: {

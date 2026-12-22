@@ -31,7 +31,7 @@ export function Button({ label, onPress, kind = 'primary', icon, loading, disabl
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={tr(label)}
-      accessibilityHint={accessibilityHint}
+      accessibilityHint={accessibilityHint ? tr(accessibilityHint) : undefined}
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
       disabled={inactive}
       onPress={() => {

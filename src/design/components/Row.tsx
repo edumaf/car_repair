@@ -54,7 +54,7 @@ export function Row({ icon, title, subtitle, right, onPress, disabled }: RowProp
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={typeof title === 'string' ? tr(title) : undefined}
-      accessibilityHint={subtitle}
+      accessibilityHint={subtitle ? tr(subtitle) : undefined}
       onPress={onPress}
       style={({ pressed }) => pressed && { opacity: 0.7 }}>
       {content}

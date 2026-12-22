@@ -14,7 +14,7 @@ import {
   VIN_SYSTEM_PROMPT,
 } from '../_shared/listingContract.ts';
 import { allowAllQuota, resolveDay, type Quota } from '../_shared/quota.ts';
-import { VisionError, type VisionProvider, type VisionUsage } from '../_shared/vision.ts';
+import { CORRECTION_BEFORE_MS, VisionError, type VisionProvider, type VisionUsage } from '../_shared/vision.ts';
 
 const MAX_IMAGE_BASE64_CHARS = 4_000_000;
 
@@ -85,7 +85,7 @@ export async function handleListingCheck(req: Request, deps: ListingDeps): Promi
     let result = await provider.generate(base);
     let out = parse(result.text);
     add(result.usage);
-    if (!out.ok) {
+    if (!out.ok && Date.now() - started < CORRECTION_BEFORE_MS) {
       attempts = 2;
       result = await provider.generate({ ...base, retry: { previousText: result.text, errors: out.errors } });
       out = parse(result.text);

@@ -1,5 +1,5 @@
 // Type the VIN with live validation; a failed check digit warns but doesn't block (CLAUDE.md §6.2).
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -10,6 +10,7 @@ import { Button } from '@/design/components/Button';
 import { VinField } from '@/design/components/VinField';
 import { space } from '@/design/tokens';
 import { track } from '@/analytics/analytics';
+import { router } from '@/navigation';
 
 export default function TypeVin() {
   const params = useLocalSearchParams<{ vin?: string; from?: 'photo' | 'sample' }>();

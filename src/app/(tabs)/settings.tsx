@@ -1,14 +1,14 @@
 import Constants from 'expo-constants';
 import { useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Switch } from 'react-native';
+import { Switch } from 'react-native';
 
 import { quotaClient } from '@/core/api/clients';
 import { availableModes, getApiMode, onApiModeChange, type ApiMode } from '@/core/api/mode';
 import { signOutLocal } from '@/core/api/supabase';
 import { CHECKLIST_ITEMS, DATA_VERSION, LISTING_FLAGS, REPAIR_COSTS } from '@/core/data/seed';
 import { SELF_CHECK_DISCLAIMER } from '@/core/verdict/strings';
+import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Card } from '@/design/components/Card';
 import { Divider, Row } from '@/design/components/Row';
@@ -26,6 +26,7 @@ import { deleteAllPhotos } from '@/media/photos';
 import { useRegion } from '@/hooks/useRegion';
 import { resetAnalytics, track } from '@/analytics/analytics';
 import { useFlags } from '@/hooks/useFlags';
+import { router } from '@/navigation';
 
 const MODE_LABEL: Record<ApiMode, string> = { mock: 'Sample cars (offline)', direct: 'Real NHTSA (dev)', live: 'Live backend' };
 const MODE_HELP: Record<ApiMode, string> = {
@@ -95,7 +96,7 @@ function PremiumCard() {
       <Row
         icon="refresh"
         title="Restore purchases"
-        onPress={() => Alert.alert('Nothing to restore yet', 'Purchases arrive with the test build.')}
+        onPress={() => showAlert('Nothing to restore yet', 'Purchases arrive with the test build.')}
       />
     </Card>
   );
@@ -106,7 +107,7 @@ function DataCard() {
   const qc = useQueryClient();
   const flags = useFlags();
   const confirm = () =>
-    Alert.alert('Delete all your data?', 'Every car, check, note and photo on this phone will be deleted. This can’t be undone.', [
+    showAlert('Delete all your data?', 'Every car, check, note and photo on this phone will be deleted. This can’t be undone.', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete everything',
@@ -117,7 +118,7 @@ function DataCard() {
             try {
               await quotaClient.deleteServerData();
             } catch {
-              Alert.alert(
+              showAlert(
                 'Couldn’t reach our server',
                 'Your data on this phone can still be deleted. Try again later to delete the server copy too.',
                 [

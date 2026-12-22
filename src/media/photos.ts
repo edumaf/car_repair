@@ -14,11 +14,22 @@ function photosDir(): Directory {
   return dir;
 }
 
+/**
+ * Where a saved photo is today. iOS moves the app's folder on every app update, so the address saved with the photo
+ * goes stale; its file name doesn't.
+ */
+export function photoFileUri(saved: string): string {
+  const name = saved.split('/photos/')[1];
+  if (Platform.OS === 'web' || !name) return saved;
+  return new File(photosDir(), name).uri;
+}
+
 export type PhotoSource = 'camera' | 'library';
 
 export class PhotoPermissionError extends Error {
   constructor(public readonly source: PhotoSource) {
     super(source === 'camera' ? 'Camera access is off.' : 'Photo access is off.');
+    this.name = 'PhotoPermissionError';
   }
 }
 
@@ -90,8 +101,12 @@ export function deleteTempImages(uris: readonly string[]): void {
 
 export function deletePhotoFile(uri: string): void {
   if (Platform.OS === 'web') return;
-  const f = new File(uri);
-  if (f.exists) f.delete();
+  try {
+    const f = new File(photoFileUri(uri));
+    if (f.exists) f.delete();
+  } catch {
+    // Already gone: nothing to do.
+  }
 }
 
 /** Deletes every saved photo and any temporary image (used by "Delete all my data"). */

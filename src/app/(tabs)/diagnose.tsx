@@ -1,6 +1,5 @@
 // Diagnose (CLAUDE.md §20.2): look up an error code, or describe what the car is doing.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
 import { Fragment, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
@@ -20,6 +19,7 @@ import { partsCarToParams } from '@/core/parts/params';
 import { partsCarTitle } from '@/core/parts/parts';
 import { PartsEntryCard } from '@/features/parts/PartsUi';
 import { useLastPartsCar } from '@/features/parts/usePartsCar';
+import { router } from '@/navigation';
 
 const CATEGORY_ICON: Record<
   string,

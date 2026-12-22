@@ -22,7 +22,8 @@ export function ErrorState({ title, message, onRetry }: { title: string; message
   const t = useTheme();
   return (
     <View style={styles.center}>
-      <Ionicons name="cloud-offline-outline" size={40} color={t.muted} />
+      {/* A connection problem can be tried again; anything else ("Car not found") isn't about the network. */}
+      <Ionicons name={onRetry ? 'cloud-offline-outline' : 'help-circle-outline'} size={40} color={t.muted} />
       <AppText variant="title" align="center">
         {title}
       </AppText>

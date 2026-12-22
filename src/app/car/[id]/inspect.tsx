@@ -2,11 +2,10 @@
 // photos and AI photo suggestions the user confirms or dismisses. Saves continuously; works offline except AI checks.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   FlatList,
   Keyboard,
   KeyboardAvoidingView,
@@ -25,10 +24,12 @@ import { progress, type ChecklistEntry } from '@/core/checklist/buildChecklist';
 import { getChecklistItem } from '@/core/data/seed';
 import { LIGHT_LABEL, mapDashboardLights } from '@/core/photoCheck/dashboard';
 import { INFO_FINDINGS, findingLabel } from '@/core/photoCheck/findings';
-import type { Answer } from '@/core/types';
-import { checkVin } from '@/core/vin/vin';
+import type { Answer, PhotoCheckType } from '@/core/types';
+import { normalizeVin, sameVin } from '@/core/vin/vin';
 import { confirmedAnswers, type AnswerRecord, type PhotoCheckRecord } from '@/db/answersRepository';
 import { AnswerBar } from '@/design/components/AnswerBar';
+import type { CarRecord } from '@/db/carsRepository';
+import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { SECTION_ZONE, WalkaroundMap } from '@/design/components/WalkaroundMap';
 import { Button } from '@/design/components/Button';
@@ -43,12 +44,15 @@ import { canRunPhotoCheck } from '@/core/limits';
 import { useInspection } from '@/hooks/useInspection';
 import { useKeyboardShown } from '@/hooks/useKeyboardShown';
 import { AllChecksSheet } from '@/features/inspection/AllChecksSheet';
+import { PhotoViewer } from '@/features/inspection/PhotoViewer';
+import { useUpdateCar } from '@/hooks/useCars';
 import { usePremium } from '@/hooks/usePremium';
-import { capturePhoto, PhotoPermissionError, type PhotoSource } from '@/media/photos';
+import { capturePhoto, photoFileUri, PhotoPermissionError, type PhotoSource } from '@/media/photos';
 import { tr } from '@/core/i18n/i18n';
 import { formatNumber } from '@/core/region';
 import { centerOffset } from '@/core/ui/centerOffset';
 import { gaugeSegments } from '@/core/report/lamps';
+import { router } from '@/navigation';
 
 type Inspection = ReturnType<typeof useInspection>;
 
@@ -123,6 +127,12 @@ function SectionChips({
   );
 }
 
+const CONFIDENCE_LABEL = {
+  high: 'The AI is quite sure.',
+  medium: 'The AI is fairly sure.',
+  low: 'The AI isn’t sure: look closely.',
+} as const;
+
 const GAUGE = 18;
 
 /** Overall progress, and the way into the "All checks" list (tap it). */
@@ -158,20 +168,26 @@ function PhotoResults({
   checks,
   inspection,
   applicable,
-  carVin,
+  car,
 }: {
   checks: PhotoCheckRecord[];
   inspection: Inspection;
   applicable: Set<string>;
-  carVin: string | null;
+  car: CarRecord;
 }) {
+  const t = useTheme();
+  const update = useUpdateCar(car.id);
+  const carVin = car.vin;
   return (
     <>
       {checks.map((pc) => {
         const r = pc.result;
         const lights = mapDashboardLights(r.lights, applicable);
         const trx = r.transcriptions ?? {};
-        const readVin = trx.vin_text ? checkVin(trx.vin_text.replace(/\?/g, '')).vin : null;
+        const readVin = trx.vin_text ? normalizeVin(trx.vin_text) : null;
+        const vinFits = !!readVin && !!carVin && sameVin(readVin, carVin);
+        const odometer = trx.odometer_value ?? null;
+        const odometerUnit = trx.odometer_unit ?? car.mileageUnit;
         return (
           <View key={pc.id} style={styles.results}>
             {pc.sample ? <Tag label="Sample AI result" color="slate" icon="flask-outline" /> : null}
@@ -186,7 +202,7 @@ function PhotoResults({
                 <PhotoFindingChip
                   key={f.code}
                   title={findingLabel(f.code)}
-                  detail={`${f.description} (${f.confidence} confidence)`}
+                  detail={`${tr(f.description)} ${tr(CONFIDENCE_LABEL[f.confidence])}`}
                   decision={pc.decisions[f.code]}
                   onConfirm={() =>
                     inspection.decide.mutate({ photoCheckId: pc.id, key: f.code, decision: 'confirmed', targetItemId: pc.itemId })
@@ -205,7 +221,7 @@ function PhotoResults({
               <PhotoFindingChip
                 key={`${s.light}-${s.itemId}`}
                 title={tr('{light} light is on', { light: tr(LIGHT_LABEL[s.light]) })}
-                detail={`Marks “${getChecklistItem(s.itemId)?.title ?? s.itemId}” as a problem if you confirm.`}
+                detail={tr('Confirm marks “{check}” as a problem.', { check: tr(getChecklistItem(s.itemId)?.title ?? s.itemId) })}
                 decision={pc.decisions[`light:${s.light}:${s.itemId}`]}
                 onConfirm={() =>
                   inspection.decide.mutate({
@@ -227,20 +243,32 @@ function PhotoResults({
             ))}
             {lights.recheck.length ? (
               <AppText variant="label" tone="muted">
-                {lights.recheck.map((l) => LIGHT_LABEL[l]).join(' and ')} light on: this can be normal right after starting. Look again
-                after 10 seconds.
+                {tr('Light on: {lights}. This can be normal right after starting. Look again after 10 seconds.', {
+                  lights: lights.recheck.map((l) => tr(LIGHT_LABEL[l])).join(', '),
+                })}
               </AppText>
             ) : null}
-            {trx.odometer_value != null ? (
+            {odometer != null ? (
               <AppText variant="label">
-                AI read the odometer: {formatNumber(trx.odometer_value)} {trx.odometer_unit ?? ''}
+                AI read the odometer: {formatNumber(odometer)} {odometerUnit}
               </AppText>
+            ) : null}
+            {odometer != null && !pc.sample && (car.mileage !== odometer || car.mileageUnit !== odometerUnit) ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => update.mutate({ mileage: odometer, mileageUnit: odometerUnit })}
+                style={styles.addNote}>
+                <Ionicons name="speedometer-outline" size={18} color={t.brand} />
+                <AppText variant="label" tone="brand">
+                  Save as this car’s mileage
+                </AppText>
+              </Pressable>
             ) : null}
             {trx.dot_code ? <AppText variant="label">AI read the tire date code: {trx.dot_code}</AppText> : null}
             {readVin ? (
-              <AppText variant="label" tone={carVin && readVin !== carVin ? 'stop' : 'ink'}>
+              <AppText variant="label" tone={carVin && !vinFits ? 'stop' : 'ink'}>
                 AI read the VIN: {readVin}
-                {carVin ? (readVin === carVin ? ' (matches)' : tr('. It doesn’t match {vin}. Check it yourself.', { vin: carVin })) : ''}
+                {carVin ? (vinFits ? ' (matches)' : tr('. It doesn’t match {vin}. Check it yourself.', { vin: carVin })) : ''}
               </AppText>
             ) : null}
             {trx.title_brand_words?.length ? (
@@ -290,9 +318,23 @@ function ItemCard({
     [item.id, saveNote],
   );
   const busy = inspection.photo.isPending && inspection.photo.variables?.itemId === item.id;
+  const failed = inspection.photo.isError && inspection.photo.variables?.itemId === item.id ? inspection.photo.variables : null;
+  const [viewing, setViewing] = useState<string | null>(null);
   const premium = usePremium();
   const applicable = useMemo(() => new Set(inspection.entries.map((e) => e.item.id)), [inspection.entries]);
   // (The parent keys this card by item id, so note state starts fresh for every item.)
+
+  const runPhoto = (uri: string, photoType: PhotoCheckType | null, alreadySaved = false) =>
+    inspection.photo.mutate(
+      { itemId: item.id, uri, photoType, alreadySaved },
+      {
+        // The server is the source of truth for free checks once the backend is live.
+        onError: (e) => {
+          if (e instanceof ApiError && e.code === 'quota_exceeded')
+            router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
+        },
+      },
+    );
 
   const addPhoto = async (source: PhotoSource) => {
     try {
@@ -300,23 +342,14 @@ function ItemCard({
       if (!uri) return;
       // Free tier: 10 AI photo checks per free inspection; the photo is always saved.
       const allowAi = canRunPhotoCheck(premium, inspection.photoChecks.data?.length ?? 0);
-      inspection.photo.mutate(
-        { itemId: item.id, uri, photoType: allowAi ? item.photo_check : null },
-        {
-          // The server is the source of truth for free checks once the backend is live.
-          onError: (e) => {
-            if (e instanceof ApiError && e.code === 'quota_exceeded')
-              router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
-          },
-        },
-      );
+      runPhoto(uri, allowAi ? item.photo_check : null);
       if (item.photo_check && !allowAi) router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
     } catch (e) {
-      Alert.alert(
+      showAlert(
         e instanceof PhotoPermissionError ? 'Permission needed' : 'Couldn’t add the photo',
         e instanceof PhotoPermissionError
           ? tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) })
-          : tr((e as Error).message),
+          : errorText(e),
       );
     }
   };
@@ -397,14 +430,10 @@ function ItemCard({
           <Pressable
             key={uri}
             accessibilityRole="imagebutton"
-            accessibilityLabel={tr('Photo. Long-press to remove.')}
-            onLongPress={() =>
-              Alert.alert('Remove this photo?', undefined, [
-                { text: 'Cancel', style: 'cancel' },
-                { text: 'Remove', style: 'destructive', onPress: () => inspection.removePhoto.mutate({ itemId: item.id, uri }) },
-              ])
-            }>
-            <Image source={{ uri }} style={[styles.thumb, { borderColor: t.border }]} contentFit="cover" />
+            accessibilityLabel={tr('Open the photo')}
+            onPress={() => setViewing(uri)}
+            style={({ pressed }) => pressed && { opacity: 0.7 }}>
+            <Image source={{ uri: photoFileUri(uri) }} style={[styles.thumb, { borderColor: t.border }]} contentFit="cover" />
           </Pressable>
         ))}
         {busy ? (
@@ -413,6 +442,14 @@ function ItemCard({
           </View>
         ) : null}
       </View>
+      <PhotoViewer
+        uri={viewing && photoFileUri(viewing)}
+        onClose={() => setViewing(null)}
+        onRemove={() => {
+          if (viewing) inspection.removePhoto.mutate({ itemId: item.id, uri: viewing });
+          setViewing(null);
+        }}
+      />
       <View style={styles.photoButtons}>
         <Pressable accessibilityRole="button" onPress={() => addPhoto('camera')} style={[styles.photoBtn, { borderColor: t.borderStrong }]}>
           <Ionicons name="camera-outline" size={18} color={t.brand} />
@@ -433,14 +470,24 @@ function ItemCard({
           {item.photo_check ? 'Checking the photo…' : 'Saving…'}
         </AppText>
       ) : null}
-      {inspection.photo.isError && inspection.photo.variables?.itemId === item.id ? (
+      {failed ? (
         <AppText variant="caption" tone="stop">
           {inspection.photo.error instanceof ApiError && inspection.photo.error.code === 'quota_exceeded'
             ? 'Photo saved. You’ve used your free AI photo checks.'
-            : tr('Photo saved, but the AI check failed: {error}', { error: (inspection.photo.error as Error).message })}
+            : tr('Photo saved, but the AI check failed: {error}', { error: tr(errorText(inspection.photo.error)) })}
         </AppText>
       ) : null}
-      <PhotoResults checks={checks} inspection={inspection} applicable={applicable} carVin={inspection.car.data?.vin ?? null} />
+      {failed && !(inspection.photo.error instanceof ApiError && inspection.photo.error.code === 'quota_exceeded') ? (
+        <Pressable accessibilityRole="button" onPress={() => runPhoto(failed.uri, failed.photoType, true)} style={styles.addNote}>
+          <Ionicons name="refresh" size={18} color={t.brand} />
+          <AppText variant="label" tone="brand">
+            Check this photo again
+          </AppText>
+        </Pressable>
+      ) : null}
+      {inspection.car.data ? (
+        <PhotoResults checks={checks} inspection={inspection} applicable={applicable} car={inspection.car.data} />
+      ) : null}
 
       {noteOpen ? (
         <TextInput

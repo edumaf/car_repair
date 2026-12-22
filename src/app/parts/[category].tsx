@@ -2,7 +2,7 @@
 // notes that matter (RAR, fitting) and how to get the exact part (the VIN, at any shop). Fitment is never guessed.
 // No shop links (owner, 2026-12-08: people buy wherever they want).
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -20,6 +20,7 @@ import { radius, space, useTheme } from '@/design/tokens';
 import { BrandCard, ExactPartNote, FittingNote, NoteBox, PARTS_DISCLAIMER } from '@/features/parts/PartsUi';
 import { usePartsCar, type PartsRouteParams } from '@/features/parts/usePartsCar';
 import { useRegion } from '@/hooks/useRegion';
+import { router } from '@/navigation';
 
 export default function PartsCategory() {
   const t = useTheme();

@@ -1,7 +1,6 @@
 // "No VIN yet?": pick year → make → model → powertrain (CLAUDE.md §6.2). Lists come from NHTSA via vehicleClient.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
-import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
@@ -16,6 +15,7 @@ import { ErrorState, LoadingState } from '@/design/components/States';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
 import { tr } from '@/core/i18n/i18n';
+import { router } from '@/navigation';
 
 const THIS_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: THIS_YEAR + 1 - 1990 + 1 }, (_, i) => THIS_YEAR + 1 - i);

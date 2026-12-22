@@ -1,6 +1,6 @@
 // Looks the car up (VIN or year/make/model), shows what we found, collects optional details, saves it.
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,6 +9,7 @@ import { ApiError, type VehicleLookup } from '@/core/api/types';
 import { engineFromDecode, findModelsByName } from '@/core/models/matchModels';
 import type { Powertrain } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
+import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
 import { Button } from '@/design/components/Button';
@@ -22,6 +23,7 @@ import { plural } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { track } from '@/analytics/analytics';
 import type { CarAddedMethod } from '@/core/analyticsEvents';
+import { router } from '@/navigation';
 
 export default function ConfirmCar() {
   const t = useTheme();
@@ -105,13 +107,19 @@ export default function ConfirmCar() {
   const engine = matched ? engineFromDecode(matched, powertrain, d.engineDesc) : null;
 
   const save = async () => {
-    const id = await create.mutateAsync({
-      report: r,
-      powertrain,
-      modelId: matched?.id ?? null,
-      engineId: engine?.id ?? null,
-      ...values,
-    });
+    let id: string;
+    try {
+      id = await create.mutateAsync({
+        report: r,
+        powertrain,
+        modelId: matched?.id ?? null,
+        engineId: engine?.id ?? null,
+        ...values,
+      });
+    } catch (e) {
+      showAlert('Couldn’t save the car', errorText(e));
+      return;
+    }
     track('car_added', { method: p.method ?? (p.vin ? 'vin_typed' : 'ymm'), powertrain, has_report: true });
     openCar(id);
   };

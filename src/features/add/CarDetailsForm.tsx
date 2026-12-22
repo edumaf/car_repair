@@ -5,7 +5,8 @@ import { currencySymbol, defaultMileageUnit, formatNumber } from '@/core/region'
 import type { MileageUnit, SellerType } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
-import { TextField, parseNumber } from '@/design/components/TextField';
+import { parseNumber } from '@/core/parseNumber';
+import { TextField } from '@/design/components/TextField';
 import { space } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
 import { tr } from '@/core/i18n/i18n';

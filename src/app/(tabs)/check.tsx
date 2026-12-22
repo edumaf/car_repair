@@ -1,11 +1,11 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Platform, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { listingClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { tr } from '@/core/i18n/i18n';
 
+import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { CarArt } from '@/design/components/CarArt';
@@ -15,6 +15,7 @@ import { Divider, Row } from '@/design/components/Row';
 import { Screen } from '@/design/components/Screen';
 import { radius, space, useTheme } from '@/design/tokens';
 import { PhotoPermissionError, captureTempPhoto, deleteTempImages, type PhotoSource } from '@/media/photos';
+import { router } from '@/navigation';
 
 /** Where the VIN is: a car outline with the two usual spots marked in road-paint yellow. */
 function VinSpots() {
@@ -43,11 +44,11 @@ export default function CheckScreen() {
       setReading(true);
       const { vin } = await listingClient.readVin(uri);
       if (vin) router.push({ pathname: '/add/vin', params: { vin, from: aiIsSample() ? 'sample' : 'photo' } });
-      else Alert.alert('Couldn’t read the VIN', 'Try again a bit closer, without glare, or type it.');
+      else showAlert('Couldn’t read the VIN', 'Try again a bit closer, without glare, or type it.');
     } catch (e) {
       if (e instanceof PhotoPermissionError)
-        Alert.alert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
-      else Alert.alert('Couldn’t read the VIN', tr((e as Error).message));
+        showAlert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
+      else showAlert('Couldn’t read the VIN', errorText(e));
     } finally {
       if (uri) deleteTempImages([uri]);
       setReading(false);
@@ -56,7 +57,7 @@ export default function CheckScreen() {
   const askSource = () => {
     // The browser preview has no camera and no multi-button alerts: go straight to the photo library there.
     if (Platform.OS === 'web') return void readVinPhoto('library');
-    Alert.alert('Photo of the VIN', 'Door-jamb sticker or the plate at the base of the windshield.', [
+    showAlert('Photo of the VIN', 'Door-jamb sticker or the plate at the base of the windshield.', [
       { text: 'Take a photo', onPress: () => readVinPhoto('camera') },
       { text: 'Choose from photos', onPress: () => readVinPhoto('library') },
       { text: 'Cancel', style: 'cancel' },

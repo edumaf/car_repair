@@ -2,21 +2,23 @@
 // until then this screen explains that and, in dev builds, offers the "simulate premium" switch.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { paywallHeadline, type PaywallPlacement } from '@/core/limits';
 import { META, getMeta } from '@/db/appMeta';
 import { getDb, saveFlag } from '@/db/db';
+import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { RoadScene } from '@/design/components/RoadScene';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
+import { router } from '@/navigation';
 
 const PLANS = [
   {
@@ -75,7 +77,7 @@ export default function Paywall() {
   const buy = () => {
     track('purchase_started', { product: plan });
     if (__DEV__) {
-      Alert.alert(
+      showAlert(
         'Purchases come with the test build',
         'In Expo Go, purchases can’t run. Turn on simulated Premium to try Premium features?',
         [
@@ -91,7 +93,7 @@ export default function Paywall() {
         ],
       );
     } else {
-      Alert.alert('Not available yet', 'Purchases will be available soon.');
+      showAlert('Not available yet', 'Purchases will be available soon.');
     }
   };
 
@@ -186,7 +188,7 @@ export default function Paywall() {
               <Button label="Continue" icon="arrow-forward" onPress={buy} />
               <Pressable
                 accessibilityRole="button"
-                onPress={() => Alert.alert('Nothing to restore yet', 'Purchases arrive with the test build.')}
+                onPress={() => showAlert('Nothing to restore yet', 'Purchases arrive with the test build.')}
                 style={styles.restore}
                 hitSlop={6}>
                 <AppText variant="label" tone="brand">

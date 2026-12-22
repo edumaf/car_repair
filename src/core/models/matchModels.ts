@@ -415,6 +415,15 @@ export function engineFromDecode(
   return hits.length === 1 ? hits[0] : null;
 }
 
+/** The engine this car has: the one the user chose, else the one its VIN decode points to, else unknown. */
+export function engineOfCar(
+  car: { engineId: string | null; powertrain: Powertrain; engineDesc: string | null },
+  model: CarModel | undefined,
+): CarModel['engines'][number] | null {
+  if (!model) return null;
+  return model.engines.find((e) => e.id === car.engineId) ?? engineFromDecode(model, car.powertrain, car.engineDesc);
+}
+
 /** True when the generation's problems differ by engine, i.e. choosing the engine changes what we show. */
 export function engineChangesProblems(model: CarModel): boolean {
   return model.problems.some((p) => !p.engines.includes('all'));

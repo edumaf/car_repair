@@ -1,17 +1,17 @@
 // Compare 2-3 cars side by side (CLAUDE.md §6.8): verdict, repairs, recalls, known problem areas, price, mileage.
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { modelOfCar, problemsFor } from '@/core/models/matchModels';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
-import { priceCheck, type PriceCheckResult } from '@/core/price/priceCheck';
+import type { PriceCheckResult } from '@/core/price/priceCheck';
 import { formatNumber, money, showRepairCosts } from '@/core/region';
-import { VERDICTS, type CostRange, type Verdict } from '@/core/types';
+import type { CostRange, Verdict } from '@/core/types';
 import { complaintGroupLabel } from '@/core/vehicle/labels';
-import { topComplaintGroups } from '@/core/vehicle/normalize';
+import { assessCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
 import { POSSIBLE_SCAM_HEADLINE, VERDICT_HEADLINE } from '@/core/verdict/strings';
+import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
 import { listComparables } from '@/db/comparablesRepository';
 import { getDb } from '@/db/db';
@@ -20,17 +20,20 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { AppText } from '@/design/components/AppText';
 import { Card } from '@/design/components/Card';
 import { Divider } from '@/design/components/Row';
-import { LoadingState } from '@/design/components/States';
+import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
 import { tr, trGen } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
+import { router } from '@/navigation';
 
 interface Column {
   car: CarRecord;
   price: PriceCheckResult;
   farBelow: boolean;
+  /** Null until the inspection has started. */
+  verdict: Verdict | null;
   repairEstimate: CostRange | null;
   possibleScam: boolean;
   problemAreas: string[];
@@ -42,23 +45,17 @@ async function loadColumn(id: string): Promise<Column | null> {
   const car = await getCar(getDb(), id);
   if (!car) return null;
   const comps = await listComparables(getDb(), id);
-  const saved = car.verdictJson ? (JSON.parse(car.verdictJson) as { repairEstimate?: CostRange | null; possibleScam?: boolean }) : {};
-  const model = modelOfCar(car);
-  const modelProblems = model ? problemsFor(model, car.engineId, car.year).relevant : [];
-  const areas = [
-    ...new Set([
-      ...topComplaintGroups(car.report?.complaints ?? null, 3),
-      ...modelProblems.map((p) => p.complaint_group).filter((g): g is string => !!g),
-    ]),
-  ];
-  const price = priceCheck({ askingPrice: car.askingPrice, mileage: car.mileage, year: car.year }, comps);
+  const answers = confirmedAnswers(await getAnswers(getDb(), id));
+  const { result, price } = assessCar(car, answers, comps);
+  const { model, problems: modelProblems, topGroups } = knowledgeOfCar(car);
   return {
     car,
     price,
     farBelow: priceFarBelowSimilar(car.askingPrice, price),
-    repairEstimate: saved.repairEstimate ?? null,
-    possibleScam: !!saved.possibleScam,
-    problemAreas: areas.slice(0, 3).map((g) => tr(complaintGroupLabel(g))),
+    verdict: car.verdict || result.coverage > 0 ? result.verdict : null,
+    repairEstimate: result.repairEstimate,
+    possibleScam: result.possibleScam,
+    problemAreas: topGroups.slice(0, 3).map((g) => tr(complaintGroupLabel(g))),
     commonProblems: model?.too_new
       ? 'too_new'
       : model && !model.not_listed
@@ -82,12 +79,14 @@ export default function CompareScreen() {
 
   if (q.isPending) return <LoadingState label="Comparing…" />;
   const cols = q.data ?? [];
+  if (cols.length < 2)
+    return <ErrorState title="Pick two cars to compare" message="Go to your garage and choose 2 or 3 cars." />;
 
   const rows: { label: string; render: (c: Column) => React.ReactNode }[] = [
     {
       label: 'Verdict',
       render: (c) => {
-        const v = VERDICTS.includes(c.car.verdict as Verdict) ? (c.car.verdict as Verdict) : null;
+        const v = c.verdict;
         return v ? (
           <Tag label={v === 'WALK_AWAY' && c.possibleScam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[v]} color={verdictColor[v]} />
         ) : (

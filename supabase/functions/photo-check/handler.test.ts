@@ -64,6 +64,15 @@ Deno.test('valid photo → filtered findings, no lights for a tire photo, DOT co
   assert(p.calls[0].system.includes('Never estimate repair costs'));
 });
 
+Deno.test('answers in the app’s language', async () => {
+  const p = provider([JSON.stringify(good), JSON.stringify(good)]);
+  const deps = { provider: p, authenticate: auth, log: quiet };
+  await handlePhotoCheck(post({ ...req('tire'), lang: 'ro' }), deps);
+  await handlePhotoCheck(post(req('tire')), deps);
+  assert(p.calls[0].userText.includes('in Romanian'));
+  assert(p.calls[1].userText.includes('in English'));
+});
+
 Deno.test('retries once with validation errors, then 502 and refunds', async () => {
   const q = countingQuota();
   const p = provider(['not json', '{"also": "bad"}']);

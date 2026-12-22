@@ -10,7 +10,7 @@ import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
-import { parseNumber } from '@/design/components/TextField';
+import { parseNumber } from '@/core/parseNumber';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { CarDetailsForm, type CarDetails } from '@/features/add/CarDetailsForm';
 import { useUpdateCar } from '@/hooks/useCars';

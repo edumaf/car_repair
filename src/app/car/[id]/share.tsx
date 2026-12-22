@@ -5,17 +5,20 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useRef, useState, type ComponentRef } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
+import { ApiError } from '@/core/api/types';
 import { getModel } from '@/core/data/knowledge';
+import { tr } from '@/core/i18n/i18n';
 import { showRepairCosts } from '@/core/region';
 import { shareFacts } from '@/core/share/shareFacts';
-import { VERDICTS, type CostRange, type Verdict } from '@/core/types';
+import { assessCar } from '@/core/verdict/carVerdict';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { complaintGroupLabel } from '@/core/vehicle/labels';
 import { confirmedAnswers } from '@/db/answersRepository';
 import { carTitle } from '@/db/carsRepository';
+import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { CarArt } from '@/design/components/CarArt';
@@ -25,6 +28,7 @@ import { VerdictSignal } from '@/design/components/VerdictSignal';
 import { radius, space, themes } from '@/design/tokens';
 import { useInspection } from '@/hooks/useInspection';
 import { usePremium } from '@/hooks/usePremium';
+import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
 import { track } from '@/analytics/analytics';
 
@@ -37,6 +41,7 @@ const W = 360;
 export default function ShareCard() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const inspection = useInspection(id);
+  const { comps } = usePriceCheck(id);
   const premium = usePremium();
   const region = useRegion();
   const [format, setFormat] = useState<'story' | 'post'>('story');
@@ -44,16 +49,16 @@ export default function ShareCard() {
   const [busy, setBusy] = useState(false);
   const t = themes.light; // the card is always light so it looks the same everywhere
 
-  if (inspection.car.isPending) return <LoadingState label="Preparing…" />;
+  if (inspection.car.isPending || inspection.answers.isPending || comps.isPending) return <LoadingState label="Preparing…" />;
   const car = inspection.car.data;
   if (!car) return <ErrorState title="Car not found" message="It may have been removed." />;
-  const verdict = VERDICTS.includes(car.verdict as Verdict) ? (car.verdict as Verdict) : 'INCOMPLETE';
-  const saved = car.verdictJson ? (JSON.parse(car.verdictJson) as { repairEstimate?: CostRange | null; possibleScam?: boolean }) : {};
   const answers = confirmedAnswers(inspection.answers.data ?? {});
+  const { result } = assessCar(car, answers, comps.data ?? []);
+  const verdict = result.verdict;
   const checked = Object.values(answers).filter((a) => a !== 'skip').length;
   const facts = shareFacts({
     recallsCount: car.report?.recalls ? car.report.recalls.length : null,
-    repairEstimate: saved.repairEstimate ?? null,
+    repairEstimate: result.repairEstimate,
     showCosts: showRepairCosts(region),
     knownProblemArea: inspection.topGroups[0] ? complaintGroupLabel(inspection.topGroups[0]) : null,
     checked,
@@ -73,11 +78,11 @@ export default function ShareCard() {
         height: format === 'story' ? 1920 : 1350,
         result: 'tmpfile',
       });
-      if (!(await Sharing.isAvailableAsync())) throw new Error('Sharing isn’t available on this device.');
-      await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: 'Share your check' });
+      if (!(await Sharing.isAvailableAsync())) throw new ApiError('not_configured', 'Sharing isn’t available on this device.');
+      await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: tr('Share your check') });
       track('share_card_shared', { verdict, format });
     } catch (e) {
-      Alert.alert('Couldn’t share', (e as Error).message);
+      showAlert('Couldn’t share', errorText(e));
     } finally {
       setBusy(false);
     }
@@ -104,7 +109,7 @@ export default function ShareCard() {
           </View>
         </View>
         <View style={[styles.panel, { backgroundColor: t.surface }]}>
-          <VerdictSignal verdict={verdict} possibleScam={!!saved.possibleScam} theme={t} />
+          <VerdictSignal verdict={verdict} possibleScam={result.possibleScam} theme={t} />
           {facts.map((f) => (
             <View key={f} style={styles.fact}>
               <Ionicons name="checkmark-circle" size={18} color={t.brand} />

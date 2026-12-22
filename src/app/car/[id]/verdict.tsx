@@ -3,16 +3,17 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { complaintGroupLabel } from '@/core/vehicle/labels';
 import { negotiationScript, sellerQuestions, suggestedOffer, type Tone } from '@/core/verdict/negotiation';
 import { REPAIR_COST_DISCLAIMER, SELF_CHECK_DISCLAIMER } from '@/core/verdict/strings';
-import { computeVerdict, INCOMPLETE_COVERAGE } from '@/core/verdict/verdict';
+import { assessCar } from '@/core/verdict/carVerdict';
+import { INCOMPLETE_COVERAGE } from '@/core/verdict/verdict';
 import { confirmedAnswers } from '@/db/answersRepository';
+import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
 import { Button } from '@/design/components/Button';
@@ -22,7 +23,8 @@ import { CostRangeBar, usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
-import { TextField, parseNumber } from '@/design/components/TextField';
+import { parseNumber } from '@/core/parseNumber';
+import { TextField } from '@/design/components/TextField';
 import { VerdictSignal } from '@/design/components/VerdictSignal';
 import { NightPanel } from '@/design/components/NightPanel';
 import { SectionHead } from '@/design/components/SectionHead';
@@ -37,6 +39,7 @@ import { showRepairCosts } from '@/core/region';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
 import { coverageBucket } from '@/core/analyticsEvents';
+import { router } from '@/navigation';
 
 const STATUS_CHOICES = [
   { value: 'considering', label: 'Still deciding' },
@@ -67,26 +70,16 @@ export default function VerdictScreen() {
   const [tone, setTone] = useState<Tone>('friendly');
   const [price, setPrice] = useState('');
   const region = useRegion();
-  const priceResult = usePriceCheck(id).result;
+  const { comps } = usePriceCheck(id);
   const costs = showRepairCosts(region);
 
   const car = inspection.car.data;
   const answers = useMemo(() => confirmedAnswers(inspection.answers.data ?? {}), [inspection.answers.data]);
-  // Same warning signs as the listing card: phrases in the listing text + price far below similar listings, etc.
-  const listingMatches = useMemo(() => (car ? listingFlagsForCar(car, priceResult) : []), [car, priceResult]);
-  const result = useMemo(() => {
-    if (!car) return null;
-    return computeVerdict({
-      items: inspection.entries.map((e) => e.item),
-      answers,
-      openRecallCount: car.report?.recalls?.length ?? 0,
-      topComplaintGroups: inspection.topGroups,
-      listingFlags: listingMatches.map((m) => m.flag),
-      pricePosition: priceResult?.position ?? 'unknown',
-    });
-  }, [car, inspection.entries, inspection.topGroups, answers, listingMatches, priceResult?.position]);
+  // The answers, the listing's warning signs and the price against similar listings (the garage does the same).
+  const assessment = useMemo(() => (car && comps.data ? assessCar(car, answers, comps.data) : null), [car, answers, comps.data]);
+  const result = assessment?.result ?? null;
 
-  // Save the verdict with the car (garage badge) and give a success/warning haptic when it changes (§12).
+  // Remember that the user saw this verdict, with a success/warning haptic when it changes (§12).
   const signature = result ? `${result.verdict}|${result.possibleScam}` : null;
   useEffect(() => {
     if (!car || !result || inspection.answers.isPending) return;
@@ -95,13 +88,7 @@ export default function VerdictScreen() {
       track('verdict_shown', { verdict: result.verdict, coverage: coverageBucket(result.coverage) });
       update.mutate({
         verdict: result.verdict,
-        verdictJson: JSON.stringify({
-          coverage: result.coverage,
-          repairEstimate: result.repairEstimate,
-          problems: result.problemItems.length,
-          possibleScam: result.possibleScam,
-          signature,
-        }),
+        verdictJson: JSON.stringify({ signature }),
       });
       if (result.verdict !== 'INCOMPLETE') {
         Haptics.notificationAsync(
@@ -112,15 +99,20 @@ export default function VerdictScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature, car?.id, inspection.answers.isPending]);
 
-  if (inspection.car.isPending || inspection.answers.isPending) return <LoadingState label="Working out the verdict…" />;
-  if (!car || !result) return <ErrorState title="Car not found" message="It may have been removed." />;
+  if (inspection.car.isPending || inspection.answers.isPending || comps.isPending)
+    return <LoadingState label="Working out the verdict…" />;
+  if (!car || !assessment || !result) return <ErrorState title="Car not found" message="It may have been removed." />;
 
+  const { listing: listingMatches, price: priceResult } = assessment;
   const questions = sellerQuestions({
     listingFlags: listingMatches.map((m) => m.flag),
     problemItems: result.problemItems,
     recalls: car.report?.recalls ?? [],
   });
-  const offer = costs ? suggestedOffer(car.askingPrice, result.repairEstimate, priceResult?.fairRange?.low ?? null) : null;
+  const fairLow = priceResult.fairRange?.low ?? null;
+  const offer = costs ? suggestedOffer(car.askingPrice, result.repairEstimate, fairLow) : null;
+  // Repairs would push the offer under what similar cars sell for: the offer stops there, so say that instead.
+  const atFairLow = offer != null && fairLow != null && offer > (suggestedOffer(car.askingPrice, result.repairEstimate) ?? 0);
   const issueNames = result.repairs.map((r) => tr(r.cost.name));
   const script = negotiationScript(tone, {
     issues: issueNames.length ? issueNames : result.problemItems.map((i) => i.title),
@@ -134,7 +126,7 @@ export default function VerdictScreen() {
   const copy = async (text: string, what: 'questions' | 'script') => {
     await Clipboard.setStringAsync(text);
     Haptics.selectionAsync().catch(() => {});
-    Alert.alert(
+    showAlert(
       'Copied',
       what === 'script'
         ? 'Script copied. Paste it into a message to the seller.'
@@ -244,7 +236,7 @@ export default function VerdictScreen() {
                 keyboardType="number-pad"
                 value={price}
                 onChangeText={setPrice}
-                placeholder="15,900"
+                placeholder={tr('e.g. 8500')}
               />
               <Button
                 label="Save price"
@@ -255,8 +247,10 @@ export default function VerdictScreen() {
             </View>
           ) : offer != null ? (
             <AppText variant="label">
-              Suggested offer: <AppText variant="bodyStrong">{usd(offer)}</AppText> (asking {usd(car.askingPrice ?? 0)} minus the middle of
-              the repair range)
+              Suggested offer: <AppText variant="bodyStrong">{usd(offer)}</AppText>{' '}
+              {atFairLow
+                ? '(the low end of the fair range for similar cars)'
+                : tr('(asking {price} minus the middle of the repair range)', { price: usd(car.askingPrice ?? 0) })}
             </AppText>
           ) : null}
           <View style={[styles.script, { backgroundColor: t.sunken }]}>
@@ -309,7 +303,8 @@ export default function VerdictScreen() {
         label={result.verdict === 'INCOMPLETE' ? 'Keep checking' : 'Back to the checklist'}
         icon="clipboard-outline"
         kind={result.verdict === 'INCOMPLETE' ? 'primary' : 'ghost'}
-        onPress={() => router.back()}
+        // The checklist itself, also when the verdict was opened from the garage or the car's page.
+        onPress={() => router.dismissTo({ pathname: '/car/[id]/inspect', params: { id } })}
       />
     </FormScroll>
   );

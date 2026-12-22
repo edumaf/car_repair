@@ -4,11 +4,10 @@ import { useMemo } from 'react';
 
 import { photoCheckClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
-import { buildChecklist, flattenChecklist } from '@/core/checklist/buildChecklist';
-import { modelComplaintGroups, modelOfCar, problemsFor } from '@/core/models/matchModels';
+import { flattenChecklist } from '@/core/checklist/buildChecklist';
 import { sanitizePhotoResult } from '@/core/photoCheck/findings';
 import type { PhotoCheckType, Answer } from '@/core/types';
-import { topComplaintGroups } from '@/core/vehicle/normalize';
+import { checklistForCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
 import {
   addPhoto,
   addPhotoCheck,
@@ -38,17 +37,11 @@ export function useInspection(carId: string) {
   const photoChecks = useQuery({ queryKey: inspectionKeys.photoChecks(carId), queryFn: () => listPhotoChecks(getDb(), carId) });
 
   // Known problem areas: NHTSA's top complaint groups plus the ones our model database lists for this engine/year.
-  const model = useMemo(() => (car.data ? modelOfCar(car.data) : undefined), [car.data]);
-  const topGroups = useMemo(() => {
-    const c = car.data;
-    if (!c) return [];
-    return [...new Set([...topComplaintGroups(c.report?.complaints ?? null), ...modelComplaintGroups(model, c.engineId, c.year)])];
-  }, [car.data, model]);
-  const modelProblems = useMemo(
-    () => (model && car.data ? problemsFor(model, car.data.engineId, car.data.year).relevant : []),
-    [model, car.data],
-  );
-  const sections = useMemo(() => (car.data ? buildChecklist({ powertrain: car.data.powertrain }, topGroups) : []), [car.data, topGroups]);
+  const known = useMemo(() => (car.data ? knowledgeOfCar(car.data) : null), [car.data]);
+  const model = known?.model;
+  const topGroups = useMemo(() => known?.topGroups ?? [], [known]);
+  const modelProblems = useMemo(() => known?.problems ?? [], [known]);
+  const sections = useMemo(() => (car.data ? checklistForCar(car.data, topGroups) : []), [car.data, topGroups]);
   const entries = useMemo(() => flattenChecklist(sections), [sections]);
 
   const invalidate = () => {
@@ -73,8 +66,19 @@ export function useInspection(carId: string) {
 
   /** Saves the photo, then (for photo-check items) asks the AI and stores its findings as suggestions. */
   const photo = useMutation({
-    mutationFn: async ({ itemId, uri, photoType }: { itemId: string; uri: string; photoType: PhotoCheckType | null }) => {
-      await addPhoto(getDb(), carId, itemId, uri);
+    mutationFn: async ({
+      itemId,
+      uri,
+      photoType,
+      alreadySaved,
+    }: {
+      itemId: string;
+      uri: string;
+      photoType: PhotoCheckType | null;
+      /** Checking a saved photo again after the AI check failed. */
+      alreadySaved?: boolean;
+    }) => {
+      if (!alreadySaved) await addPhoto(getDb(), carId, itemId, uri);
       invalidate();
       if (!photoType || !car.data) return;
       const c = car.data;

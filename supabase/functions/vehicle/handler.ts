@@ -89,8 +89,8 @@ export async function handleVehicle(req: Request, deps: VehicleDeps): Promise<Re
         now,
       );
       payload = report;
-      // Don't cache a report whose sections all failed (NHTSA hiccup): try again next time.
-      if (report.recalls === null && report.complaints === null) {
+      // Don't keep a report with a part missing (NHTSA hiccup) for a week: try again next time.
+      if (report.recalls === null || report.complaints === null) {
         log({ key_kind: key.split(':')[0], cache: 'skip_partial', latency_ms: Date.now() - started });
         return json(200, payload);
       }

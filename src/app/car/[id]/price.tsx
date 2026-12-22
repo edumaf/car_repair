@@ -3,16 +3,17 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { listingClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { FIELD_FLAGS } from '@/core/data/seed';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 
-import { formatNumber, money, type Region } from '@/core/region';
+import { currencySymbol, formatNumber, money, type Region } from '@/core/region';
 import type { PricePosition } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
+import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
@@ -21,7 +22,8 @@ import { Card } from '@/design/components/Card';
 import { Divider } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
-import { TextField, parseNumber } from '@/design/components/TextField';
+import { parseNumber } from '@/core/parseNumber';
+import { TextField } from '@/design/components/TextField';
 import { space, useTheme, type SignalColor } from '@/design/tokens';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
@@ -91,8 +93,8 @@ export default function PriceCheckScreen() {
       setReadFrom(aiIsSample() ? 'sample' : 'ai');
     } catch (e) {
       if (e instanceof PhotoPermissionError)
-        Alert.alert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
-      else Alert.alert('Couldn’t read the screenshot', tr((e as Error).message));
+        showAlert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
+      else showAlert('Couldn’t read the screenshot', errorText(e));
     } finally {
       deleteTempImages(uris);
       setReading(false);
@@ -102,6 +104,7 @@ export default function PriceCheckScreen() {
   if (car.isPending || comps.isPending) return <LoadingState label="Loading…" />;
   if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
   const c = car.data;
+  const symbolFirst = region !== 'ro' && region !== 'eu';
   const unit = c.mileageUnit;
   const price = parseNumber(form.price);
 
@@ -145,7 +148,9 @@ export default function PriceCheckScreen() {
             <AppText variant="caption" tone="muted">
               {result.note === 'need_mileage'
                 ? 'Add this car’s mileage for a fair range.'
-                : 'Add at least 3 listings with mileage for a fair range.'}
+                : result.note === 'too_different'
+                  ? 'This car has far more mileage than these listings. Add some with a similar mileage.'
+                  : 'For a fair range, add at least 3 listings with mileage, from the same year or one year apart.'}
             </AppText>
           </>
         ) : (
@@ -234,6 +239,8 @@ export default function PriceCheckScreen() {
         ) : null}
         <TextField
           label="Price"
+          prefix={symbolFirst ? currencySymbol(region) || undefined : undefined}
+          suffix={symbolFirst ? undefined : currencySymbol(region)}
           keyboardType="number-pad"
           value={form.price}
           onChangeText={(v) => setForm({ ...form, price: v })}

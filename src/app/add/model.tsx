@@ -4,7 +4,7 @@
 // (nothing is saved to the garage) and swaps itself for that car's parts.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQueryClient } from '@tanstack/react-query';
-import { router, useLocalSearchParams, useNavigation } from 'expo-router';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
@@ -36,6 +36,7 @@ import { YearChoice } from '@/features/add/YearChoice';
 import { EngineChoice, engineDescription, type EngineValue } from '@/features/add/EngineChoice';
 import { fuelLabel } from '@/core/vehicle/labels';
 import { useRegion } from '@/hooks/useRegion';
+import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
 import { Button } from '@/design/components/Button';
@@ -48,6 +49,7 @@ import { useCar, useCars, useCreateCar, useUpdateCar } from '@/hooks/useCars';
 import { tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { track } from '@/analytics/analytics';
+import { router } from '@/navigation';
 
 type Step = 'make' | 'model' | 'generation' | 'engine' | 'year' | 'fuel' | 'save' | 'manual';
 
@@ -223,12 +225,18 @@ export default function PickModel() {
       body: pageBody,
       powertrain: engine ? null : unsureFuel,
     });
-    const id = await create.mutateAsync({
-      report,
-      modelId: listed ? null : model.id,
-      engineId: listed ? null : (engine?.id ?? null),
-      ...values,
-    });
+    let id: string;
+    try {
+      id = await create.mutateAsync({
+        report,
+        modelId: listed ? null : model.id,
+        engineId: listed ? null : (engine?.id ?? null),
+        ...values,
+      });
+    } catch (e) {
+      showAlert('Couldn’t save the car', errorText(e));
+      return;
+    }
     track('car_added', { method: 'model_list', powertrain: report.decode.powertrain, has_report: false });
     openCar(id);
   };

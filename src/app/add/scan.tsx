@@ -2,9 +2,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -13,17 +12,14 @@ import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
+import { router } from '@/navigation';
 
 const FRAME_H = 150;
 
 function SweepLine({ color }: { color: string }) {
   const y = useSharedValue(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then(setReduceMotion)
-      .catch(() => {});
-  }, []);
+  const reduceMotion = useReduceMotion();
   useEffect(() => {
     if (!reduceMotion) y.value = withRepeat(withTiming(FRAME_H - 4, { duration: 1400, easing: Easing.inOut(Easing.quad) }), -1, true);
   }, [reduceMotion, y]);

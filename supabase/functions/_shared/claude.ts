@@ -4,10 +4,14 @@ import Anthropic from 'npm:@anthropic-ai/sdk@0.135.0';
 import { toClaudeSchema } from './claudeSchema.ts';
 import { retryInstruction, VisionError, type VisionProvider, type VisionRequest, type VisionResult } from './vision.ts';
 
+/** Only failures this fast are tried again, so an answer always comes before the app stops waiting (45 s). */
+const QUICK_FAILURE_MS = 4_000;
+
 type Effort = 'low' | 'medium' | 'high';
 
 export function createClaudeProvider(opts: { apiKey: string; model: string; effort: Effort; timeoutMs: number }): VisionProvider {
-  const client = new Anthropic({ apiKey: opts.apiKey, timeout: opts.timeoutMs, maxRetries: 1 });
+  // The SDK would also try again after a timeout, and the phone gives up before that ends: we retry ourselves.
+  const client = new Anthropic({ apiKey: opts.apiKey, timeout: opts.timeoutMs, maxRetries: 0 });
 
   return {
     name: 'claude',
@@ -34,9 +38,8 @@ export function createClaudeProvider(opts: { apiKey: string; model: string; effo
         );
       }
 
-      let res: Anthropic.Message;
-      try {
-        res = await client.messages.create({
+      const ask = () =>
+        client.messages.create({
           model: opts.model,
           // Pay only for what's generated; headroom covers adaptive thinking + the ~700-token answer.
           max_tokens: 4096,
@@ -46,6 +49,16 @@ export function createClaudeProvider(opts: { apiKey: string; model: string; effo
             effort: opts.effort,
             format: { type: 'json_schema', schema: toClaudeSchema(req.jsonSchema) as Record<string, unknown> },
           },
+        });
+      let res: Anthropic.Message;
+      try {
+        const started = Date.now();
+        res = await ask().catch((e) => {
+          // Busy or a hiccup, answered right away: worth one more try.
+          const status = e instanceof Anthropic.APIError ? e.status : undefined;
+          const quick = Date.now() - started < QUICK_FAILURE_MS;
+          if (!quick || !(status === 429 || (status !== undefined && status >= 500))) throw e;
+          return new Promise((r) => setTimeout(r, 800)).then(ask);
         });
       } catch (e) {
         if (e instanceof Anthropic.APIConnectionTimeoutError) throw new VisionError(504, 'model timeout');

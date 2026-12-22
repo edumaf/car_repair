@@ -1,13 +1,12 @@
 // "About this model" (CLAUDE.md §20.2): strengths, commonly reported problems for the car's engine and year, buying
 // tips. Data from data/models/*.json (AI-drafted, mechanic-reviewed); never a diagnosis of this particular car.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { ModelProblem } from '@/core/data/knowledgeSchema';
 import { getRepairCost } from '@/core/data/seed';
-import { adviceFor, modelOfCar, engineChangesProblems, engineFromDecode, findModelsByName, problemsFor } from '@/core/models/matchModels';
+import { adviceFor, modelOfCar, engineChangesProblems, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { showRepairCosts } from '@/core/region';
 import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
@@ -21,6 +20,7 @@ import { useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
 import { SectionHead } from '@/design/components/SectionHead';
 import { tr, trGen } from '@/core/i18n/i18n';
+import { router } from '@/navigation';
 
 /** Severity as one plain word next to a colored dot (the dot is never the only signal, CLAUDE.md §12). */
 const SEVERITY_WORD = { info: 'Good to know', minor: 'Minor', major: 'Major', critical: 'Serious' } as const;
@@ -36,7 +36,7 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
       accessibilityRole="button"
       accessibilityState={{ expanded: open }}
       accessibilityLabel={tr(problem.title)}
-      accessibilityHint={open ? 'Hides details' : 'Shows what to check'}
+      accessibilityHint={tr(open ? 'Hides details' : 'Shows what to check')}
       onPress={() => setOpen((x) => !x)}
       style={{ gap: space.sm }}>
       <View style={styles.problemHead}>
@@ -149,10 +149,8 @@ export function ModelCard({ car }: { car: CarRecord }) {
     );
   }
 
-  // The engine the user chose, else the one the VIN decode points to (size + fuel), else none.
-  const chosen = model.engines.find((e) => e.id === car.engineId) ?? null;
-  const fromVin = chosen ? null : engineFromDecode(model, car.powertrain, car.engineDesc);
-  const engine = chosen ?? fromVin;
+  const engine = engineOfCar(car, model);
+  const fromVin = !!engine && engine.id !== car.engineId;
   const { relevant, other } = problemsFor(model, engine?.id ?? null, car.year);
   const fuelEngines = model.engines.filter((e) => e.fuel === car.powertrain);
   const chooseFrom = fuelEngines.length ? fuelEngines : model.engines;
@@ -183,7 +181,8 @@ export function ModelCard({ car }: { car: CarRecord }) {
                 choices={chooseFrom.map((e) => ({ value: e.id, label: trGen(e.name) }))}
                 value={engine?.id ?? null}
                 onChange={(id) => {
-                  update.mutate({ engineId: id });
+                  // The engine says the fuel too, so the checklist and the parts follow it.
+                  update.mutate({ engineId: id, powertrain: chooseFrom.find((e) => e.id === id)?.fuel });
                   setChoosing(false);
                 }}
               />

@@ -9,6 +9,7 @@ import {
   countPhotoChecks,
   getAnswers,
   listPhotoChecks,
+  photosOfCar,
   removePhoto,
   setAnswer,
   setDecision,
@@ -72,6 +73,37 @@ describe('answersRepository', () => {
     await deleteCar(db, carId);
     expect(await getAnswers(db, carId)).toEqual({});
     expect(await countPhotoChecks(db, carId)).toBe(0);
+  });
+
+  it('keeps everything when a note, an answer and photos are saved at the same moment', async () => {
+    await Promise.all([
+      setNote(db, carId, 'tire_tread', 'left low'),
+      setAnswer(db, carId, 'tire_tread', 'problem'),
+      addPhoto(db, carId, 'tire_tread', 'file:///a.jpg'),
+      addPhoto(db, carId, 'tire_tread', 'file:///b.jpg'),
+    ]);
+    expect((await getAnswers(db, carId)).tire_tread).toMatchObject({
+      answer: 'problem',
+      note: 'left low',
+      photoUris: ['file:///a.jpg', 'file:///b.jpg'],
+    });
+    const id = await addPhotoCheck(db, carId, 'tire_tread', 'file:///a.jpg', RESULT, false);
+    await Promise.all([setDecision(db, id, 'tread_low', 'confirmed'), setDecision(db, id, 'cupping', 'dismissed')]);
+    expect((await listPhotoChecks(db, carId))[0].decisions).toEqual({ tread_low: 'confirmed', cupping: 'dismissed' });
+  });
+
+  it('a failed save does not block the next one', async () => {
+    const bad = setAnswer(db, carId, 'vin_match', 'maybe' as never);
+    const good = setAnswer(db, carId, 'vin_match', 'ok');
+    await expect(bad).rejects.toThrow();
+    await good;
+    expect(confirmedAnswers(await getAnswers(db, carId))).toEqual({ vin_match: 'ok' });
+  });
+
+  it('lists every photo of a car, so its files can be deleted with it', async () => {
+    await addPhoto(db, carId, 'tire_tread', 'file:///a.jpg');
+    await addPhoto(db, carId, 'rust_body', 'file:///b.jpg');
+    expect((await photosOfCar(db, carId)).sort()).toEqual(['file:///a.jpg', 'file:///b.jpg']);
   });
 
   it('rejects invalid answers', async () => {

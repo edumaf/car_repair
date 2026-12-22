@@ -42,8 +42,8 @@ export const roundTo50 = (n: number) => Math.round(n / 50) * 50;
 export function suggestedOffer(askingPrice: number | null, estimate: CostRange | null, fairRangeLow: number | null = null): number | null {
   if (askingPrice == null || askingPrice <= 0 || !estimate) return null;
   let offer = askingPrice - (estimate.low + estimate.high) / 2;
-  if (fairRangeLow != null) offer = Math.max(offer, fairRangeLow);
-  offer = Math.min(offer, askingPrice);
+  // (A car already priced under the fair range has no floor: repairs still come off its price.)
+  if (fairRangeLow != null && fairRangeLow < askingPrice) offer = Math.max(offer, fairRangeLow);
   return Math.max(0, roundTo50(offer));
 }
 

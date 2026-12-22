@@ -10,7 +10,7 @@ import {
   postProcessPhoto,
 } from '../_shared/photoContract.ts';
 import { allowAllQuota, resolveDay, type Quota } from '../_shared/quota.ts';
-import { VisionError, type VisionProvider, type VisionUsage } from '../_shared/vision.ts';
+import { CORRECTION_BEFORE_MS, VisionError, type VisionProvider, type VisionUsage } from '../_shared/vision.ts';
 
 const MAX_IMAGE_BASE64_CHARS = 4_000_000;
 
@@ -77,7 +77,7 @@ export async function handlePhotoCheck(req: Request, deps: PhotoDeps): Promise<R
     let result = await provider.generate(base);
     let out = parsePhotoText(result.text);
     add(result.usage);
-    if (!out.ok) {
+    if (!out.ok && Date.now() - started < CORRECTION_BEFORE_MS) {
       attempts = 2;
       result = await provider.generate({ ...base, retry: { previousText: result.text, errors: out.errors } });
       out = parsePhotoText(result.text);

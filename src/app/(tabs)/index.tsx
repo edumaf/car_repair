@@ -1,6 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getModel } from '@/core/data/knowledge';
@@ -10,9 +9,11 @@ import { checklistProgress } from '@/core/checklist/buildChecklist';
 import { answerSummaries } from '@/db/answersRepository';
 import { getDb } from '@/db/db';
 import { useQuery } from '@tanstack/react-query';
-import { VERDICTS, type CarStatus, type Verdict } from '@/core/types';
+import type { CarStatus, Verdict } from '@/core/types';
+import { assessCar, verdictIsNext } from '@/core/verdict/carVerdict';
 import { POSSIBLE_SCAM_HEADLINE, VERDICT_HEADLINE } from '@/core/verdict/strings';
 import { carTitle, type CarRecord } from '@/db/carsRepository';
+import { comparablesByCar } from '@/db/comparablesRepository';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { CarArt } from '@/design/components/CarArt';
@@ -27,8 +28,11 @@ import { usePremium } from '@/hooks/usePremium';
 import { plural, tr, trGen } from '@/core/i18n/i18n';
 import { openCarStep } from '@/features/car/openCar';
 import { gaugeSegments } from '@/core/report/lamps';
+import { router } from '@/navigation';
 
 type Progress = { checked: number; total: number };
+/** The verdict to show on a car's card. */
+type Shown = { verdict: Verdict; possibleScam: boolean };
 
 const SEGMENTS = 12;
 
@@ -42,28 +46,28 @@ function NextStep({
 }: {
   car: CarRecord;
   progress: Progress;
+  /** Null until the verdict is the next thing to look at. */
   verdict: Verdict | null;
   verdictLabel: string | null;
   /** This car is the banner's "Continue" button: don't repeat the word here. */
   resumed?: boolean;
 }) {
   const t = useTheme();
-  const decided = verdict && verdict !== 'INCOMPLETE';
   const started = progress.checked > 0;
   const go = () =>
-    decided
+    verdict
       ? openCarStep(car.id, 'verdict')
       : started
         ? openCarStep(car.id, 'inspect')
         : router.push({ pathname: '/car/[id]', params: { id: car.id } }); // the report gates the free inspection
-  const action = decided ? 'See the verdict' : started ? 'Continue' : 'Start the inspection';
+  const action = verdict ? 'See the verdict' : started ? 'Continue' : 'Start the inspection';
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={tr(action)}
       onPress={go}
       style={({ pressed }) => [styles.next, { borderTopColor: t.border, opacity: pressed ? 0.7 : 1 }]}>
-      {decided ? (
+      {verdict ? (
         <View style={styles.verdictLine}>
           <View style={[styles.verdictDot, { backgroundColor: t[verdictColor[verdict]] }]} />
           <AppText
@@ -112,6 +116,7 @@ function NextStep({
 function CarCard({
   car,
   progress,
+  shown,
   selecting,
   selected,
   onSelect,
@@ -119,6 +124,7 @@ function CarCard({
 }: {
   car: CarRecord;
   progress: Progress;
+  shown: Shown | null;
   selecting?: boolean;
   selected?: boolean;
   onSelect?: () => void;
@@ -126,9 +132,8 @@ function CarCard({
 }) {
   const t = useTheme();
   const recalls = car.report?.recalls?.length;
-  const verdict = VERDICTS.includes(car.verdict as Verdict) ? (car.verdict as Verdict) : null;
-  const scam = !!car.verdictJson && (JSON.parse(car.verdictJson) as { possibleScam?: boolean }).possibleScam === true;
-  const verdictLabel = verdict ? (verdict === 'WALK_AWAY' && scam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[verdict]) : null;
+  const verdict = shown?.verdict ?? null;
+  const verdictLabel = shown ? (shown.possibleScam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[shown.verdict]) : null;
   const facts = [
     car.askingPrice != null ? money(car.askingPrice) : null,
     car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null,
@@ -190,20 +195,38 @@ export default function GarageScreen() {
   const premium = usePremium();
   const summaries = useQuery({ queryKey: [...carKeys.all, 'progress'], queryFn: () => answerSummaries(getDb()) });
   const progressOf = (c: CarRecord): Progress => checklistProgress(c.powertrain, summaries.data?.[c.id]?.answers ?? {});
-  // The inspection you were in the middle of most recently (for the "Continue" button).
+  const comps = useQuery({ queryKey: [...carKeys.all, 'comparables'], queryFn: () => comparablesByCar(getDb()) });
+  // Worked out from the current answers, listing and price, so a card never shows a verdict from before a change.
+  const shownVerdicts = useMemo(() => {
+    const out: Record<string, Shown> = {};
+    for (const c of cars.data ?? []) {
+      const answers = summaries.data?.[c.id]?.answers ?? {};
+      const { result } = assessCar(c, answers, comps.data?.[c.id] ?? []);
+      if (verdictIsNext(c.verdict, result.verdict, checklistProgress(c.powertrain, answers)))
+        out[c.id] = { verdict: result.verdict, possibleScam: result.possibleScam };
+    }
+    return out;
+  }, [cars.data, summaries.data, comps.data]);
+  // The inspection you were in the middle of most recently (for the "Continue" button). Not for cars already
+  // bought or passed on.
   const resume = list
-    .filter((c) => (!c.verdict || c.verdict === 'INCOMPLETE') && progressOf(c).checked > 0)
+    .filter((c) => c.status === 'considering' && !shownVerdicts[c.id] && progressOf(c).checked > 0)
     .sort((a, b) => (summaries.data?.[b.id]?.lastAt ?? 0) - (summaries.data?.[a.id]?.lastAt ?? 0))[0];
   const [filter, setFilter] = useState<'all' | CarStatus>('all');
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
 
-  if (cars.isSuccess && list.length > 0) {
+  // Still opening the database: nothing yet, instead of flashing "Check your first car" at someone with cars.
+  if (cars.isPending || summaries.isPending || comps.isPending) return <Screen>{null}</Screen>;
+
+  if (list.length > 0) {
     // Answering checks or adding the car counts as activity; opening the verdict (which saves it) doesn't.
     const activity = (c: CarRecord) => Math.max(summaries.data?.[c.id]?.lastAt ?? 0, c.createdAt ?? 0);
     const sorted = [...list].sort((a, b) => activity(b) - activity(a));
-    const shown = filter === 'all' ? sorted : sorted.filter((c) => c.status === filter);
-    const decided = list.filter((c) => c.verdict && c.verdict !== 'INCOMPLETE').length;
+    // The filters only show with 3 cars or more; removing one must not leave a filter on that nobody can see.
+    const filters = list.length > 2;
+    const shown = filter === 'all' || !filters ? sorted : sorted.filter((c) => c.status === filter);
+    const decided = Object.keys(shownVerdicts).length;
     const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= 3 ? s : [...s, id]));
     return (
       <Screen>
@@ -234,7 +257,7 @@ export default function GarageScreen() {
             <Button label="Check another car" kind="road" icon="add" onPress={() => router.navigate('/check')} />
           ) : null}
         </NightPanel>
-        {list.length > 2 ? <ChoiceChips choices={FILTERS} value={filter} onChange={setFilter} /> : null}
+        {filters ? <ChoiceChips choices={FILTERS} value={filter} onChange={setFilter} /> : null}
         {selecting ? (
           <AppText variant="label" tone="muted">
             Pick 2 or 3 cars to compare ({selected.length}/3).
@@ -245,6 +268,7 @@ export default function GarageScreen() {
             key={c.id}
             car={c}
             progress={progressOf(c)}
+            shown={shownVerdicts[c.id] ?? null}
             selecting={selecting}
             selected={selected.includes(c.id)}
             onSelect={() => toggle(c.id)}

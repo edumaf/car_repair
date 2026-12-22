@@ -1,5 +1,5 @@
 // One error code: meaning, whether it's OK to drive, likely causes (most likely first), what you can check.
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { lookupCode } from '@/core/diagnose/codes';
@@ -9,6 +9,7 @@ import { Card } from '@/design/components/Card';
 import { SeverityTag } from '@/design/components/Tag';
 import { space, useTheme } from '@/design/tokens';
 import { CauseList, DIAGNOSE_DISCLAIMER, UrgencyBanner } from '@/features/diagnose/Diagnosis';
+import { router } from '@/navigation';
 
 export default function CodeScreen() {
   const t = useTheme();

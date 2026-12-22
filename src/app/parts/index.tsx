@@ -1,7 +1,7 @@
 // "Parts for each car" (owner decision 2026-12-07): the part categories that apply to this car, as a grid.
 // The car is a saved car (?carId=) or one picked make → model → engine → year (route params; nothing is saved).
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { partsCarToParams } from '@/core/parts/params';
@@ -13,6 +13,7 @@ import { radius, space, useTheme } from '@/design/tokens';
 import { CategoryTile, GearboxChips, PARTS_DISCLAIMER, PartsHero } from '@/features/parts/PartsUi';
 import { usePartsCar, type PartsRouteParams } from '@/features/parts/usePartsCar';
 import { useRegion } from '@/hooks/useRegion';
+import { router } from '@/navigation';
 
 export default function PartsHome() {
   const t = useTheme();

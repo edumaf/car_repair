@@ -73,6 +73,21 @@ describe('priceCheck', () => {
     expect(r.stats!.max).toBe(9_100);
   });
 
+  it('never prices a car higher for having more miles', () => {
+    const odd = [
+      { price: 8_000, mileage: 60_000, year: 2016 },
+      { price: 9_000, mileage: 80_000, year: 2016 },
+      { price: 10_000, mileage: 100_000, year: 2016 },
+    ];
+    expect(priceCheck({ askingPrice: 9_000, mileage: 200_000, year: 2016 }, odd).predicted).toBe(9_000);
+  });
+
+  it('gives no fair range far outside the listings, instead of a price near zero', () => {
+    const r = priceCheck({ askingPrice: 3_000, mileage: 220_000, year: 2016 }, comps);
+    expect(r).toMatchObject({ note: 'too_different', predicted: null, fairRange: null, position: 'unknown' });
+    expect(r.stats!.count).toBe(4);
+  });
+
   it('handles no comps and junk prices', () => {
     expect(priceCheck({ askingPrice: 1, mileage: 1, year: 1 }, []).note).toBe('no_comps');
     expect(priceCheck({ askingPrice: 1, mileage: 1, year: 1 }, [{ price: 0, mileage: 1, year: 1 }]).note).toBe('no_comps');

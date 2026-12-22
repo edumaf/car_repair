@@ -56,6 +56,19 @@ Deno.test('builds a report by VIN and caches it', async () => {
   assertEquals(calls.length, n); // served from cache
 });
 
+Deno.test('a report with a part missing is not kept for a week', async () => {
+  const cache = memoryCache();
+  const http = (url: string) => {
+    if (/DecodeVinValues/.test(url)) return Promise.resolve(decode);
+    if (/recallsByVehicle/.test(url)) return Promise.reject(new Error('down'));
+    return Promise.resolve({ count: 0, results: [], Results: [] });
+  };
+  const res = await handleVehicle(post({ vin: '2HGFC2F78JH900001' }), { authenticate: auth(), http, cache, now: () => 2000, log: quiet });
+  const body = await res.json();
+  assertEquals([body.recalls, body.complaints !== null], [null, true]);
+  assertEquals(cache.store.size, 0);
+});
+
 Deno.test('expired cache entries are refreshed', async () => {
   const { http, calls } = fakeHttp([[/DecodeVinValues/, decode]]);
   const cache = memoryCache();

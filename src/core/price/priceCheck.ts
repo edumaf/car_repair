@@ -20,12 +20,14 @@ export interface PriceCheckResult {
   /** Always present when there's at least one comp. */
   stats: { min: number; median: number; max: number; count: number } | null;
   /** Why the result is limited, for the UI. */
-  note: 'ok' | 'need_more_comps' | 'need_mileage' | 'no_comps';
+  note: 'ok' | 'need_more_comps' | 'need_mileage' | 'too_different' | 'no_comps';
   compsUsed: number;
 }
 
 export const MIN_COMPS_FOR_FIT = 3;
 const MIN_BAND_SHARE = 0.05;
+/** A fitted price under this share of the cheapest listing is a guess far outside the listings. */
+const MIN_PREDICTED_SHARE = 0.4;
 
 const round50 = (n: number) => Math.round(n / 50) * 50;
 
@@ -75,8 +77,13 @@ export function priceCheck(
     };
   }
 
-  const { a, b } = linearFit(withMileage.map((c) => ({ x: c.mileage, y: c.price })));
-  const predictedRaw = Math.max(0, a + b * car.mileage);
+  let { a, b } = linearFit(withMileage.map((c) => ({ x: c.mileage, y: c.price })));
+  // More miles never make a car dearer: when a handful of listings suggests it (trim, condition), use their average.
+  if (b > 0) [a, b] = [withMileage.reduce((s, c) => s + c.price, 0) / withMileage.length, 0];
+  const predictedRaw = a + b * car.mileage;
+  // The line runs below the ground: this car has far more miles than the listings, so they say nothing about it.
+  if (predictedRaw < stats.min * MIN_PREDICTED_SHARE)
+    return { position: 'unknown', predicted: null, fairRange: null, stats, note: 'too_different', compsUsed: pool.length };
   const residuals = withMileage.map((c) => c.price - (a + b * c.mileage));
   const dof = Math.max(1, withMileage.length - 2);
   const sd = Math.sqrt(residuals.reduce((s, r) => s + r * r, 0) / dof);

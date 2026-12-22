@@ -29,12 +29,10 @@ export async function migrate(db: SQLiteDatabase): Promise<void> {
   const current = row?.user_version ?? 0;
   for (let v = current; v < MIGRATIONS.length; v++) {
     // Browser preview has no exclusive transactions; a plain transaction is fine there (single tab).
-    if (Platform.OS === 'web') await db.withTransactionAsync(() => db.execAsync(MIGRATIONS[v]));
-    else
-      await db.withExclusiveTransactionAsync(async (txn) => {
-        await txn.execAsync(MIGRATIONS[v]);
-      });
-    await db.execAsync(`PRAGMA user_version = ${v + 1}`);
+    // The version changes with the tables, in one step: an app closed in between would run the same change twice.
+    const sql = `${MIGRATIONS[v]}\nPRAGMA user_version = ${v + 1};`;
+    if (Platform.OS === 'web') await db.withTransactionAsync(() => db.execAsync(sql));
+    else await db.withExclusiveTransactionAsync((txn) => txn.execAsync(sql));
   }
 }
 
@@ -100,11 +98,15 @@ export async function saveApiMode(mode: ApiMode): Promise<void> {
   await setMeta(getDb(), META.apiMode, mode);
 }
 
-/** "Delete all my data" (CLAUDE.md §10): every car, answer, photo check, comparable and setting on this phone. */
+/**
+ * "Delete all my data" (CLAUDE.md §10): every car, answer, photo check, comparable and saved choice on this phone. The
+ * language, the region and "don't count my usage" stay: they say nothing about the user, and undoing them would be a
+ * surprise.
+ */
 export async function wipeLocalData(): Promise<void> {
   const db = getDb();
-  await db.execAsync('DELETE FROM photo_checks; DELETE FROM answers; DELETE FROM comparables; DELETE FROM cars; DELETE FROM app_meta;');
+  await db.execAsync('DELETE FROM photo_checks; DELETE FROM answers; DELETE FROM comparables; DELETE FROM cars;');
+  await db.runAsync('DELETE FROM app_meta WHERE key NOT IN (?, ?, ?)', META.lang, META.region, META.analyticsOff);
   await setMeta(db, META.dataVersion, DATA_VERSION);
-  setFlags({ onboardingDone: false, firstPaywallShown: false, simulatePremium: false, analyticsOff: false });
-  setAnalyticsOptOut(false);
+  setFlags({ onboardingDone: false, firstPaywallShown: false, simulatePremium: false });
 }

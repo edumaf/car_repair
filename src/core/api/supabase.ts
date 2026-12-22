@@ -15,12 +15,36 @@ export function getSupabase(): SupabaseClient {
   return client;
 }
 
-/** Returns a valid access token, signing in anonymously on first use. */
-export async function getAccessToken(forceNew = false): Promise<string> {
+const offline = (e: { name: string } | null | undefined) => e?.name === 'AuthRetryableFetchError';
+const NO_CONNECTION = 'No connection. Check your internet and try again.';
+
+let pending: Promise<string> | null = null;
+
+/**
+ * Returns a valid access token, signing in anonymously on first use. `refused`: the server didn't take the current
+ * one. One request at a time: two first calls together would create two accounts.
+ */
+export function getAccessToken(refused = false): Promise<string> {
+  const next = pending ? pending.catch(() => undefined).then(() => fetchToken(refused)) : fetchToken(refused);
+  pending = next;
+  const done = () => {
+    if (pending === next) pending = null;
+  };
+  next.then(done, done);
+  return next;
+}
+
+async function fetchToken(refused: boolean): Promise<string> {
   const auth = getSupabase().auth;
-  if (!forceNew) {
-    const { data } = await auth.getSession();
-    if (data.session) return data.session.access_token;
+  // The account id carries the free checks and the purchase, so a new account is the last resort: only when there is
+  // none yet or the server says it no longer exists, never because the connection dropped.
+  const current = await auth.getSession();
+  if (offline(current.error)) throw new ApiError('network', NO_CONNECTION);
+  if (current.data.session) {
+    if (!refused) return current.data.session.access_token;
+    const renewed = await auth.refreshSession();
+    if (renewed.data.session) return renewed.data.session.access_token;
+    if (offline(renewed.error)) throw new ApiError('network', NO_CONNECTION);
   }
   const { data, error } = await auth.signInAnonymously();
   if (error || !data.session) {

@@ -2,7 +2,7 @@
 //   npx tsx scripts/i18n-extract.ts            → prints missing Romanian keys as JSON (to paste and translate)
 //   npx tsx scripts/i18n-extract.ts --stale    → also lists ro.json keys no longer used
 // What counts as visible: JSX text; string literals used as JSX children (incl. `a ? 'x' : 'y'`); string props
-// in TEXT_PROPS; `title:`-like object properties; arguments of t(), tk(), plural() and Alert.alert(); ApiError messages.
+// in TEXT_PROPS; `title:`-like object properties; arguments of t(), tk(), plural() and showAlert(); ApiError messages.
 // Template literals with ${…} in those places can't be keys: they're reported as "dynamic" to rewrite with t().
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -52,6 +52,15 @@ function files(dir: string): string[] {
     return /\.(tsx?|ts)$/.test(name) && !/\.test\.tsx?$/.test(name) && name !== 'i18n.ts' ? [p] : [];
   });
 }
+
+/** `{…} as const` and `{…} satisfies X` → the object itself. */
+const unwrap = (e: ts.Expression): ts.Expression =>
+  ts.isAsExpression(e) || ts.isSatisfiesExpression(e) || ts.isParenthesizedExpression(e) ? unwrap(e.expression) : e;
+/** tr(open ? 'Hide' : 'Show') → both texts. */
+const branches = (e: ts.Expression): ts.Expression[] => {
+  const x = unwrap(e);
+  return ts.isConditionalExpression(x) ? [...branches(x.whenTrue), ...branches(x.whenFalse)] : [x];
+};
 
 const hasLetters = (s: string) => /[A-Za-z]{2,}/.test(s);
 /** JSX text the way React renders it: lines trimmed, inner newlines collapsed. */
@@ -131,7 +140,7 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
         } else if (ts.isCallExpression(n)) {
           const callee = n.expression.getText(src);
           const isT = T_FUNCS.has(callee);
-          const isAlert = callee === 'Alert.alert';
+          const isAlert = callee === 'showAlert';
           if (isT || isAlert) {
             const args =
               isT && callee !== 'plural'
@@ -140,8 +149,10 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
                   ? n.arguments.slice(1, 3)
                   : n.arguments.slice(0, 2);
             for (const a of args) {
-              if (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) add(a.text, a, isT);
-              else if (ts.isTemplateExpression(a) && isT) dynamic.push({ key: a.getText(src), where: where(a) });
+              for (const x of branches(a)) {
+                if (ts.isStringLiteral(x) || ts.isNoSubstitutionTemplateLiteral(x)) add(x.text, x, isT);
+              }
+              if (ts.isTemplateExpression(a) && isT) dynamic.push({ key: a.getText(src), where: where(a) });
             }
             // Alert button texts: [{ text: '…' }]
             if (isAlert && n.arguments[2] && ts.isArrayLiteralExpression(n.arguments[2])) {
@@ -162,7 +173,7 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
           add(n.text, n);
         } else if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && /^[A-Z][A-Z0-9_]+$/.test(n.name.text) && n.initializer) {
           // UPPER_CASE constants: a sentence (has a space), or a label table (name says so).
-          const init = n.initializer;
+          const init = unwrap(n.initializer);
           if ((ts.isStringLiteral(init) || ts.isNoSubstitutionTemplateLiteral(init)) && init.text.includes(' ')) add(init.text, init);
           if (ts.isObjectLiteralExpression(init) && LABEL_TABLE.test(n.name.text)) {
             for (const p of init.properties) {

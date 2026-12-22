@@ -2,9 +2,9 @@
 import type { z } from 'zod';
 
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
-import { fetchWithTimeout, isRetryable } from './http';
+import { fetchWithTimeout } from './http';
 import { getAccessToken } from './supabase';
-import { ApiError } from './types';
+import { ApiError, type ApiErrorCode } from './types';
 
 async function post(name: string, body: unknown, token: string, timeoutMs: number): Promise<Response> {
   return fetchWithTimeout(
@@ -46,12 +46,22 @@ async function callOnce<T>(name: string, body: unknown, schema: z.ZodType<T>, ti
   return parsed.data;
 }
 
-/** One automatic retry on timeouts, network and server errors. */
-export async function callFunction<T>(name: string, body: unknown, schema: z.ZodType<T>, timeoutMs: number): Promise<T> {
+const RETRY: readonly ApiErrorCode[] = ['timeout', 'network', 'server'];
+/** AI checks are counted: after a timeout or a server error the user decides whether to spend another one. */
+export const AI_RETRY: readonly ApiErrorCode[] = ['network'];
+
+/** One automatic retry on the given errors. */
+export async function callFunction<T>(
+  name: string,
+  body: unknown,
+  schema: z.ZodType<T>,
+  timeoutMs: number,
+  retryOn: readonly ApiErrorCode[] = RETRY,
+): Promise<T> {
   try {
     return await callOnce(name, body, schema, timeoutMs);
   } catch (e) {
-    if (!isRetryable(e)) throw e;
+    if (!(e instanceof ApiError && retryOn.includes(e.code))) throw e;
     return callOnce(name, body, schema, timeoutMs);
   }
 }

@@ -2,7 +2,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { type CarPatch, createCar, deleteCar, getCar, listCars, type NewCar, updateCar } from '@/db/carsRepository';
+import { photosOfCar } from '@/db/answersRepository';
 import { getDb } from '@/db/db';
+import { deletePhotoFile } from '@/media/photos';
 
 export const carKeys = {
   all: ['cars'] as const,
@@ -36,7 +38,12 @@ export function useUpdateCar(id: string) {
 export function useDeleteCar() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) => deleteCar(getDb(), id),
+    // The car's photos are files next to the database: they go with it.
+    mutationFn: async (id: string) => {
+      const photos = await photosOfCar(getDb(), id);
+      await deleteCar(getDb(), id);
+      photos.forEach(deletePhotoFile);
+    },
     onSuccess: () => qc.invalidateQueries({ queryKey: carKeys.all }),
   });
 }
