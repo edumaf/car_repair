@@ -38,7 +38,6 @@ import { ProblemRow } from '@/features/model/ModelCard';
 import { SellSteps } from '@/features/sell/SellSteps';
 import { useCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { useRole } from '@/hooks/useRole';
 import { router } from '@/navigation';
 
 const GROUP_LABEL: Record<FixGroup, string> = {
@@ -122,7 +121,6 @@ function FixCard({ fixes, unsure, checked, costs }: { fixes: FixItem[]; unsure: 
 export default function SellPlanScreen() {
   const t = useTheme();
   const region = useRegion();
-  const role = useRole();
   const { id } = useLocalSearchParams<{ id: string }>();
   const car = useCar(id);
   const update = useUpdateCar(id);
@@ -166,7 +164,7 @@ export default function SellPlanScreen() {
   });
 
   // Someone who writes down the money also writes the sale price; a private seller only needs the last steps.
-  const keepsBooks = role === 'dealer' || c.paidPrice !== null;
+  const keepsBooks = c.paidPrice !== null;
   const openMoney = () => router.push({ pathname: '/car/[id]/money', params: { id } });
   const saveSale = (sale: { soldPrice?: number; soldOn: string }) => {
     update.mutate(sale);

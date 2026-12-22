@@ -9,6 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { vinFromBarcode } from '@/core/vin/vin';
 import { AppText } from '@/design/components/AppText';
+import { VinScanDemo } from '@/design/components/VinScanDemo';
 import { Button } from '@/design/components/Button';
 import { radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
@@ -53,7 +54,9 @@ export default function ScanVin() {
   if (!permission.granted) {
     return (
       <SafeAreaView style={[styles.priming, { backgroundColor: t.bg }]}>
-        <Ionicons name="barcode-outline" size={56} color={t.brand} />
+        <View style={styles.demo}>
+          <VinScanDemo />
+        </View>
         <AppText variant="title" align="center">
           Scan the VIN barcode
         </AppText>
@@ -149,5 +152,6 @@ const styles = StyleSheet.create({
   white: { color: '#fff', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 6 },
   bottom: { padding: space.xl },
   priming: { flex: 1, padding: space.xxl, gap: space.md, alignItems: 'center', justifyContent: 'center' },
+  demo: { alignSelf: 'stretch' },
   primingButtons: { alignSelf: 'stretch', gap: space.sm, marginTop: space.md },
 });

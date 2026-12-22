@@ -1,10 +1,9 @@
-// Small key/value settings in the app_meta table (onboarding answers, data version, dev toggles).
+// Small key/value settings in the app_meta table (data version, language, dev toggles).
 import type { SqlDb } from './sqlDb';
 
 export const META = {
   dataVersion: 'data_version',
   onboardingDone: 'onboarding_done',
-  onboardingAnswers: 'onboarding_answers',
   /** '1' once the paywall was shown after the first vehicle report (CLAUDE.md §9 placements). */
   firstPaywallShown: 'first_paywall_shown',
   /** Id of the car whose inspection is the free one (CLAUDE.md §9). */
@@ -18,8 +17,10 @@ export const META = {
   /** '1' = the user turned off anonymous usage stats (Settings). */
   analyticsOff: 'analytics_off',
   lang: 'lang',
-  /** What the person does: buyer, seller (their own car) or dealer (buys and sells). core/role.ts */
-  role: 'role',
+  /** The half of the garage in front: buy or sell. core/side.ts */
+  side: 'side',
+  /** '1' = the last inspection was started as the quick check. */
+  quickFirst: 'quick_first',
 } as const;
 
 export async function getMeta(db: SqlDb, key: string): Promise<string | null> {

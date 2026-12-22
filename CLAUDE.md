@@ -376,6 +376,10 @@ Supabase anonymous sign-in on first launch (session in expo-secure-store). Reven
 ---
 
 ## 11. Onboarding (5 screens + first car)
+
+> **Changed 2026-12-22 (owner decision): no questions at the start.** The welcome is one screen, then the Garage. A **Buying /
+> Selling** switch sits on top of the Garage and the Check tab instead. The list below is the old plan, kept for history.
+
 1. **Welcome:** bold headline "Don't buy a lemon." + subline "Check any used car in 15 minutes." Get started.
 2. **Where are you in the process?** Just browsing · Found a car I like · Seeing a car today.
 3. **Who's selling?** Private seller · Dealer · Not sure yet.

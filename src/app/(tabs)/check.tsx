@@ -15,8 +15,11 @@ import { Divider, Row } from '@/design/components/Row';
 import { Screen } from '@/design/components/Screen';
 import { radius, space, useTheme } from '@/design/tokens';
 import { PhotoPermissionError, captureTempPhoto, deleteTempImages, type PhotoSource } from '@/media/photos';
+import { SideSwitch } from '@/features/garage/SideSwitch';
 import { openLookUp } from '@/features/model/openLookUp';
+import { useFlags } from '@/hooks/useFlags';
 import { router } from '@/navigation';
+import { setFlags } from '@/state/appFlags';
 
 /** Where the VIN is: a car outline with the two usual spots marked in road-paint yellow. */
 function VinSpots() {
@@ -34,6 +37,8 @@ function VinSpots() {
 // Add a car (CLAUDE.md §6.2).
 export default function CheckScreen() {
   const t = useTheme();
+  const { adding } = useFlags();
+  const selling = adding === 'sell';
   const [reading, setReading] = useState(false);
 
   // VIN photo → our server reads the 17 characters (free, daily cap) → the user checks them on the VIN screen.
@@ -66,11 +71,17 @@ export default function CheckScreen() {
   };
   return (
     <Screen>
+      {/* Whose car is it? It decides whether the app talks to a buyer or to the owner. */}
+      <SideSwitch side={adding} onChange={(x) => setFlags({ adding: x })} />
       <NightPanel style={styles.hero}>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
-          Start with the VIN
+          {selling ? 'Add your car' : 'Start with the VIN'}
         </AppText>
-        <AppText tone="onNightMuted">The 17-character code on the windshield or the driver’s door frame.</AppText>
+        <AppText tone="onNightMuted">
+          {selling
+            ? 'With its VIN: the 17-character code on the windshield, the driver’s door frame or your papers.'
+            : 'The 17-character code on the windshield or the driver’s door frame.'}
+        </AppText>
         <VinSpots />
         <Button label="Scan the VIN barcode" kind="road" icon="barcode-outline" onPress={() => router.push('/add/scan')} />
         {/* The other two ways to enter the same VIN, side by side under the main one. */}

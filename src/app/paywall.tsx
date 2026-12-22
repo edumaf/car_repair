@@ -16,7 +16,7 @@ import { RoadScene } from '@/design/components/RoadScene';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
-import { useFlags } from '@/hooks/useFlags';
+import { useSide } from '@/hooks/useSide';
 import { router } from '@/navigation';
 
 const PLANS = [
@@ -67,7 +67,7 @@ export default function Paywall() {
   // iPhone SE / mini size or big text: no road, tighter spacing, so it still fits without scrolling.
   const compact = height < 760 || fontScale > 1.2;
   const roomy = height >= 880 && fontScale <= 1.1;
-  const { worry, role } = useFlags();
+  const side = useSide();
 
   useEffect(() => track('paywall_shown', { placement }), [placement]);
 
@@ -121,7 +121,7 @@ export default function Paywall() {
             adjustsFontSizeToFit
             minimumFontScale={0.7}
             style={[styles.headline, compact && styles.headlineCompact]}>
-            {paywallHeadline(worry ?? undefined, role)}
+            {paywallHeadline(side)}
           </AppText>
           {compact ? null : <RoadScene hero="suv" heroWidth={roomy ? 120 : 88} height={roomy ? 84 : 52} />}
         </View>

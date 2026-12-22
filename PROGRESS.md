@@ -23,7 +23,7 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-22** (final sweep, 6 rounds: every screen polished, cars from 1992 to 2026; PR
+Last updated: **2026-12-22** (final sweep, 7 rounds: every screen polished, cars from 1992 to 2026; PR
 edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-12-21: interface pass
 (dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
@@ -33,13 +33,14 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 6, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **764 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 7, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **760 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
   (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
   check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
-- After the sweep: **share card** (nicer + the app name, once the owner has chosen the name), then the owner's accounts.
+- **App name: owner to choose** (search done 2026-12-22, see round 7). Then the **share card** (nicer + the app name), then
+  the owner's accounts.
 - **After any package update:** restart with `npx expo start --clear` and fully close Expo Go on the phone. On
   2026-12-20 all pictures vanished after the Expo update until the owner did that (stale cache, not an app bug).
 - **Schedule:** Dec 20 has passed. None of the owner's accounts exist yet (Supabase + AI key, RevenueCat + App Store
@@ -393,6 +394,25 @@ users) were a buyer, a seller, someone curious, a dealer and an owner whose engi
 - **Random tapping** as each kind of user (6 runs, about 470 taps, 5 screen sizes) and a scroll through every screen looking
   for cut-off text: no errors.
 
+**Round 7 (2026-12-22, owner: "remove the questions at the start, two menus on top of the garage: buyer and seller"):**
+replaces the welcome questions and the roles described above (`core/role.ts`, `firstForYou.ts` and Settings → What you do are gone).
+- **Welcome is one screen**, then the garage. No questions, no camera page; the VIN camera asks for access when it's opened.
+- **Buying / Selling switch** on top of the Garage and the Check tab (`core/side.ts`, `features/garage/SideSwitch.tsx`).
+  Buying = cars you're looking at; Selling = your own cars, bought or for sale, with stock and profit once a price paid is
+  known. A dealer uses both. A car moves to Selling by itself when you buy it.
+- **Two separate things:** the half shown (`side`, saved) and whose car is being added (`adding`, not saved). The center Check
+  tab always starts as buying, so a car checked right after a purchase isn't saved as your own (tested).
+- **Money** is on every car ("Buying it to resell?"), not only for dealers. The app remembers if you use the quick or full check.
+- **A car you bought shows your price**, not what its seller asked, and no "Seller?" chip (selling plan, price check; tested).
+- Five critics (played by Claude) and random tapping again on the final version: no errors; what they found is fixed.
+- **Owner decisions:** the dealer pages stay **free**; the yellow icon is **OK for now**; the owner knows **nobody who can check the
+  Romanian selling papers**, so that list stays "general guidance" with the note to ask the local tax office.
+- **Name search:** App Store (US, RO, UK, DE, FR, CA, AU), web and .com/.app addresses. This is not a legal trademark check.
+  - Nothing found: **Rust or Trust** (both addresses free), **Motorspect** (both free; one App Store didn't answer), LemonSpot (.app free), Clunk Check (both
+    free, but close to an existing check app, Clanky).
+  - Carfident: no app, but a used-car dealer in Canada has the name, and "Carfidant" was a US trademark (lapsed 2024).
+  - Taken or too close: Car Verdict, Lemon Check, Tire Kicker, CarProof, Autoscop, Motorscan, Carly, NoLemon, Clunker, Revizo.
+
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked
   for the best possible version plus a pass over the whole app.
@@ -572,8 +592,8 @@ questions and a 2-tone script; offline listing check; garage list. See git histo
   Trader (UK), mobile.de (EU). Prices shown in the region's currency (€ for Romania).
 - **Garage:** status filters; **compare 2–3 cars** side by side (verdict, repairs, price, price vs similar, mileage,
   engine, recalls, known problem areas).
-- **Onboarding** (§11): welcome, 4 questions, camera priming; "I own a car with a problem" goes to Diagnose.
-- **Paywall** (§9): pass pre-selected, headline from the "biggest worry" answer, restore, close. Purchases are
+- **Welcome** (§11): one screen, no questions. **Buying / Selling** switch on top of the Garage and Check.
+- **Paywall** (§9): pass pre-selected, headline for buying or selling, restore, close. Purchases are
   **simulated** until RevenueCat + dev build (Settings → Developer → Simulate Premium).
 - **Free limits (local until /quota exists):** 1 inspected car, 10 AI photo checks, price check and compare are
   Premium; paywall once after the first vehicle report.
@@ -627,7 +647,7 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 3. **RevenueCat + App Store Connect**: products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99),
    trial yes/no; Apple Developer account in good standing.
 4. **Expo account** (for EAS builds) → dev build on the iPhone.
-5. **App name + bundle ID** (§18.1); check the name is free on the App Store. Draft options in `docs/store-listing.md`.
+5. **App name + bundle ID** (§18.1); options from the 2026-12-22 search are under "Round 7" above; favourite: **Rust or Trust**.
 6. **Privacy policy + terms**: fill in the [brackets] in `docs/legal/*.md`, have them checked, publish them (e.g. GitHub
    Pages), send me the URLs + a **support email**.
 7. **PostHog** (optional): EU project key, if you want analytics at launch.
@@ -638,8 +658,8 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
    (data, ~2,900 lines); also phone test R6 (parts in Romanian + dark mode).
 11. **App name** also goes on the share card (owner wants it nicer, with the name).
 10. Employment-contract check; **eval photos** (§16.2, overdue: needed before tuning the AI photo prompt).
-12. **Selling papers (Romania):** have someone who sold a car recently read the list (car for sale → Selling plan).
-13. **Money and stock for dealers**: free or Premium? (free for now)
+12. **Selling papers (Romania):** nobody available to check the list. When the owner next has something to do at the local tax
+    office, ask there; until then it stays "general guidance" (car for sale → Selling plan).
 
 ## How to test on the phone
 
@@ -658,10 +678,10 @@ All tests A–R below passed on 2026-12-20 (R6 skipped). **T** (2026-12-21) is o
 
 Each test: what to do → what you should see. Report anything different (a screenshot helps).
 
-**A. First launch (onboarding)** — if the app opens straight to the Garage: Settings → Developer → Show onboarding
+**A. First launch (onboarding)** — if the app opens straight to the Garage: Settings → Developer → Show the welcome
 again.
 1. Welcome screen: "Don't buy a lemon." (or Romanian "Nu cumpăra o rablă." if the phone is in Romanian) → Get started.
-2. Answer the 4 questions → camera screen → "Not now" → you land in the Garage.
+2. You land in the Garage, with **Buying / Selling** on top.
 
 **B. Language**
 1. Settings → **Language → Română**: the whole app redraws in Romanian and you stay in Settings.
@@ -716,8 +736,7 @@ show it too.
 **P. Looks** — welcome, Garage, Check, car report header, paywall, Diagnose, Learn, share card: night panels with
 line-art cars and moving road (still when iPhone Settings → Accessibility → Reduce Motion is on). Try dark mode.
 
-**Q. Design round 2** — Settings → Developer → Show onboarding again: the 4 questions show a little car driving along a
-road as you answer; the camera screen shows a scanner. Garage: each car has one action at the bottom (Start /
+**Q. Design round 2** — Garage: each car has one action at the bottom (Start /
 Continue with a progress bar / See the verdict); the yellow **Continue** button reopens the inspection you were doing.
 Car report: tap a tile (e.g. **Known problems**) → it scrolls to that section. Inspection: the small car top-right
 lights up the part you're checking (papers, body, wheels, bonnet, cabin…). Verdict: the lamps sweep, then stop on
@@ -727,16 +746,15 @@ the verdict.
 `git fetch`, `git checkout claude/nice-davinci-o4z8bu`, `git pull`, `npm install`, `npx expo start --clear`, then close
 Expo Go fully on the phone and scan the QR code.
 0. **New on 2026-12-22, for dealers, sellers and the curious:**
-   a. Settings → What you do → **Buy and sell cars**. Add a car with an asking price → **Quick check** → answer the 10
-      checks, one with Problem → See the verdict.
-   b. The car → **Money**: fill "I can sell it for" and "The profit I want" → the most you can pay. Add a cost. **I bought
-      it** → price and day → Save. Then **I sold it** → the profit. Garage: "Your stock" adds it up.
-   c. Settings → What you do → **Sell my car**. Add your own car (Who's selling: Me) → **Get it ready to sell** → quick
-      check → the plan: what to sort, papers (tick one, close the app, open it: still ticked), **Copy the ad** → paste it
-      in Notes.
-   d. Check → **Look up a model** → `golf 7` → problems, recalls, yearly test. Nothing is added to the garage.
-   e. Settings → Developer → Show onboarding: 6 answers fit the screen; "I'm just browsing" opens the look-up.
-1. **Garage:** title "Your garage" in normal letters (no capitals anywhere except the welcome screen). The car you last
+   a. Settings → Developer → **Show the welcome again** → one screen → Get started → the Garage, with **Buying / Selling** on top.
+   b. On **Buying**: add a car with an asking price → **Quick check** → answer the 10 checks, one with Problem → See the verdict.
+   c. The car → **Buying it to resell?** → fill "I can sell it for" and "The profit I want" → the most you can pay. Add a
+      cost. **I bought it** → price and day → Save. Garage: the car is now on **Selling**, with the money in stock. Then
+      **I sold it** → the profit.
+   d. On **Selling**: add your own car → **Get it ready to sell** → quick check → the plan: what to sort, papers (tick one,
+      close the app, open it: still ticked), **Copy the ad** → paste it in Notes.
+   e. Check → **Look up a model** → `golf 7` → problems, recalls, yearly test. Nothing is added to the garage.
+1. **Garage:** "Your list" on Buying, "Your cars" on Selling (no capitals anywhere except the welcome screen). The car you last
    answered checks on is first. The yellow **Continue** button reopens it; its card shows the gauge without a second
    "Continue". With Premium off, **Compare cars** shows a lock.
 2. **Check tab:** "Start with the VIN"; under the yellow Scan button, **Type it** and **Take a photo** side by side.
@@ -760,7 +778,7 @@ Expo Go fully on the phone and scan the QR code.
    scrolling. A car → Price → sections Fair price, Find similar cars, Similar listings.
 8. **Parts:** Diagnose → Parts for my car: tags in normal letters ("Mechanic fits", "Garage job"), title fits.
 9. **Romanian + dark:** Settings → Română, iPhone in dark mode: garage, Duster report ("generația a 2-a", power in
-   "CP"), Diagnose, verdict all Romanian; Settings → Developer → Show onboarding again says "Pasul 1 din 4"; panels have a faint edge; section icons visible. Back to English + light.
+   "CP"), Diagnose, verdict all Romanian; the switch says **Cumpăr / Vând**; panels have a faint edge; section icons visible. Back to English + light.
 10. **Large text:** iPhone Settings → Display & Brightness → Text Size bigger: garage, report lamps, buttons and Compare
     still readable, nothing cut.
 

@@ -1,13 +1,12 @@
 // Analytics events (CLAUDE.md §14) and their allowed properties. Typed so nothing else can be sent: no VINs, prices,
 // free text, names or photos — only ids from our own data, enums, counts and buckets. Pure TS.
-import type { Role } from './role';
+import type { Side } from './side';
 import type { Verdict } from './types';
 
 export type CarAddedMethod = 'vin_scan' | 'vin_photo' | 'vin_typed' | 'ymm' | 'model_list';
 
 export interface AnalyticsEvents {
-  onboarding_answer: { question: string; answer: string };
-  onboarding_completed: { stage: string | null; seller: string | null; confidence: string | null; worry: string | null };
+  onboarding_completed: Record<string, never>;
   car_added: { method: CarAddedMethod; powertrain: string; has_report: boolean };
   vin_check_digit_failed: Record<string, never>;
   vehicle_report_viewed: { recalls_count: string; has_complaints: boolean; coverage: 'nhtsa' | 'none' };
@@ -28,8 +27,8 @@ export interface AnalyticsEvents {
   data_deleted: Record<string, never>;
   /** "Parts for each car": a part category opened (category = our id from data/parts.json; no car, no VIN). */
   parts_viewed: { category: string };
-  /** What the app is used for, picked in the welcome or in Settings. */
-  role_set: { role: Role };
+  /** The switch on top of the garage and of "Add a car". */
+  side_opened: { side: Side };
   quick_check_started: Record<string, never>;
   /** A model opened without adding a car (only whether we have a page for it). */
   model_looked_up: { has_page: boolean };

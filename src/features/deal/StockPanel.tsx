@@ -26,7 +26,7 @@ export function StockPanel({ stock, oldestName }: { stock: Stock; oldestName: st
     },
   ];
   const notes = [
-    stock.oldest && oldestName && stock.count > 1
+    stock.oldest?.days && oldestName && stock.count > 1
       ? tr('Longest in stock: {car}, {days}', {
           car: oldestName,
           days: plural(stock.oldest.days, '1 day', '{n} days', '{n} de zile'),

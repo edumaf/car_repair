@@ -3,14 +3,17 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { type CarPatch, createCar, deleteCar, getCar, listCars, type NewCar, updateCar } from '@/db/carsRepository';
 import { photosOfCar } from '@/db/answersRepository';
-import { getDb } from '@/db/db';
+import { getDb, saveSide } from '@/db/db';
 import { deletePhotoFile } from '@/media/photos';
-import { setFlags } from '@/state/appFlags';
+import { sideOf } from '@/core/side';
 
 export const carKeys = {
   all: ['cars'] as const,
   one: (id: string) => ['cars', id] as const,
 };
+
+/** What moves a car between the two halves of the garage. */
+const MOVES = ['status', 'purpose', 'soldPrice', 'soldOn'] as const;
 
 export function useCars() {
   return useQuery({ queryKey: carKeys.all, queryFn: () => listCars(getDb()) });
@@ -24,8 +27,8 @@ export function useCreateCar() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (input: NewCar) => createCar(getDb(), input),
-    onSuccess: () => {
-      setFlags({ firstSeller: 'unknown' }); // the welcome's answer was about the first car
+    onSuccess: async (_, input) => {
+      await saveSide(input.purpose === 'sell' ? 'sell' : 'buy'); // the garage opens where the new car is
       return qc.invalidateQueries({ queryKey: carKeys.all });
     },
   });
@@ -35,7 +38,14 @@ export function useUpdateCar(id: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (patch: CarPatch) => updateCar(getDb(), id, patch),
-    onSuccess: () => qc.invalidateQueries({ queryKey: carKeys.all }),
+    onSuccess: async (_, patch) => {
+      // Bought, sold or put back: the garage opens on the half where the car is now.
+      if (MOVES.some((k) => patch[k] !== undefined)) {
+        const car = await getCar(getDb(), id);
+        if (car) await saveSide(sideOf(car));
+      }
+      return qc.invalidateQueries({ queryKey: carKeys.all });
+    },
   });
 }
 

@@ -1,19 +1,21 @@
-// Small app-wide flags loaded once from app_meta at startup (onboarding done, paywall already shown, premium, role).
+// Small app-wide flags loaded once from app_meta at startup (onboarding done, paywall already shown, premium, side of the garage).
 // Kept outside React so the root layout can read them synchronously after initDatabase.
-import type { Worry } from '@/core/report/firstForYou';
-import type { Role } from '@/core/role';
-import type { SellerType } from '@/core/types';
+import type { Side } from '@/core/side';
 
 type Flags = {
   onboardingDone: boolean;
   firstPaywallShown: boolean;
   simulatePremium: boolean;
   analyticsOff: boolean;
-  role: Role;
-  /** "What worries you most?" (welcome). */
-  worry: Worry | null;
-  /** "Who's selling?" (welcome): already filled in for the first car, not for the ones after it. */
-  firstSeller: SellerType;
+  /** The half of the garage in front: buying or selling. */
+  side: Side;
+  /**
+   * Whose car is being added. Not the same as `side`: after buying one the garage is on "Selling", and the next car they
+   * check at a seller must not be saved as their own. Only the garage's "Add my car" and the switch on "Add a car" set "sell".
+   */
+  adding: Side;
+  /** The last inspection was started as the quick check: that one comes first next time. */
+  quickFirst: boolean;
 };
 
 const flags: Flags = {
@@ -21,9 +23,9 @@ const flags: Flags = {
   firstPaywallShown: false,
   simulatePremium: false,
   analyticsOff: false,
-  role: 'buyer',
-  worry: null,
-  firstSeller: 'unknown',
+  side: 'buy',
+  adding: 'buy',
+  quickFirst: false,
 };
 const listeners = new Set<(f: Flags) => void>();
 

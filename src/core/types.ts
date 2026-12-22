@@ -29,7 +29,6 @@ export type FlagSeverity = (typeof FLAG_SEVERITIES)[number];
 
 export const SELLER_TYPES = ['private', 'dealer', 'unknown'] as const;
 export type SellerType = (typeof SELLER_TYPES)[number];
-export const sellerTypeFrom = (saved: string | null | undefined): SellerType => SELLER_TYPES.find((s) => s === saved) ?? 'unknown';
 
 export const CAR_STATUSES = ['considering', 'bought', 'passed'] as const;
 export type CarStatus = (typeof CAR_STATUSES)[number];

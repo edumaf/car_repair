@@ -43,6 +43,12 @@ const tap = async (role: string, name: string | RegExp, ms?: number) => {
 };
 const press = (name: string | RegExp, ms?: number) => tap('button', name, ms);
 const pick = (name: string | RegExp, ms?: number) => tap('radio', name, ms);
+/** The switch on top of the garage and of "Add a car". */
+const side = (name: 'Buying' | 'Selling') => tap('tab', new RegExp(`^${tr(name)}`));
+const chosen = (role: string, name: string | RegExp) => {
+  const s = find(role, name).props.accessibilityState;
+  return !!(s?.checked ?? s?.selected);
+};
 const flip = async (name: string, on: boolean) => {
   const el = find('switch', name);
   await act(async () => void fireEvent(el, 'valueChange', on));
@@ -96,10 +102,15 @@ let golf = '';
 let altima = '';
 let mine = '';
 
-it('goes from the welcome questions to a verdict', async () => {
-  await press('Get started');
-  for (const answer of ['Found a car I like', 'Private seller', 'A little', 'Hidden problems']) await pick(answer, 900);
-  await press('Not now', 1000);
+it('goes from the welcome to a verdict', async () => {
+  await press('Get started', 1000);
+  expect(at()).toBe('/'); // no questions: the garage, on "Buying"
+  expect(chosen('tab', 'Buying')).toBe(true);
+  sees('Check your first car');
+  await side('Selling');
+  sees('Sell your car without surprises');
+  await side('Buying');
+  await press('Check a car', 1000);
   expect(at()).toBe('/check');
 
   // A car from our list, found by typing.
@@ -108,13 +119,10 @@ it('goes from the welcome questions to a verdict', async () => {
   await press(/^Volkswagen Golf, Mk6/);
   await press(/^2\.0 TDI/);
   await press('2011');
-  // Who's selling was answered in the welcome.
-  expect(
-    find('radio', 'Private seller').props.accessibilityState?.checked ?? find('radio', 'Private seller').props.accessibilityState?.selected,
-  ).toBe(true);
+  expect(chosen('radio', 'Not sure')).toBe(true); // never guessed for a car they may buy
+  await pick('Private seller');
   await press('Save and see the report', 700);
   sees('Known problems');
-  sees('First, what usually breaks'); // "Hidden problems" is what worries them most
   // Into the inspection before the first paywall is due: it waits for the report, never on top of a check.
   await press('Full check', 2000);
   expect(at()).toMatch(/inspect$/);
@@ -165,7 +173,6 @@ it('goes from the welcome questions to a verdict', async () => {
 
 it('follows a dealer’s car from the offer to the profit', async () => {
   await go('/settings');
-  await pick('Buy and sell cars');
   await flip('Simulate Premium', true);
   await go('/add/model');
   await type(0, 'octavia 2015');
@@ -189,9 +196,11 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   sees('Negotiation script');
 
   // What it may cost, what it did cost, and what is left.
-  await go(`/car/${octavia}/money`);
-  await fill(0, '9500');
-  await fill(1, '1000');
+  await go(`/car/${octavia}`);
+  await press(/^Buying it to resell\?/, 1000);
+  expect(at()).toBe(`/car/${octavia}/money`);
+  await fill(-2, '9500');
+  await fill(-1, '1000');
   await press('Add a cost');
   await type(-2, '300');
   await press('Add');
@@ -214,27 +223,48 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   sees(/\+.*1,700/);
   // "I paid" takes the place of "I can sell it for" on the page: it must show its own number.
   expect(shown.root!.queryAll((n) => n.type === 'TextInput').map((n) => n.props.value)).toEqual(expect.arrayContaining(['7500', '9500']));
+  // Bought: it moved to "Selling" by itself, with the money on its card.
+  await go('/');
+  expect(chosen('tab', /^Selling/)).toBe(true);
+  sees('Your cars');
+  sees(/\+.*1,700/);
+  // Its selling plan is about their price; who sold it to them and for how much is history.
+  await go(`/car/${octavia}/sell`);
+  find('button', /9,500/);
+  expect(shown.queryByRole('button', { name: /8,000|Add seller/ })).toBeNull();
+  await go('/');
+  // The next car they check at a seller isn't theirs, whatever the garage shows.
+  await press('Check a car', 1000);
+  expect(chosen('tab', 'Buying')).toBe(true);
+  await go('/');
+  expect(chosen('tab', /^Selling/)).toBe(true);
+  await go(`/car/${octavia}/money`);
   await press('I sold it');
   await type(-1, '9300');
   await press('Save');
   sees(/\+.*1,500/);
   await go('/');
-  sees('Your stock');
   sees(/\+.*1,500/);
-  await pick('In stock');
-  sees(tr('No cars marked as bought yet. Mark one on its verdict.'));
+  // The cars they're looking at are on the other half.
+  await side('Buying');
+  sees('Your list');
+  expect(shown.queryByText(/Octavia/)).toBeNull();
+  sees(/2011 Volkswagen Golf/);
   expect(await mockSql.getAllAsync('SELECT kind, amount FROM costs')).toEqual([{ kind: 'repair', amount: 300 }]);
 }, 60_000);
 
 it('plans the sale of your own car', async () => {
-  await go('/settings');
-  await pick('Sell my car');
+  await go('/');
+  await side('Selling');
+  await press('Add another car', 1000);
+  sees('Add your car');
   await go('/add/model');
   await type(0, 'golf 6');
   await press(/^Volkswagen Golf, Mk6/);
   await press(/^2\.0 TDI/);
   await press('2010');
-  await fill(0, '5500'); // "Your price": the seller is already "Me"
+  expect(chosen('radio', 'Me')).toBe(true);
+  await fill(0, '5500');
   await press('Save and see the report', 2500);
   mine = await savedCar();
   expect(shown.queryByText('Listing check')).toBeNull(); // no buyer's advice about your own car

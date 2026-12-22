@@ -139,9 +139,7 @@ export default function PriceCheckScreen() {
       <CarDetailsEditor
         car={c}
         hint={tr(
-          c.purpose === 'sell'
-            ? 'The fair range needs your price and the mileage.'
-            : 'The fair range needs this car’s asking price and mileage.',
+          isMine(c) ? 'The fair range needs your price and the mileage.' : 'The fair range needs this car’s asking price and mileage.',
         )}
       />
 

@@ -1,6 +1,6 @@
 // Free tier (CLAUDE.md §9). Enforced locally for now; the server (/quota) becomes the source of truth for anything
 // that costs money (photo checks, screenshots) once the backend exists.
-import type { Role } from './role';
+import type { Side } from './side';
 
 export const FREE_PHOTO_CHECKS_PER_INSPECTION = 10;
 
@@ -15,20 +15,6 @@ export function canRunPhotoCheck(premium: boolean, photoChecksForCar: number): b
   return premium || photoChecksForCar < FREE_PHOTO_CHECKS_PER_INSPECTION;
 }
 
-/** Paywall headline for what the person does; for a buyer, from the onboarding "biggest worry" answer (§9). */
-export function paywallHeadline(worry: string | undefined, role: Role = 'buyer'): string {
-  if (role === 'seller') return 'Know your car before the buyer does';
-  if (role === 'dealer') return 'Check every car before you buy it';
-  switch (worry) {
-    case 'scams':
-      return 'Spot the scams before you pay';
-    case 'overpaying':
-      return 'Never overpay for a used car';
-    case 'hidden':
-      return 'Find hidden problems before you buy';
-    case 'paperwork':
-      return 'Get the checks and paperwork right';
-    default:
-      return 'Check every car before you hand over the money';
-  }
-}
+/** Paywall headline for what the person is doing: buying, or selling their own car. */
+export const paywallHeadline = (side: Side): string =>
+  side === 'sell' ? 'Know your car before the buyer does' : 'Check every car before you hand over the money';

@@ -16,7 +16,7 @@ import { Screen } from '@/design/components/Screen';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { Tag } from '@/design/components/Tag';
 import { REGIONS } from '@/core/region';
-import { saveApiMode, saveFlag, saveLang, saveRegion, saveRole, wipeLocalData } from '@/db/db';
+import { saveApiMode, saveFlag, saveLang, saveRegion, wipeLocalData } from '@/db/db';
 import { LANG_NAMES, LANGS, tr } from '@/core/i18n/i18n';
 import { useLang } from '@/hooks/useLang';
 import { Button } from '@/design/components/Button';
@@ -24,8 +24,6 @@ import { space, useTheme } from '@/design/tokens';
 import { usePremium } from '@/hooks/usePremium';
 import { deleteAllPhotos } from '@/media/photos';
 import { useRegion } from '@/hooks/useRegion';
-import { useRole } from '@/hooks/useRole';
-import { ROLES, type Role } from '@/core/role';
 import { resetAnalytics, track } from '@/analytics/analytics';
 import { useFlags } from '@/hooks/useFlags';
 import { router } from '@/navigation';
@@ -79,34 +77,6 @@ function RegionPicker() {
       <ChoiceChips label="Your region" choices={REGIONS} value={region} onChange={(r) => saveRegion(r)} />
       <AppText variant="caption" tone="muted">
         Sets km or miles, which official history checks we link to, and whether US repair prices are shown.
-      </AppText>
-    </Card>
-  );
-}
-
-const ROLE_LABEL: Record<Role, string> = { buyer: 'Buy a car', seller: 'Sell my car', dealer: 'Buy and sell cars' };
-const ROLE_HELP: Record<Role, string> = {
-  buyer: 'Checks for the car you want to buy, and a verdict.',
-  seller: 'New cars are added as yours: what to sort first, papers and your ad.',
-  dealer: 'Your stock in the garage: money, costs and profit for every car, and the quick check first.',
-};
-
-function RolePicker() {
-  const role = useRole();
-  return (
-    <Card>
-      <ChoiceChips
-        label="I use the app to"
-        choices={ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r] }))}
-        value={role}
-        onChange={(r) => {
-          if (r === role) return;
-          track('role_set', { role: r });
-          saveRole(r);
-        }}
-      />
-      <AppText variant="caption" tone="muted">
-        {ROLE_HELP[role]}
       </AppText>
     </Card>
   );
@@ -229,8 +199,6 @@ export default function SettingsScreen() {
     <Screen title="Settings">
       <Group title="Premium" />
       <PremiumCard />
-      <Group title="What you do" />
-      <RolePicker />
       <Group title="Language and region" />
       <RegionPicker />
       <Group title="Your data" />
@@ -265,7 +233,7 @@ export default function SettingsScreen() {
             <Divider />
             <Row
               icon="refresh-circle-outline"
-              title="Show onboarding again"
+              title="Show the welcome again"
               onPress={() => saveFlag('onboardingDone', false).then(() => router.replace('/onboarding'))}
             />
             <Divider />

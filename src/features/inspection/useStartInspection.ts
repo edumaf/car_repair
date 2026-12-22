@@ -12,10 +12,11 @@ import { checklistForCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
 import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
 import { META, getMeta, setMeta } from '@/db/appMeta';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
-import { getDb } from '@/db/db';
+import { getDb, saveFlag } from '@/db/db';
 import { inspectionKeys } from '@/hooks/useInspection';
 import { usePremium } from '@/hooks/usePremium';
 import { router } from '@/navigation';
+import { getFlags } from '@/state/appFlags';
 
 export type CheckMode = 'quick' | 'full';
 
@@ -60,7 +61,10 @@ export function useStartInspection(car: CarRecord | null | undefined) {
       return;
     }
     if (!freeId && !premium) await setMeta(getDb(), META.freeInspectionCarId, car.id);
-    if (checked === 0) track(mode === 'quick' ? 'quick_check_started' : 'inspection_started', {});
+    if (checked === 0) {
+      track(mode === 'quick' ? 'quick_check_started' : 'inspection_started', {});
+      if (getFlags().quickFirst !== (mode === 'quick')) await saveFlag('quickFirst', mode === 'quick'); // first in line next time
+    }
     router.push({ pathname: '/car/[id]/inspect', params: { id: car.id, mode } });
   };
 }

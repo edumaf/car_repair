@@ -19,12 +19,8 @@ export interface CarDetails {
   seller: SellerType | 'me';
 }
 
-/** Nothing filled in yet, except who is selling when the welcome already asked (someone selling their car is the seller). */
-export const newDetails = (): CarDetails => ({
-  price: '',
-  mileage: '',
-  seller: getFlags().role === 'seller' ? 'me' : getFlags().firstSeller,
-});
+/** Nothing filled in yet, except who is selling when it's their own car. */
+export const newDetails = (): CarDetails => ({ price: '', mileage: '', seller: getFlags().adding === 'sell' ? 'me' : 'unknown' });
 
 /** The seller choice as it is saved with the car. */
 export const sellerValues = (seller: CarDetails['seller']): { sellerType: SellerType; purpose: CarPurpose } =>
@@ -58,12 +54,15 @@ export function CarDetailsForm({
   onChange,
   heading = 'Optional details',
   unit: fixedUnit,
+  bought = false,
 }: {
   value: CarDetails;
   onChange: (d: CarDetails) => void;
   heading?: string | null;
   /** A saved car keeps the unit it was added with; a new car uses the region's. */
   unit?: MileageUnit;
+  /** A car they already bought: the price is theirs, and there's no seller to ask about. */
+  bought?: boolean;
 }) {
   const region = useRegion();
   const unit = fixedUnit ?? defaultMileageUnit(region);
@@ -71,7 +70,7 @@ export function CarDetailsForm({
     <View style={{ gap: space.lg }}>
       {heading ? <AppText variant="heading">{heading}</AppText> : null}
       <TextField
-        label={value.seller === 'me' ? 'Your price' : 'Asking price'}
+        label={bought || value.seller === 'me' ? 'Your price' : 'Asking price'}
         {...currencyAffix(region)}
         keyboardType="number-pad"
         value={value.price}
@@ -86,12 +85,14 @@ export function CarDetailsForm({
         onChangeText={(mileage) => onChange({ ...value, mileage })}
         placeholder={tr('e.g. {n}', { n: formatNumber(unit === 'mi' ? 62000 : 120000, region) })}
       />
-      <ChoiceChips
-        label="Who’s selling?"
-        choices={SELLER_CHOICES}
-        value={value.seller}
-        onChange={(seller) => onChange({ ...value, seller })}
-      />
+      {bought ? null : (
+        <ChoiceChips
+          label="Who’s selling?"
+          choices={SELLER_CHOICES}
+          value={value.seller}
+          onChange={(seller) => onChange({ ...value, seller })}
+        />
+      )}
     </View>
   );
 }

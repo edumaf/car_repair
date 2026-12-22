@@ -23,8 +23,10 @@ export function MoneyRow({ car, onPress }: { car: CarRecord; onPress: () => void
   return (
     <Row
       icon="wallet-outline"
-      title="Money"
-      subtitle={shown?.text ?? (d.stage === 'looking' ? 'How much you can pay, costs and profit' : 'What you paid, costs and profit')}
+      title={!shown && d.stage === 'looking' ? 'Buying it to resell?' : 'Money'}
+      subtitle={
+        shown?.text ?? (d.stage === 'looking' ? 'See the most you can pay for the profit you want' : 'What you paid, costs and profit')
+      }
       right={
         shown ? (
           <AppText variant="heading" raw tone={shown.tone as 'go' | 'stop' | 'ink'}>

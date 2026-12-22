@@ -16,6 +16,8 @@ const PAID = 'rgba(244,247,251,0.55)';
 
 /** How long a car has been in stock. */
 export const daysText = (days: number) => (days ? plural(days, '1 day', '{n} days', '{n} de zile') : tr('bought today'));
+export const boughtAgoText = (days: number) =>
+  days ? plural(days, 'bought 1 day ago', 'bought {n} days ago', 'cumpărată acum {n} de zile') : tr('bought today');
 export const soldInText = (days: number) => (days ? plural(days, 'in 1 day', 'in {n} days', 'în {n} de zile') : tr('the same day'));
 
 /** The headline: a number, and what it means. */
@@ -29,7 +31,7 @@ function headline(car: CarRecord, d: Deal): { top: string; value: string | null;
     return { top, value: signedMoney(d.profit), text: d.margin ? `${text} · ${d.margin}%` : text, tone: d.profit < 0 ? 'stop' : 'go' };
   }
   if (d.stage === 'stock') {
-    const top = [tr('In stock'), d.days === null ? null : daysText(d.days)].filter(Boolean).join(' · ');
+    const top = [tr('Yours'), d.days === null ? null : daysText(d.days)].filter(Boolean).join(' · ');
     if (d.invested === null)
       return { top, value: null, text: tr('Write down what you paid for it. The rest is added up for you.'), tone: 'plain' };
     if (d.expected === null) return { top, value: money(d.invested), text: tr('in this car so far'), tone: 'plain' };

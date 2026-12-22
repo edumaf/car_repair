@@ -32,6 +32,7 @@ import { ReportCluster } from '@/features/car/ReportCluster';
 import { ProblemAreasCard, RecallsCard, SafetyCard } from '@/features/car/UsReportCards';
 import { ModelCard, type ModelCardCar } from '@/features/model/ModelCard';
 import { useRegion } from '@/hooks/useRegion';
+import { setFlags } from '@/state/appFlags';
 import { router } from '@/navigation';
 
 type Params = { make?: string; entry?: string; model?: string; year?: string; powertrain?: Powertrain };
@@ -125,16 +126,19 @@ function Look({ found, params }: { found: LookCar; params: Params }) {
 
   const years = listed ? `${listed.years[0]}–${listed.years[1] >= new Date().getFullYear() ? tr('now') : listed.years[1]}` : null;
   const fuels = [...new Set(listed?.engines.map((e) => e.fuel) ?? [])];
-  const add = () =>
-    params.entry
-      ? router.push({
-          pathname: '/add/model',
-          params: { make: params.make!, entry: params.entry, ...(pick.engineId ? { engine: pick.engineId } : {}) },
-        })
-      : router.push({
-          pathname: '/add/confirm',
-          params: { year: params.year!, make: params.make!, model: params.model!, powertrain: car.powertrain, method: 'ymm' },
-        });
+  const add = () => {
+    setFlags({ adding: 'buy' }); // a car they found, not the one they're selling
+    if (params.entry)
+      router.push({
+        pathname: '/add/model',
+        params: { make: params.make!, entry: params.entry, ...(pick.engineId ? { engine: pick.engineId } : {}) },
+      });
+    else
+      router.push({
+        pathname: '/add/confirm',
+        params: { year: params.year!, make: params.make!, model: params.model!, powertrain: car.powertrain, method: 'ymm' },
+      });
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>

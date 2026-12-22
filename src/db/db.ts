@@ -5,9 +5,7 @@ import { Platform } from 'react-native';
 import { setApiMode, type ApiMode } from '@/core/api/mode';
 import { setLang, type Lang } from '@/core/i18n/i18n';
 import { setRegion, type Region } from '@/core/region';
-import { worryFrom } from '@/core/report/firstForYou';
-import { roleFrom, roleOfStage, type Role } from '@/core/role';
-import { sellerTypeFrom } from '@/core/types';
+import { sideFrom, type Side } from '@/core/side';
 import { setAnalyticsOptOut } from '@/analytics/analytics';
 import { getFlags, setFlags } from '@/state/appFlags';
 import { DATA_VERSION } from '@/core/data/seed';
@@ -66,29 +64,15 @@ export async function restoreSettings(): Promise<void> {
     firstPaywallShown: (await getMeta(db, META.firstPaywallShown)) === '1',
     simulatePremium: __DEV__ && (await getMeta(db, META.simulatePremium)) === '1',
     analyticsOff: (await getMeta(db, META.analyticsOff)) === '1',
-    role: roleFrom(await getMeta(db, META.role)),
-    ...(await welcomeFlags(db)),
+    side: sideFrom(await getMeta(db, META.side)),
+    quickFirst: (await getMeta(db, META.quickFirst)) === '1',
   });
   setAnalyticsOptOut(getFlags().analyticsOff);
 }
 
-async function welcomeFlags(db: SQLiteDatabase) {
-  const saved = JSON.parse((await getMeta(db, META.onboardingAnswers)) ?? '{}') as Record<string, string>;
-  const cars = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM cars');
-  return { worry: worryFrom(saved.worry), firstSeller: cars?.n ? ('unknown' as const) : sellerTypeFrom(saved.seller) };
-}
-
-/** The welcome questions, answered: kept on the phone, used from the first screen on. */
-export async function saveWelcome(answers: Record<string, string>): Promise<void> {
-  setFlags({ worry: worryFrom(answers.worry), firstSeller: sellerTypeFrom(answers.seller) });
-  await setMeta(getDb(), META.onboardingAnswers, JSON.stringify(answers));
-  await saveRole(roleOfStage(answers.stage));
-  await saveFlag('onboardingDone', true);
-}
-
 /** Saves a flag both in memory and in app_meta. */
 export async function saveFlag(
-  key: 'onboardingDone' | 'firstPaywallShown' | 'simulatePremium' | 'analyticsOff',
+  key: 'onboardingDone' | 'firstPaywallShown' | 'simulatePremium' | 'analyticsOff' | 'quickFirst',
   value: boolean,
 ): Promise<void> {
   setFlags({ [key]: value });
@@ -98,13 +82,15 @@ export async function saveFlag(
     firstPaywallShown: META.firstPaywallShown,
     simulatePremium: META.simulatePremium,
     analyticsOff: META.analyticsOff,
+    quickFirst: META.quickFirst,
   }[key];
   await setMeta(getDb(), metaKey, value ? '1' : '0');
 }
 
-export async function saveRole(role: Role): Promise<void> {
-  setFlags({ role });
-  await setMeta(getDb(), META.role, role);
+export async function saveSide(side: Side): Promise<void> {
+  if (side === getFlags().side) return;
+  setFlags({ side });
+  await setMeta(getDb(), META.side, side);
 }
 
 export async function saveRegion(region: Region): Promise<void> {
@@ -132,5 +118,5 @@ export async function wipeLocalData(): Promise<void> {
   await db.execAsync('DELETE FROM photo_checks; DELETE FROM answers; DELETE FROM comparables; DELETE FROM costs; DELETE FROM cars;');
   await db.runAsync('DELETE FROM app_meta WHERE key NOT IN (?, ?, ?)', META.lang, META.region, META.analyticsOff);
   await setMeta(db, META.dataVersion, DATA_VERSION);
-  setFlags({ onboardingDone: false, firstPaywallShown: false, simulatePremium: false, role: 'buyer', worry: null, firstSeller: 'unknown' });
+  setFlags({ onboardingDone: false, firstPaywallShown: false, simulatePremium: false, side: 'buy', adding: 'buy', quickFirst: false });
 }

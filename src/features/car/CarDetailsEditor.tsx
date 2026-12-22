@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { isMine, priceWanted } from '@/core/deal/deal';
 import { tr } from '@/core/i18n/i18n';
 import { formatNumber, money } from '@/core/region';
 import type { CarRecord } from '@/db/carsRepository';
@@ -18,8 +19,12 @@ import { useUpdateCar } from '@/hooks/useCars';
 const SELLER_LABELS = { private: 'Private seller', dealer: 'Dealer', unknown: 'Seller not set', me: 'I’m selling it' } as const;
 const sellerOf = (car: CarRecord): CarDetails['seller'] => (car.purpose === 'sell' ? 'me' : car.sellerType);
 
+/** A car they bought: its seller and what that seller asked are history; the price that matters now is theirs. */
+const isBought = (car: CarRecord) => isMine(car) && car.purpose === 'buy';
+const priceOf = (car: CarRecord) => (isBought(car) ? priceWanted(car) : car.askingPrice);
+
 const fromCar = (car: CarRecord): CarDetails => ({
-  price: car.askingPrice != null ? String(car.askingPrice) : '',
+  price: priceOf(car) != null ? String(priceOf(car)) : '',
   mileage: car.mileage != null ? String(car.mileage) : '',
   seller: sellerOf(car),
 });
@@ -55,12 +60,9 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<CarDetails>(() => fromCar(car));
   const seller = sellerOf(car);
-  const missing = car.askingPrice == null || car.mileage == null;
-  const change = (d: CarDetails) => {
-    // "I'm selling it" on a car they bought: the price in the box was what its seller asked, not what they want.
-    const nowMine = d.seller === 'me' && form.seller !== 'me' && car.status === 'bought' && d.price === fromCar(car).price;
-    setForm(nowMine ? { ...d, price: car.targetPrice != null ? String(car.targetPrice) : '' } : d);
-  };
+  const bought = isBought(car);
+  const price = priceOf(car);
+  const missing = price == null || car.mileage == null;
   const edit = () => {
     setForm(fromCar(car));
     setEditing(true);
@@ -71,12 +73,12 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
     return (
       <View style={styles.chips}>
         <DetailChip
-          value={car.askingPrice != null ? money(car.askingPrice) : null}
-          empty={seller === 'me' ? 'Your price' : 'Asking price'}
+          value={price != null ? money(price) : null}
+          empty={bought || seller === 'me' ? 'Your price' : 'Asking price'}
           onPress={edit}
         />
         <DetailChip value={car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null} empty="Mileage" onPress={edit} />
-        <DetailChip value={seller !== 'unknown' ? tr(SELLER_LABELS[seller]) : null} empty="Seller" onPress={edit} />
+        {bought ? null : <DetailChip value={seller !== 'unknown' ? tr(SELLER_LABELS[seller]) : null} empty="Seller" onPress={edit} />}
       </View>
     );
   }
@@ -87,12 +89,14 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
         <View style={styles.row}>
           <AppText variant="label" tone="muted" style={{ flex: 1 }}>
             {[
-              car.askingPrice != null
-                ? tr(seller === 'me' ? 'I’m asking {price}' : 'Asking {price}', { price: money(car.askingPrice) })
+              price != null
+                ? tr(bought || seller === 'me' ? 'I’m asking {price}' : 'Asking {price}', { price: money(price) })
                 : tr('No asking price'),
               car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : tr('No mileage'),
-              tr(SELLER_LABELS[seller]),
-            ].join(' · ')}
+              bought ? null : tr(SELLER_LABELS[seller]),
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </AppText>
         </View>
         {missing && hint ? <AppText variant="label">{hint}</AppText> : null}
@@ -108,14 +112,16 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
 
   return (
     <Card>
-      <CarDetailsForm value={form} onChange={change} heading={null} unit={car.mileageUnit} />
+      <CarDetailsForm value={form} onChange={setForm} heading={null} unit={car.mileageUnit} bought={bought} />
       <Button
         label="Save"
         icon="checkmark"
         loading={update.isPending}
         onPress={() =>
           update.mutate(
-            { askingPrice: parseNumber(form.price), mileage: parseNumber(form.mileage), ...sellerValues(form.seller) },
+            bought
+              ? { targetPrice: parseNumber(form.price), mileage: parseNumber(form.mileage) }
+              : { askingPrice: parseNumber(form.price), mileage: parseNumber(form.mileage), ...sellerValues(form.seller) },
             { onSuccess: () => setEditing(false) },
           )
         }
