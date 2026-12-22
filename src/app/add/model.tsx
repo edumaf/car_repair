@@ -16,9 +16,10 @@ import {
   engineYearsLabel,
   findModelsByVin,
   isCatalogModel,
-  listAllMakes,
   modelGroupsForMake,
+  searchAllMakes,
   searchGroups,
+  searchMakes,
   carsOnPageById,
   isFuelOnlyEngine,
   yearFits,
@@ -142,6 +143,11 @@ export default function PickModel() {
   useEffect(() => {
     if (forParts) nav.setOptions({ title: tr('Parts for your car') });
   }, [forParts, nav]);
+  // The search over every make needs its lists built once: do it while the screen is still, not at the first letter.
+  useEffect(() => {
+    const warm = setTimeout(() => searchAllMakes('warm'), 500);
+    return () => clearTimeout(warm);
+  }, []);
   const vinMatch = useMemo(() => (p.vin ? findModelsByVin(p.vin) : null), [p.vin]);
 
   const only = vinMatch && vinMatch.candidates.length === 1 ? vinMatch.candidates[0] : null;
@@ -255,12 +261,12 @@ export default function PickModel() {
     openCar(id);
   };
 
-  const pickEntry = (e: Entry) => {
+  const pickEntry = (e: Entry, of = make) => {
     setSearch('');
     setPageBody(null);
     setUnsureFuel(null);
     // A car-list model goes through the same screens as a model page (engine → year → save), without known problems.
-    const m = e.kind === 'page' ? e.model : catalogAsModel((make ?? '').split(' / ')[0], e.name);
+    const m = e.kind === 'page' ? e.model : catalogAsModel((of ?? '').split(' / ')[0], e.name);
     setModel(m);
     if (e.kind === 'name' && m.engines.length === 1) {
       // One engine (e.g. electric only): nothing to ask.
@@ -362,7 +368,18 @@ export default function PickModel() {
     ) : null;
 
   if (step === 'make') {
-    const makes = listAllMakes().filter((m) => !s || m.toLowerCase().includes(s));
+    // A search finds makes and, straight away, cars: "golf 6", "bmw e36" (when linking a saved car, pages only).
+    const makes = searchMakes(search);
+    const cars = searchAllMakes(search).filter((x) => !attaching || x.entry.kind === 'page');
+    const items = [
+      ...makes.map((name) => ({ key: name, title: name, make: name, entry: null as Entry | null })),
+      ...cars.map((x) => ({
+        key: `${x.make}:${entryKey(x.entry)}`,
+        title: `${x.make.split(' / ')[0]} ${entryName(x.entry)}`,
+        make: x.make,
+        entry: x.entry,
+      })),
+    ];
     return (
       <FlatList
         key="makes"
@@ -374,22 +391,32 @@ export default function PickModel() {
           <View style={{ gap: space.md, marginBottom: space.md }}>
             {header('Which make?', forParts ? 'Pick your car' : attaching ? 'Choose the model' : 'Add a car')}
             {forParts && !s ? partsQuickPicks : null}
-            {searchBox('Search makes')}
+            {searchBox('Make, model or code, e.g. BMW E36')}
           </View>
         }
-        data={makes}
-        keyExtractor={(x) => x}
+        data={items}
+        keyExtractor={(x) => x.key}
         renderItem={({ item, index }) => (
           <Row
-            pos={posOf(index, makes.length)}
-            title={item}
+            pos={posOf(index, items.length)}
+            title={item.title}
+            subtitle={item.entry ? entryDetail(item.entry) : undefined}
             onPress={() => {
-              setMake(item);
+              if (item.entry) {
+                setMake(item.make);
+                return pickEntry(item.entry, item.make);
+              }
+              setMake(item.make);
               setSearch('');
               setStep('model');
             }}
           />
         )}
+        ListEmptyComponent={
+          <AppText variant="label" tone="muted" style={{ marginBottom: space.md }}>
+            {tr('No car matches “{search}”.', { search: search.trim() })}
+          </AppText>
+        }
         ListFooterComponent={attaching ? undefined : notListed}
       />
     );

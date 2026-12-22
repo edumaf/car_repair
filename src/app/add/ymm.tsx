@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { vehicleClient } from '@/core/api/clients';
+import { searchMakes } from '@/core/models/matchModels';
 import type { Powertrain } from '@/core/types';
 import { displayMake, displayModel } from '@/core/vehicle/normalize';
 import { orderMakes } from '@/core/vehicle/popularMakes';
@@ -88,14 +89,16 @@ export default function PickYmm() {
     staleTime: 86_400_000,
   });
 
-  const s = search.trim().toUpperCase();
+  // "f150" finds "F-150", "crv" finds "CR-V".
+  const bare = (x: string) => x.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const s = bare(search);
   const makeRows = useMemo(() => {
     const all = makes.data ?? [];
-    if (s) return all.filter((m) => m.toUpperCase().includes(s));
+    if (search.trim()) return searchMakes(search, all);
     const { popular, others } = orderMakes(all);
     return [...popular, ...others];
-  }, [makes.data, s]);
-  const modelRows = useMemo(() => (models.data ?? []).filter((m) => !s || m.toUpperCase().includes(s)), [models.data, s]);
+  }, [makes.data, search]);
+  const modelRows = useMemo(() => (models.data ?? []).filter((m) => bare(m).includes(s)), [models.data, s]);
 
   const go = (next: Step) => {
     setSearch('');

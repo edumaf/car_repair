@@ -256,12 +256,12 @@
   "Looks like a valid VIN.": "Pare un VIN valid.",
   "Looks normal": "Pare normal",
   "Low tread": "Profil redus",
-  "Major": "Major",
+  "Major": "Majoră",
   "Make": "Marcă",
   "Manufacturer-specific code": "Cod specific producătorului",
   "Mileage": "Kilometraj",
   "Milky residue": "Depunere lăptoasă",
-  "Minor": "Minor",
+  "Minor": "Minoră",
   "Mismatched tire brands": "Anvelope de mărci diferite",
   "Missing covers or parts": "Capace sau piese lipsă",
   "Model": "Model",
@@ -405,7 +405,7 @@
   "See the verdict": "Vezi verdictul",
   "Seeing a car today": "Văd o mașină azi",
   "Seller not set": "Vânzător nespecificat",
-  "Serious": "Grav",
+  "Serious": "Gravă",
   "Sets km or miles, which official history checks we link to, and whether US repair prices are shown.": "Stabilește km sau mile, ce verificări oficiale de istoric îți arătăm și dacă afișăm prețuri de reparații din SUA.",
   "Settings": "Setări",
   "Share": "Distribuie",
@@ -865,5 +865,8 @@
   "Known problems of this model": "Probleme cunoscute la acest model",
   "Wagon": "Break",
   "Paste it into a message to the seller.": "Lipește-l într-un mesaj către vânzător.",
-  "Paste them into a message to the seller.": "Lipește-le într-un mesaj către vânzător."
+  "Paste them into a message to the seller.": "Lipește-le într-un mesaj către vânzător.",
+  "Serious warning": "Avertisment grav",
+  "Make, model or code, e.g. BMW E36": "Marcă, model sau cod, ex. BMW E36",
+  "No car matches “{search}”.": "Nicio mașină nu se potrivește cu „{search}”."
 }

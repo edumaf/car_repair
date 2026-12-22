@@ -101,13 +101,28 @@ export function modelOfCar(car: { modelId: string | null; make: string | null; m
   return page && carOnPage(page, car.make, car.model);
 }
 
+// One collator for every sort: localeCompare with options builds a new one each time, and the lists are long.
+const byName = new Intl.Collator(undefined, { numeric: true }).compare;
+
+/** Every car on every page, by make. Built once: going through ~1,650 pages for each make took over a second. */
+let carsByMake: Map<string, CarModel[]> | null = null;
+function carsOf(wanted: readonly string[], models: readonly CarModel[]): CarModel[] {
+  if (models !== MODELS) return models.flatMap(carsOnPage).filter((m) => wanted.includes(norm(m.make)));
+  if (!carsByMake) {
+    carsByMake = new Map();
+    for (const car of MODELS.flatMap(carsOnPage)) {
+      const key = norm(car.make);
+      const list = carsByMake.get(key);
+      if (list) list.push(car);
+      else carsByMake.set(key, [car]);
+    }
+  }
+  return wanted.flatMap((m) => carsByMake!.get(m) ?? []);
+}
+
 /** The generations of this make that have a page, each under the car's own name ("Citigo" for Skoda, "GLA"). */
 export function modelPagesForMake(make: string, models: readonly CarModel[] = MODELS): CarModel[] {
-  const wanted = names(make);
-  return models
-    .flatMap(carsOnPage)
-    .filter((m) => wanted.includes(norm(m.make)))
-    .sort((a, b) => a.model.localeCompare(b.model, undefined, { numeric: true }) || a.years[0] - b.years[0]);
+  return carsOf([...new Set(names(make))], models).sort((a, b) => byName(a.model, b.model) || a.years[0] - b.years[0]);
 }
 
 /** Model-name key for the catalog: keeps "+" ("Ka" vs "Ka+") and folds accents ("Citroën" = "citroen"). */
@@ -196,7 +211,7 @@ export function otherModelsForMake(
       }
     }
   }
-  return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || a.years[0] - b.years[0]);
+  return out.sort((a, b) => byName(a.name, b.name) || a.years[0] - b.years[0]);
 }
 
 /** One model name of a make, with everything that can be picked under it. */
@@ -224,7 +239,7 @@ export function modelGroupsForMake(make: string, pagesOnly = false, thisYear: nu
   if (!pagesOnly) for (const n of otherModelsForMake(make)) add(n.name, n.years[0], n.years[1], { kind: 'name', name: n });
   const start = (e: ModelGroup['entries'][number]) => (e.kind === 'page' ? e.model.years[0] : e.name.years[0]);
   for (const g of groups.values()) g.entries.sort((a, b) => start(b) - start(a));
-  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  return [...groups.values()].sort((a, b) => byName(a.name, b.name));
 }
 
 const plain = (x: string) =>
@@ -232,6 +247,27 @@ const plain = (x: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
+
+/** An entry's name (as a key) and its words, worked out once: the search runs over every car at each letter typed. */
+const searchable = new WeakMap<ModelGroup['entries'][number], { key: string; tokens: string[] }>();
+function searchableOf(e: ModelGroup['entries'][number]) {
+  const known = searchable.get(e);
+  if (known) return known;
+  const name = e.kind === 'page' ? e.model.model : e.name.name;
+  const tokens = plain(`${name} ${e.kind === 'page' ? e.model.generation : ''}`).split(/[^a-z0-9+!]+/);
+  // "Mk6" is found by "6" too.
+  tokens.push(...tokens.map((x) => /^mk(\d+)$/.exec(x)?.[1] ?? '').filter(Boolean));
+  const out = { key: modelKey(name), tokens };
+  searchable.set(e, out);
+  return out;
+}
+
+/** What was typed, word by word. Romanians write "Seria 3" and "Clasa C". */
+const searchWords = (query: string) =>
+  plain(query)
+    .split(/[^a-z0-9+!]+/)
+    .filter(Boolean)
+    .map((w) => ({ seria: 'series', clasa: 'class' })[w] ?? w);
 
 /**
  * Finds a car as people type it: "e36", "golf 6" (the Mk6, not every Golf sold in 2006), "w124", "3 series 2004",
@@ -242,20 +278,70 @@ export function searchGroups(
   query: string,
   thisYear: number = new Date().getFullYear(),
 ): ModelGroup['entries'] {
-  const words = plain(query)
-    .split(/[^a-z0-9+!]+/)
-    .filter(Boolean);
+  const words = searchWords(query);
   if (!words.length) return [];
+  const typed = modelKey(query);
   const found = (e: ModelGroup['entries'][number]) => {
-    const name = e.kind === 'page' ? e.model.model : e.name.name;
     const [from, to] = e.kind === 'page' ? e.model.years : e.name.years;
-    const tokens = plain(`${name} ${e.kind === 'page' ? e.model.generation : ''}`).split(/[^a-z0-9+!]+/);
-    // "Mk6" is found by "6" too.
-    tokens.push(...tokens.map((x) => /^mk(\d+)$/.exec(x)?.[1] ?? '').filter(Boolean));
+    const { key, tokens } = searchableOf(e);
     const isYear = (w: string) => /^(19|20)\d\d$/.test(w) && Number(w) >= from && Number(w) <= (to ?? thisYear);
-    return modelKey(name).startsWith(modelKey(query)) || words.every((w) => tokens.some((x) => x.startsWith(w)) || isYear(w));
+    return key.startsWith(typed) || words.every((w) => tokens.some((x) => x.startsWith(w)) || isYear(w));
   };
   return groups.flatMap((g) => g.entries.filter(found));
+}
+
+/** How people shorten a make when the short form isn't the start of its name ("mercedes" and "alfa" already are). */
+const MAKE_SHORT: Record<string, string> = { vw: 'volkswagen', chevy: 'chevrolet', merc: 'mercedes', mb: 'mercedes' };
+
+let everyGroup: { make: string; words: string[]; groups: ModelGroup[] }[] | null = null;
+const allGroups = () =>
+  (everyGroup ??= listAllMakes().map((make) => ({
+    make,
+    words: plain(make)
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean),
+    groups: modelGroupsForMake(make),
+  })));
+
+const makeWords = (query: string) => searchWords(query).map((w) => MAKE_SHORT[w] ?? w);
+
+/** Makes as people type them ("vw", "mercedes benz", "rover"): names that start like it first. */
+export function searchMakes(query: string, makes: readonly string[] = listAllMakes()): string[] {
+  const words = makeWords(query);
+  if (!words.length) return [...makes];
+  const typed = words.join(' ');
+  const starts = (m: string) => plain(m).startsWith(typed);
+  return makes
+    .filter((m) => {
+      const own = plain(m).split(/[^a-z0-9]+/);
+      return words.every((w) => own.some((x) => x.startsWith(w)));
+    })
+    .sort((a, b) => Number(starts(b)) - Number(starts(a)));
+}
+
+/**
+ * The same search before a make is picked: "golf 6", "bmw e36", "vw polo 2010". Words that are the make's name only
+ * choose the make; the rest must match the model. A make alone finds nothing here (the list shows the make itself).
+ */
+export function searchAllMakes(query: string, limit = 30): { make: string; entry: ModelGroup['entries'][number] }[] {
+  const words = makeWords(query);
+  if (words.join('').length < 2) return [];
+  const out: { make: string; entry: ModelGroup['entries'][number]; rank: number }[] = [];
+  for (const m of allGroups()) {
+    const rest = words.filter((w) => w.length < 2 || !m.words.some((x) => x.startsWith(w)));
+    if (!rest.length) continue;
+    const first = rest.join('');
+    for (const entry of searchGroups(m.groups, rest.join(' '))) {
+      const name = searchableOf(entry).key;
+      // The make was typed too, then the exact name, then names that start like it.
+      const rank = (rest.length < words.length ? 0 : 3) + (name === first ? 0 : name.startsWith(first) ? 1 : 2);
+      out.push({ make: m.make, entry, rank });
+    }
+  }
+  return out
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, limit)
+    .map(({ make, entry }) => ({ make, entry }));
 }
 
 const FUEL_WORDS: Record<Powertrain, RegExp> = {

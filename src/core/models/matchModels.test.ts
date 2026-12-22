@@ -14,7 +14,9 @@ import {
   problemsFor,
   listAllMakes,
   modelGroupsForMake,
+  searchAllMakes,
   searchGroups,
+  searchMakes,
   carsOnPage,
   modelOfCar,
   adviceFor,
@@ -215,6 +217,36 @@ describe('the model picker: every model once, then its generations', () => {
     expect(codes('Skoda', 'octavia 2001')).toEqual(['Octavia 1st gen (1U)']);
     expect(codes('Dacia', '1310')).toHaveLength(1);
     expect(codes('BMW', 'xyz')).toEqual([]);
+  });
+
+  it('finds a car before the make is picked', () => {
+    const find = (q: string) =>
+      searchAllMakes(q).map(
+        (x) => `${x.make} ${x.entry.kind === 'page' ? `${x.entry.model.model} ${x.entry.model.generation}` : x.entry.name.name}`,
+      );
+    expect(find('golf 6')[0]).toBe('Volkswagen Golf Mk6');
+    expect(find('bmw e36')).toContain('BMW 3 Series E36');
+    expect(find('e36')).toContain('BMW 3 Series E36');
+    expect(find('vw polo').every((x) => x.startsWith('Volkswagen Polo'))).toBe(true);
+    expect(find('duster')[0]).toMatch(/^Dacia Duster/);
+    expect(find('merc w124')).toEqual(['Mercedes-Benz E-Class W124']);
+    expect(find('ferrari f430')).toEqual(['Ferrari F430']);
+    expect(find('seria 3 e46')[0]).toBe('BMW 3 Series E46');
+    expect(find('mercedes clasa c w203')).toEqual(['Mercedes-Benz C-Class W203']);
+    expect(find('bmw')).toEqual([]); // the make's own row is enough
+    expect(find('zzzz')).toEqual([]);
+    expect(searchAllMakes('a4').length).toBeLessThanOrEqual(30);
+  });
+
+  it('finds makes the way people type them', () => {
+    expect(searchMakes('vw')).toEqual(['Volkswagen']);
+    expect(searchMakes('mercedes benz')).toEqual(['Mercedes-Benz']);
+    expect(searchMakes('mer')).toEqual(['Mercedes-Benz', 'Mercury']);
+    expect(searchMakes('rover')).toEqual(['Rover', 'Land Rover']);
+    expect(searchMakes('citroen')).toEqual(['Citroën']);
+    expect(searchMakes('chevy', ['ACURA', 'CHEVROLET'])).toEqual(['CHEVROLET']); // the US list, from NHTSA
+    expect(searchMakes('golf')).toEqual([]);
+    expect(searchMakes(' ')).toEqual(listAllMakes());
   });
 
   it('only offers model pages when linking a saved car', () => {
