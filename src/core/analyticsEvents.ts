@@ -1,5 +1,6 @@
 // Analytics events (CLAUDE.md §14) and their allowed properties. Typed so nothing else can be sent: no VINs, prices,
 // free text, names or photos — only ids from our own data, enums, counts and buckets. Pure TS.
+import type { Role } from './role';
 import type { Verdict } from './types';
 
 export type CarAddedMethod = 'vin_scan' | 'vin_photo' | 'vin_typed' | 'ymm' | 'model_list';
@@ -27,6 +28,15 @@ export interface AnalyticsEvents {
   data_deleted: Record<string, never>;
   /** "Parts for each car": a part category opened (category = our id from data/parts.json; no car, no VIN). */
   parts_viewed: { category: string };
+  /** What the app is used for, picked in the welcome or in Settings. */
+  role_set: { role: Role };
+  quick_check_started: Record<string, never>;
+  /** A model opened without adding a car (only whether we have a page for it). */
+  model_looked_up: { has_page: boolean };
+  sell_plan_opened: Record<string, never>;
+  ad_copied: Record<string, never>;
+  /** Something was written down in a car's money: which step, never the amount. */
+  money_saved: { what: 'bought' | 'cost' | 'sold' };
 }
 export type AnalyticsEvent = keyof AnalyticsEvents;
 

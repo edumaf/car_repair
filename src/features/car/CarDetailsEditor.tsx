@@ -12,15 +12,16 @@ import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { parseNumber } from '@/core/parseNumber';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
-import { CarDetailsForm, type CarDetails } from '@/features/add/CarDetailsForm';
+import { CarDetailsForm, sellerValues, type CarDetails } from '@/features/add/CarDetailsForm';
 import { useUpdateCar } from '@/hooks/useCars';
 
-const SELLER_LABELS = { private: 'Private seller', dealer: 'Dealer', unknown: 'Seller not set' } as const;
+const SELLER_LABELS = { private: 'Private seller', dealer: 'Dealer', unknown: 'Seller not set', me: 'I’m selling it' } as const;
+const sellerOf = (car: CarRecord): CarDetails['seller'] => (car.purpose === 'sell' ? 'me' : car.sellerType);
 
 const fromCar = (car: CarRecord): CarDetails => ({
   price: car.askingPrice != null ? String(car.askingPrice) : '',
   mileage: car.mileage != null ? String(car.mileage) : '',
-  seller: car.sellerType,
+  seller: sellerOf(car),
 });
 
 /** One fact as a chip: dashed "+ Asking price" while it's missing, the value once it's set. Tapping edits. */
@@ -53,6 +54,7 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
   const update = useUpdateCar(car.id);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<CarDetails>(() => fromCar(car));
+  const seller = sellerOf(car);
   const missing = car.askingPrice == null || car.mileage == null;
   const edit = () => {
     setForm(fromCar(car));
@@ -63,9 +65,13 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
     // Each chip opens the form, filled in or not.
     return (
       <View style={styles.chips}>
-        <DetailChip value={car.askingPrice != null ? money(car.askingPrice) : null} empty="Asking price" onPress={edit} />
+        <DetailChip
+          value={car.askingPrice != null ? money(car.askingPrice) : null}
+          empty={seller === 'me' ? 'Your price' : 'Asking price'}
+          onPress={edit}
+        />
         <DetailChip value={car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null} empty="Mileage" onPress={edit} />
-        <DetailChip value={car.sellerType !== 'unknown' ? tr(SELLER_LABELS[car.sellerType]) : null} empty="Seller" onPress={edit} />
+        <DetailChip value={seller !== 'unknown' ? tr(SELLER_LABELS[seller]) : null} empty="Seller" onPress={edit} />
       </View>
     );
   }
@@ -76,9 +82,11 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
         <View style={styles.row}>
           <AppText variant="label" tone="muted" style={{ flex: 1 }}>
             {[
-              car.askingPrice != null ? tr('Asking {price}', { price: money(car.askingPrice) }) : tr('No asking price'),
+              car.askingPrice != null
+                ? tr(seller === 'me' ? 'I’m asking {price}' : 'Asking {price}', { price: money(car.askingPrice) })
+                : tr('No asking price'),
               car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : tr('No mileage'),
-              tr(SELLER_LABELS[car.sellerType]),
+              tr(SELLER_LABELS[seller]),
             ].join(' · ')}
           </AppText>
         </View>
@@ -102,7 +110,7 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
         loading={update.isPending}
         onPress={() =>
           update.mutate(
-            { askingPrice: parseNumber(form.price), mileage: parseNumber(form.mileage), sellerType: form.seller },
+            { askingPrice: parseNumber(form.price), mileage: parseNumber(form.mileage), ...sellerValues(form.seller) },
             { onSuccess: () => setEditing(false) },
           )
         }

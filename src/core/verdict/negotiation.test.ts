@@ -1,3 +1,4 @@
+import { curlyQuotes } from '../i18n/i18n';
 import { CHECKLIST_ITEMS, LISTING_FLAGS } from '../data/seed';
 import { PPI_QUESTION, negotiationScript, politeNo, roundTo50, sellerQuestions, suggestedOffer } from './negotiation';
 
@@ -78,7 +79,7 @@ describe('negotiationScript', () => {
     for (const i of CHECKLIST_ITEMS) {
       expect(i.problem).toMatch(/^(?:[a-z]|VIN |12V |EV )/); // no capital inside a sentence
       expect(i.problem).not.toMatch(/\bno problem|normal|\bOK\b|plausible/);
-      expect(politeNo([i.problem])).toContain(`showed ${i.problem}, so`);
+      expect(politeNo([i.problem])).toContain(`showed ${curlyQuotes(i.problem)}, so`);
     }
     expect(politeNo([])).toBe('Thanks for your time, but this isn’t the right car for me.');
   });

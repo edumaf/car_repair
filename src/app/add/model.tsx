@@ -1,7 +1,8 @@
 // Pick a car from our model database: make → model generation → engine → year (CLAUDE.md §20.2). Works for any
 // country. With a VIN, we pre-fill what the VIN tells us (make, VW-group model code, year). With carId, it attaches
 // a model/engine to an existing car instead of creating one. With for=parts, it picks a car for the parts guide
-// (nothing is saved to the garage) and swaps itself for that car's parts.
+// (nothing is saved to the garage) and swaps itself for that car's parts. With for=look it only picks a model and
+// opens its page (/look), which comes back here with make + entry to add that car.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
@@ -21,7 +22,9 @@ import {
   searchGroups,
   searchMakes,
   carsOnPageById,
+  entryKey,
   isFuelOnlyEngine,
+  modelByEntryKey,
   yearFits,
   yearsFor,
   type ModelGroup,
@@ -45,7 +48,7 @@ import { CarHeader } from '@/design/components/CarHeader';
 import { TextField } from '@/design/components/TextField';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
-import { CarDetailsForm, EMPTY_DETAILS, useDetailsValues } from '@/features/add/CarDetailsForm';
+import { CarDetailsForm, newDetails, useDetailsValues } from '@/features/add/CarDetailsForm';
 import { useCar, useCars, useCreateCar, useUpdateCar } from '@/hooks/useCars';
 import { infoLine, tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
@@ -118,7 +121,6 @@ type Entry = ModelGroup['entries'][number];
 const posBetween = (before: boolean, after: boolean): Pos => (before ? (after ? 'middle' : 'last') : after ? 'first' : 'only');
 const entryYears = (e: Entry): [number, number | null] => (e.kind === 'page' ? e.model.years : e.name.years);
 const entryName = (e: Entry) => (e.kind === 'page' ? e.model.model : e.name.name);
-const entryKey = (e: Entry) => (e.kind === 'page' ? `${e.model.id}:${e.model.model}` : `${e.name.name}:${e.name.years[0]}`);
 const entryDetail = (e: Entry) => infoLine(e.kind === 'page' ? trGen(e.model.generation) : null, yearsText(entryYears(e)));
 /** A model of this make with its code, as the search hint ("3 Series E46"). */
 const searchExample = (groups: ModelGroup[]) => {
@@ -131,10 +133,11 @@ const yearsLabel = (m: CarModel) => `${m.years[0]}–${m.years[1] >= new Date().
 export default function PickModel() {
   const t = useTheme();
   const region = useRegion();
-  const p = useLocalSearchParams<{ vin?: string; carId?: string; for?: string }>();
+  const p = useLocalSearchParams<{ vin?: string; carId?: string; for?: string; make?: string; entry?: string }>();
   const attachCar = useCar(p.carId);
   const attaching = !!p.carId;
   const forParts = p.for === 'parts';
+  const forLook = p.for === 'look';
   const nav = useNavigation();
   const qc = useQueryClient();
   // Parts mode: the garage's cars and the last picked car as one-tap choices.
@@ -142,7 +145,8 @@ export default function PickModel() {
   const lastParts = useLastPartsCar();
   useEffect(() => {
     if (forParts) nav.setOptions({ title: tr('Parts for your car') });
-  }, [forParts, nav]);
+    if (forLook) nav.setOptions({ title: tr('Look up a model') });
+  }, [forParts, forLook, nav]);
   // The search over every make needs its lists built once: do it while the screen is still, not at the first letter.
   useEffect(() => {
     const warm = setTimeout(() => searchAllMakes('warm'), 500);
@@ -151,14 +155,16 @@ export default function PickModel() {
   const vinMatch = useMemo(() => (p.vin ? findModelsByVin(p.vin) : null), [p.vin]);
 
   const only = vinMatch && vinMatch.candidates.length === 1 ? vinMatch.candidates[0] : null;
-  const [step, setStep] = useState<Step>(only ? 'engine' : vinMatch?.make ? 'model' : 'make');
-  const [make, setMake] = useState<string | null>(only?.make ?? vinMatch?.make ?? null);
-  const [model, setModel] = useState<CarModel | null>(only);
+  // Coming from a model's own page: the model is already picked.
+  const [preset] = useState(() => (p.make && p.entry ? modelByEntryKey(p.make, p.entry) : null));
+  const [step, setStep] = useState<Step>(only || preset ? 'engine' : vinMatch?.make ? 'model' : 'make');
+  const [make, setMake] = useState<string | null>(only?.make ?? vinMatch?.make ?? (preset ? p.make! : null));
+  const [model, setModel] = useState<CarModel | null>(only ?? preset);
   const [group, setGroup] = useState<ModelGroup | null>(null);
   const [engine, setEngine] = useState<Engine | null>(null);
   const [year, setYear] = useState<number | null>(null);
   const [search, setSearch] = useState('');
-  const [details, setDetails] = useState(EMPTY_DETAILS);
+  const [details, setDetails] = useState(newDetails);
   const values = useDetailsValues(details);
   const [manual, setManual] = useState({
     make: '',
@@ -262,6 +268,11 @@ export default function PickModel() {
   };
 
   const pickEntry = (e: Entry, of = make) => {
+    if (forLook) {
+      // The list stays as it is underneath: Back is the way to another model.
+      router.push({ pathname: '/look', params: { make: of ?? '', entry: entryKey(e) } });
+      return;
+    }
     setSearch('');
     setPageBody(null);
     setUnsureFuel(null);
@@ -389,7 +400,7 @@ export default function PickModel() {
         keyboardDismissMode="on-drag"
         ListHeaderComponent={
           <View style={{ gap: space.md, marginBottom: space.md }}>
-            {header('Which make?', forParts ? 'Pick your car' : attaching ? 'Choose the model' : 'Add a car')}
+            {header('Which make?', forParts ? 'Pick your car' : forLook ? undefined : attaching ? 'Choose the model' : 'Add a car')}
             {forParts && !s ? partsQuickPicks : null}
             {searchBox('Make, model or code, e.g. BMW E36')}
           </View>
@@ -417,7 +428,7 @@ export default function PickModel() {
             {tr('No car matches “{search}”.', { search: search.trim() })}
           </AppText>
         }
-        ListFooterComponent={attaching ? undefined : notListed}
+        ListFooterComponent={attaching || forLook ? undefined : notListed}
       />
     );
   }
@@ -493,7 +504,7 @@ export default function PickModel() {
                 setStep('make');
               }}
             />
-            {attaching ? null : notListed}
+            {attaching || forLook ? null : notListed}
           </View>
         }
       />

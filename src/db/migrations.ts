@@ -85,4 +85,25 @@ export const MIGRATIONS: readonly string[] = [
   ALTER TABLE cars ADD COLUMN engine_id TEXT;
   ALTER TABLE cars ADD COLUMN mileage_unit TEXT NOT NULL DEFAULT 'mi';
   `,
+  // 4: people who sell (owner, 2026-12-22): whose car it is, what was paid and got for it, and what was spent on it.
+  // Days are "2026-12-22" texts, so a time zone never moves them.
+  `
+  ALTER TABLE cars ADD COLUMN purpose TEXT NOT NULL DEFAULT 'buy' CHECK (purpose IN ('buy','sell'));
+  ALTER TABLE cars ADD COLUMN paid_price REAL;
+  ALTER TABLE cars ADD COLUMN paid_on TEXT;
+  ALTER TABLE cars ADD COLUMN target_price REAL;
+  ALTER TABLE cars ADD COLUMN goal_profit REAL;
+  ALTER TABLE cars ADD COLUMN sold_price REAL;
+  ALTER TABLE cars ADD COLUMN sold_on TEXT;
+  ALTER TABLE cars ADD COLUMN ready_json TEXT NOT NULL DEFAULT '[]';
+  CREATE TABLE costs (
+    id TEXT PRIMARY KEY NOT NULL,
+    car_id TEXT NOT NULL REFERENCES cars(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    amount REAL NOT NULL,
+    note TEXT,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX costs_car ON costs (car_id);
+  `,
 ];

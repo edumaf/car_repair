@@ -198,10 +198,11 @@ export function ReportCluster({
   vin: string | null;
   kind: BodyKind;
   lamps: Lamp[];
-  checked: number;
-  total: number;
+  /** The inspection's progress; left out when the car is only being looked at. */
+  checked?: number;
+  total?: number;
   onLamp: (id: LampId) => void;
-  onInspect: () => void;
+  onInspect?: () => void;
 }) {
   const t = useTheme();
   const reduce = useReduceMotion();
@@ -225,7 +226,7 @@ export function ReportCluster({
           </AppText>
           {spec ? (
             <AppText variant="label" tone="onNightMuted">
-              {spec}
+              {spec.replace(/ · /g, '\u00a0· ') /* a new line never starts with a dot */}
             </AppText>
           ) : null}
         </View>
@@ -247,7 +248,11 @@ export function ReportCluster({
           Recalls, complaints and crash test: add the car by VIN
         </AppText>
       ) : null}
-      <FuelGauge checked={checked} total={total} onPress={onInspect} />
+      {checked !== undefined && total !== undefined ? (
+        <FuelGauge checked={checked} total={total} onPress={onInspect} />
+      ) : (
+        <View style={{ height: space.md }} />
+      )}
     </NightPanel>
   );
 }

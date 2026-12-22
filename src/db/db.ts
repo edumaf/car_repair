@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { setApiMode, type ApiMode } from '@/core/api/mode';
 import { setLang, type Lang } from '@/core/i18n/i18n';
 import { setRegion, type Region } from '@/core/region';
+import { roleFrom, type Role } from '@/core/role';
 import { setAnalyticsOptOut } from '@/analytics/analytics';
 import { getFlags, setFlags } from '@/state/appFlags';
 import { DATA_VERSION } from '@/core/data/seed';
@@ -63,6 +64,7 @@ export async function restoreSettings(): Promise<void> {
     firstPaywallShown: (await getMeta(db, META.firstPaywallShown)) === '1',
     simulatePremium: __DEV__ && (await getMeta(db, META.simulatePremium)) === '1',
     analyticsOff: (await getMeta(db, META.analyticsOff)) === '1',
+    role: roleFrom(await getMeta(db, META.role)),
   });
   setAnalyticsOptOut(getFlags().analyticsOff);
 }
@@ -81,6 +83,11 @@ export async function saveFlag(
     analyticsOff: META.analyticsOff,
   }[key];
   await setMeta(getDb(), metaKey, value ? '1' : '0');
+}
+
+export async function saveRole(role: Role): Promise<void> {
+  setFlags({ role });
+  await setMeta(getDb(), META.role, role);
 }
 
 export async function saveRegion(region: Region): Promise<void> {
@@ -105,8 +112,8 @@ export async function saveApiMode(mode: ApiMode): Promise<void> {
  */
 export async function wipeLocalData(): Promise<void> {
   const db = getDb();
-  await db.execAsync('DELETE FROM photo_checks; DELETE FROM answers; DELETE FROM comparables; DELETE FROM cars;');
+  await db.execAsync('DELETE FROM photo_checks; DELETE FROM answers; DELETE FROM comparables; DELETE FROM costs; DELETE FROM cars;');
   await db.runAsync('DELETE FROM app_meta WHERE key NOT IN (?, ?, ?)', META.lang, META.region, META.analyticsOff);
   await setMeta(db, META.dataVersion, DATA_VERSION);
-  setFlags({ onboardingDone: false, firstPaywallShown: false, simulatePremium: false });
+  setFlags({ onboardingDone: false, firstPaywallShown: false, simulatePremium: false, role: 'buyer' });
 }

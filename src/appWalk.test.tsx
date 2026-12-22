@@ -54,6 +54,13 @@ const type = async (nth: number, text: string) => {
   await act(async () => void fireEvent.changeText(field, text));
   await settle();
 };
+/** Types, then leaves the field (that's when a price is saved). */
+const fill = async (nth: number, text: string) => {
+  await type(nth, text);
+  const field = shown.root!.queryAll((n) => n.type === 'TextInput').at(nth)!;
+  await act(async () => void fireEvent(field, 'blur'));
+  await settle();
+};
 const go = async (path: string) => {
   await act(async () => {
     if (router.canDismiss()) router.dismissAll();
@@ -87,6 +94,7 @@ afterEach(() => expect(errors.splice(0)).toEqual([]));
 
 let golf = '';
 let altima = '';
+let mine = '';
 
 it('goes from the welcome questions to a verdict', async () => {
   await press('Get started');
@@ -100,9 +108,15 @@ it('goes from the welcome questions to a verdict', async () => {
   await press(/^Volkswagen Golf, Mk6/);
   await press(/^2\.0 TDI/);
   await press('2011');
-  await press('Save and see the report', 2500);
-  golf = await savedCar();
+  await press('Save and see the report', 700);
   sees('Known problems');
+  // Into the inspection before the first paywall is due: it waits for the report, never on top of a check.
+  await press('Full check', 2000);
+  expect(at()).toMatch(/inspect$/);
+  await act(async () => router.back());
+  await settle(2000);
+  expect(at()).toBe('/paywall');
+  golf = await savedCar();
 
   // A US car, by VIN.
   await go('/add/vin');
@@ -112,7 +126,7 @@ it('goes from the welcome questions to a verdict', async () => {
   altima = await savedCar();
 
   // The inspection, tapped quickly: every answer is kept.
-  await press('Start the inspection', 1000);
+  await press('Full check', 1000);
   if (at() !== `/car/${altima}/inspect`) await go(`/car/${altima}/inspect`);
   for (let n = 0; n < 24; n++) {
     await pick(n === 7 ? 'Problem' : n === 9 ? 'Not sure' : 'Looks OK', 60);
@@ -144,6 +158,103 @@ it('goes from the welcome questions to a verdict', async () => {
   sees('How to say no');
 }, 60_000);
 
+it('follows a dealer’s car from the offer to the profit', async () => {
+  await go('/settings');
+  await pick('Buy and sell cars');
+  await flip('Simulate Premium', true);
+  await go('/add/model');
+  await type(0, 'octavia 2015');
+  await press(/^Skoda Octavia/);
+  await press(/TDI/);
+  await press('2015');
+  await fill(0, '8000');
+  await press('Save and see the report', 2500);
+  const octavia = await savedCar();
+
+  // The quick check: ten checks, then the problems it found.
+  await press('Quick check', 1000);
+  expect(at()).toBe(`/car/${octavia}/inspect`);
+  sees('1 of 10');
+  for (let n = 0; n < 10; n++) {
+    await pick(n === 3 ? 'Problem' : 'Looks OK', 60);
+    if (n < 9) await press('Next item', 60);
+  }
+  await press('See the verdict', 1000);
+  sees('Quick check done: 1 problem found');
+  sees('Negotiation script');
+
+  // What it may cost, what it did cost, and what is left.
+  await go(`/car/${octavia}/money`);
+  await fill(0, '9500');
+  await fill(1, '1000');
+  await press('Add a cost');
+  await type(-2, '300');
+  await press('Add');
+  sees(/The asking price fits/);
+  await press('I bought it');
+  await type(-1, '7500');
+  await press('Save');
+  sees(/\+.*1,700/);
+  // "I paid" takes the place of "I can sell it for" on the page: it must show its own number.
+  expect(shown.root!.queryAll((n) => n.type === 'TextInput').map((n) => n.props.value)).toEqual(expect.arrayContaining(['7500', '9500']));
+  await press('I sold it');
+  await type(-1, '9300');
+  await press('Save');
+  sees(/\+.*1,500/);
+  await go('/');
+  sees('Your stock');
+  sees(/\+.*1,500/);
+  await pick('In stock');
+  sees(tr('No cars marked as bought yet. Mark one on its verdict.'));
+  expect(await mockSql.getAllAsync('SELECT kind, amount FROM costs')).toEqual([{ kind: 'repair', amount: 300 }]);
+}, 60_000);
+
+it('plans the sale of your own car', async () => {
+  await go('/settings');
+  await pick('Sell my car');
+  await go('/add/model');
+  await type(0, 'golf 6');
+  await press(/^Volkswagen Golf, Mk6/);
+  await press(/^2\.0 TDI/);
+  await press('2010');
+  await fill(0, '5500'); // "Your price": the seller is already "Me"
+  await press('Save and see the report', 2500);
+  mine = await savedCar();
+  expect(shown.queryByText('Listing check')).toBeNull(); // no buyer's advice about your own car
+
+  await press('Get it ready to sell', 1000);
+  await press('Quick check', 1000);
+  await pick('Problem', 60);
+  await press('Plan', 1000).catch(() => press('See the plan', 1000));
+  expect(at()).toBe(`/car/${mine}/sell`);
+  sees('Sort these before anyone sees the car');
+  sees(/2010 Volkswagen Golf[\s\S]*5,500[\s\S]*What you should know/);
+  await act(async () => void fireEvent.press(shown.getAllByRole('checkbox')[0]));
+  await settle();
+  await press('I sold it', 1000);
+  sees('Still to do');
+  await go('/');
+  sees('Sold');
+}, 60_000);
+
+it('looks up a model without adding a car', async () => {
+  const cars = await mockSql.getAllAsync('SELECT id FROM cars');
+  await go('/check');
+  await press('Look up a model', 1000);
+  if (at() === '/add/ymm') {
+    await press(/^20\d\d$/);
+    await go('/add/model?for=look');
+  }
+  await type(0, 'bmw e46');
+  await press(/^BMW 3 Series, E46/, 1000);
+  expect(at()).toBe('/look');
+  sees('Known problems');
+  await press('Check a car like this', 1000);
+  expect(at()).toBe('/add/model');
+  sees('Which engine?');
+  expect(await mockSql.getAllAsync('SELECT id FROM cars')).toEqual(cars);
+}, 60_000);
+
 it.each(['English', 'Română'])(
   'opens every page in %s',
   async (language) => {
@@ -151,11 +262,15 @@ it.each(['English', 'Română'])(
     await pick(language, 1500);
     await go('/settings');
     await flip('Simulate Premium', true);
-    const cars = [golf, altima];
+    const cars = [golf, altima, mine];
     for (const path of [
       ...['/', '/check', '/diagnose', '/learn', '/paywall?placement=premium_feature', '/dev/design'],
       ...['/add/scan', '/add/vin', '/add/ymm', '/add/model', `/add/model?carId=${golf}`, '/add/model?for=parts'],
-      ...cars.flatMap((id) => ['', '/inspect', '/verdict', '/price', '/share'].map((x) => `/car/${id}${x}`)),
+      ...['/add/model?for=look', '/add/ymm?for=look', '/look?make=BMW&entry=bmw_3_e46:3 Series', '/look?make=BMW&entry=nope'],
+      ...['/look?year=2018&make=Honda&model=Civic&powertrain=gas', '/look?make=Skoda&entry=nope'],
+      ...cars.flatMap((id) =>
+        ['', '/inspect', '/inspect?mode=quick', '/verdict', '/price', '/share', '/money', '/sell'].map((x) => `/car/${id}${x}`),
+      ),
       ...['/car/nope', `/compare?ids=${cars.join(',')}`],
       ...['P0301', 'P0217', 'P1234', 'P0999'].map((x) => `/diagnose/code/${x}`),
       ...symptoms.symptoms.map((x) => `/diagnose/symptom/${x.id}`),

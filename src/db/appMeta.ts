@@ -18,6 +18,8 @@ export const META = {
   /** '1' = the user turned off anonymous usage stats (Settings). */
   analyticsOff: 'analytics_off',
   lang: 'lang',
+  /** What the person does: buyer, seller (their own car) or dealer (buys and sells). core/role.ts */
+  role: 'role',
 } as const;
 
 export async function getMeta(db: SqlDb, key: string): Promise<string | null> {

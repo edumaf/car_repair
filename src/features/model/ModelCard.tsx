@@ -8,7 +8,7 @@ import type { ModelProblem } from '@/core/data/knowledgeSchema';
 import { getRepairCost } from '@/core/data/seed';
 import { adviceFor, modelOfCar, engineChangesProblems, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { showRepairCosts } from '@/core/region';
-import type { CarRecord } from '@/db/carsRepository';
+import type { Car, Powertrain } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
@@ -16,11 +16,9 @@ import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
 import { minTouch, space, useTheme } from '@/design/tokens';
-import { useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
 import { SectionHead } from '@/design/components/SectionHead';
 import { tr, trGen } from '@/core/i18n/i18n';
-import { router } from '@/navigation';
 
 /** Severity as one plain word next to a colored dot (the dot is never the only signal, CLAUDE.md §12). */
 const SEVERITY_WORD = { info: 'Good to know', minor: 'Minor', major: 'Major', critical: 'Serious' } as const;
@@ -90,10 +88,25 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
   );
 }
 
-export function ModelCard({ car }: { car: CarRecord }) {
+/** What the card needs to know: a saved car, or one that's only being looked at. */
+export type ModelCardCar = Pick<Car, 'modelId' | 'engineId' | 'make' | 'model' | 'year' | 'powertrain' | 'engineDesc' | 'vin'>;
+
+export function ModelCard({
+  car,
+  mine = false,
+  onEngine,
+  onChooseModel,
+}: {
+  car: ModelCardCar;
+  /** The user's own car: the buying tips are what its buyers will look at. */
+  mine?: boolean;
+  /** The engine says the fuel too, so the checklist and the parts follow it. */
+  onEngine: (engineId: string, powertrain: Powertrain) => void;
+  /** Link the car to a model page (saved cars). */
+  onChooseModel?: () => void;
+}) {
   const t = useTheme();
   const region = useRegion();
-  const update = useUpdateCar(car.id);
   const [showOther, setShowOther] = useState(false);
   const [choosing, setChoosing] = useState(false);
   // The same page under this car's own name ("Skoda Citigo", "GLA H247"), when the page covers sister cars.
@@ -112,12 +125,14 @@ export function ModelCard({ car }: { car: CarRecord }) {
               ? 'Choose the exact model to see its common problems and what to check.'
               : 'We don’t have known problems for this model yet. The inspection still covers what matters on any car.'}
           </AppText>
-          <Button
-            label={pageMayFit ? 'Choose the model' : 'Choose a different model'}
-            kind={pageMayFit ? 'secondary' : 'ghost'}
-            icon="list-outline"
-            onPress={() => router.push({ pathname: '/add/model', params: { carId: car.id } })}
-          />
+          {onChooseModel ? (
+            <Button
+              label={pageMayFit ? 'Choose the model' : 'Choose a different model'}
+              kind={pageMayFit ? 'secondary' : 'ghost'}
+              icon="list-outline"
+              onPress={onChooseModel}
+            />
+          ) : null}
         </Card>
       </View>
     );
@@ -144,7 +159,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
             </AppText>
           </Card>
         </View>
-        <BuyingTips tips={model.buying_tips} />
+        <BuyingTips tips={model.buying_tips} mine={mine} />
       </View>
     );
   }
@@ -168,7 +183,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
           icon="construct-outline"
           color={relevant.length ? amber : t.faint}
           title="Known problems"
-          sub={tr('{model}: commonly reported, not a diagnosis of this car', {
+          sub={tr('{model}: commonly reported, not a diagnosis', {
             model: `${model.make} ${model.model} ${trGen(model.generation)}`.trim(),
           })}
         />
@@ -181,8 +196,7 @@ export function ModelCard({ car }: { car: CarRecord }) {
                 choices={chooseFrom.map((e) => ({ value: e.id, label: trGen(e.name) }))}
                 value={engine?.id ?? null}
                 onChange={(id) => {
-                  // The engine says the fuel too, so the checklist and the parts follow it.
-                  update.mutate({ engineId: id, powertrain: chooseFrom.find((e) => e.id === id)?.fuel });
+                  onEngine(id, chooseFrom.find((e) => e.id === id)?.fuel ?? car.powertrain);
                   setChoosing(false);
                 }}
               />
@@ -252,17 +266,17 @@ export function ModelCard({ car }: { car: CarRecord }) {
         </View>
       ) : null}
 
-      <BuyingTips tips={adviceFor(model.buying_tips, engine, car.powertrain, model.engines)} />
+      <BuyingTips tips={adviceFor(model.buying_tips, engine, car.powertrain, model.engines)} mine={mine} />
     </View>
   );
 }
 
-function BuyingTips({ tips }: { tips: readonly string[] }) {
+function BuyingTips({ tips, mine }: { tips: readonly string[]; mine: boolean }) {
   const t = useTheme();
   if (!tips.length) return null;
   return (
     <View style={styles.section}>
-      <SectionHead icon="bulb-outline" color={t.brand} title="Buying tips" />
+      <SectionHead icon="bulb-outline" color={t.brand} title={mine ? 'What buyers will look at' : 'Buying tips'} />
       <Card>
         {tips.map((x, i) => (
           <View key={i} style={styles.tip}>

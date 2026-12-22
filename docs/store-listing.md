@@ -47,7 +47,16 @@ SPOT SCAMS AND BAD PRICES
 • Paste the listing, or add screenshots, to catch common warning signs like wire-transfer requests or title problems
 • Compare the price with similar listings you found
 
+BUYING AND SELLING CARS
+• Quick check: the 10 checks that matter most for this model
+• The most you can pay for the profit you want, what each car has cost you, and your profit when it's sold
+
+SELLING YOUR CAR
+• Check it like a buyer will, and see what to sort first
+• The papers and steps, the questions buyers ask, and an ad written from your own checks
+
 ALSO
+• Look up any model: known problems, recalls and tests, without adding a car
 • Diagnose: look up a check-engine code or describe what the car is doing
 • Garage: keep every car you're considering and compare them side by side
 • Short guides: tire date codes, the coin tread test, test-drive routes, paperwork
@@ -109,6 +118,7 @@ Real UI with a caption bar on top. Order:
 4. **"AI points out what it sees. You decide."** — a tire photo with an AI suggestion chip
 5. **"A clear verdict, likely repairs and what to say"** — verdict screen with the traffic light and the script
 6. **"Catch scams before you go"** — listing check showing "Possible scam" with the warning signs
+7. **"Know your profit on every car"** — the money page of a car in stock (dealers)
 
 ## What's new (1.0)
 

@@ -1,5 +1,6 @@
 // Guided inspection (CLAUDE.md §6.4): one checklist item at a time, section chips with progress, answers, notes,
 // photos and AI photo suggestions the user confirms or dismisses. Saves continuously; works offline except AI checks.
+// `mode=quick`: only the 10 checks of the quick check, without the sections (core/checklist/quickCheck).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams } from 'expo-router';
@@ -51,6 +52,7 @@ import { capturePhoto, photoFileUri, PhotoPermissionError, type PhotoSource } fr
 import { tr } from '@/core/i18n/i18n';
 import { formatNumber } from '@/core/region';
 import { centerOffset } from '@/core/ui/centerOffset';
+import { isMine } from '@/core/deal/deal';
 import { gaugeSegments } from '@/core/report/lamps';
 import { router } from '@/navigation';
 
@@ -135,29 +137,45 @@ const CONFIDENCE_LABEL = {
 
 const GAUGE = 18;
 
-/** Overall progress, and the way into the "All checks" list (tap it). */
-function OverallBar({ checked, total, onOpenList }: { checked: number; total: number; onOpenList: () => void }) {
+/** Overall progress, and the way into the "All checks" list (tap it). In the quick check: into the full one. */
+function OverallBar({
+  checked,
+  total,
+  quickOf,
+  onOpenList,
+}: {
+  checked: number;
+  total: number;
+  /** Quick check: how many checks the full one has. */
+  quickOf?: number;
+  onOpenList: () => void;
+}) {
   const t = useTheme();
+  const segments = quickOf ? total : GAUGE;
   return (
     <View style={styles.overall}>
       {/* The same fuel-gauge segments as the car report and the garage. */}
       <View style={styles.segments}>
-        {Array.from({ length: GAUGE }, (_, i) => (
-          <View key={i} style={[styles.segment, { backgroundColor: i < gaugeSegments(checked, total, GAUGE) ? t.brand : t.sunken }]} />
+        {Array.from({ length: segments }, (_, i) => (
+          <View key={i} style={[styles.segment, { backgroundColor: i < gaugeSegments(checked, total, segments) ? t.brand : t.sunken }]} />
         ))}
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={tr('All checks, {checked} of {total} checked', { checked, total })}
+        accessibilityLabel={
+          quickOf
+            ? tr('Switch to the full check, {n} checks', { n: quickOf })
+            : tr('All checks, {checked} of {total} checked', { checked, total })
+        }
         onPress={onOpenList}
         hitSlop={6}
         style={({ pressed }) => [styles.allBtn, { borderColor: t.border, backgroundColor: t.surface }, pressed && { opacity: 0.6 }]}>
-        <Ionicons name="list" size={18} color={t.brand} />
+        <Ionicons name={quickOf ? 'clipboard-outline' : 'list'} size={18} color={t.brand} />
         <AppText variant="label" tone="brand">
-          All checks
+          {quickOf ? 'Full check' : 'All checks'}
         </AppText>
-        <AppText variant="caption" tone="muted" style={{ fontVariant: ['tabular-nums'] }}>
-          {checked}/{total}
+        <AppText variant="caption" tone="muted" raw style={{ fontVariant: ['tabular-nums'] }}>
+          {quickOf ?? `${checked}/${total}`}
         </AppText>
       </Pressable>
     </View>
@@ -216,7 +234,9 @@ function PhotoResults({
               ))}
             {lights.stopDriving ? (
               <AppText variant="bodyStrong" tone="stop">
-                A red warning light is on. Stop driving, and don’t buy without a mechanic’s check.
+                {isMine(car)
+                  ? 'A red warning light is on. Stop driving and have a mechanic look at it.'
+                  : 'A red warning light is on. Stop driving, and don’t buy without a mechanic’s check.'}
               </AppText>
             ) : null}
             {lights.suggestions.map((s) => (
@@ -424,8 +444,9 @@ function ItemCard({
 
       {item.section === 'test_drive' ? (
         <AppText variant="label" tone="muted">
-          Only drive where it’s safe and legal, with the seller’s OK. If a red warning light comes on, stop and don’t buy without a
-          mechanic’s check.
+          {inspection.car.data && isMine(inspection.car.data)
+            ? 'Only drive where it’s safe and legal. If a red warning light comes on, stop and have a mechanic look at it.'
+            : 'Only drive where it’s safe and legal, with the seller’s OK. If a red warning light comes on, stop and don’t buy without a mechanic’s check.'}
         </AppText>
       ) : null}
 
@@ -540,11 +561,18 @@ function ItemPage({ width, active, children }: { width: number; active: boolean;
   );
 }
 
-export default function Inspect() {
+export default function InspectRoute() {
+  const { id, mode } = useLocalSearchParams<{ id: string; mode?: string }>();
+  const quick = mode === 'quick';
+  // Switching between quick and full starts at the first open check again.
+  return <Inspect key={quick ? 'quick' : 'full'} id={id} quick={quick} />;
+}
+
+function Inspect({ id, quick }: { id: string; quick: boolean }) {
   const t = useTheme();
-  const { id } = useLocalSearchParams<{ id: string }>();
   const inspection = useInspection(id);
-  const { entries, sections } = inspection;
+  const { sections } = inspection;
+  const entries = quick ? inspection.quick : inspection.entries;
   const records = inspection.answers.data ?? {};
   const answers = confirmedAnswers(records);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -603,7 +631,9 @@ export default function Inspect() {
   const current = answers[entry.item.id] ?? null;
   const answeredHere = current === 'ok' || current === 'problem' || current === 'not_sure';
 
-  const toVerdict = () => router.push({ pathname: '/car/[id]/verdict', params: { id } });
+  // Your own car has no verdict to buy it or not: its checks lead to the selling plan.
+  const selling = inspection.car.data.purpose === 'sell';
+  const toVerdict = () => router.push({ pathname: selling ? '/car/[id]/sell' : '/car/[id]/verdict', params: { id } });
 
   const onAnswer = (a: Answer) => {
     const same = answers[entry.item.id] === a;
@@ -621,30 +651,38 @@ export default function Inspect() {
       keyboardVerticalOffset={90}>
       <Stack.Screen
         options={{
+          title: tr(quick ? 'Quick inspection' : 'Inspection'),
           headerRight: () => (
             // A small traffic light makes the way to the verdict easy to spot (owner, phone test 2026-11-19).
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={tr('See the verdict')}
+              accessibilityLabel={tr(selling ? 'See the plan' : 'See the verdict')}
               onPress={toVerdict}
               hitSlop={10}
               style={styles.verdictBtn}>
-              <MiniSignal />
+              {selling ? <Ionicons name="list-outline" size={20} color={t.brand} /> : <MiniSignal />}
               <AppText variant="bodyStrong" tone="brand">
-                Verdict
+                {selling ? 'Plan' : 'Verdict'}
               </AppText>
             </Pressable>
           ),
         }}
       />
-      <View style={[styles.top, { borderBottomColor: t.border }]}>
-        <SectionChips
-          inspection={inspection}
-          answers={answers}
-          currentSection={section.section.id}
-          onJump={(sid) => goTo(entries.findIndex((e) => e.item.section === sid))}
+      <View style={[styles.top, quick && styles.topQuick, { borderBottomColor: t.border }]}>
+        {quick ? null : (
+          <SectionChips
+            inspection={inspection}
+            answers={answers}
+            currentSection={section.section.id}
+            onJump={(sid) => goTo(entries.findIndex((e) => e.item.section === sid))}
+          />
+        )}
+        <OverallBar
+          checked={p.checked}
+          total={p.total}
+          quickOf={quick ? inspection.entries.length : undefined}
+          onOpenList={() => (quick ? router.setParams({ mode: 'full' }) : setListOpen(true))}
         />
-        <OverallBar checked={p.checked} total={p.total} onOpenList={() => setListOpen(true)} />
       </View>
       <FlatList
         key={pagerKey}
@@ -680,7 +718,11 @@ export default function Inspect() {
                 checks={(inspection.photoChecks.data ?? []).filter((c) => c.itemId === e.item.id)}
                 inspection={inspection}
                 sectionTitle={s.section.title}
-                position={tr('{n} of {total}', { n: s.entries.findIndex((y) => y.item.id === e.item.id) + 1, total: s.entries.length })}
+                position={
+                  quick
+                    ? tr('{n} of {total}', { n: i + 1, total: entries.length })
+                    : tr('{n} of {total}', { n: s.entries.findIndex((y) => y.item.id === e.item.id) + 1, total: s.entries.length })
+                }
               />
             </ItemPage>
           );
@@ -721,7 +763,7 @@ export default function Inspect() {
             </Pressable>
             {isLast || p.checked === p.total ? (
               <View style={{ flex: 1 }}>
-                <Button label="See the verdict" icon="arrow-forward" onPress={toVerdict} />
+                <Button label={selling ? 'See the plan' : 'See the verdict'} icon="arrow-forward" onPress={toVerdict} />
               </View>
             ) : answeredHere ? (
               // We stay on this item after an answer (for a photo or note): make the way on unmissable.
@@ -748,6 +790,7 @@ export default function Inspect() {
 const styles = StyleSheet.create({
   verdictBtn: { flexDirection: 'row', alignItems: 'center', gap: space.xs, minHeight: minTouch, paddingHorizontal: space.xs },
   top: { borderBottomWidth: hairline, paddingBottom: space.sm },
+  topQuick: { paddingTop: space.sm },
   chips: { paddingHorizontal: space.lg, paddingVertical: space.sm, gap: space.sm },
   chip: {
     flexDirection: 'row',

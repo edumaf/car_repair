@@ -17,7 +17,7 @@ import { Card } from '@/design/components/Card';
 import { CarHeader } from '@/design/components/CarHeader';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { space, useTheme } from '@/design/tokens';
-import { CarDetailsForm, EMPTY_DETAILS, useDetailsValues } from '@/features/add/CarDetailsForm';
+import { CarDetailsForm, newDetails, useDetailsValues } from '@/features/add/CarDetailsForm';
 import { useCars, useCreateCar } from '@/hooks/useCars';
 import { plural } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
@@ -49,7 +49,7 @@ export default function ConfirmCar() {
   });
   const cars = useCars();
   const create = useCreateCar();
-  const [details, setDetails] = useState(EMPTY_DETAILS);
+  const [details, setDetails] = useState(newDetails);
   const values = useDetailsValues(details);
   const notFound = report.isError && report.error instanceof ApiError && report.error.code === 'not_found';
 
@@ -143,9 +143,7 @@ export default function ConfirmCar() {
       ) : null}
       <Card>
         <AppText variant="label">
-          {r.recalls === null
-            ? 'Recalls unavailable right now'
-            : plural(r.recalls.length, '{n} recall', '{n} recalls', '{n} de rechemări')}{' '}
+          {r.recalls === null ? 'Recalls unavailable right now' : plural(r.recalls.length, '{n} recall', '{n} recalls', '{n} de rechemări')}{' '}
           ·{' '}
           {r.complaints === null
             ? 'complaints unavailable'

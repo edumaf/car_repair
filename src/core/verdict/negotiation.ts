@@ -1,6 +1,6 @@
 // Seller questions, suggested offer and negotiation script (CLAUDE.md §8.3). Template-based; no LLM.
 import type { ChecklistItem, ListingFlag } from '../data/seedSchema';
-import { plural, tr } from '../i18n/i18n';
+import { curlyQuotes, plural, tr } from '../i18n/i18n';
 import type { CostRange } from '../types';
 import type { Recall } from '../vehicle/types';
 
@@ -58,7 +58,7 @@ const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 export type Tone = 'friendly' | 'firm';
 
 const listed = (issues: readonly string[]) => {
-  const [a, b] = issues.map((s) => tr(s));
+  const [a, b] = issues.map((s) => curlyQuotes(tr(s)));
   if (issues.length > 2) return tr('{a}, {b} and other issues', { a, b });
   return b ? tr('{a} and {b}', { a, b }) : a;
 };

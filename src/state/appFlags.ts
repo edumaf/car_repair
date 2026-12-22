@@ -1,8 +1,10 @@
-// Small app-wide flags loaded once from app_meta at startup (onboarding done, paywall already shown, premium).
+// Small app-wide flags loaded once from app_meta at startup (onboarding done, paywall already shown, premium, role).
 // Kept outside React so the root layout can read them synchronously after initDatabase.
-type Flags = { onboardingDone: boolean; firstPaywallShown: boolean; simulatePremium: boolean; analyticsOff: boolean };
+import type { Role } from '@/core/role';
 
-const flags: Flags = { onboardingDone: false, firstPaywallShown: false, simulatePremium: false, analyticsOff: false };
+type Flags = { onboardingDone: boolean; firstPaywallShown: boolean; simulatePremium: boolean; analyticsOff: boolean; role: Role };
+
+const flags: Flags = { onboardingDone: false, firstPaywallShown: false, simulatePremium: false, analyticsOff: false, role: 'buyer' };
 const listeners = new Set<(f: Flags) => void>();
 
 export const getFlags = (): Readonly<Flags> => flags;

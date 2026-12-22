@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { photoCheckClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { flattenChecklist } from '@/core/checklist/buildChecklist';
+import { quickEntries } from '@/core/checklist/quickCheck';
 import { sanitizePhotoResult } from '@/core/photoCheck/findings';
 import type { PhotoCheckType, Answer } from '@/core/types';
 import { checklistForCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
@@ -43,6 +44,8 @@ export function useInspection(carId: string) {
   const modelProblems = useMemo(() => known?.problems ?? [], [known]);
   const sections = useMemo(() => (car.data ? checklistForCar(car.data, topGroups) : []), [car.data, topGroups]);
   const entries = useMemo(() => flattenChecklist(sections), [sections]);
+  /** The 10 checks of the quick check. */
+  const quick = useMemo(() => (car.data ? quickEntries(sections, car.data.powertrain, topGroups) : []), [car.data, sections, topGroups]);
 
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: inspectionKeys.answers(carId) });
@@ -139,6 +142,7 @@ export function useInspection(carId: string) {
     photoChecks,
     sections,
     entries,
+    quick,
     answer,
     note,
     photo,

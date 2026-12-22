@@ -2,26 +2,34 @@
 import { View } from 'react-native';
 
 import { currencyAffix, defaultMileageUnit, formatNumber } from '@/core/region';
-import type { MileageUnit, SellerType } from '@/core/types';
+import type { CarPurpose, MileageUnit, SellerType } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { parseNumber } from '@/core/parseNumber';
 import { TextField } from '@/design/components/TextField';
 import { space } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
+import { getFlags } from '@/state/appFlags';
 import { tr } from '@/core/i18n/i18n';
 
 export interface CarDetails {
   price: string;
   mileage: string;
-  seller: SellerType;
+  /** "me": the user's own car, for sale (saved as the car's purpose). */
+  seller: SellerType | 'me';
 }
 
-export const EMPTY_DETAILS: CarDetails = { price: '', mileage: '', seller: 'unknown' };
+/** Nothing filled in yet; someone who came to sell their car is the seller. */
+export const newDetails = (): CarDetails => ({ price: '', mileage: '', seller: getFlags().role === 'seller' ? 'me' : 'unknown' });
+
+/** The seller choice as it is saved with the car. */
+export const sellerValues = (seller: CarDetails['seller']): { sellerType: SellerType; purpose: CarPurpose } =>
+  seller === 'me' ? { sellerType: 'private', purpose: 'sell' } : { sellerType: seller, purpose: 'buy' };
 
 const SELLER_CHOICES = [
   { value: 'private', label: 'Private seller' },
   { value: 'dealer', label: 'Dealer' },
+  { value: 'me', label: 'Me' },
   { value: 'unknown', label: 'Not sure' },
 ] as const;
 
@@ -29,13 +37,14 @@ export function useDetailsValues(d: CarDetails): {
   askingPrice: number | null;
   mileage: number | null;
   sellerType: SellerType;
+  purpose: CarPurpose;
   mileageUnit: MileageUnit;
 } {
   const region = useRegion();
   return {
     askingPrice: parseNumber(d.price),
     mileage: parseNumber(d.mileage),
-    sellerType: d.seller,
+    ...sellerValues(d.seller),
     mileageUnit: defaultMileageUnit(region),
   };
 }
@@ -58,7 +67,7 @@ export function CarDetailsForm({
     <View style={{ gap: space.lg }}>
       {heading ? <AppText variant="heading">{heading}</AppText> : null}
       <TextField
-        label="Asking price"
+        label={value.seller === 'me' ? 'Your price' : 'Asking price'}
         {...currencyAffix(region)}
         keyboardType="number-pad"
         value={value.price}

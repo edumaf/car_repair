@@ -107,7 +107,7 @@ export function EuRecallsCard({ recalls }: { recalls: EuRecall[] }) {
       ) : null}
       <AppText variant="caption" tone="muted">
         {recalls.length
-          ? 'Not every car of this model is affected. A dealer of the make can check this one by its VIN.'
+          ? 'Not every car of this model is affected. A dealer of the make can check any car by its VIN.'
           : 'Not every recall is in the EU list. A dealer of the make can check this car by its VIN.'}
       </AppText>
     </Card>

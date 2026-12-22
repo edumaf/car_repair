@@ -135,6 +135,10 @@ export function money(n: number, r: Region = region): string {
   return `${prefix}${formatNumber(n, r)}${suffix ? ` ${suffix}` : ''}`;
 }
 
+/** A profit or a loss: "+1.230 €", "−$300". */
+export const signedMoney = (n: number, r: Region = region): string =>
+  `${Math.round(n) > 0 ? '+' : Math.round(n) < 0 ? '−' : ''}${money(Math.abs(n), r)}`;
+
 /** "$500–$1,400" / "7.900–8.750 €": the € is written once, at the end. */
 export function moneyRange(low: number, high: number, r: Region = region): string {
   const { suffix } = currencyAffix(r);

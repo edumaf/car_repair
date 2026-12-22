@@ -1,5 +1,5 @@
 // Cars the user is checking (the `cars` table). The vehicle report is stored with the car so it works offline.
-import type { Car, CarStatus, MileageUnit, Powertrain, SellerType } from '@/core/types';
+import type { Car, CarPurpose, CarStatus, MileageUnit, Powertrain, SellerType } from '@/core/types';
 import type { VehicleReport } from '@/core/vehicle/types';
 
 import { newId } from './ids';
@@ -30,6 +30,14 @@ interface CarRow {
   verdict_json: string | null;
   model_id: string | null;
   engine_id: string | null;
+  purpose: CarPurpose;
+  paid_price: number | null;
+  paid_on: string | null;
+  target_price: number | null;
+  goal_profit: number | null;
+  sold_price: number | null;
+  sold_on: string | null;
+  ready_json: string;
 }
 
 export interface CarRecord extends Car {
@@ -60,6 +68,14 @@ const fromRow = (r: CarRow): CarRecord => ({
   status: r.status,
   modelId: r.model_id,
   engineId: r.engine_id,
+  purpose: r.purpose,
+  paidPrice: r.paid_price,
+  paidOn: r.paid_on,
+  targetPrice: r.target_price,
+  goalProfit: r.goal_profit,
+  soldPrice: r.sold_price,
+  soldOn: r.sold_on,
+  ready: JSON.parse(r.ready_json) as string[],
   report: r.vehicle_report_json ? (JSON.parse(r.vehicle_report_json) as VehicleReport) : null,
   verdict: r.verdict,
   verdictJson: r.verdict_json,
@@ -75,6 +91,7 @@ export interface NewCar {
   mileageUnit?: MileageUnit;
   modelId?: string | null;
   engineId?: string | null;
+  purpose?: CarPurpose;
 }
 
 export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Promise<string> {
@@ -82,8 +99,8 @@ export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Pro
   const d = input.report.decode;
   await db.runAsync(
     `INSERT INTO cars (id, created_at, updated_at, vin, year, make, model, trim, body, powertrain, engine_desc, drive,
-       asking_price, mileage, seller_type, status, vehicle_report_json, mileage_unit, model_id, engine_id)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'considering', ?, ?, ?, ?)`,
+       asking_price, mileage, seller_type, status, vehicle_report_json, mileage_unit, model_id, engine_id, purpose)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'considering', ?, ?, ?, ?, ?)`,
     id,
     now,
     now,
@@ -103,6 +120,7 @@ export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Pro
     input.mileageUnit ?? 'mi',
     input.modelId ?? null,
     input.engineId ?? null,
+    input.purpose ?? 'buy',
   );
   return id;
 }
@@ -133,6 +151,14 @@ export interface CarPatch {
   modelId?: string | null;
   engineId?: string | null;
   mileageUnit?: MileageUnit;
+  purpose?: CarPurpose;
+  paidPrice?: number | null;
+  paidOn?: string | null;
+  targetPrice?: number | null;
+  goalProfit?: number | null;
+  soldPrice?: number | null;
+  soldOn?: string | null;
+  ready?: string[];
 }
 
 const COLUMNS: Record<keyof CarPatch, string> = {
@@ -149,12 +175,20 @@ const COLUMNS: Record<keyof CarPatch, string> = {
   modelId: 'model_id',
   engineId: 'engine_id',
   mileageUnit: 'mileage_unit',
+  purpose: 'purpose',
+  paidPrice: 'paid_price',
+  paidOn: 'paid_on',
+  targetPrice: 'target_price',
+  goalProfit: 'goal_profit',
+  soldPrice: 'sold_price',
+  soldOn: 'sold_on',
+  ready: 'ready_json',
 };
 
 export async function updateCar(db: SqlDb, id: string, patch: CarPatch, now = Date.now()): Promise<void> {
   const keys = (Object.keys(patch) as (keyof CarPatch)[]).filter((k) => patch[k] !== undefined);
   if (keys.length === 0) return;
-  const values = keys.map((k) => (k === 'report' ? JSON.stringify(patch.report) : (patch[k] as string | number | null)));
+  const values = keys.map((k) => (k === 'report' || k === 'ready' ? JSON.stringify(patch[k]) : (patch[k] as string | number | null)));
   await db.runAsync(`UPDATE cars SET ${keys.map((k) => `${COLUMNS[k]} = ?`).join(', ')}, updated_at = ? WHERE id = ?`, ...values, now, id);
 }
 

@@ -36,7 +36,8 @@ import { useInspection } from '@/hooks/useInspection';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
 import { formatNumber, showRepairCosts } from '@/core/region';
-import { quoted, tr } from '@/core/i18n/i18n';
+import { plural, quoted, tr } from '@/core/i18n/i18n';
+import { progress } from '@/core/checklist/buildChecklist';
 import { track } from '@/analytics/analytics';
 import { coverageBucket } from '@/core/analyticsEvents';
 import { router } from '@/navigation';
@@ -118,7 +119,11 @@ export default function VerdictScreen() {
   const walkAway = result.verdict === 'WALK_AWAY';
   const script = walkAway ? politeNo(issues) : negotiationScript(tone, { issues, estimate: costs ? result.repairEstimate : null, offer });
   const checked = Math.round(result.coverage * inspection.entries.length);
-  const showScript = walkAway ? !result.possibleScam : result.problemItems.length > 0 && result.verdict !== 'INCOMPLETE';
+  // After the quick check the full verdict still waits, but its problems are already worth talking about.
+  const quick = progress(inspection.quick, answers);
+  const allTouched = progress(inspection.entries, answers).touched;
+  const quickDone = result.verdict === 'INCOMPLETE' && quick.touched === quick.total && quick.checked > 0;
+  const showScript = walkAway ? !result.possibleScam : result.problemItems.length > 0 && (result.verdict !== 'INCOMPLETE' || quickDone);
   const scriptNeeds = Math.ceil(INCOMPLETE_COVERAGE * inspection.entries.length);
 
   const copy = async (text: string, what: 'questions' | 'script') => {
@@ -138,6 +143,21 @@ export default function VerdictScreen() {
           </AppText>
         ) : null}
       </NightPanel>
+
+      {quickDone ? (
+        <Card>
+          <AppText variant="heading">
+            {result.problemItems.length
+              ? plural(result.problemItems.length, 'Quick check done: 1 problem found', 'Quick check done: {n} problems found')
+              : 'Quick check done: no problems found'}
+          </AppText>
+          <AppText variant="label" tone="muted">
+            {result.problemItems.length
+              ? 'That’s already enough to ask for a lower price. Before you pay, do the full check too: it looks at things the quick one skips.'
+              : 'A good first sign, not a verdict. Before you pay, do the full check too: it looks at things the quick one skips.'}
+          </AppText>
+        </Card>
+      ) : null}
 
       <SectionHead style={styles.head} icon="reader-outline" color={t.lane} title="Why" />
       <Card>
@@ -266,7 +286,7 @@ export default function VerdictScreen() {
         </Card>
       ) : null}
 
-      {result.verdict === 'INCOMPLETE' && result.problemItems.length > 0 ? (
+      {!showScript && result.verdict === 'INCOMPLETE' && result.problemItems.length > 0 ? (
         // Say when the script comes, so it isn't a mystery (owner looked for it at 14 of 54 checks).
         <Card>
           <AppText tone="muted">
@@ -298,11 +318,17 @@ export default function VerdictScreen() {
         />
       ) : null}
       <Button
-        label={result.verdict === 'INCOMPLETE' ? 'Keep checking' : 'Back to the checklist'}
+        label={quickDone ? 'Do the full check' : result.verdict === 'INCOMPLETE' ? 'Keep checking' : 'Back to the checklist'}
         icon="clipboard-outline"
         kind={result.verdict === 'INCOMPLETE' ? 'primary' : 'ghost'}
         // The checklist itself, also when the verdict was opened from the garage or the car's page.
-        onPress={() => router.dismissTo({ pathname: '/car/[id]/inspect', params: { id } })}
+        // (Still inside the quick check: back to it; done with it: on to the full one.)
+        onPress={() =>
+          router.dismissTo({
+            pathname: '/car/[id]/inspect',
+            params: { id, mode: quick.touched > 0 && quick.touched < quick.total && quick.touched === allTouched ? 'quick' : 'full' },
+          })
+        }
       />
     </FormScroll>
   );

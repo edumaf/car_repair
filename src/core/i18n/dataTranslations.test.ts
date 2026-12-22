@@ -4,6 +4,7 @@ import roData from '../../../data/i18n/ro.json';
 import { MODELS, OBD_CODES, SYMPTOMS } from '../data/knowledge';
 import { rawParts } from '../data/parts';
 import { partsTexts, type PartsFile } from '../data/partsSchema';
+import { SELLING_GUIDE } from '../data/sellingGuide';
 import { CHECKLIST_ITEMS, FIELD_FLAGS, LISTING_FLAGS, REPAIR_COSTS, SECTIONS } from '../data/seed';
 
 const ro = roData as Record<string, string>;
@@ -54,6 +55,13 @@ describe('Romanian data translations', () => {
 
   it('parts guide (data/parts.json): categories, purposes, notes, what each brand is known for', () => {
     expect(missing(partsTexts(rawParts as PartsFile))).toEqual([]);
+  });
+
+  it('selling guide', () => {
+    const { links, steps, buyer_questions, safety } = SELLING_GUIDE;
+    expect(
+      missing([...Object.values(links).map((l) => l.label), ...steps.flatMap((x) => [x.title, x.detail]), ...buyer_questions, ...safety]),
+    ).toEqual([]);
   });
 
   it('Learn guides', () => {

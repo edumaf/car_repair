@@ -1,4 +1,6 @@
-// Onboarding (CLAUDE.md §11): welcome, 4 quick questions, camera priming, then the first car (or Diagnose for owners).
+// Onboarding (CLAUDE.md §11): welcome, 4 quick questions, camera priming, then the first car. The other three questions
+// are for buyers: anyone else goes straight to their own first screen (sellers and dealers: add a car; just browsing:
+// look up a model; a car with a problem: Diagnose).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useCameraPermissions } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
@@ -8,7 +10,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { META, setMeta } from '@/db/appMeta';
-import { getDb, saveFlag } from '@/db/db';
+import { getDb, saveFlag, saveRole } from '@/db/db';
+import { roleOfStage } from '@/core/role';
+import { openLookUp } from '@/features/model/openLookUp';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { RoadProgress } from '@/design/components/RoadProgress';
@@ -32,13 +36,15 @@ interface Question {
 const QUESTIONS: Question[] = [
   {
     id: 'stage',
-    title: 'Where are you right now?',
+    title: 'What brings you here?',
     hint: 'So we show you what matters first.',
     options: [
       { value: 'browsing', label: 'Just browsing', icon: 'search-outline' },
       { value: 'found', label: 'Found a car I like', icon: 'heart-outline' },
       { value: 'today', label: 'Seeing a car today', icon: 'time-outline' },
-      { value: 'owner', label: 'I own a car with a problem', icon: 'construct-outline' },
+      { value: 'seller', label: 'I’m selling my car', icon: 'pricetags-outline' },
+      { value: 'dealer', label: 'I buy and sell cars', icon: 'swap-horizontal-outline' },
+      { value: 'owner', label: 'My car has a problem', icon: 'construct-outline' },
     ],
   },
   {
@@ -93,11 +99,13 @@ export default function Onboarding() {
     });
     try {
       await setMeta(getDb(), META.onboardingAnswers, JSON.stringify(final));
+      await saveRole(roleOfStage(final.stage));
       await saveFlag('onboardingDone', true);
     } catch {
       // Not saved: at worst the questions come back next time. Never stuck on this screen.
     }
     router.replace(final.stage === 'owner' ? '/diagnose' : '/check');
+    if (final.stage === 'browsing') openLookUp();
   };
 
   if (step === 0) {
@@ -144,8 +152,9 @@ export default function Onboarding() {
       const next = { ...answers, [q.id]: value };
       setAnswers(next);
       track('onboarding_answer', { question: q.id, answer: value });
-      // A beat to see the choice light up, then move on. Owners skip the buying questions and go to Diagnose.
-      setTimeout(() => (q.id === 'stage' && value === 'owner' ? finish(next) : setStep(step + 1)), 180);
+      // A beat to see the choice light up, then move on. The next questions are for someone about to buy.
+      const buying = q.id !== 'stage' || value === 'found' || value === 'today';
+      setTimeout(() => (buying ? setStep(step + 1) : finish(next)), 180);
     };
     return (
       <View style={[styles.root, { backgroundColor: t.night }]}>
@@ -184,6 +193,7 @@ export default function Onboarding() {
                     onPress={() => pick(o.value)}
                     style={({ pressed }) => [
                       styles.option,
+                      q.options.length > 4 && styles.optionTight,
                       {
                         backgroundColor: t.nightRaised,
                         borderColor: on || pressed ? t.lane : t.nightRaised,
@@ -284,6 +294,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingVertical: space.md,
   },
+  // Six answers still fit on a small phone.
+  optionTight: { minHeight: minTouch + 12, paddingVertical: space.sm },
   optionIcon: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   point: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
 });

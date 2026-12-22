@@ -41,6 +41,7 @@ describe('i18n', () => {
     expect(curlyQuotes('Chrysler 200 "look at the transmission".')).toBe('Chrysler 200 “look at the transmission”.');
     expect(curlyQuotes("a 'protection' service, the seller's 'easy fix'")).toBe('a ‘protection’ service, the seller’s ‘easy fix’');
     expect(curlyQuotes('17" or 18" wheels, under 2/32": worn')).toBe('17" or 18" wheels, under 2/32": worn');
+    expect(curlyQuotes("No title ('it's coming in the mail')")).toBe('No title (‘it’s coming in the mail’)');
   });
 
   it('picks Romanian only for ro locales', () => {

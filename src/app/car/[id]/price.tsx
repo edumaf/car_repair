@@ -10,6 +10,7 @@ import { aiIsSample } from '@/core/api/mode';
 import { FIELD_FLAGS } from '@/core/data/seed';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 
+import { isMine, priceWanted } from '@/core/deal/deal';
 import { currencyAffix, formatNumber, money, moneyRange, type Region } from '@/core/region';
 import type { PricePosition } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
@@ -41,6 +42,14 @@ const POSITION: Record<PricePosition, { label: string; color: SignalColor; text:
   within: { label: 'Within the typical range', color: 'brand', text: 'In line with similar cars you found.' },
   above: { label: 'Above typical', color: 'caution', text: 'More expensive than similar cars. Use it to negotiate.' },
   unknown: { label: 'Not enough data yet', color: 'slate', text: '' },
+};
+
+/** The same three positions for the user's own car. */
+const POSITION_MINE_TEXT: Record<PricePosition, string> = {
+  below: 'Cheaper than similar cars. You could ask for more.',
+  within: 'In line with similar cars you found.',
+  above: 'More expensive than similar cars. It may take longer to sell.',
+  unknown: '',
 };
 
 const SITES: Record<Region, { label: string; url: string }[]> = {
@@ -113,9 +122,13 @@ export default function PriceCheckScreen() {
     setForm({ price: '', mileage: '', year: '', note: '' });
     setReadFrom(null);
   };
-  const farBelow = priceFarBelowSimilar(c.askingPrice, result) ? FIELD_FLAGS.find((f) => f.when === 'price_far_below_similar') : undefined;
+  // Your own price against the market; a car you bought but gave no price yet still shows what they asked.
+  const mine = isMine(c) && priceWanted(c) !== null;
+  const farBelow =
+    !isMine(c) && priceFarBelowSimilar(c.askingPrice, result) ? FIELD_FLAGS.find((f) => f.when === 'price_far_below_similar') : undefined;
 
-  const pos = POSITION[result?.position ?? 'unknown'];
+  const position = result?.position ?? 'unknown';
+  const pos = mine ? { ...POSITION[position], text: POSITION_MINE_TEXT[position] } : POSITION[position];
 
   return (
     <FormScroll contentContainerStyle={styles.content}>
@@ -123,7 +136,14 @@ export default function PriceCheckScreen() {
         {carTitle(c)}
       </AppText>
 
-      <CarDetailsEditor car={c} hint={tr('The fair range needs this car’s asking price and mileage.')} />
+      <CarDetailsEditor
+        car={c}
+        hint={tr(
+          c.purpose === 'sell'
+            ? 'The fair range needs your price and the mileage.'
+            : 'The fair range needs this car’s asking price and mileage.',
+        )}
+      />
 
       <SectionHead icon="speedometer-outline" color={t.lane} title="Fair price" />
       <Card>
@@ -134,7 +154,11 @@ export default function PriceCheckScreen() {
             <AppText variant="label" tone="muted">
               Estimated fair range at {c.mileage != null ? formatNumber(c.mileage) : ''} {unit}, from {result.compsUsed} similar listings.
             </AppText>
-            {pos.text ? <AppText variant="label">{pos.text}</AppText> : null}
+            {pos.text ? (
+              <AppText variant="label" raw>
+                {mine ? `${tr('Your price')}: ${money(priceWanted(c)!, region)}. ${tr(pos.text)}` : tr(pos.text)}
+              </AppText>
+            ) : null}
           </>
         ) : result?.stats ? (
           <>

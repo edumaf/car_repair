@@ -1,7 +1,9 @@
 // "No VIN yet?": pick year → make → model → powertrain (CLAUDE.md §6.2). Lists come from NHTSA via vehicleClient.
+// With for=look nothing is added: the pick opens as a model page (/look).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { vehicleClient } from '@/core/api/clients';
@@ -69,6 +71,11 @@ function SearchBox({ value, onChange, placeholder }: { value: string; onChange: 
 
 export default function PickYmm() {
   const t = useTheme();
+  const forLook = useLocalSearchParams<{ for?: string }>().for === 'look';
+  const nav = useNavigation();
+  useEffect(() => {
+    if (forLook) nav.setOptions({ title: tr('Look up a model') });
+  }, [forLook, nav]);
   const [step, setStep] = useState<Step>('year');
   const [year, setYear] = useState<number | null>(null);
   const [make, setMake] = useState<string | null>(null);
@@ -158,13 +165,20 @@ export default function PickYmm() {
         {header}
         <ChoiceChips choices={POWERTRAIN_CHOICES} value={powertrain} onChange={setPowertrain} />
         <AppText variant="caption" tone="muted">
-          This decides which checks you’ll see (for example, no oil checks on an electric car). Not sure? Choose Gas.
+          {forLook
+            ? 'Problems differ between them. Not sure? Choose Gas.'
+            : 'This decides which checks you’ll see (for example, no oil checks on an electric car). Not sure? Choose Gas.'}
         </AppText>
         <Button
           label="Look it up"
           icon="search"
           onPress={() =>
-            router.push({ pathname: '/add/confirm', params: { year: String(year), make: make!, model: model!, powertrain, method: 'ymm' } })
+            forLook
+              ? router.push({ pathname: '/look', params: { year: String(year), make: make!, model: model!, powertrain } })
+              : router.push({
+                  pathname: '/add/confirm',
+                  params: { year: String(year), make: make!, model: model!, powertrain, method: 'ymm' },
+                })
           }
         />
       </View>
@@ -196,7 +210,12 @@ export default function PickYmm() {
           <View>
             <ErrorState title="Couldn’t load the list" message={errorText(q.error)} onRetry={() => q.refetch()} />
             {/* NHTSA's list needs the internet; ours doesn't. */}
-            <Button label="Pick make and model instead" kind="ghost" icon="list-outline" onPress={() => router.replace('/add/model')} />
+            <Button
+              label="Pick make and model instead"
+              kind="ghost"
+              icon="list-outline"
+              onPress={() => router.replace({ pathname: '/add/model', params: forLook ? { for: 'look' } : {} })}
+            />
           </View>
         ) : (
           <AppText tone="muted" align="center" style={{ padding: space.xl }}>

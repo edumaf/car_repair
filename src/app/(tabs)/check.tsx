@@ -15,6 +15,7 @@ import { Divider, Row } from '@/design/components/Row';
 import { Screen } from '@/design/components/Screen';
 import { radius, space, useTheme } from '@/design/tokens';
 import { PhotoPermissionError, captureTempPhoto, deleteTempImages, type PhotoSource } from '@/media/photos';
+import { openLookUp } from '@/features/model/openLookUp';
 import { router } from '@/navigation';
 
 /** Where the VIN is: a car outline with the two usual spots marked in road-paint yellow. */
@@ -105,6 +106,12 @@ export default function CheckScreen() {
           subtitle="Every US model in NHTSA’s list"
           onPress={() => router.push('/add/ymm')}
         />
+      </Card>
+      <AppText variant="heading" accessibilityRole="header">
+        Just looking?
+      </AppText>
+      <Card>
+        <Row icon="book-outline" title="Look up a model" subtitle="Known problems and recalls, without adding a car" onPress={openLookUp} />
       </Card>
       <AppText variant="caption" tone="muted">
         Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA). Not affiliated with NHTSA or any

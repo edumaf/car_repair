@@ -242,6 +242,16 @@ export function modelGroupsForMake(make: string, pagesOnly = false, thisYear: nu
   return [...groups.values()].sort((a, b) => byName(a.name, b.name));
 }
 
+type GroupEntry = ModelGroup['entries'][number];
+/** One entry of a make's list, as a route param ("vw-golf-mk6:Golf", "Tiggo 7:2016"). */
+export const entryKey = (e: GroupEntry) => (e.kind === 'page' ? `${e.model.id}:${e.model.model}` : `${e.name.name}:${e.name.years[0]}`);
+/** The entry a key names, as a model to show or pick (car-list names have no known problems). */
+export function modelByEntryKey(make: string, key: string): CarModel | null {
+  for (const g of modelGroupsForMake(make))
+    for (const e of g.entries) if (entryKey(e) === key) return e.kind === 'page' ? e.model : catalogAsModel(make.split(' / ')[0], e.name);
+  return null;
+}
+
 const plain = (x: string) =>
   x
     .normalize('NFD')

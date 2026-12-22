@@ -1,0 +1,263 @@
+{
+  "_meta": {
+    "version": 1,
+    "note": "Steps for selling your own car, by region. Written from official pages read on 2026-12-22; general guidance, not legal advice. Review before launch.",
+    "sources": {
+      "ro": [
+        "ITL 054, model 2026 (Contract de înstrăinare-dobândire a unui mijloc de transport): https://taxelocale6.ro/impozite_taxe_primariesector6/sites/default/files/inline-files/ITL-054-CVC-2026.pdf",
+        "Codul fiscal art. 471: https://www.noulcodfiscal.ro/titlu-9/capitol-4/articol-471.html"
+      ],
+      "uk": [
+        "https://www.gov.uk/responsibilities-selling-vehicle",
+        "https://www.gov.uk/sold-bought-vehicle/y/no/sold-it/sold-it-privately-to-a-person-or-business"
+      ],
+      "us": [
+        "https://wisconsindot.gov/Pages/dmv/vehicles/sll-jnk-vhcl/sellyourvehicle.aspx",
+        "https://www.dmv.ca.gov/portal/vehicle-registration/titles/title-transfers-and-changes/"
+      ]
+    }
+  },
+  "links": {
+    "uk": { "label": "Selling a vehicle (GOV.UK)", "url": "https://www.gov.uk/responsibilities-selling-vehicle" },
+    "us": { "label": "Find your state’s DMV (USA.gov)", "url": "https://www.usa.gov/state-motor-vehicle-services" }
+  },
+  "steps": [
+    {
+      "id": "ro_papers",
+      "regions": ["ro"],
+      "when": "before",
+      "title": "CIV and registration certificate",
+      "detail": "Both go to the buyer with the keys. Check that the VIN and your name on them are right."
+    },
+    {
+      "id": "ro_itp",
+      "regions": ["ro"],
+      "when": "before",
+      "title": "Valid ITP",
+      "detail": "Its expiry date is written in the contract. A car with a fresh ITP sells more easily."
+    },
+    {
+      "id": "ro_tax",
+      "regions": ["ro"],
+      "when": "before",
+      "title": "Local taxes and fines paid",
+      "detail": "The local tax office confirms on the contract that you owe nothing. If you do, they won’t sign it."
+    },
+    {
+      "id": "ro_contract",
+      "regions": ["ro"],
+      "when": "before",
+      "title": "The new contract form: ITL 054, model 2026",
+      "detail": "Get it from your local tax office or its website. You need one original and 4 copies."
+    },
+    {
+      "id": "ro_sign",
+      "regions": ["ro"],
+      "when": "sale",
+      "title": "Fill in the contract together",
+      "detail": "With the real price, the VIN and the CIV number. You both sign the original and every copy."
+    },
+    {
+      "id": "ro_office",
+      "regions": ["ro"],
+      "when": "after",
+      "title": "Take the contract to the local tax office",
+      "detail": "They register the sale, so you stop paying tax for the car."
+    },
+    {
+      "id": "ro_buyer",
+      "regions": ["ro"],
+      "when": "after",
+      "title": "See that the buyer puts the car in their name",
+      "detail": "They have 90 days from signing. Ask for a photo of the new registration certificate."
+    },
+    {
+      "id": "ro_insurance",
+      "regions": ["ro"],
+      "when": "after",
+      "title": "End your RCA insurance",
+      "detail": "Send your insurer the contract and ask for the money for the months you didn’t use."
+    },
+    {
+      "id": "uk_v5c",
+      "regions": ["uk"],
+      "when": "before",
+      "title": "Log book (V5C) with your current name and address",
+      "detail": "Show it to buyers, but don’t send photos of it or share its reference number: it could be used to clone your car."
+    },
+    {
+      "id": "uk_mot",
+      "regions": ["uk"],
+      "when": "before",
+      "title": "MOT",
+      "detail": "Buyers can see its whole MOT history from the number plate, so mention old failures yourself."
+    },
+    {
+      "id": "uk_finance",
+      "regions": ["uk"],
+      "when": "before",
+      "title": "Finance paid off",
+      "detail": "If you still owe money on the car, settle it first and keep the letter that proves it."
+    },
+    {
+      "id": "uk_plate",
+      "regions": ["uk"],
+      "when": "before",
+      "title": "Keeping a private number plate?",
+      "detail": "Apply to take it off the car before you sell it."
+    },
+    {
+      "id": "uk_slip",
+      "regions": ["uk"],
+      "when": "sale",
+      "title": "Give the buyer the green “new keeper” slip",
+      "detail": "It’s part of the log book. Write down the buyer’s full name and address: DVLA will ask you for them."
+    },
+    {
+      "id": "uk_receipt",
+      "regions": ["uk"],
+      "when": "sale",
+      "title": "Write a receipt",
+      "detail": "With the date, the price, the mileage and both names. Each of you keeps a signed copy."
+    },
+    {
+      "id": "uk_dvla",
+      "regions": ["uk"],
+      "when": "after",
+      "title": "Tell DVLA online that you sold it",
+      "detail": "You need the 11-digit number from the log book. Then destroy the rest of it. Your tax is cancelled and full months are paid back."
+    },
+    {
+      "id": "uk_insurance",
+      "regions": ["uk"],
+      "when": "after",
+      "title": "Cancel your insurance",
+      "detail": "Ask if they pay back the months you didn’t use."
+    },
+    {
+      "id": "us_title",
+      "regions": ["us"],
+      "when": "before",
+      "title": "The title, in your name",
+      "detail": "Lost it? Ask your state’s DMV for a replacement before you put the ad up."
+    },
+    {
+      "id": "us_lien",
+      "regions": ["us"],
+      "when": "before",
+      "title": "Car loan paid off",
+      "detail": "If a lender is on the title, the buyer also needs the lien release from them."
+    },
+    {
+      "id": "us_smog",
+      "regions": ["us"],
+      "when": "before",
+      "title": "Smog or safety inspection, if your state asks for one",
+      "detail": "The rules differ by state: check your DMV’s website."
+    },
+    {
+      "id": "us_sign",
+      "regions": ["us"],
+      "when": "sale",
+      "title": "Sign the title over to the buyer",
+      "detail": "Fill in the buyer’s name, the price, the date and the mileage. Federal law asks for the mileage on most cars."
+    },
+    {
+      "id": "us_bill",
+      "regions": ["us"],
+      "when": "sale",
+      "title": "Write a bill of sale",
+      "detail": "With the VIN, the date, the price and both names. Each of you keeps a signed copy."
+    },
+    {
+      "id": "us_dmv",
+      "regions": ["us"],
+      "when": "after",
+      "title": "Tell the DMV you sold it",
+      "detail": "It’s called a notice of sale or release of liability. Do it within days (5 in California), so the buyer’s tickets don’t come to you."
+    },
+    {
+      "id": "us_plates",
+      "regions": ["us"],
+      "when": "after",
+      "title": "Plates and insurance",
+      "detail": "In some states you keep the plates, in others they stay on the car. Cancel your insurance after the sale is registered."
+    },
+    {
+      "id": "any_papers",
+      "regions": ["eu", "other"],
+      "when": "before",
+      "title": "Registration papers in your name",
+      "detail": "Check that the VIN and your name on them are right. Lost something? Get a copy before you put the ad up."
+    },
+    {
+      "id": "any_inspection",
+      "regions": ["eu", "other"],
+      "when": "before",
+      "title": "Valid technical inspection",
+      "detail": "A car with a fresh inspection sells more easily."
+    },
+    {
+      "id": "any_loan",
+      "regions": ["eu", "other"],
+      "when": "before",
+      "title": "Car loan paid off",
+      "detail": "Keep the letter from the bank that proves it."
+    },
+    {
+      "id": "any_contract",
+      "regions": ["eu", "other"],
+      "when": "sale",
+      "title": "Sign a written contract",
+      "detail": "With the VIN, the date, the price, the mileage and both names. Each of you keeps a signed copy."
+    },
+    {
+      "id": "any_office",
+      "regions": ["eu", "other"],
+      "when": "after",
+      "title": "Tell the registration office you sold it",
+      "detail": "Until they know, taxes and fines can still come to you. The rules differ by country."
+    },
+    {
+      "id": "any_insurance",
+      "regions": ["eu", "other"],
+      "when": "after",
+      "title": "Cancel your insurance",
+      "detail": "Ask if they pay back the months you didn’t use."
+    },
+    {
+      "id": "service",
+      "regions": ["ro", "uk", "us", "eu", "other"],
+      "when": "before",
+      "title": "Service book, invoices and all the keys",
+      "detail": "Put the papers in one folder, by date. Buyers trust paper more than words."
+    },
+    {
+      "id": "photos",
+      "regions": ["ro", "uk", "us", "eu", "other"],
+      "when": "before",
+      "title": "Clean car, good photos",
+      "detail": "Take them in daylight from every side, plus the inside and the dashboard with the engine on."
+    },
+    {
+      "id": "money",
+      "regions": ["ro", "uk", "us", "eu", "other"],
+      "when": "sale",
+      "title": "Money first, then the keys",
+      "detail": "Look in your own bank app. A screenshot of a transfer proves nothing."
+    }
+  ],
+  "buyer_questions": [
+    "Why are you selling it?",
+    "How many owners did it have?",
+    "Was it ever in an accident or repainted?",
+    "When was the last oil change, and is there an invoice?",
+    "Can I take it to a mechanic before I pay?"
+  ],
+  "safety": [
+    "Meet in daylight, in a public place, and don’t go alone.",
+    "Look at the buyer’s driver’s license before the test drive, and go with them.",
+    "Never send photos of your ID, bank card or the car’s papers, and never read out codes you get by text.",
+    "Someone who wants to pay more than the price, send a courier or have you open a link to get your money: a common scam."
+  ]
+}

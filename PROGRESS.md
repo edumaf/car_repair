@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5). Quality gates: `tsc` clean · **688 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 5, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **747 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 20/20 · browser check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
@@ -343,12 +343,33 @@ real users).
   someone who speaks German look at the German phrases in `data/listing_red_flags.json`.
 
 **Five first-visit critics (played by Claude, not real users):** dealer, seller, buyer, curious, dealer buying in Germany.
-What they miss, in the order proposed to the owner (nothing built yet, waiting for the owner's choice):
-1. Dealer mode: per car bought for / spent / sold for / profit / days in stock; a short check (10 to 15 points); no per-car limit.
-2. "I'm selling my car" mode: check your own car, what to fix before the ad, papers list, what buyers will ask.
-3. Buying in Germany: questions for the seller in German, papers and plates to get home, total cost.
-4. Onboarding only speaks to buyers: add "I sell cars" and "I'm selling my car".
-5. A car database you can open without adding a car (for the curious).
+They missed: money and profit per car, a short check, help with selling, a car database to open without adding a car,
+and a welcome that speaks to more than buyers. The owner chose to build all of it, except help with buying in Germany.
+
+**For dealers, sellers and the curious (2026-12-22, owner: "we do 1, 3 and 4 now"):**
+- **Who you are** (`core/role.ts`, saved in `app_meta.role`): the first welcome question is now "What brings you here?"
+  with 6 answers. Only "found a car" and "seeing a car today" get the three buyer questions; the others go straight to
+  their first screen (browsing → look up a model; my car has a problem → Diagnose). Changeable in Settings → What you do.
+- **Money per car** (`car/[id]/money`, `core/deal/*`, `features/deal/*`; table `costs`, new `cars` columns, migration 4):
+  before buying: resale price − costs − wanted profit = **the most you can pay**; after: paid, costs, days in stock,
+  expected profit; sold: real profit. Shown for dealers and for any car with a price paid. Numbers stay on the phone;
+  analytics only says that something was saved, never how much.
+- **Dealer garage:** "Your stock" (money in stock, profit this month, longest in stock), filters In stock / Looking at /
+  Sold, and the money on each card. Free for now: **the owner may want it in Premium.**
+- **Quick check** (`core/checklist/quickCheck.ts`): always exactly 10 checks: papers, mileage, accident signs, warning
+  lights, engine/gearbox or battery, plus the areas this model is known for. It fills the same answers as the full
+  inspection and uses the same free inspection. No problem found → "a good first sign, not a verdict"; below 40% of the
+  checks it never gives a good verdict.
+- **"I'm selling my car"** (`car/[id]/sell`, `core/sell/sellPlan.ts`, `data/selling_guide.json`): check it like a buyer,
+  what to sort first (serious → cheap → price it or say it in the ad), known problems and questions buyers will ask,
+  papers and steps to tick off (Romania, UK, US, general EU / rest), an ad written from the answers (it also lists what's
+  wrong), safety tips. After the sale only the last papers stay. Cars for sale have no verdict, listing check or compare.
+- **Look up a model** (`/look`): the model's problems, recalls, yearly inspection and crash test without adding a car.
+  From Check, Learn and the empty garage. In the US by year from NHTSA's list, elsewhere from our list.
+- **Bug fixed on the way:** the first paywall could open on top of a check when someone started the inspection within a
+  second of seeing the report. It now waits for the report to be in front (tested).
+- **Selling papers: general guidance, not legal advice.** Sources are in `data/selling_guide.json`. The Romanian list
+  (contract ITL 054 model 2026, 4 copies, 90 days) needs a check by someone who sold a car recently or a local tax office.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked
@@ -595,6 +616,8 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
    (data, ~2,900 lines); also phone test R6 (parts in Romanian + dark mode).
 11. **App name** also goes on the share card (owner wants it nicer, with the name).
 10. Employment-contract check; **eval photos** (§16.2, overdue: needed before tuning the AI photo prompt).
+12. **Selling papers (Romania):** have someone who sold a car recently read the list (car for sale → Selling plan).
+13. **Money and stock for dealers**: free or Premium? (free for now)
 
 ## How to test on the phone
 
@@ -681,6 +704,16 @@ the verdict.
 **T. Interface pass + final sweep** (PRs #7 + #8, updated 2026-12-22; covers test S below). Setup on the PC:
 `git fetch`, `git checkout claude/nice-davinci-o4z8bu`, `git pull`, `npm install`, `npx expo start --clear`, then close
 Expo Go fully on the phone and scan the QR code.
+0. **New on 2026-12-22, for dealers, sellers and the curious:**
+   a. Settings → What you do → **Buy and sell cars**. Add a car with an asking price → **Quick check** → answer the 10
+      checks, one with Problem → See the verdict.
+   b. The car → **Money**: fill "I can sell it for" and "The profit I want" → the most you can pay. Add a cost. **I bought
+      it** → price and day → Save. Then **I sold it** → the profit. Garage: "Your stock" adds it up.
+   c. Settings → What you do → **Sell my car**. Add your own car (Who's selling: Me) → **Get it ready to sell** → quick
+      check → the plan: what to sort, papers (tick one, close the app, open it: still ticked), **Copy the ad** → paste it
+      in Notes.
+   d. Check → **Look up a model** → `golf 7` → problems, recalls, yearly test. Nothing is added to the garage.
+   e. Settings → Developer → Show onboarding: 6 answers fit the screen; "I'm just browsing" opens the look-up.
 1. **Garage:** title "Your garage" in normal letters (no capitals anywhere except the welcome screen). The car you last
    answered checks on is first. The yellow **Continue** button reopens it; its card shows the gauge without a second
    "Continue". With Premium off, **Compare cars** shows a lock.

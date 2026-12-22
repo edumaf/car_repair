@@ -142,7 +142,7 @@ export const quoted = (text: string): string => (lang === 'ro' ? `„${text}”`
 export function curlyQuotes(text: string): string {
   if (!/['"]/.test(text)) return text;
   return text
+    .replace(/([\p{L}\d])'(?=\p{L})/gu, '$1’') // first, so that an apostrophe inside quotes doesn't end them
     .replace(/(^|[\s(])'(\p{L}[^']*[^'\s])'(?!\p{L})/gu, '$1‘$2’')
-    .replace(/([\p{L}\d])'(?=\p{L})/gu, '$1’')
     .replace(/(^|[\s(/])"(?=\p{L})([^"]*[^"\s\d])"/gu, '$1“$2”');
 }

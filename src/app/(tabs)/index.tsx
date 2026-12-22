@@ -4,14 +4,16 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getModel } from '@/core/data/knowledge';
 import { recallCountOf } from '@/core/europe/europe';
-import { formatNumber, money } from '@/core/region';
+import { formatNumber, money, signedMoney } from '@/core/region';
+import { dealOf, stageOf, stockOf, type Deal, type Stage } from '@/core/deal/deal';
+import { inQuickCheck, quickEntries } from '@/core/checklist/quickCheck';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { checklistProgress } from '@/core/checklist/buildChecklist';
 import { answerSummaries } from '@/db/answersRepository';
 import { getDb } from '@/db/db';
 import { useQuery } from '@tanstack/react-query';
-import type { CarStatus, Verdict } from '@/core/types';
-import { assessCar, verdictIsNext } from '@/core/verdict/carVerdict';
+import type { Verdict } from '@/core/types';
+import { assessCar, checklistForCar, knowledgeOfCar, verdictIsNext } from '@/core/verdict/carVerdict';
 import { POSSIBLE_SCAM_HEADLINE, VERDICT_HEADLINE } from '@/core/verdict/strings';
 import { carTitle, type CarRecord } from '@/db/carsRepository';
 import { comparablesByCar } from '@/db/comparablesRepository';
@@ -28,6 +30,11 @@ import { carKeys, useCars } from '@/hooks/useCars';
 import { usePremium } from '@/hooks/usePremium';
 import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
 import { openCarStep } from '@/features/car/openCar';
+import { daysText, soldInText } from '@/features/deal/MoneyPanel';
+import { StockPanel } from '@/features/deal/StockPanel';
+import { openLookUp } from '@/features/model/openLookUp';
+import { useAllCosts } from '@/hooks/useCosts';
+import { useRole } from '@/hooks/useRole';
 import { gaugeSegments } from '@/core/report/lamps';
 import { router } from '@/navigation';
 
@@ -37,48 +44,92 @@ type Shown = { verdict: Verdict; possibleScam: boolean };
 
 const SEGMENTS = 12;
 
-/** The one thing to do next with this car: start, continue, or read the verdict. */
+/** The bottom line of a card: where this car stands, and the one thing to do next with it. */
+type Next =
+  | { kind: 'new' | 'checking' }
+  | { kind: 'verdict'; verdict: Verdict; label: string }
+  /** The user's own car: its selling plan. */
+  | { kind: 'sell'; sold: boolean }
+  /** Bought or sold by someone who writes the money down. */
+  | { kind: 'money'; value: string | null; text: string; tone: 'go' | 'stop' | 'ink' };
+
+const NEXT_ACTION_LABEL: Record<Next['kind'], string> = {
+  new: 'Start the inspection',
+  checking: 'Continue',
+  verdict: 'See the verdict',
+  sell: 'Selling plan',
+  money: 'Money',
+};
+
+/** A dealer's line about the money in a car they own or sold. */
+function moneyNext(d: Deal): Next {
+  const shown = d.profit ?? d.expected;
+  if (shown !== null)
+    return {
+      kind: 'money',
+      value: signedMoney(shown),
+      text: tr(d.profit === null ? 'expected' : shown < 0 ? 'loss' : 'profit'),
+      tone: shown < 0 ? 'stop' : 'go',
+    };
+  if (d.stage === 'sold') return { kind: 'money', value: null, text: 'Sold', tone: 'ink' };
+  return d.invested !== null
+    ? { kind: 'money', value: money(d.invested), text: 'in it so far', tone: 'ink' }
+    : { kind: 'money', value: null, text: 'Write what you paid', tone: 'ink' };
+}
+
 function NextStep({
   car,
   progress,
-  verdict,
-  verdictLabel,
+  next,
+  onContinue,
   resumed,
 }: {
   car: CarRecord;
   progress: Progress;
-  /** Null until the verdict is the next thing to look at. */
-  verdict: Verdict | null;
-  verdictLabel: string | null;
+  next: Next;
+  onContinue: () => void;
   /** This car is the banner's "Continue" button: don't repeat the word here. */
   resumed?: boolean;
 }) {
   const t = useTheme();
-  const started = progress.checked > 0;
-  const go = () =>
-    verdict
-      ? openCarStep(car.id, 'verdict')
-      : started
-        ? openCarStep(car.id, 'inspect')
-        : router.push({ pathname: '/car/[id]', params: { id: car.id } }); // the report gates the free inspection
-  const action = verdict ? 'See the verdict' : started ? 'Continue' : 'Start the inspection';
+  const go = () => {
+    if (next.kind === 'verdict' || next.kind === 'sell' || next.kind === 'money') openCarStep(car.id, next.kind);
+    else if (next.kind === 'checking') onContinue();
+    else router.push({ pathname: '/car/[id]', params: { id: car.id } }); // the report gates the free inspection
+  };
+  const action = NEXT_ACTION_LABEL[next.kind];
+  const gauge = next.kind === 'checking' || (next.kind === 'sell' && !next.sold && progress.checked > 0);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={tr(action)}
       onPress={go}
       style={({ pressed }) => [styles.next, { borderTopColor: t.border, opacity: pressed ? 0.7 : 1 }]}>
-      {verdict ? (
+      {next.kind === 'verdict' ? (
         <View style={styles.verdictLine}>
-          <View style={[styles.verdictDot, { backgroundColor: t[verdictColor[verdict]] }]} />
+          <View style={[styles.verdictDot, { backgroundColor: t[verdictColor[next.verdict]] }]} />
           <AppText
             variant="label"
             numberOfLines={2}
-            style={{ flex: 1, color: verdictColor[verdict] === 'caution' && t.scheme === 'light' ? '#B45309' : t[verdictColor[verdict]] }}>
-            {verdictLabel ?? VERDICT_HEADLINE[verdict]}
+            style={{
+              flex: 1,
+              color: verdictColor[next.verdict] === 'caution' && t.scheme === 'light' ? '#B45309' : t[verdictColor[next.verdict]],
+            }}>
+            {next.label}
           </AppText>
         </View>
-      ) : started ? (
+      ) : next.kind === 'money' ? (
+        <View style={styles.moneyLine}>
+          {next.value ? (
+            <AppText variant="heading" raw tone={next.tone}>
+              {next.value}
+            </AppText>
+          ) : null}
+          <AppText variant="label" tone="muted" style={{ flexShrink: 1 }}>
+            {next.text}
+          </AppText>
+        </View>
+      ) : gauge ? (
         <View style={styles.progressWrap}>
           {/* The same fuel-gauge segments as the car report. */}
           <View style={styles.segments}>
@@ -99,7 +150,7 @@ function NextStep({
         </View>
       ) : (
         <AppText variant="label" tone="muted" style={{ flex: 1 }}>
-          Not inspected yet
+          {next.kind === 'sell' && next.sold ? 'Sold' : 'Not inspected yet'}
         </AppText>
       )}
       <View style={styles.nextAction}>
@@ -118,6 +169,10 @@ function CarCard({
   car,
   progress,
   shown,
+  next,
+  deal,
+  dealer,
+  onContinue,
   selecting,
   selected,
   onSelect,
@@ -126,6 +181,10 @@ function CarCard({
   car: CarRecord;
   progress: Progress;
   shown: Shown | null;
+  next: Next;
+  deal: Deal;
+  dealer: boolean;
+  onContinue: () => void;
   selecting?: boolean;
   selected?: boolean;
   onSelect?: () => void;
@@ -135,13 +194,28 @@ function CarCard({
   const recalls = recallCountOf(car);
   const verdict = shown?.verdict ?? null;
   const verdictLabel = shown ? (shown.possibleScam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[shown.verdict]) : null;
+  // Once it's bought, what was asked for it no longer matters; how long it's been there does.
+  const owned = car.purpose === 'buy' && (deal.stage === 'stock' || deal.stage === 'sold');
   const facts = [
-    car.askingPrice != null ? money(car.askingPrice) : null,
+    !owned && car.askingPrice != null ? money(car.askingPrice) : null,
+    owned && dealer && deal.days !== null ? (deal.stage === 'sold' ? tr('Sold') + ' ' + soldInText(deal.days) : daysText(deal.days)) : null,
     car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null,
     recalls != null ? plural(recalls, '{n} recall', '{n} recalls', '{n} de rechemări') : null,
   ]
     .filter((x) => x !== null)
     .map((x) => x.replace(/ /g, '\u00a0')); // a long line breaks between facts, never "12 / recalls"
+  const tag =
+    deal.stage === 'sold'
+      ? 'Sold'
+      : car.purpose === 'sell'
+        ? 'Selling'
+        : deal.stage === 'stock'
+          ? dealer
+            ? 'In stock'
+            : 'Bought'
+          : deal.stage === 'passed'
+            ? 'Passed'
+            : null;
   return (
     <View style={[styles.card, { backgroundColor: t.surface, borderColor: selected ? t.brand : t.border }]}>
       <Pressable
@@ -163,12 +237,12 @@ function CarCard({
           ) : null}
           {facts.length ? (
             <AppText variant="label" tone="muted">
-              {facts.join(' · ')}
+              {infoLine(...facts).replace(/ · /g, '\u00a0· ') /* a new line never starts with a dot */}
             </AppText>
           ) : null}
-          {car.status !== 'considering' ? (
+          {tag ? (
             <View style={styles.tags}>
-              <Tag label={car.status === 'bought' ? 'Bought' : 'Passed'} color="slate" />
+              <Tag label={tag} color={deal.stage === 'sold' ? 'go' : 'slate'} />
             </View>
           ) : null}
         </View>
@@ -178,17 +252,20 @@ function CarCard({
           <Ionicons name="chevron-forward" size={18} color={t.faint} />
         )}
       </Pressable>
-      {selecting ? null : <NextStep car={car} progress={progress} verdict={verdict} verdictLabel={verdictLabel} resumed={resumed} />}
+      {selecting ? null : <NextStep car={car} progress={progress} next={next} onContinue={onContinue} resumed={resumed} />}
     </View>
   );
 }
 
-const FILTERS = [
-  { value: 'all', label: 'All' },
-  { value: 'considering', label: 'Considering' },
-  { value: 'bought', label: 'Bought' },
-  { value: 'passed', label: 'Passed' },
-] as const;
+/** Where a car stands, as filters: a dealer thinks in stock, a buyer in cars to choose from. */
+const FILTER_LABEL: Record<Stage, string> = { looking: 'Considering', stock: 'Mine', sold: 'Sold', passed: 'Passed' };
+const DEALER_FILTER_LABEL: Record<Stage, string> = { stock: 'In stock', looking: 'Looking at', sold: 'Sold', passed: 'Passed' };
+const EMPTY_FILTER_TEXT: Record<Stage, string> = {
+  looking: 'No cars here.',
+  stock: 'No cars marked as bought yet. Mark one on its verdict.',
+  sold: 'Nothing sold yet.',
+  passed: 'No cars you passed on yet.',
+};
 
 export default function GarageScreen() {
   const t = useTheme();
@@ -196,6 +273,9 @@ export default function GarageScreen() {
   const list = cars.data ?? [];
 
   const premium = usePremium();
+  const role = useRole();
+  const dealer = role === 'dealer';
+  const costs = useAllCosts();
   const summaries = useQuery({ queryKey: [...carKeys.all, 'progress'], queryFn: () => answerSummaries(getDb()) });
   const progressOf = (c: CarRecord): Progress => checklistProgress(c.powertrain, summaries.data?.[c.id]?.answers ?? {});
   const comps = useQuery({ queryKey: [...carKeys.all, 'comparables'], queryFn: () => comparablesByCar(getDb()) });
@@ -203,6 +283,7 @@ export default function GarageScreen() {
   const shownVerdicts = useMemo(() => {
     const out: Record<string, Shown> = {};
     for (const c of cars.data ?? []) {
+      if (c.purpose === 'sell') continue; // nothing to buy: it has a selling plan
       const answers = summaries.data?.[c.id]?.answers ?? {};
       const { result } = assessCar(c, answers, comps.data?.[c.id] ?? []);
       if (verdictIsNext(c.verdict, result.verdict, checklistProgress(c.powertrain, answers)))
@@ -213,14 +294,14 @@ export default function GarageScreen() {
   // The inspection you were in the middle of most recently (for the "Continue" button). Not for cars already
   // bought or passed on.
   const resume = list
-    .filter((c) => c.status === 'considering' && !shownVerdicts[c.id] && progressOf(c).checked > 0)
+    .filter((c) => stageOf(c) === 'looking' && !shownVerdicts[c.id] && progressOf(c).checked > 0)
     .sort((a, b) => (summaries.data?.[b.id]?.lastAt ?? 0) - (summaries.data?.[a.id]?.lastAt ?? 0))[0];
-  const [filter, setFilter] = useState<'all' | CarStatus>('all');
+  const [filter, setFilter] = useState<'all' | Stage>('all');
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
 
   // Still opening the database: nothing yet, instead of flashing "Check your first car" at someone with cars.
-  if (cars.isPending || summaries.isPending || comps.isPending) return <Screen>{null}</Screen>;
+  if (cars.isPending || summaries.isPending || comps.isPending || costs.isPending) return <Screen>{null}</Screen>;
 
   if (list.length > 0) {
     // Answering checks or adding the car counts as activity; opening the verdict (which saves it) doesn't.
@@ -228,39 +309,75 @@ export default function GarageScreen() {
     const sorted = [...list].sort((a, b) => activity(b) - activity(a));
     // The filters only show with 3 cars or more; removing one must not leave a filter on that nobody can see.
     const filters = list.length > 2;
-    const shown = filter === 'all' || !filters ? sorted : sorted.filter((c) => c.status === filter);
+    const labels = dealer ? DEALER_FILTER_LABEL : FILTER_LABEL;
+    // Sold and Passed show up once there's something in them.
+    const stages = (Object.keys(labels) as Stage[]).filter((x) => x === 'looking' || x === 'stock' || list.some((c) => stageOf(c) === x));
+    const wanted = filter !== 'all' && stages.includes(filter) ? filter : 'all';
+    // Cars for sale aren't compared: comparing helps choose which one to buy.
+    const comparable = list.filter((c) => c.purpose === 'buy');
+    const shown = (selecting ? sorted.filter((c) => c.purpose === 'buy') : sorted).filter(
+      (c) => wanted === 'all' || !filters || stageOf(c) === wanted,
+    );
+    const dealOfCar = (c: CarRecord) => dealOf(c, costs.data?.[c.id] ?? []);
+    const nextOf = (c: CarRecord): Next => {
+      const stage = stageOf(c);
+      const verdict = shownVerdicts[c.id];
+      if ((stage === 'stock' || stage === 'sold') && (dealer || c.paidPrice !== null)) return moneyNext(dealOfCar(c));
+      if (c.purpose === 'sell' || stage === 'sold') return { kind: 'sell', sold: stage === 'sold' };
+      if (verdict)
+        return {
+          kind: 'verdict',
+          verdict: verdict.verdict,
+          label: verdict.possibleScam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[verdict.verdict],
+        };
+      return { kind: progressOf(c).checked > 0 ? 'checking' : 'new' };
+    };
+    const carryOn = (c: CarRecord) => {
+      const { topGroups } = knowledgeOfCar(c);
+      const quick = quickEntries(checklistForCar(c, topGroups), c.powertrain, topGroups);
+      openCarStep(c.id, 'inspect', dealer && inQuickCheck(quick, summaries.data?.[c.id]?.answers ?? {}));
+    };
+    const stock = dealer ? stockOf(list, costs.data ?? {}) : null;
+    const oldest = stock?.oldest ? list.find((c) => c.id === stock.oldest!.id) : null;
     const decided = Object.keys(shownVerdicts).length;
     const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= 3 ? s : [...s, id]));
     return (
       <Screen>
         <NightPanel style={styles.banner}>
           <AppText variant="display" tone="onNight" accessibilityRole="header">
-            Your garage
+            {stock ? 'Your stock' : 'Your garage'}
           </AppText>
-          <AppText variant="label" tone="onNightMuted">
-            {[
-              plural(list.length, '1 car', '{n} cars', '{n} de mașini'),
-              decided ? plural(decided, '1 with a verdict', '{n} with a verdict') : null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </AppText>
-          <RoadScene hero={bodyKind(list[0].body)} heroWidth={120} height={92} />
+          {stock ? (
+            <StockPanel stock={stock} oldestName={oldest ? carTitle(oldest) : null} />
+          ) : (
+            <>
+              <AppText variant="label" tone="onNightMuted">
+                {[
+                  plural(list.length, '1 car', '{n} cars', '{n} de mașini'),
+                  decided ? plural(decided, '1 with a verdict', '{n} with a verdict') : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </AppText>
+              <RoadScene hero={bodyKind(list[0].body)} heroWidth={120} height={92} />
+            </>
+          )}
           {!selecting && resume ? (
             <>
-              <Button
-                label={tr('Continue: {car}', { car: carTitle(resume) })}
-                kind="road"
-                icon="play"
-                onPress={() => openCarStep(resume.id, 'inspect')}
-              />
+              <Button label={tr('Continue: {car}', { car: carTitle(resume) })} kind="road" icon="play" onPress={() => carryOn(resume)} />
               <Button label="Check another car" kind="roadGhost" icon="add" onPress={() => router.navigate('/check')} />
             </>
           ) : !selecting ? (
             <Button label="Check another car" kind="road" icon="add" onPress={() => router.navigate('/check')} />
           ) : null}
         </NightPanel>
-        {filters ? <ChoiceChips choices={FILTERS} value={filter} onChange={setFilter} /> : null}
+        {filters ? (
+          <ChoiceChips
+            choices={[{ value: 'all', label: 'All' }, ...stages.map((x) => ({ value: x, label: labels[x] }))]}
+            value={wanted}
+            onChange={setFilter}
+          />
+        ) : null}
         {selecting ? (
           <AppText variant="label" tone="muted">
             Pick 2 or 3 cars to compare ({selected.length}/3).
@@ -272,6 +389,10 @@ export default function GarageScreen() {
             car={c}
             progress={progressOf(c)}
             shown={shownVerdicts[c.id] ?? null}
+            next={nextOf(c)}
+            deal={dealOfCar(c)}
+            dealer={dealer}
+            onContinue={() => carryOn(c)}
             selecting={selecting}
             selected={selected.includes(c.id)}
             onSelect={() => toggle(c.id)}
@@ -280,14 +401,10 @@ export default function GarageScreen() {
         ))}
         {shown.length === 0 ? (
           <AppText tone="muted" align="center">
-            {filter === 'bought'
-              ? 'No cars marked as bought yet. Mark one on its verdict.'
-              : filter === 'passed'
-                ? 'No cars you passed on yet.'
-                : 'No cars here.'}
+            {wanted === 'all' ? 'No cars here.' : EMPTY_FILTER_TEXT[wanted]}
           </AppText>
         ) : null}
-        {list.length >= 2 ? (
+        {comparable.length >= 2 ? (
           selecting ? (
             <View style={{ gap: space.sm }}>
               <Button
@@ -329,18 +446,26 @@ export default function GarageScreen() {
     <Screen>
       <NightPanel style={styles.hero}>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
-          Check your first car
+          {role === 'seller' ? 'Sell your car without surprises' : 'Check your first car'}
         </AppText>
         <AppText tone="onNightMuted">
-          Add the car you’re looking at. We’ll pull its recalls and known problem areas, then guide you through a 15-minute check.
+          {role === 'seller'
+            ? 'Add your car. We’ll show you what to sort first, the papers you need and what buyers will ask.'
+            : 'Add the car you’re looking at. We’ll pull its recalls and known problem areas, then guide you through a 15-minute check.'}
         </AppText>
         <RoadScene hero="hatchback" heroWidth={170} height={128} />
-        <Button label="Check a car" kind="road" icon="scan" onPress={() => router.navigate('/check')} />
+        <Button
+          label={role === 'seller' ? 'Add my car' : 'Check a car'}
+          kind="road"
+          icon={role === 'seller' ? 'add' : 'scan'}
+          onPress={() => router.navigate('/check')}
+        />
+        {role === 'seller' ? null : <Button label="Look up a model" kind="roadGhost" icon="book-outline" onPress={openLookUp} />}
       </NightPanel>
       <AppText variant="overline" tone="muted">
         How it works
       </AppText>
-      {STEPS.map((x, i) => (
+      {(role === 'seller' ? SELL_STEPS : STEPS).map((x, i) => (
         <View key={x.title} style={[styles.step, { backgroundColor: t.surface, borderColor: t.border }]}>
           <View style={[styles.stepNum, { backgroundColor: t.night }]}>
             <AppText variant="heading" tone="lane">
@@ -365,6 +490,12 @@ const STEPS = [
   { title: 'Get a clear verdict', text: 'Likely repairs, questions for the seller and an offer.' },
 ] as const;
 
+const SELL_STEPS = [
+  { title: 'Add your car', text: 'Scan the VIN or pick the make and model.' },
+  { title: 'Check it like a buyer', text: 'See what they would find, before they do.' },
+  { title: 'Sort, then sell', text: 'What to fix first, papers, and an ad written for you.' },
+] as const;
+
 const styles = StyleSheet.create({
   hero: { gap: space.md, paddingBottom: space.xl },
   banner: { gap: space.xs, paddingBottom: space.lg },
@@ -383,6 +514,7 @@ const styles = StyleSheet.create({
   },
   nextAction: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   progressWrap: { flex: 1, gap: 4 },
+  moneyLine: { flex: 1, flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: space.xs },
   verdictLine: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
   verdictDot: { width: 9, height: 9, borderRadius: 5 },
   segments: { flexDirection: 'row', gap: 2, maxWidth: 180 },
