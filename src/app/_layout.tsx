@@ -116,6 +116,7 @@ export default function RootLayout() {
           <Stack.Screen name="car/[id]/price" options={{ ...pushedHeader, title: tr('Price check') }} />
           <Stack.Screen name="car/[id]/money" options={{ ...pushedHeader, title: tr('Money') }} />
           <Stack.Screen name="car/[id]/sell" options={{ ...pushedHeader, title: tr('Selling plan') }} />
+          <Stack.Screen name="listing" options={{ ...pushedHeader, title: tr('Check an ad') }} />
           <Stack.Screen name="look" options={{ ...pushedHeader, title: '' }} />
           <Stack.Screen name="compare" options={{ ...pushedHeader, title: tr('Compare') }} />
           <Stack.Screen name="car/[id]/share" options={{ ...pushedHeader, title: tr('Share') }} />

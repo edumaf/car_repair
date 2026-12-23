@@ -45,6 +45,15 @@ describe('verdict rules (CLAUDE.md §8.2), in priority order', () => {
     if (scam !== null) expect(r.possibleScam).toBe(scam);
   });
 
+  it('says many "Not sure" answers in one line that names the first few', () => {
+    const items = input({}).items.filter((i) => i.severity === 'critical');
+    const unsure = Object.fromEntries(items.map((i) => [i.id, 'not_sure' as const]));
+    const { reasons } = computeVerdict(input({ answers: { ...allAnswered('gas'), ...unsure } }));
+    const about = reasons.filter((r) => r.includes('weren’t sure'));
+    expect(about).toHaveLength(1);
+    expect(about[0]).toContain(String(items.length));
+  });
+
   it('counts ok/problem/not_sure toward coverage, not skip or unanswered', () => {
     const items = itemsFor('gas');
     const answers: Record<string, Answer> = {};

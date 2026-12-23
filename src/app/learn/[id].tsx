@@ -2,14 +2,16 @@
 import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { getGuide } from '@/core/data/learn';
+import { getGuide, guideSections } from '@/core/data/learn';
 import { AppText } from '@/design/components/AppText';
 import { ErrorState } from '@/design/components/States';
 import { space, useTheme } from '@/design/tokens';
+import { useRegion } from '@/hooks/useRegion';
 
 export default function GuideScreen() {
   const t = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const region = useRegion();
   const g = getGuide(id ?? '');
   if (!g) return <ErrorState title="Guide not found" message="Go back to Learn." />;
   return (
@@ -20,7 +22,7 @@ export default function GuideScreen() {
       <AppText variant="display" accessibilityRole="header">
         {g.title}
       </AppText>
-      {g.sections.map((s, i) => (
+      {guideSections(g, region).map((s, i) => (
         <View key={i} style={styles.section}>
           {s.heading ? <AppText variant="heading">{s.heading}</AppText> : null}
           {s.text?.map((p, j) => (

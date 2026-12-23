@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": 1,
-  "note": "Guided symptom flows drafted by AI from general automotive knowledge, 2026-11-16. Not a diagnosis. A mechanic must review before launch. Safety: brakes, steering, airbags, fuel leaks and high-voltage parts always say 'see a mechanic'."
+  "note": "Guided symptom flows drafted by AI from general automotive knowledge, 2026-11-16. Not a diagnosis. A mechanic must review before launch. Safety: brakes, steering, airbags, fuel leaks and high-voltage parts always say 'see a mechanic'. 2026-12-22: other warning lights, exhaust noise, water inside and electric-car charging added."
  },
  "symptoms": [
   {
@@ -523,7 +523,7 @@
       }
      ],
      "see_mechanic_if": [],
-     "see_mechanic": "Airbag systems must be checked by a mechanic; do not unplug or probe airbag parts yourself"
+     "see_mechanic": "Until it’s fixed, the airbags may not work in a crash. Only a mechanic should check them: don’t unplug or probe airbag parts yourself"
     },
     {
      "id": "airbag_fault",
@@ -547,7 +547,7 @@
       }
      ],
      "see_mechanic_if": [],
-     "see_mechanic": "The airbags may not work in a crash"
+     "see_mechanic": "The airbags may not work in a crash. Have it fixed before anyone drives far"
     }
    ]
   },
@@ -599,6 +599,244 @@
       }
      ],
      "see_mechanic_if": []
+    }
+   ]
+  },
+  {
+   "id": "other_light",
+   "title": "Another warning light (EPC, glow plug, service, AdBlue)",
+   "category": "Warning lights",
+   "questions": [
+    {
+     "id": "which",
+     "text": "Which light is it?",
+     "options": [
+      {
+       "label": "EPC",
+       "outcome": "light_epc"
+      },
+      {
+       "label": "Yellow coil (diesel glow plugs)",
+       "next": "coil"
+      },
+      {
+       "label": "Wrench, or “service”",
+       "outcome": "light_service"
+      },
+      {
+       "label": "Soot filter (dots in a box or a pipe)",
+       "outcome": "light_dpf"
+      },
+      {
+       "label": "AdBlue / DEF",
+       "outcome": "light_adblue"
+      },
+      {
+       "label": "Key or car with a padlock",
+       "outcome": "light_key"
+      },
+      {
+       "label": "Another red light",
+       "outcome": "light_red"
+      },
+      {
+       "label": "Another yellow light",
+       "outcome": "light_yellow"
+      }
+     ]
+    },
+    {
+     "id": "coil",
+     "text": "When is the coil on?",
+     "options": [
+      {
+       "label": "A few seconds before a cold start",
+       "outcome": "glow_normal"
+      },
+      {
+       "label": "It flashes, or stays on while driving",
+       "outcome": "glow_fault"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "light_epc",
+     "title": "Engine power control fault",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Dirty or faulty throttle body",
+       "likelihood": "common",
+       "diy_check": "Read the code with a cheap OBD2 reader: it says which part",
+       "repair_cost_id": "throttle_body"
+      },
+      {
+       "text": "Brake-light switch at the pedal",
+       "likelihood": "common",
+       "diy_check": "Ask someone to look if the brake lights work"
+      },
+      {
+       "text": "Accelerator pedal sensor",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "The car goes into limp mode or the pedal does nothing"
+     ]
+    },
+    {
+     "id": "glow_normal",
+     "title": "Normal on a diesel",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "The engine is warming up its glow plugs. Wait until the light goes out, then start",
+       "likelihood": "common"
+      }
+     ],
+     "see_mechanic_if": [
+      "The light stays on once the engine runs"
+     ]
+    },
+    {
+     "id": "glow_fault",
+     "title": "Diesel engine fault",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Worn glow plugs or their control unit",
+       "likelihood": "common",
+       "diy_check": "Harder starts on cold mornings point to this",
+       "repair_cost_id": "glow_plugs"
+      },
+      {
+       "text": "Another engine fault: on many Volkswagen, Audi, Skoda and Seat diesels this light flashes for any of them",
+       "likelihood": "common",
+       "diy_check": "Read the code with a cheap OBD2 reader"
+      }
+     ],
+     "see_mechanic_if": [
+      "The car loses power"
+     ]
+    },
+    {
+     "id": "light_service",
+     "title": "A service is due, or a message for you",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "Oil change or yearly service is due",
+       "likelihood": "common",
+       "diy_check": "Look in the menu or the service book for the date and the mileage of the last one"
+      },
+      {
+       "text": "The reminder wasn’t reset after the last service",
+       "likelihood": "possible",
+       "diy_check": "The owner manual shows how to reset it"
+      },
+      {
+       "text": "On some Fords and Chevrolets a wrench means an engine or gearbox fault",
+       "likelihood": "possible",
+       "diy_check": "Look the light up in the owner manual"
+      }
+     ],
+     "see_mechanic_if": [
+      "The car also drives differently"
+     ]
+    },
+    {
+     "id": "light_dpf",
+     "title": "The soot filter is filling up",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Too many short trips: the filter had no chance to clean itself",
+       "likelihood": "common",
+       "diy_check": "If the owner manual allows it, drive 15-20 minutes at a steady speed on a faster road, engine warm",
+       "repair_cost_id": "dpf_clean"
+      },
+      {
+       "text": "A fault that stops the cleaning (sensor, injector, EGR)",
+       "likelihood": "possible",
+       "diy_check": "Read the code with a cheap OBD2 reader"
+      }
+     ],
+     "see_mechanic_if": [
+      "The light flashes, or the check-engine light comes on too",
+      "The car goes into limp mode"
+     ]
+    },
+    {
+     "id": "light_adblue",
+     "title": "AdBlue / DEF is running low, or its system has a fault",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "The tank is almost empty",
+       "likelihood": "common",
+       "diy_check": "Top it up with the right fluid (ISO 22241) through its own cap, usually blue. Never put it in the fuel tank"
+      },
+      {
+       "text": "Fault in the pump, heater or sensor",
+       "likelihood": "possible",
+       "diy_check": "Read the code with a cheap OBD2 reader",
+       "repair_cost_id": "adblue_system"
+      }
+     ],
+     "see_mechanic_if": [
+      "The light stays on after filling up",
+      "The car counts down the distance left: at zero it won’t start again"
+     ]
+    },
+    {
+     "id": "light_key",
+     "title": "Anti-theft light",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "Slow flashing with the car locked: normal, the alarm is on",
+       "likelihood": "common"
+      },
+      {
+       "text": "On with the key inside: the car doesn’t recognize the key",
+       "likelihood": "possible",
+       "diy_check": "Hold the key against the start button, change its battery or try the spare key"
+      }
+     ],
+     "see_mechanic_if": [
+      "The car doesn’t start with any key"
+     ]
+    },
+    {
+     "id": "light_red",
+     "title": "Red means stop",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "A red light warns about something serious: oil, temperature, brakes, charging or steering",
+       "likelihood": "common",
+       "diy_check": "Stop where it’s safe, engine off, and look the light up in the owner manual"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Don’t drive on with a red light until you know what it is"
+    },
+    {
+     "id": "light_yellow",
+     "title": "Yellow means: check it soon",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "A system reports a fault, but you can usually drive on carefully",
+       "likelihood": "common",
+       "diy_check": "Look the light up in the owner manual, or read the code with a cheap OBD2 reader"
+      }
+     ],
+     "see_mechanic_if": [
+      "The light flashes, or the car drives differently"
+     ]
     }
    ]
   },
@@ -1269,6 +1507,120 @@
    ]
   },
   {
+   "id": "noise_exhaust",
+   "title": "Loud or rattling exhaust",
+   "category": "Noises",
+   "questions": [
+    {
+     "id": "sound",
+     "text": "What does it sound like?",
+     "options": [
+      {
+       "label": "A sudden, very loud roar after parking",
+       "outcome": "cat_stolen"
+      },
+      {
+       "label": "Louder every week",
+       "outcome": "exhaust_hole"
+      },
+      {
+       "label": "A metal rattle",
+       "outcome": "heat_shield"
+      },
+      {
+       "label": "Ticking when cold, then it fades",
+       "outcome": "manifold"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "cat_stolen",
+     "title": "The catalytic converter may have been stolen",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "The converter was cut out from under the car",
+       "likelihood": "common",
+       "diy_check": "Don’t get under the car. Take pictures and tell the police and your insurer",
+       "repair_cost_id": "catalytic_converter"
+      },
+      {
+       "text": "The exhaust pipe broke or came apart",
+       "likelihood": "possible",
+       "repair_cost_id": "exhaust_leak"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Exhaust gas can get into the cabin: drive only to the nearest repair shop, windows open"
+    },
+    {
+     "id": "exhaust_hole",
+     "title": "Hole or loose joint in the exhaust",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Rusted muffler or pipe",
+       "likelihood": "common",
+       "diy_check": "From behind, with the engine off and cold, look for a hanging or rusty pipe",
+       "repair_cost_id": "exhaust_leak"
+      },
+      {
+       "text": "Worn gasket or clamp",
+       "likelihood": "possible",
+       "repair_cost_id": "exhaust_leak"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Exhaust gas can get into the cabin: keep a window open until it’s fixed"
+    },
+    {
+     "id": "heat_shield",
+     "title": "Loose heat shield",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "A thin metal plate over the exhaust came loose with rust",
+       "likelihood": "common"
+      },
+      {
+       "text": "Worn exhaust hanger",
+       "likelihood": "possible"
+      },
+      {
+       "text": "Broken inside of the catalytic converter",
+       "likelihood": "rare",
+       "repair_cost_id": "catalytic_converter"
+      }
+     ],
+     "see_mechanic_if": [
+      "The rattle gets louder or something hangs down"
+     ]
+    },
+    {
+     "id": "manifold",
+     "title": "Small leak at the engine side",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Exhaust manifold gasket",
+       "likelihood": "common",
+       "repair_cost_id": "exhaust_leak"
+      },
+      {
+       "text": "Cracked manifold or broken stud",
+       "likelihood": "possible",
+       "repair_cost_id": "exhaust_leak"
+      }
+     ],
+     "see_mechanic_if": [
+      "You smell exhaust inside the car"
+     ]
+    }
+   ]
+  },
+  {
    "id": "smoke",
    "title": "Smoke from the exhaust",
    "category": "Smoke & smells",
@@ -1667,6 +2019,179 @@
      ],
      "see_mechanic_if": [],
      "see_mechanic": "Fire risk"
+    }
+   ]
+  },
+  {
+   "id": "water_inside",
+   "title": "Water or damp inside the car",
+   "category": "Leaks",
+   "questions": [
+    {
+     "id": "where",
+     "text": "Where is it wet?",
+     "options": [
+      {
+       "label": "Front floor",
+       "next": "sweet"
+      },
+      {
+       "label": "Back floor or trunk",
+       "outcome": "wet_rear"
+      },
+      {
+       "label": "Roof lining, or after rain",
+       "outcome": "wet_roof"
+      },
+      {
+       "label": "Everywhere, with mud or a musty smell",
+       "outcome": "wet_flood"
+      },
+      {
+       "label": "Only foggy windows",
+       "outcome": "wet_fog"
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "text": "Is it sticky, or does it smell sweet?",
+     "options": [
+      {
+       "label": "Yes",
+       "outcome": "wet_heater"
+      },
+      {
+       "label": "No, clear water",
+       "outcome": "wet_front"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "wet_heater",
+     "title": "Leaking heater core",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Coolant leaks from the heater behind the dashboard",
+       "likelihood": "common",
+       "diy_check": "Check the coolant level with the engine cold",
+       "repair_cost_id": "heater_core"
+      }
+     ],
+     "see_mechanic_if": [
+      "The temperature gauge rises"
+     ]
+    },
+    {
+     "id": "wet_front",
+     "title": "Blocked drain at the front",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Leaves block the drain under the windshield",
+       "likelihood": "common",
+       "diy_check": "Lift the hood and clear the leaves at the base of the windshield",
+       "repair_cost_id": "sunroof_drains"
+      },
+      {
+       "text": "Blocked drain of the A/C",
+       "likelihood": "common"
+      },
+      {
+       "text": "Leaking door seal",
+       "likelihood": "possible",
+       "diy_check": "Pour water over the closed door and look inside"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Water under the carpet damages wiring and control units: dry it soon"
+    },
+    {
+     "id": "wet_rear",
+     "title": "Leak at the back",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Worn trunk or tail-light seal",
+       "likelihood": "common",
+       "diy_check": "Look under the trunk floor and in the spare-wheel well"
+      },
+      {
+       "text": "Blocked sunroof drains",
+       "likelihood": "possible",
+       "repair_cost_id": "sunroof_drains"
+      },
+      {
+       "text": "Crash repair that wasn’t sealed properly",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "Water keeps coming back"
+     ]
+    },
+    {
+     "id": "wet_roof",
+     "title": "Sunroof or roof leak",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Blocked sunroof drains",
+       "likelihood": "common",
+       "diy_check": "Pour a little water into the open sunroof frame: it should run out under the car",
+       "repair_cost_id": "sunroof_drains"
+      },
+      {
+       "text": "Worn sunroof, windshield or roof-rail seal",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "Water runs near the fuse box or the airbags"
+     ]
+    },
+    {
+     "id": "wet_flood",
+     "title": "The car may have been in a flood",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Flood water reached the inside",
+       "likelihood": "common",
+       "diy_check": "Look for silt under the carpets, in the seat rails and in the spare-wheel well",
+       "repair_cost_id": "flood_damage"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Flood damage shows up months later in the electronics and airbags. Don’t buy this car without a mechanic’s check"
+    },
+    {
+     "id": "wet_fog",
+     "title": "Damp air inside",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "Wet mats or carpet",
+       "likelihood": "common",
+       "diy_check": "Press the carpet with a paper towel"
+      },
+      {
+       "text": "A/C off, or air set to recirculate",
+       "likelihood": "common",
+       "diy_check": "Turn the A/C on and let in fresh air"
+      },
+      {
+       "text": "Old cabin filter",
+       "likelihood": "possible",
+       "diy_check": "Change it; on most cars it takes a few minutes"
+      }
+     ],
+     "see_mechanic_if": [
+      "The windows are greasy and it smells sweet: the heater core may leak"
+     ]
     }
    ]
   },
@@ -2970,6 +3495,163 @@
      "see_mechanic_if": [
       "Brake lights or headlights do not work: fix before driving at night"
      ]
+    }
+   ]
+  },
+  {
+   "id": "ev_charging",
+   "title": "Electric car: charging or range problem",
+   "category": "Climate & electrical",
+   "questions": [
+    {
+     "id": "what",
+     "text": "What happens?",
+     "options": [
+      {
+       "label": "It doesn’t charge at home",
+       "outcome": "ev_home"
+      },
+      {
+       "label": "It doesn’t charge at public chargers",
+       "outcome": "ev_public"
+      },
+      {
+       "label": "It charges slowly or stops early",
+       "outcome": "ev_slow"
+      },
+      {
+       "label": "Less range than before",
+       "outcome": "ev_range"
+      },
+      {
+       "label": "A warning about the battery or the electric system",
+       "outcome": "ev_warning"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "ev_home",
+     "title": "Check the socket and the timer first",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "A charging timer is set in the car or its app",
+       "likelihood": "common",
+       "diy_check": "Look for “scheduled charging” and turn it off"
+      },
+      {
+       "text": "The socket or wallbox has no power",
+       "likelihood": "common",
+       "diy_check": "Check the fuse box, then try another charger"
+      },
+      {
+       "text": "The cable isn’t fully in, or the car isn’t in Park and locked",
+       "likelihood": "common",
+       "diy_check": "Unplug, wait a minute and plug in again"
+      },
+      {
+       "text": "Fault in the car’s own charger",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "It doesn’t charge at any charger",
+      "The plug or socket gets hot or smells burned: stop charging"
+     ]
+    },
+    {
+     "id": "ev_public",
+     "title": "Often the charger, not the car",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "The charger or its payment didn’t start",
+       "likelihood": "common",
+       "diy_check": "Try another charger, best from another network"
+      },
+      {
+       "text": "Dirt or a bent pin in the charge port",
+       "likelihood": "possible",
+       "diy_check": "Look only: never touch or scrape the pins",
+       "repair_cost_id": "ev_charger_port"
+      },
+      {
+       "text": "Fault in the car’s fast charging",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "It fails at several chargers"
+     ]
+    },
+    {
+     "id": "ev_slow",
+     "title": "Usually normal",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "Cold battery: fast charging is slower in winter",
+       "likelihood": "common",
+       "diy_check": "Charge after a longer drive, or warm the battery up from the menu if the car can"
+      },
+      {
+       "text": "Above 80% every electric car charges slowly",
+       "likelihood": "common"
+      },
+      {
+       "text": "A charge limit is set in the car",
+       "likelihood": "common",
+       "diy_check": "Look for a limit of 80% in the menu"
+      },
+      {
+       "text": "The charger shares its power with another car",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "It’s slow at every charger, also in summer"
+     ]
+    },
+    {
+     "id": "ev_range",
+     "title": "Cold and speed first, then the battery",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "Cold weather, heating and fast driving",
+       "likelihood": "common",
+       "diy_check": "Compare it on the same road in warmer weather"
+      },
+      {
+       "text": "Low tire pressures",
+       "likelihood": "common",
+       "diy_check": "Check them when the tires are cold"
+      },
+      {
+       "text": "The battery has aged",
+       "likelihood": "possible",
+       "diy_check": "Ask for a battery health report (many shops and some apps can do it) before buying"
+      }
+     ],
+     "see_mechanic_if": [
+      "The range dropped suddenly",
+      "One charge gives far less than the range for this car"
+     ]
+    },
+    {
+     "id": "ev_warning",
+     "title": "Electric system warning",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Fault in the battery, its cooling or its insulation",
+       "likelihood": "common"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "High-voltage parts are only for trained mechanics: don’t open or touch anything with orange cables. If you see smoke, get out and call the fire department"
     }
    ]
   }

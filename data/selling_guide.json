@@ -23,6 +23,13 @@
   },
   "steps": [
     {
+      "id": "own_name",
+      "regions": ["ro", "uk", "us", "eu", "other"],
+      "when": "before",
+      "title": "Is the car in your name?",
+      "detail": "If it isn’t, sort the papers first. Inherited it? Ask your state’s DMV what you need before you can sell it."
+    },
+    {
       "id": "ro_papers",
       "regions": ["ro"],
       "when": "before",

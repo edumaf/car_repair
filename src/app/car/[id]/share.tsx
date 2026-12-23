@@ -2,6 +2,7 @@
 // the verdict, 3 facts, on the night-road look.
 // Rendered at 360 pt wide and captured at 1080 px (story 1080×1920 or post 1080×1350).
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { makeModel } from '@/core/models/carName';
 import { useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useRef, useState, type ComponentRef } from 'react';
@@ -65,7 +66,7 @@ export default function ShareCard() {
     total: inspection.entries.length,
   });
   const H = format === 'story' ? (W * 1920) / 1080 : (W * 1350) / 1080;
-  const title = [car.year, car.make, car.model].filter(Boolean).join(' ') || carTitle(car);
+  const title = [car.year, makeModel(car.make, car.model)].filter(Boolean).join(' ') || carTitle(car);
   const kind = bodyKind(car.body, car.modelId ? getModel(car.modelId)?.body[0] : null);
 
   const share = async () => {

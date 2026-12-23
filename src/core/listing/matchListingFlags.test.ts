@@ -100,14 +100,14 @@ describe('German listings (mobile.de / AutoScout24)', () => {
   const ids = (text: string) => matchListingFlags(text).map((m) => m.flag.id);
 
   it('finds a broken engine, crash damage and missing papers, with or without umlauts', () => {
-    expect(ids('VW Golf 6, Motorschaden, Bastlerfahrzeug, nicht fahrbereit. Nur für Export.')).toEqual(['needs_work', 'as_is']);
+    expect(ids('VW Golf 6, Motorschaden, Bastlerfahrzeug, nicht fahrbereit. Nur für Export.')).toEqual(['needs_work', 'trade_only']);
     expect(ids('Unfallwagen, Frontschaden repariert, TÜV abgelaufen, ohne Papiere.')).toEqual([
       'no_title',
       'accident_hint',
       'inspection_expired',
     ]);
     expect(ids('Ausschluss jeglicher Gewahrleistung')).toEqual(['as_is']);
-    expect(ids('Tachostand nicht verbindlich, Verkauf nur an Händler')).toEqual(['tmu', 'as_is']);
+    expect(ids('Tachostand nicht verbindlich, Verkauf nur an Händler')).toEqual(['tmu', 'trade_only']);
   });
 
   it('paying before seeing a car abroad is a possible scam', () => {
@@ -163,4 +163,11 @@ describe('British listings (Auto Trader, Gumtree, Facebook)', () => {
       [],
     );
   });
+});
+
+it('notices "as far as I know", also after "no accidents", and "trade or export only"', () => {
+  expect(ids('Unfallfrei laut Vorbesitzer, TÜV neu.')).toEqual(['not_sure_accident']);
+  expect(ids('No accidents to my knowledge.')).toEqual(['not_sure_accident']);
+  expect(ids('Fără accidente din câte știu.')).toEqual(['not_sure_accident']);
+  expect(ids('Verkauf nur für Export oder nur an Händler.')).toEqual(['trade_only']);
 });

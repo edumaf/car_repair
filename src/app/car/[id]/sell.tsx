@@ -8,7 +8,7 @@ import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { type ScrollView, StyleSheet, View } from 'react-native';
 
 import { track } from '@/analytics/analytics';
-import { SELLING_GUIDE } from '@/core/data/sellingGuide';
+import { buyerQuestions, SELLING_GUIDE } from '@/core/data/sellingGuide';
 import { formatDay, today } from '@/core/deal/day';
 import { priceWanted, stageOf } from '@/core/deal/deal';
 import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
@@ -255,7 +255,7 @@ export default function SellPlanScreen() {
                 <Divider />
               </>
             ) : null}
-            {SELLING_GUIDE.buyer_questions.map((q) => (
+            {buyerQuestions(car.data?.powertrain ?? 'gas').map((q) => (
               <View key={q} style={styles.line}>
                 <Ionicons name="help-circle-outline" size={18} color={t.brand} style={{ marginTop: 2 }} />
                 <AppText style={{ flex: 1 }}>{q}</AppText>

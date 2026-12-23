@@ -1,6 +1,7 @@
 // Finding our model-database entries (CLAUDE.md §20) for a car: from a VIN, or from make/model/year text.
 // Pure TS. VIN hints only pre-fill; the user always confirms the model.
 import { CATALOG, catalogModel, type CatalogMake, type CatalogModel } from '../data/catalog';
+import { makeModel } from './carName';
 import { MODELS } from '../data/knowledge';
 import type { CarModel, Engine, ModelProblem } from '../data/knowledgeSchema';
 import { tr } from '../i18n/i18n';
@@ -344,7 +345,7 @@ export function engineYearsLabel(e: [number, number], model: [number, number], t
 }
 
 /** "Volkswagen Golf · Mk7", or "Chery Tiggo 4" for a car-list model (no generation). */
-export const modelTitle = (m: CarModel) => `${m.make} ${m.model}${m.generation ? ` · ${m.generation}` : ''}`;
+export const modelTitle = (m: CarModel) => `${makeModel(m.make, m.model)}${m.generation ? ` · ${m.generation}` : ''}`;
 
 export interface VinMatch {
   /** Make guessed from the manufacturer code (first 3 characters), if we know it. */

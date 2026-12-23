@@ -4,7 +4,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { SYMPTOMS } from '@/core/data/knowledge';
-import { CODE_PATTERN, normalizeCode, searchCodes, searchSymptoms } from '@/core/diagnose/codes';
+import { CODE_PATTERN, codesIn, normalizeCode, searchCodes, searchSymptoms } from '@/core/diagnose/codes';
 import { AppText } from '@/design/components/AppText';
 import { Card } from '@/design/components/Card';
 import { Divider, Row } from '@/design/components/Row';
@@ -51,6 +51,9 @@ export default function DiagnoseScreen() {
   const results = useMemo(() => searchCodes(query), [query]);
   const symptomHits = useMemo(() => searchSymptoms(query), [query]);
   const exact = normalizeCode(query);
+  // Full codes we have no page text for still open: the page says how to look them up.
+  const typedCodes = CODE_PATTERN.test(exact) ? [exact] : codesIn(query);
+  const unknownCodes = typedCodes.filter((code) => !results.some((r) => r.code === code));
   const categories = useMemo(() => [...new Set(SYMPTOMS.map((s) => s.category))], []);
 
   const lastParts = useLastPartsCar();
@@ -96,19 +99,24 @@ export default function DiagnoseScreen() {
               />
             </Fragment>
           ))}
-          {symptomHits.length && (results.length || CODE_PATTERN.test(exact)) ? <Divider /> : null}
-          {CODE_PATTERN.test(exact) && !results.some((r) => r.code === exact) ? (
-            <Row icon="search-outline" title={tr('Look up {code}', { code: exact })} onPress={() => openCode(exact)} />
-          ) : null}
+          {symptomHits.length && (results.length || unknownCodes.length) ? <Divider /> : null}
+          {unknownCodes.map((code, i) => (
+            <Fragment key={code}>
+              {i > 0 ? <Divider /> : null}
+              <Row icon="search-outline" title={tr('Look up {code}', { code })} onPress={() => openCode(code)} />
+            </Fragment>
+          ))}
           {results.map((c, i) => (
             <Fragment key={c.code}>
-              {i > 0 ? <Divider /> : null}
+              {i > 0 || unknownCodes.length ? <Divider /> : null}
               <Row title={`${c.code} · ${tr(c.title)}`} subtitle={c.system} onPress={() => openCode(c.code)} />
             </Fragment>
           ))}
-          {!results.length && !symptomHits.length && !CODE_PATTERN.test(exact) ? (
+          {!results.length && !symptomHits.length && !unknownCodes.length ? (
             <AppText variant="label" tone="muted">
-              No code matches. Type the code exactly as the reader shows it (e.g. P0420), or describe the problem below.
+              {/\d{2}/.test(query)
+                ? 'No code matches. Type the code exactly as the reader shows it (e.g. P0420), or describe the problem below.'
+                : 'Nothing found. Try one simple word, like “noise”, “smell” or “brakes”, or pick a group below.'}
             </AppText>
           ) : null}
         </Card>

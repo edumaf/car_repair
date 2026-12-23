@@ -22,8 +22,9 @@ const BODY_LABEL: Record<BodyType, string> = {
   convertible: 'Convertible',
 };
 
-/** Americans say "wagon". */
-const bodyLabel = (b: BodyType) => (b === 'estate' && getRegion() === 'us' ? 'Wagon' : BODY_LABEL[b]);
+/** Americans say "wagon", the British "saloon". */
+const bodyLabel = (b: BodyType) =>
+  b === 'estate' && getRegion() === 'us' ? 'Wagon' : b === 'sedan' && getRegion() === 'uk' ? 'Saloon' : BODY_LABEL[b];
 
 export function BodyChoice({
   bodies,

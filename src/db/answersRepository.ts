@@ -111,9 +111,7 @@ export function clearAnswer(db: SqlDb, carId: string, itemId: string, now = Date
 }
 
 /** Every car's answered items and when its inspection last changed (garage progress and "continue" button). */
-export async function answerSummaries(
-  db: SqlDb,
-): Promise<Record<string, { answers: Record<string, Answer>; lastAt: number }>> {
+export async function answerSummaries(db: SqlDb): Promise<Record<string, { answers: Record<string, Answer>; lastAt: number }>> {
   const rows = await db.getAllAsync<{ car_id: string; item_id: string; answer: Answer; updated_at: number }>(
     'SELECT car_id, item_id, answer, updated_at FROM answers WHERE answer IS NOT NULL',
   );

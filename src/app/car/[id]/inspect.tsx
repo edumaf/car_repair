@@ -475,7 +475,11 @@ function ItemCard({
         }}
       />
       <View style={styles.photoButtons}>
-        <Pressable accessibilityRole="button" onPress={() => addPhoto('camera')} style={[styles.photoBtn, { borderColor: t.borderStrong }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr(item.photo_check ? 'Take photo · AI check' : 'Take photo')}
+          onPress={() => addPhoto('camera')}
+          style={[styles.photoBtn, { borderColor: t.borderStrong }]}>
           <Ionicons name="camera-outline" size={18} color={t.brand} />
           <AppText variant="label" tone="brand">
             {item.photo_check ? 'Take photo · AI check' : 'Take photo'}
@@ -533,7 +537,11 @@ function ItemCard({
           style={[type.body, styles.note, { color: t.ink, borderColor: t.border, backgroundColor: t.surface }]}
         />
       ) : (
-        <Pressable accessibilityRole="button" onPress={() => setNoteOpen(true)} style={styles.addNote}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr('Add a note')}
+          onPress={() => setNoteOpen(true)}
+          style={styles.addNote}>
           <Ionicons name="create-outline" size={18} color={t.brand} />
           <AppText variant="label" tone="brand">
             Add a note

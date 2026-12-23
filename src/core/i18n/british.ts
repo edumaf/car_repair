@@ -54,6 +54,19 @@ const WHOLE: Record<string, string | Partial<Record<Region | 'else', string>>> =
     'The listing has {n} serious warning signs (papers, legal or structural).',
   "The contract or title may name someone other than the person you pay. If something is wrong later, it's hard to hold anyone responsible.":
     "The contract or the papers may name someone other than the person you pay. If something is wrong later, it's hard to hold anyone responsible.",
+  'This app is for cars, vans and pickups. It doesn’t cover motorcycles, heavy trucks, tractors or trailers. For a camper, pick the van it’s built on.':
+    'This app is for cars, vans and pickups. It doesn’t cover motorbikes, lorries, tractors or caravans. For a camper, pick the van it’s built on.',
+  'Copy the ad’s description from Facebook Marketplace, Craigslist or a dealer site and paste it here.': {
+    uk: 'Copy the ad’s description from Facebook Marketplace, Auto Trader or a dealer site and paste it here.',
+    else: 'Copy the ad’s description from Facebook Marketplace, another ads site or a dealer’s page and paste it here.',
+  },
+  'If it isn’t, sort the papers first. Inherited it? Ask your state’s DMV what you need before you can sell it.': {
+    uk: 'If it isn’t, sort the papers first. Inherited it? Tell DVLA, and ask them what you need before you can sell it.',
+    else: 'If it isn’t, sort the papers first. Inherited it? Ask the registration office what you need before you can sell it.',
+  },
+  'Wrench, or “service”': 'Spanner, or “service”',
+  'On some Fords and Chevrolets a wrench means an engine or gearbox fault':
+    'On some Fords and Chevrolets a spanner means an engine or gearbox fault',
   'Look at the buyer’s driver’s license before the test drive, and go with them.':
     'Look at the buyer’s driving licence before the test drive, and go with them.',
 };
@@ -85,6 +98,9 @@ const WORDS: readonly (readonly [string, string])[] = [
   ['aluminum', 'aluminium'],
   ['muffler', 'silencer'],
   ['gasoline', 'petrol'],
+  ['license plates', 'number plates'],
+  ['license plate', 'number plate'],
+  ['fire department', 'fire service'],
   ['center', 'centre'],
   ['warped rotors', 'warped discs'],
   ['pads + rotors', 'pads + discs'],

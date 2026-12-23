@@ -1,4 +1,14 @@
-import { defaultMileageUnit, formatDate, formatNumber, historyLinks, money, moneyRange, regionFromLocale, showRepairCosts } from './region';
+import {
+  currencyAffix,
+  defaultMileageUnit,
+  formatDate,
+  formatNumber,
+  historyLinks,
+  money,
+  moneyRange,
+  regionFromLocale,
+  showRepairCosts,
+} from './region';
 
 describe('region', () => {
   it.each([
@@ -34,6 +44,17 @@ it('formats prices in the region currency', () => {
   expect(money(8500, 'other')).toBe('8,500');
   expect(moneyRange(500, 1400, 'us')).toBe('$500–$1,400');
   expect(moneyRange(7900, 8750, 'ro')).toBe('7.900–8.750 €');
+});
+
+it('uses the currency of the phone’s country inside “Other Europe” and “Rest of world”', () => {
+  expect(currencyAffix('eu', 'pl-PL')).toEqual({ suffix: 'zł' });
+  expect(currencyAffix('eu', 'de-DE')).toEqual({ suffix: '€' });
+  expect(currencyAffix('other', 'en-AU')).toEqual({ prefix: '$' });
+  expect(currencyAffix('other', 'en-IN')).toEqual({ prefix: '₹' });
+  // Unknown country: no symbol rather than a wrong one. Another region picked in Settings: that region's own.
+  expect(currencyAffix('other', 'fj-FJ')).toEqual({});
+  expect(currencyAffix('uk', 'pl-PL')).toEqual({ prefix: '£' });
+  expect(currencyAffix('eu', 'en-AU')).toEqual({ suffix: '€' });
 });
 
 it('groups thousands the local way', () => {

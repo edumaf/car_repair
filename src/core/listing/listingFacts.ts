@@ -9,7 +9,20 @@ export interface ListingFacts {
 }
 
 const NUM = String.raw`\d{1,3}(?:[., ]\d{3})+|\d{3,7}`;
-const SYMBOLS: Record<string, string> = { $: String.raw`\$|usd\b`, '£': String.raw`£|gbp\b`, '€': String.raw`€|euro?\b` };
+const SYMBOLS: Record<string, string> = {
+  $: String.raw`\$|usd\b`,
+  '£': String.raw`£|gbp\b`,
+  '€': String.raw`€|euro?\b`,
+  zł: String.raw`zł|pln\b`,
+  Kč: String.raw`kc\b|czk\b`,
+  Ft: String.raw`ft\b|huf\b`,
+  kr: String.raw`kr\b|sek\b|nok\b|dkk\b`,
+  CHF: String.raw`chf\b|fr\.`,
+  '₹': String.raw`₹|rs\.?|inr\b`,
+  R$: String.raw`r\$|brl\b`,
+  RM: String.raw`(?<![a-z])rm|myr\b`,
+  R: String.raw`(?<![a-z])r|zar\b`,
+};
 /** "250 €/month", "rate de la 150 euro pe luna", "avans 500 €": money, but not the price of the car. */
 const INSTALMENT = /^\s*(?:\/|per|a|pe|p\.)?\s*(?:mo\b|month|week|luna|lunar|saptamana)/;
 const NOT_PRICE_BEFORE = /(?:avans|rata|rate|deposit|down|discount|reducere|save|under|over)\W*(?:de |de la |of |from )?\W*$/;

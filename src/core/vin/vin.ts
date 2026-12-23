@@ -99,6 +99,13 @@ export function groupVin(vin: string): [string, string, string] {
   return [vin.slice(0, 3), vin.slice(3, 9), vin.slice(9)];
 }
 
+/** A VIN written somewhere in an ad's text. Without the check digit (European VINs) it needs letters and at least 5 digits. */
+export function vinIn(text: string): string | null {
+  const found = text.toUpperCase().match(/(?<![A-Z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Z0-9])/g) ?? [];
+  const passes = (v: string) => computeCheckDigit(v) === v[8] && /[A-Z]/.test(v);
+  return found.find(passes) ?? found.find((v) => /[A-Z]/.test(v) && (v.match(/\d/g) ?? []).length >= 5) ?? null;
+}
+
 /** Hides the serial part of a VIN, keeping make/model info: "1HGCM8263A••••••". */
 export function maskVin(vin: string): string {
   return vin.length <= 11 ? vin : vin.slice(0, 11) + '•'.repeat(vin.length - 11);

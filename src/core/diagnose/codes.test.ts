@@ -1,6 +1,6 @@
 import { setLang } from '../i18n/i18n';
 import { SYMPTOMS } from '../data/knowledge';
-import { lookupCode, normalizeCode, outcomeUrgency, searchCodes, searchSymptoms, sortCauses } from './codes';
+import { codesIn, lookupCode, normalizeCode, outcomeUrgency, searchCodes, searchSymptoms, sortCauses } from './codes';
 import { SYMPTOM_WORDS } from './symptomWords';
 
 describe('normalizeCode', () => {
@@ -51,6 +51,20 @@ describe('searchCodes', () => {
       setLang('en');
     }
   });
+});
+
+it('reads several codes typed together (a reader often shows more than one)', () => {
+  expect(codesIn('P0420, p0171')).toEqual(['P0420', 'P0171']);
+  expect(codesIn('eroare p 0301 si U0100')).toEqual(['P0301', 'U0100']);
+  expect(codesIn('golf 1.9')).toEqual([]);
+  expect(searchCodes('P0420, P0171').map((c) => c.code)).toEqual(['P0420', 'P0171']);
+  expect(searchCodes('error P0420').map((c) => c.code)).toEqual(['P0420']);
+});
+
+it('shows both sides when it could be either', () => {
+  const ids = (q: string) => searchSymptoms(q).map((x) => x.id);
+  expect(ids('revs up but no speed')).toEqual(expect.arrayContaining(['gearbox_auto', 'clutch']));
+  expect(ids('not charging')).toEqual(expect.arrayContaining(['battery_light', 'ev_charging']));
 });
 
 it('sorts causes by likelihood', () => {
@@ -116,6 +130,40 @@ describe('searchSymptoms', () => {
     ['window not working', 'electrical'],
     ['bad mpg', 'high_fuel_use'],
     ['abs', 'abs_light'],
+    // The 60 critics (2026-12-22)
+    ['steam from the hood', 'temp_high'],
+    ['steam under bonnet', 'temp_high'],
+    ['smoke from under the hood', 'temp_high'],
+    ['epc light', 'other_light'],
+    ['yellow coil', 'other_light'],
+    ['adblue', 'other_light'],
+    ['oil change', 'other_light'],
+    ['red light on dashboard', 'other_light'],
+    ['key not detected', 'wont_start'],
+    ['rpm goes up and down', 'shakes_idle'],
+    ['revs up but no speed', 'gearbox_auto'],
+    ['loud exhaust', 'noise_exhaust'],
+    ['catalytic converter stolen', 'noise_exhaust'],
+    ['wet carpet', 'water_inside'],
+    ['foggy windows', 'water_inside'],
+    ['water in the trunk', 'water_inside'],
+    ['won’t charge at home', 'ev_charging'],
+    ['ev range', 'ev_charging'],
+    ['bluetooth not working', 'electrical'],
+    ['iese abur de sub capota', 'temp_high'],
+    ['fum de sub capota', 'temp_high'],
+    ['turatia oscileaza', 'shakes_idle'],
+    ['geamul nu urca', 'electrical'],
+    ['toba sparta', 'noise_exhaust'],
+    ['spirala galbena', 'other_light'],
+    ['cheie franceza', 'other_light'],
+    ['schimb ulei', 'other_light'],
+    ['nu recunoaste cheia', 'wont_start'],
+    ['apa in interior', 'water_inside'],
+    ['mocheta uda', 'water_inside'],
+    ['se aburesc geamurile', 'water_inside'],
+    ['nu se incarca la priza', 'ev_charging'],
+    ['autonomie mica', 'ev_charging'],
     // Romanian, without accents, whatever language the app is in
     ['nu porneste', 'wont_start'],
     ['masina nu porneste dimineata', 'wont_start'],

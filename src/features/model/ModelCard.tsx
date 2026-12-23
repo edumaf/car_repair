@@ -1,6 +1,7 @@
 // "About this model" (CLAUDE.md §20.2): strengths, commonly reported problems for the car's engine and year, buying
 // tips. Data from data/models/*.json (AI-drafted, mechanic-reviewed); never a diagnosis of this particular car.
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { makeModel } from '@/core/models/carName';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -147,7 +148,7 @@ export function ModelCard({
             icon="construct-outline"
             color={t.faint}
             title="Known problems"
-            sub={`${model.make} ${model.model} ${trGen(model.generation)}`.trim()}
+            sub={`${makeModel(model.make, model.model)} ${trGen(model.generation)}`.trim()}
           />
           <Card>
             <AppText variant="bodyStrong">Too new for known problems</AppText>
@@ -184,7 +185,7 @@ export function ModelCard({
           color={relevant.length ? amber : t.faint}
           title="Known problems"
           sub={tr('{model}: commonly reported, not a diagnosis', {
-            model: `${model.make} ${model.model} ${trGen(model.generation)}`.trim(),
+            model: `${makeModel(model.make, model.model)} ${trGen(model.generation)}`.trim(),
           })}
         />
         <Card>

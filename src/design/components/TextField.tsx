@@ -15,7 +15,15 @@ interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   hint?: string;
 }
 
-export function TextField({ label, prefix, suffix, hint, multiline, ...rest }: TextFieldProps) {
+/** Number fields keep digits and separators ("£1,000" pasted next to our own £), and not more than a price needs. */
+const MAX_NUMBER = 12;
+const onlyNumber = (text: string) =>
+  text
+    .replace(/[^\d.,\s]/g, '')
+    .trimStart()
+    .slice(0, MAX_NUMBER);
+
+export function TextField({ label, prefix, suffix, hint, multiline, onChangeText, ...rest }: TextFieldProps) {
   const t = useTheme();
   // Every keyboard can be closed: Enter closes it (also in multi-line boxes), number pads get a Done bar.
   const doneId = useId();
@@ -30,6 +38,7 @@ export function TextField({ label, prefix, suffix, hint, multiline, ...rest }: T
           submitBehavior="blurAndSubmit"
           inputAccessoryViewID={doneBar ? doneId : undefined}
           {...rest}
+          onChangeText={rest.keyboardType === 'number-pad' ? (text) => onChangeText?.(onlyNumber(text)) : onChangeText}
           placeholder={rest.placeholder ? tr(rest.placeholder) : undefined}
           multiline={multiline}
           accessibilityLabel={tr(label)}

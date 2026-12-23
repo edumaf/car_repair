@@ -1,5 +1,5 @@
 {
- "_meta": {"version": 3, "note": "Makes and models sold in Europe and the US since about 1995, for picking a car: name, body types as sold, production years (to = null: still sold) and, where filled in, engines [name, fuel]. No facts about problems. AI-drafted from general knowledge; owner/mechanic to review. Models without engines get a fuel + engine-size question. US cars are also covered by NHTSA's own make/model lists. 2026-12 sweep: names sold up to 2026 added (Tayron, Grand Highlander, Ioniq 9, EV4, K4, ES90, 6e, CX-70, N°8, Equinox EV and more); makes from Eastern Europe, microcars, small British makes and new Chinese makes added; owner/mechanic to review."},
+ "_meta": {"version": 3, "note": "Makes and models sold in Europe and the US since about 1995, for picking a car: name, body types as sold, production years (to = null: still sold) and, where filled in, engines [name, fuel]. No facts about problems. AI-drafted from general knowledge; owner/mechanic to review. Models without engines get a fuel + engine-size question. US cars are also covered by NHTSA's own make/model lists. 2026-12 sweep: names sold up to 2026 added (Tayron, Grand Highlander, Ioniq 9, EV4, K4, ES90, 6e, CX-70, N°8, Equinox EV and more); makes from Eastern Europe, microcars, small British makes and new Chinese makes added; owner/mechanic to review. 2026-12: cars sold in Australia, Asia, Africa and South America, and popular classics, added by scripts/catalog/world_2026.py."},
  "makes": [
   {"make": "Abarth", "models": [
    {"name": "500", "body": ["hatchback"], "years": [2008, 2024], "engines": [["1.4 T-Jet (135-180 hp)", "gas"], ["Electric", "ev", 2023, null]]},
@@ -58,7 +58,11 @@
    {"name": "Junior", "body": ["suv"], "years": [2024, null], "engines": [["1.2 hybrid", "hybrid"], ["Electric", "ev"]]},
    {"name": "4C", "body": ["coupe"], "years": [2013, 2020], "engines": [["1.75 Turbo (240 hp)", "gas"]]},
    {"name": "33", "body": ["hatchback", "estate"], "years": [1983, 1995], "engines": [["1.3-1.7", "gas"], ["1.8 TD", "diesel"]]},
-   {"name": "75", "body": ["sedan"], "years": [1985, 1992], "engines": [["1.6-2.0", "gas"], ["2.5/3.0 V6", "gas"], ["2.0/2.4 TD", "diesel"]]}
+   {"name": "75", "body": ["sedan"], "years": [1985, 1992], "engines": [["1.6-2.0", "gas"], ["2.5/3.0 V6", "gas"], ["2.0/2.4 TD", "diesel"]]},
+   {"name": "Alfasud", "body": ["hatchback", "sedan"], "years": [1971, 1984], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Giulia (classic)", "body": ["sedan", "coupe"], "years": [1962, 1978], "engines": [["1.3", "gas"], ["1.6", "gas"], ["1.75", "gas"], ["2.0", "gas"], ["1.8 diesel", "diesel"]]},
+   {"name": "Spider (classic)", "body": ["convertible"], "years": [1966, 1993], "engines": [["1.3", "gas"], ["1.6", "gas"], ["1.75", "gas"], ["2.0", "gas"]]},
+   {"name": "Alfetta", "body": ["sedan", "coupe"], "years": [1972, 1987], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.5 V6", "gas"], ["2.0 diesel", "diesel"], ["2.4 diesel", "diesel"]]}
   ]},
   {"make": "Alpina", "models": [
    {"name": "B3", "body": ["sedan", "estate", "coupe", "convertible"], "years": [1987, 2025], "engines": [["3.0-3.4 six-cylinder", "gas"]]},
@@ -128,6 +132,13 @@
    {"name": "RS7", "body": ["sedan", "estate", "hatchback"], "years": [2013, 2018], "engines": [["RS 4.0 TFSI V8 (560-605 hp)", "gas"]]},
    {"name": "V8", "body": ["sedan"], "years": [1988, 1994], "engines": [["3.6/4.2 V8 (250-280 hp)", "gas"]]}
   ]},
+  {"make": "Austin", "models": [
+   {"name": "Metro", "body": ["hatchback"], "years": [1980, 1990], "engines": [["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Maestro", "body": ["hatchback"], "years": [1983, 1994], "engines": [["1.3", "gas"], ["1.6", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "Montego", "body": ["sedan", "estate"], "years": [1984, 1994], "engines": [["1.3", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "Allegro", "body": ["sedan", "estate"], "years": [1973, 1982], "engines": [["1.0", "gas"], ["1.1", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.7", "gas"]]},
+   {"name": "Healey 3000", "body": ["convertible"], "years": [1959, 1967], "engines": [["2.9 six", "gas"]]}
+  ]},
   {"make": "BAIC", "models": [
    {"name": "Beijing 3", "body": ["suv"], "years": [2023, null], "engines": [["1.5 turbo", "gas"]]},
    {"name": "Beijing 5", "body": ["suv"], "years": [2023, null], "engines": [["1.5 turbo", "gas"]]},
@@ -176,7 +187,13 @@
    {"name": "M6", "body": ["sedan", "estate", "coupe", "convertible"], "years": [2005, 2010], "engines": [["5.0 V10 (507 hp)", "gas"]]},
    {"name": "M8", "body": ["sedan", "coupe", "convertible"], "years": [2019, 2025], "engines": [["4.4 twin-turbo V8 (600-635 hp)", "gas"]]},
    {"name": "i8", "body": ["coupe", "convertible"], "years": [2014, 2020], "engines": [["1.5 plug-in hybrid (362-374 hp)", "hybrid"]]},
-   {"name": "2 Series Gran Tourer", "body": ["suv", "mpv"], "years": [2015, 2021], "engines": [["16i/18i (B38 3-cyl)", "gas"], ["20i/25i (B48)", "gas"], ["16d-25d (B37/B47)", "diesel"]]}
+   {"name": "2 Series Gran Tourer", "body": ["suv", "mpv"], "years": [2015, 2021], "engines": [["16i/18i (B38 3-cyl)", "gas"], ["20i/25i (B48)", "gas"], ["16d-25d (B37/B47)", "diesel"]]},
+   {"name": "2002 / 1602", "body": ["sedan", "coupe"], "years": [1966, 1977], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "3 Series E21", "body": ["sedan"], "years": [1975, 1983], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.3 six", "gas"]]},
+   {"name": "5 Series E12", "body": ["sedan"], "years": [1972, 1981], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.5 six", "gas"], ["2.8 six", "gas"], ["3.0 six", "gas"]]},
+   {"name": "5 Series E28", "body": ["sedan"], "years": [1981, 1988], "engines": [["1.8", "gas"], ["2.0 six", "gas"], ["2.5 six", "gas"], ["2.7 six", "gas"], ["2.8 six", "gas"], ["3.4 six", "gas"], ["2.4 diesel", "diesel"]]},
+   {"name": "6 Series E24", "body": ["coupe"], "years": [1976, 1989], "engines": [["2.8 six", "gas"], ["3.0 six", "gas"], ["3.2 six", "gas"], ["3.4 six", "gas"], ["3.5 six", "gas"]]},
+   {"name": "7 Series E23", "body": ["sedan"], "years": [1977, 1986], "engines": [["2.5 six", "gas"], ["2.8 six", "gas"], ["3.0 six", "gas"], ["3.2 six", "gas"], ["3.4 turbo six", "gas"]]}
   ]},
   {"make": "Bugatti", "models": [
    {"name": "Veyron", "body": ["coupe", "convertible"], "years": [2005, 2015], "engines": [["8.0 W16", "gas"]]},
@@ -212,7 +229,10 @@
    {"name": "Seal U", "body": ["suv"], "years": [2023, null], "engines": [["Electric", "ev"], ["1.5 DM-i plug-in hybrid", "hybrid", 2024, null]]},
    {"name": "Sealion 7", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]},
    {"name": "Han", "body": ["sedan"], "years": [2022, null], "engines": [["Electric", "ev"]]},
-   {"name": "Tang", "body": ["suv"], "years": [2022, null], "engines": [["Electric AWD", "ev"]]}
+   {"name": "Tang", "body": ["suv"], "years": [2022, null], "engines": [["Electric AWD", "ev"]]},
+   {"name": "F0", "body": ["hatchback"], "years": [2008, 2015], "engines": [["1.0", "gas"]]},
+   {"name": "F3", "body": ["sedan", "hatchback"], "years": [2005, 2021], "engines": [["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "Shark", "body": ["pickup"], "years": [2024, null], "engines": [["1.5 plug-in hybrid", "hybrid"]]}
   ]},
   {"make": "Cadillac", "models": [
    {"name": "ATS", "body": ["sedan", "coupe"], "years": [2013, 2019], "engines": [["2.0 turbo", "gas"], ["2.5", "gas"], ["3.6 V6", "gas"], ["3.6 twin-turbo V6 (ATS-V)", "gas"]]},
@@ -256,7 +276,13 @@
    {"name": "Tiggo 8", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo (154 hp)", "gas"], ["1.6 TGDI (186 hp)", "gas"]]},
    {"name": "Tiggo 8 Pro", "body": ["suv"], "years": [2021, null], "engines": [["1.6 TGDI (186 hp)", "gas"], ["2.0 TGDI (254 hp)", "gas"], ["1.5 turbo plug-in hybrid", "hybrid", 2023, null]]},
    {"name": "Arrizo 5", "body": ["sedan"], "years": [2016, null], "engines": [["1.5 (116 hp)", "gas"], ["1.5 turbo (147 hp)", "gas"]]},
-   {"name": "Arrizo 8", "body": ["sedan"], "years": [2022, null], "engines": [["1.6 TGDI (186 hp)", "gas"], ["2.0 TGDI (254 hp)", "gas"]]}
+   {"name": "Arrizo 8", "body": ["sedan"], "years": [2022, null], "engines": [["1.6 TGDI (186 hp)", "gas"], ["2.0 TGDI (254 hp)", "gas"]]},
+   {"name": "QQ", "body": ["hatchback"], "years": [2003, 2020], "engines": [["0.8", "gas"], ["1.0", "gas"], ["1.1", "gas"]]},
+   {"name": "A1", "body": ["hatchback"], "years": [2007, 2015], "engines": [["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Tiggo", "body": ["suv"], "years": [2005, 2014], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.4", "gas"]]},
+   {"name": "Fulwin 2", "body": ["hatchback", "sedan"], "years": [2009, 2022], "engines": [["1.5", "gas"]]},
+   {"name": "Omoda 5", "body": ["suv"], "years": [2022, null], "engines": [["1.5 turbo", "gas"], ["1.6 turbo", "gas"]]},
+   {"name": "Tiggo 9", "body": ["suv"], "years": [2023, null], "engines": [["2.0 turbo", "gas"], ["1.5 plug-in hybrid", "hybrid"]]}
   ]},
   {"make": "Chevrolet", "models": [
    {"name": "Spark", "body": ["hatchback"], "years": [2010, 2022], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.4 (US)", "gas"], ["Electric (Spark EV)", "ev", 2014, 2016]]},
@@ -318,7 +344,34 @@
    {"name": "Evanda", "body": ["sedan"], "years": [2004, 2006], "engines": [["2.0 (131 hp)", "gas"], ["2.5 six-cylinder (155-156 hp)", "gas"]]},
    {"name": "Niva", "body": ["suv"], "years": [2002, 2020], "engines": [["1.7 (80 hp)", "gas"]]},
    {"name": "SS", "body": ["sedan"], "years": [2013, 2017], "engines": [["6.2 V8 (415 hp)", "gas"]]},
-   {"name": "G-Series", "body": ["van"], "years": [1971, 1996], "engines": [["4.3 V6 (150-165 hp)", "gas"], ["5.0/5.7/7.4 V8 (165-230 hp)", "gas"], ["6.2/6.5 V8 diesel (130-160 hp)", "diesel"]]}
+   {"name": "G-Series", "body": ["van"], "years": [1971, 1996], "engines": [["4.3 V6 (150-165 hp)", "gas"], ["5.0/5.7/7.4 V8 (165-230 hp)", "gas"], ["6.2/6.5 V8 diesel (130-160 hp)", "diesel"]]},
+   {"name": "Onix", "body": ["hatchback"], "years": [2012, null], "engines": [["1.0", "gas"], ["1.0 turbo", "gas", 2019, null], ["1.2", "gas", 2019, null], ["1.4", "gas", 2012, 2019]]},
+   {"name": "Onix Plus", "body": ["sedan"], "years": [2019, null], "engines": [["1.0", "gas"], ["1.0 turbo", "gas"], ["1.2", "gas"]]},
+   {"name": "Prisma", "body": ["sedan"], "years": [2006, 2019], "engines": [["1.0", "gas"], ["1.4", "gas"]]},
+   {"name": "Celta", "body": ["hatchback"], "years": [2000, 2015], "engines": [["1.0", "gas"], ["1.4", "gas"]]},
+   {"name": "Corsa", "body": ["hatchback", "sedan", "estate"], "years": [1994, 2012], "engines": [["1.0", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["1.7 diesel", "diesel"]]},
+   {"name": "Classic", "body": ["sedan"], "years": [2002, 2016], "engines": [["1.0", "gas"], ["1.4", "gas"], ["1.6", "gas"]]},
+   {"name": "Agile", "body": ["hatchback"], "years": [2009, 2016], "engines": [["1.4", "gas"]]},
+   {"name": "Montana", "body": ["pickup"], "years": [2003, null], "engines": [["1.2 turbo", "gas", 2023, null], ["1.4", "gas"], ["1.8", "gas"]]},
+   {"name": "Utility", "body": ["pickup"], "years": [2011, 2017], "engines": [["1.4", "gas"], ["1.8", "gas"], ["1.3 diesel", "diesel"]]},
+   {"name": "Spin", "body": ["mpv"], "years": [2012, null], "engines": [["1.8", "gas"], ["1.5", "gas"], ["1.3 diesel", "diesel"]]},
+   {"name": "S10 (South America)", "body": ["pickup"], "years": [1995, null], "engines": [["2.4", "gas"], ["2.5", "gas"], ["2.8 diesel", "diesel"]]},
+   {"name": "Zafira", "body": ["mpv"], "years": [2001, 2012], "engines": [["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Meriva", "body": ["mpv"], "years": [2002, 2012], "engines": [["1.4", "gas"], ["1.8", "gas"]]},
+   {"name": "Beat", "body": ["hatchback", "sedan"], "years": [2010, 2021], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.0 diesel", "diesel"]]},
+   {"name": "Sail", "body": ["sedan", "hatchback"], "years": [2010, null], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.4", "gas"], ["1.5", "gas"], ["1.3 diesel", "diesel"]]},
+   {"name": "Optra", "body": ["sedan", "hatchback", "estate"], "years": [2003, 2013], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "Tavera", "body": ["mpv"], "years": [2004, 2017], "engines": [["2.5 diesel", "diesel"]]},
+   {"name": "Enjoy", "body": ["mpv"], "years": [2013, 2017], "engines": [["1.4", "gas"], ["1.3 diesel", "diesel"]]},
+   {"name": "Chevy", "body": ["hatchback", "sedan", "pickup"], "years": [1994, 2012], "engines": [["1.4", "gas"], ["1.6", "gas"]]},
+   {"name": "Camaro (classic)", "body": ["coupe", "convertible"], "years": [1966, 1981], "engines": [["3.8 six", "gas"], ["4.1 six", "gas"], ["4.4 V8", "gas"], ["5.0 V8", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["6.5 V8", "gas"], ["7.0 V8", "gas"]]},
+   {"name": "Corvette (classic)", "body": ["coupe", "convertible"], "years": [1953, 1982], "engines": [["3.9 six", "gas"], ["4.3 V8", "gas"], ["4.6 V8", "gas"], ["5.0 V8", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["6.5 V8", "gas"], ["7.0 V8", "gas"], ["7.4 V8", "gas"]]},
+   {"name": "Impala (classic)", "body": ["sedan", "coupe", "convertible", "estate"], "years": [1958, 1985], "engines": [["3.8 V6", "gas"], ["3.9 six", "gas"], ["4.1 six", "gas"], ["4.6 V8", "gas"], ["5.0 V8", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["6.5 V8", "gas"], ["6.7 V8", "gas"], ["7.0 V8", "gas"], ["7.4 V8", "gas"], ["5.7 V8 diesel", "diesel"]]},
+   {"name": "Chevelle", "body": ["sedan", "coupe", "convertible", "estate"], "years": [1963, 1977], "engines": [["3.2 six", "gas"], ["3.8 six", "gas"], ["4.1 six", "gas"], ["4.6 V8", "gas"], ["5.0 V8", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["6.5 V8", "gas"], ["7.4 V8", "gas"]]},
+   {"name": "El Camino", "body": ["pickup"], "years": [1959, 1987], "engines": [["3.8 six", "gas"], ["4.1 six", "gas"], ["4.3 V6", "gas"], ["5.0 V8", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["6.5 V8", "gas"], ["7.4 V8", "gas"], ["5.7 V8 diesel", "diesel"]]},
+   {"name": "Nova", "body": ["sedan", "coupe", "hatchback"], "years": [1962, 1988], "engines": [["1.6", "gas"], ["2.5", "gas"], ["3.2 six", "gas"], ["3.8 six", "gas"], ["4.1 six", "gas"], ["4.6 V8", "gas"], ["5.0 V8", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["6.5 V8", "gas"]]},
+   {"name": "C10", "body": ["pickup"], "years": [1960, 1987], "engines": [["3.8 six", "gas"], ["4.1 six", "gas"], ["4.8 six", "gas"], ["4.6 V8", "gas"], ["5.0 V8", "gas"], ["5.7 V8", "gas"], ["6.6 V8", "gas"], ["7.4 V8", "gas"], ["6.2 V8 diesel", "diesel"]]},
+   {"name": "Bel Air", "body": ["sedan", "coupe", "convertible", "estate"], "years": [1950, 1975], "engines": [["3.5 six", "gas"], ["3.9 six", "gas"], ["4.1 six", "gas"], ["4.3 V8", "gas"], ["4.6 V8", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["6.6 V8", "gas"], ["7.4 V8", "gas"]]}
   ]},
   {"make": "Chrysler", "models": [
    {"name": "300", "body": ["sedan", "estate"], "years": [2005, 2023], "engines": [["3.5 / 3.6 V6", "gas"], ["5.7 / 6.1 / 6.4 V8", "gas"], ["3.0 V6 CRD diesel", "diesel", 2005, 2010]]},
@@ -385,7 +438,15 @@
    {"name": "C-Crosser", "body": ["suv"], "years": [2007, 2012], "engines": [["2.0/2.4 (147-170 hp)", "gas"], ["3.0 V6 (220-230 hp)", "gas"], ["2.0/2.2 DI-D, 2.2 HDi (140-177 hp)", "diesel"]]},
    {"name": "C4 Aircross", "body": ["suv"], "years": [2012, 2017], "engines": [["1.6/2.0 (115-150 hp)", "gas"], ["1.6/1.8 HDi (114-150 hp)", "diesel"]]},
    {"name": "C25", "body": ["van"], "years": [1981, 1994], "engines": [["1.8/2.0 (69-84 hp)", "gas"], ["1.9/2.5 D/TD (70-95 hp)", "diesel"]]},
-   {"name": "Grand C4 Picasso", "body": ["hatchback", "coupe", "mpv"], "years": [2006, 2013], "engines": [["1.4/1.6 16v", "gas"], ["1.6 VTi/THP", "gas"], ["1.6 HDi", "diesel"], ["2.0 HDi", "diesel"]]}
+   {"name": "Grand C4 Picasso", "body": ["hatchback", "coupe", "mpv"], "years": [2006, 2013], "engines": [["1.4/1.6 16v", "gas"], ["1.6 VTi/THP", "gas"], ["1.6 HDi", "diesel"], ["2.0 HDi", "diesel"]]},
+   {"name": "Basalt", "body": ["suv"], "years": [2024, null], "engines": [["1.0", "gas"], ["1.0 turbo", "gas"], ["1.2", "gas"], ["1.2 turbo", "gas"]]},
+   {"name": "C4 Lounge", "body": ["sedan"], "years": [2013, 2021], "engines": [["1.6 THP", "gas"], ["2.0", "gas"]]},
+   {"name": "2CV", "body": ["sedan"], "years": [1950, 1990], "engines": [["0.4", "gas"], ["0.6", "gas"]]},
+   {"name": "DS (classic)", "body": ["sedan", "estate", "convertible"], "years": [1955, 1975], "engines": [["1.9", "gas"], ["2.0", "gas"], ["2.1", "gas"], ["2.3", "gas"]]},
+   {"name": "Dyane", "body": ["hatchback"], "years": [1967, 1983], "engines": [["0.4", "gas"], ["0.6", "gas"]]},
+   {"name": "GS / GSA", "body": ["hatchback", "estate"], "years": [1970, 1986], "engines": [["1.0", "gas"], ["1.1", "gas"], ["1.2", "gas"], ["1.3", "gas"]]},
+   {"name": "CX", "body": ["hatchback", "estate"], "years": [1974, 1991], "engines": [["2.0", "gas"], ["2.2", "gas"], ["2.3", "gas"], ["2.4", "gas"], ["2.5", "gas"], ["2.2 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "Visa", "body": ["hatchback", "convertible"], "years": [1978, 1988], "engines": [["0.65", "gas"], ["0.95", "gas"], ["1.1", "gas"], ["1.2", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.7 diesel", "diesel"]]}
   ]},
   {"make": "Cupra", "models": [
    {"name": "Born", "body": ["hatchback"], "years": [2021, null], "engines": [["Electric", "ev"]]},
@@ -413,7 +474,9 @@
    {"name": "1304", "body": ["sedan", "estate", "pickup"], "years": [1979, 2006], "engines": [["1.2-1.6 (48-72 hp)", "gas"], ["1.9 D (64 hp)", "diesel"]]},
    {"name": "1410", "body": ["sedan", "estate", "pickup"], "years": [1984, 2004], "engines": [["1.2-1.6 (48-72 hp)", "gas"]]},
    {"name": "Nova", "body": ["hatchback"], "years": [1995, 2000], "engines": [["1.4/1.6 (62-75 hp)", "gas"], ["1.9 D (63 hp)", "diesel"]]},
-   {"name": "SupeRNova", "body": ["hatchback"], "years": [2000, 2003], "engines": [["1.4/1.6 (62-75 hp)", "gas"]]}
+   {"name": "SupeRNova", "body": ["hatchback"], "years": [2000, 2003], "engines": [["1.4/1.6 (62-75 hp)", "gas"]]},
+   {"name": "1100", "body": ["sedan"], "years": [1968, 1971], "engines": [["1.1", "gas"]]},
+   {"name": "500 Lastun", "body": ["hatchback"], "years": [1988, 1991], "engines": [["0.5", "gas"]]}
   ]},
   {"make": "Daewoo", "models": [
    {"name": "Matiz", "body": ["hatchback"], "years": [1998, 2008], "engines": [["0.8", "gas"], ["1.0", "gas"]]},
@@ -442,7 +505,25 @@
    {"name": "Feroza", "body": ["suv"], "years": [1989, 1999], "engines": [["1.6", "gas"]]},
    {"name": "Move", "body": ["hatchback"], "years": [1995, 2002], "engines": [["0.8/1.0", "gas"]]},
    {"name": "Gran Move", "body": ["mpv"], "years": [1996, 2002], "engines": [["1.5/1.6 (90-91 hp)", "gas"]]},
-   {"name": "Trevis", "body": ["hatchback"], "years": [2006, 2010], "engines": [["1.0 (58 hp)", "gas"]]}
+   {"name": "Trevis", "body": ["hatchback"], "years": [2006, 2010], "engines": [["1.0 (58 hp)", "gas"]]},
+   {"name": "Xenia", "body": ["mpv"], "years": [2003, null], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Ayla", "body": ["hatchback"], "years": [2013, null], "engines": [["1.0", "gas"], ["1.2", "gas"]]},
+   {"name": "Sigra", "body": ["mpv"], "years": [2016, null], "engines": [["1.0", "gas"], ["1.2", "gas"]]},
+   {"name": "Gran Max", "body": ["van", "pickup"], "years": [2007, null], "engines": [["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Rocky", "body": ["suv"], "years": [2019, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"], ["1.2 hybrid", "hybrid"]]},
+   {"name": "Mira", "body": ["hatchback"], "years": [1980, 2018], "engines": [["0.55", "gas"], ["0.66", "gas"]]},
+   {"name": "Tanto", "body": ["hatchback"], "years": [2003, null], "engines": [["0.66", "gas"], ["0.66 turbo", "gas"]]},
+   {"name": "Hijet", "body": ["van", "pickup"], "years": [1960, null], "engines": [["0.66", "gas"], ["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Fourtrak", "body": ["suv"], "years": [1984, 2002], "engines": [["2.0", "gas"], ["2.2", "gas"], ["2.8 diesel", "diesel"]]},
+   {"name": "Sportrak", "body": ["suv"], "years": [1988, 1999], "engines": [["1.6", "gas"]]}
+  ]},
+  {"make": "Datsun", "models": [
+   {"name": "GO", "body": ["hatchback"], "years": [2014, 2022], "engines": [["1.2", "gas"]]},
+   {"name": "GO+", "body": ["mpv"], "years": [2014, 2022], "engines": [["1.2", "gas"]]},
+   {"name": "redi-GO", "body": ["hatchback"], "years": [2016, 2022], "engines": [["0.8", "gas"], ["1.0", "gas"]]},
+   {"name": "on-DO", "body": ["sedan"], "years": [2014, 2020], "engines": [["1.6", "gas"]]},
+   {"name": "mi-DO", "body": ["hatchback"], "years": [2015, 2020], "engines": [["1.6", "gas"]]},
+   {"name": "240Z / 260Z / 280Z", "body": ["coupe"], "years": [1969, 1978], "engines": [["2.4", "gas", 1969, 1973], ["2.6", "gas", 1973, 1978], ["2.8", "gas", 1974, 1978]]}
   ]},
   {"make": "DFSK", "models": [
    {"name": "E5", "body": ["suv"], "years": [2023, null], "engines": [["1.5 plug-in hybrid", "hybrid"]]},
@@ -482,7 +563,10 @@
    {"name": "Dynasty", "body": ["sedan"], "years": [1988, 1993], "engines": [["2.5 (100 hp)", "gas"], ["3.0-3.8 V6 (136-150 hp)", "gas"]]},
    {"name": "Daytona", "body": ["coupe"], "years": [1984, 1993], "engines": [["2.2/2.5 (93-224 hp)", "gas"], ["3.0 V6 (141 hp)", "gas"]]},
    {"name": "D-Series", "body": ["pickup", "suv"], "years": [1981, 1993], "engines": [["3.7/3.9 six-cylinder (95-180 hp)", "gas"], ["5.2/5.9 V8 (145-230 hp)", "gas"], ["5.9 diesel (160 hp)", "diesel"]]},
-   {"name": "Ramcharger", "body": ["pickup", "suv"], "years": [1981, 1993], "engines": [["5.2/5.9 V8 (145-230 hp)", "gas"]]}
+   {"name": "Ramcharger", "body": ["pickup", "suv"], "years": [1981, 1993], "engines": [["5.2/5.9 V8 (145-230 hp)", "gas"]]},
+   {"name": "Charger (classic)", "body": ["coupe"], "years": [1966, 1978], "engines": [["3.7 six", "gas"], ["5.2 V8", "gas"], ["5.6 V8", "gas"], ["5.9 V8", "gas"], ["6.3 V8", "gas"], ["6.6 V8", "gas"], ["7.0 V8", "gas"], ["7.2 V8", "gas"]]},
+   {"name": "Challenger (classic)", "body": ["coupe", "convertible"], "years": [1969, 1974], "engines": [["3.2 six", "gas"], ["3.7 six", "gas"], ["5.2 V8", "gas"], ["5.6 V8", "gas"], ["5.9 V8", "gas"], ["6.3 V8", "gas"], ["7.0 V8", "gas"], ["7.2 V8", "gas"]]},
+   {"name": "Dart (classic)", "body": ["sedan", "coupe", "convertible"], "years": [1960, 1976], "engines": [["2.8 six", "gas"], ["3.2 six", "gas"], ["3.7 six", "gas"], ["4.5 V8", "gas"], ["5.2 V8", "gas"], ["5.6 V8", "gas"], ["5.9 V8", "gas"], ["6.3 V8", "gas"]]}
   ]},
   {"make": "Dongfeng", "models": [
    {"name": "Box", "body": ["hatchback"], "years": [2024, null], "engines": [["Electric", "ev"]]},
@@ -510,6 +594,12 @@
    {"name": "Summit", "body": ["hatchback"], "years": [1992, 1996], "engines": [["1.3-1.8 (75-140 hp)", "gas"]]},
    {"name": "Vision", "body": ["sedan"], "years": [1992, 1997], "engines": [["3.3 V6 (153-161 hp)", "gas"], ["3.5 V6 (208-253 hp)", "gas"]]},
    {"name": "Talon", "body": ["coupe"], "years": [1989, 1998], "engines": [["1.8/2.0 (92-140 hp)", "gas"], ["2.0 turbo (180-210 hp)", "gas"]]}
+  ]},
+  {"make": "Exeed", "models": [
+   {"name": "TXL", "body": ["suv"], "years": [2019, null], "engines": [["1.6 turbo", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "VX", "body": ["suv"], "years": [2021, null], "engines": [["2.0 turbo", "gas"]]},
+   {"name": "LX", "body": ["suv"], "years": [2019, null], "engines": [["1.5 turbo", "gas"], ["1.6 turbo", "gas"]]},
+   {"name": "RX", "body": ["suv"], "years": [2022, null], "engines": [["2.0 turbo", "gas"], ["1.5 plug-in hybrid", "hybrid"]]}
   ]},
   {"make": "Ferrari", "models": [
    {"name": "F430", "body": ["coupe", "convertible"], "years": [2004, 2009], "engines": [["4.3 V8", "gas"]]},
@@ -566,7 +656,26 @@
    {"name": "Tempra", "body": ["hatchback", "sedan", "estate"], "years": [1990, 1996], "engines": [["1.4-2.0 (70-148 hp)", "gas"], ["1.7/1.9 D/TD (58-90 hp)", "diesel"]]},
    {"name": "Talento", "body": ["van", "mpv"], "years": [2016, 2020], "engines": [["1.6 dCi/CDTI (90-145 hp)", "diesel"], ["2.0 dCi (120-170 hp)", "diesel"]]},
    {"name": "Strada", "body": ["pickup"], "years": [1998, 2020], "engines": [["1.2/1.4/1.6 (68-100 hp)", "gas"], ["1.3 MultiJet (75-95 hp)", "diesel"], ["1.7/1.9 D (57-80 hp)", "diesel"]]},
-   {"name": "126", "body": ["hatchback"], "years": [1972, 2000], "engines": [["0.6/0.7 (23-26 hp)", "gas"]]}
+   {"name": "126", "body": ["hatchback"], "years": [1972, 2000], "engines": [["0.6/0.7 (23-26 hp)", "gas"]]},
+   {"name": "Argo", "body": ["hatchback"], "years": [2017, null], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.8", "gas"]]},
+   {"name": "Cronos", "body": ["sedan"], "years": [2018, null], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.8", "gas"]]},
+   {"name": "Mobi", "body": ["hatchback"], "years": [2016, null], "engines": [["1.0", "gas"]]},
+   {"name": "Strada (South America)", "body": ["pickup"], "years": [2020, null], "engines": [["1.0 turbo", "gas", 2023, null], ["1.3", "gas"], ["1.4", "gas", 2020, 2023]]},
+   {"name": "Toro", "body": ["pickup"], "years": [2016, null], "engines": [["1.3 turbo", "gas"], ["1.8", "gas"], ["2.4", "gas"], ["2.0 diesel", "diesel"], ["2.2 diesel", "diesel"]]},
+   {"name": "Pulse", "body": ["suv"], "years": [2021, null], "engines": [["1.0 turbo", "gas"], ["1.3", "gas"], ["1.3 turbo", "gas"]]},
+   {"name": "Fastback", "body": ["suv"], "years": [2022, null], "engines": [["1.0 turbo", "gas"], ["1.3 turbo", "gas"]]},
+   {"name": "Uno (2010)", "body": ["hatchback"], "years": [2010, 2021], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.4", "gas"]]},
+   {"name": "Grand Siena", "body": ["sedan"], "years": [2012, 2021], "engines": [["1.0", "gas"], ["1.4", "gas"], ["1.6", "gas"]]},
+   {"name": "Titano", "body": ["pickup"], "years": [2024, null], "engines": [["2.2 diesel", "diesel"]]},
+   {"name": "500 (classic)", "body": ["hatchback"], "years": [1957, 1975], "engines": [["0.5", "gas"]]},
+   {"name": "600 (classic)", "body": ["sedan"], "years": [1955, 1985], "engines": [["0.6", "gas"], ["0.8", "gas"]]},
+   {"name": "124", "body": ["sedan", "estate"], "years": [1966, 1974], "engines": [["1.2", "gas"], ["1.4", "gas"], ["1.6", "gas"]]},
+   {"name": "124 Spider (classic)", "body": ["convertible"], "years": [1966, 1985], "engines": [["1.4", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "127", "body": ["hatchback"], "years": [1971, 1987], "engines": [["0.9", "gas"], ["1.05", "gas"], ["1.3", "gas"], ["1.3 diesel", "diesel"]]},
+   {"name": "128", "body": ["sedan", "estate", "coupe"], "years": [1969, 1985], "engines": [["1.1", "gas"], ["1.3", "gas"]]},
+   {"name": "131", "body": ["sedan", "estate"], "years": [1974, 1984], "engines": [["1.3", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["2.0 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "Ritmo", "body": ["hatchback", "convertible"], "years": [1978, 1988], "engines": [["1.1", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.7 diesel", "diesel"], ["1.9 diesel", "diesel"]]},
+   {"name": "X1/9", "body": ["coupe"], "years": [1972, 1989], "engines": [["1.3", "gas"], ["1.5", "gas"]]}
   ]},
   {"make": "Fisker", "models": [
    {"name": "Ocean", "body": ["suv"], "years": [2023, 2024], "engines": [["Electric", "ev"]]},
@@ -640,22 +749,69 @@
    {"name": "F-250", "body": ["pickup"], "years": [1987, 1998], "engines": [["4.9/5.8/7.5 (145-245 hp)", "gas"], ["7.3 V8 diesel (185-225 hp)", "diesel"]]},
    {"name": "F-350", "body": ["pickup"], "years": [1987, 1998], "engines": [["4.9/5.8/7.5 (145-245 hp)", "gas"], ["7.3 V8 diesel (185-225 hp)", "diesel"]]},
    {"name": "GT", "body": ["coupe"], "years": [2004, 2006], "engines": [["5.4 V8 (550 hp)", "gas"]], "not_sold": [2007, 2015]},
-   {"name": "Festiva", "body": ["hatchback"], "years": [1987, 1993], "engines": [["1.3 (58-63 hp)", "gas"]]}
+   {"name": "Festiva", "body": ["hatchback"], "years": [1987, 1993], "engines": [["1.3 (58-63 hp)", "gas"]]},
+   {"name": "Falcon", "body": ["sedan", "estate"], "years": [1960, 2016], "engines": [["4.0 six", "gas", 1992, 2016], ["4.0 turbo six", "gas", 2002, 2016], ["2.0 EcoBoost", "gas", 2012, 2016], ["5.0 V8", "gas"], ["5.4 V8", "gas", 2002, 2010]]},
+   {"name": "Falcon Ute", "body": ["pickup"], "years": [1961, 2016], "engines": [["4.0 six", "gas", 1992, 2016], ["4.0 turbo six", "gas", 2004, 2016], ["5.0 V8", "gas"], ["5.4 V8", "gas", 2002, 2010]]},
+   {"name": "Fairlane", "body": ["sedan"], "years": [1959, 2007], "engines": [["4.0 six", "gas", 1992, 2007], ["5.0 V8", "gas"], ["5.4 V8", "gas", 2003, 2007]]},
+   {"name": "Territory", "body": ["suv"], "years": [2004, 2016], "engines": [["4.0 six", "gas"], ["4.0 turbo six", "gas", 2006, 2009], ["2.7 V6 diesel", "diesel", 2011, 2016]]},
+   {"name": "Laser", "body": ["hatchback", "sedan"], "years": [1981, 2002], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.6 turbo", "gas"], ["1.8", "gas"], ["1.8 turbo", "gas"], ["2.0", "gas"]]},
+   {"name": "EcoSport (South America)", "body": ["suv"], "years": [2003, 2012], "engines": [["1.0 supercharged", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.4 diesel", "diesel"]]},
+   {"name": "Everest", "body": ["suv"], "years": [2003, null], "engines": [["2.5 diesel", "diesel", 2003, 2015], ["3.0 diesel", "diesel", 2003, 2015], ["2.2 diesel", "diesel", 2015, 2022], ["3.2 diesel", "diesel", 2015, 2022], ["2.0 diesel", "diesel", 2018, null], ["3.0 V6 diesel", "diesel", 2022, null], ["2.3 EcoBoost", "gas", 2015, null]]},
+   {"name": "Endeavour", "body": ["suv"], "years": [2003, 2021], "engines": [["2.5 diesel", "diesel", 2003, 2015], ["3.0 diesel", "diesel", 2007, 2015], ["2.2 diesel", "diesel", 2016, 2019], ["3.2 diesel", "diesel", 2016, 2019], ["2.0 diesel", "diesel", 2020, 2021]]},
+   {"name": "Courier", "body": ["pickup"], "years": [1977, 2013], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.2", "gas"], ["2.6", "gas"], ["4.0 V6", "gas"], ["2.2 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "Bantam", "body": ["pickup"], "years": [1983, 2011], "engines": [["1.3", "gas"], ["1.6", "gas"], ["1.8 diesel", "diesel"]]},
+   {"name": "Figo", "body": ["hatchback"], "years": [2010, 2021], "engines": [["1.2", "gas"], ["1.5", "gas", 2015, 2021], ["1.4 diesel", "diesel", 2010, 2015], ["1.5 diesel", "diesel", 2015, 2021]]},
+   {"name": "Figo Aspire", "body": ["sedan"], "years": [2015, 2021], "engines": [["1.2", "gas"], ["1.5", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Ikon", "body": ["sedan"], "years": [1999, 2011], "engines": [["1.3", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.8 diesel", "diesel"], ["1.4 diesel", "diesel"]]},
+   {"name": "Capri (classic)", "body": ["coupe"], "years": [1969, 1986], "engines": [["1.3", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["2.3 V6", "gas"], ["2.8 V6", "gas"], ["3.0 V6", "gas"]]},
+   {"name": "Cortina", "body": ["sedan", "estate"], "years": [1962, 1982], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["2.3 V6", "gas"]]},
+   {"name": "Taunus", "body": ["sedan", "estate", "coupe"], "years": [1970, 1982], "engines": [["1.3", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["2.3 V6", "gas"]]},
+   {"name": "Granada", "body": ["sedan", "estate"], "years": [1972, 1994], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.3 V6", "gas"], ["2.4 V6", "gas"], ["2.8 V6", "gas"], ["2.9 V6", "gas"], ["3.0 V6", "gas"], ["2.1 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "Escort (classic)", "body": ["sedan", "estate", "hatchback"], "years": [1968, 1990], "engines": [["1.1", "gas"], ["1.3", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.6 diesel", "diesel"]]},
+   {"name": "Fiesta (classic)", "body": ["hatchback"], "years": [1976, 1989], "engines": [["0.96", "gas"], ["1.1", "gas"], ["1.3", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.6 diesel", "diesel"]]},
+   {"name": "Mustang (classic)", "body": ["coupe", "convertible"], "years": [1964, 1978], "engines": [["2.8 six", "gas"], ["3.3 six", "gas"], ["4.1 six", "gas"], ["4.7 V8", "gas"], ["5.0 V8", "gas"], ["5.8 V8", "gas"], ["6.4 V8", "gas"], ["7.0 V8", "gas"]]},
+   {"name": "Bronco (classic)", "body": ["suv"], "years": [1966, 1991], "engines": [["2.8 six", "gas"], ["3.3 six", "gas"], ["4.9 six", "gas"], ["5.0 V8", "gas"], ["5.8 V8", "gas"], ["6.6 V8", "gas"]]},
+   {"name": "F-100", "body": ["pickup"], "years": [1953, 1983], "engines": [["3.7 six", "gas"], ["3.9 six", "gas"], ["4.9 six", "gas"], ["4.8 V8", "gas"], ["5.0 V8", "gas"], ["5.8 V8", "gas"], ["5.9 V8", "gas"], ["6.4 V8", "gas"]]}
   ]},
   {"make": "Forthing", "models": [
    {"name": "Friday", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
    {"name": "T5 Evo", "body": ["suv"], "years": [2022, null], "engines": [["1.5 turbo", "gas"]]},
    {"name": "U-Tour", "body": ["mpv"], "years": [2022, null], "engines": [["1.5 turbo", "gas"]]}
   ]},
+  {"make": "Foton", "models": [
+   {"name": "Tunland", "body": ["pickup"], "years": [2012, null], "engines": [["2.0 diesel", "diesel"], ["2.4", "gas"], ["2.8 diesel", "diesel"]]},
+   {"name": "Sauvana", "body": ["suv"], "years": [2014, 2020], "engines": [["2.0 turbo", "gas"], ["2.4", "gas"], ["2.8 diesel", "diesel"]]},
+   {"name": "View", "body": ["van"], "years": [2002, null], "engines": [["2.4", "gas"], ["2.8 diesel", "diesel"]]}
+  ]},
   {"make": "FSO", "models": [
    {"name": "Polonez", "body": ["hatchback", "sedan", "estate", "pickup"], "years": [1978, 2002], "engines": [["1.4-2.0", "gas"], ["1.9 D", "diesel"]]}
+  ]},
+  {"make": "GAC", "models": [
+   {"name": "GS3", "body": ["suv"], "years": [2017, null], "engines": [["1.5", "gas"], ["1.5 turbo", "gas"]]},
+   {"name": "GS4", "body": ["suv"], "years": [2015, null], "engines": [["1.3 turbo", "gas"], ["1.5 turbo", "gas"]]},
+   {"name": "GS8", "body": ["suv"], "years": [2016, null], "engines": [["2.0 turbo", "gas"], ["2.0 hybrid", "hybrid"]]},
+   {"name": "GN8 / M8", "body": ["mpv"], "years": [2018, null], "engines": [["2.0 turbo", "gas"], ["2.0 hybrid", "hybrid"]]},
+   {"name": "Emkoo", "body": ["suv"], "years": [2022, null], "engines": [["1.5 turbo", "gas"], ["2.0 hybrid", "hybrid"]]},
+   {"name": "Empow", "body": ["sedan"], "years": [2021, null], "engines": [["1.5 turbo", "gas"]]},
+   {"name": "Aion Y", "body": ["suv"], "years": [2021, null], "engines": [["Electric", "ev"]]},
+   {"name": "Aion V", "body": ["suv"], "years": [2020, null], "engines": [["Electric", "ev"]]}
   ]},
   {"make": "GAZ", "models": [
    {"name": "Volga", "body": ["sedan", "estate"], "years": [1970, 2010], "engines": [["2.3-2.5", "gas"]]}
   ]},
   {"make": "Geely", "models": [
    {"name": "EX5", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]},
-   {"name": "Starray EM-i", "body": ["suv"], "years": [2025, null], "engines": [["1.5 plug-in hybrid", "hybrid"]]}
+   {"name": "Starray EM-i", "body": ["suv"], "years": [2025, null], "engines": [["1.5 plug-in hybrid", "hybrid"]]},
+   {"name": "MK", "body": ["sedan", "hatchback"], "years": [2006, 2016], "engines": [["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "Emgrand", "body": ["sedan", "hatchback"], "years": [2009, null], "engines": [["1.5", "gas"], ["1.8", "gas"]]},
+   {"name": "Emgrand X7", "body": ["suv"], "years": [2011, 2020], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.4", "gas"]]},
+   {"name": "Coolray", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo", "gas"]]},
+   {"name": "Azkarra", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo hybrid", "hybrid"], ["1.8 turbo", "gas"]]},
+   {"name": "Atlas", "body": ["suv"], "years": [2016, null], "engines": [["1.5 turbo", "gas"], ["1.8 turbo", "gas"], ["2.0", "gas"], ["2.4", "gas"]]},
+   {"name": "Tugella", "body": ["suv"], "years": [2019, null], "engines": [["2.0 turbo", "gas"]]},
+   {"name": "Monjaro", "body": ["suv"], "years": [2021, null], "engines": [["2.0 turbo", "gas"]]},
+   {"name": "Okavango", "body": ["suv"], "years": [2020, null], "engines": [["1.5 turbo mild hybrid", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "Geometry C", "body": ["suv"], "years": [2020, null], "engines": [["Electric", "ev"]]}
   ]},
   {"make": "Genesis", "models": [
    {"name": "G70", "body": ["sedan"], "years": [2018, null], "engines": [["2.0 turbo", "gas"], ["3.3 twin-turbo V6", "gas"], ["2.2 diesel", "diesel"]]},
@@ -697,7 +853,48 @@
    {"name": "Wingle", "body": ["pickup"], "years": [2006, 2018], "engines": [["2.2", "gas"], ["2.5 / 2.8 diesel", "diesel"]]},
    {"name": "Ora 03", "body": ["hatchback"], "years": [2022, null], "engines": [["Electric", "ev"]]},
    {"name": "Ora 07", "body": ["sedan"], "years": [2023, null], "engines": [["Electric", "ev"]]},
-   {"name": "Wey 05", "body": ["suv"], "years": [2023, null], "engines": [["1.5 turbo plug-in hybrid", "hybrid"]]}
+   {"name": "Wey 05", "body": ["suv"], "years": [2023, null], "engines": [["1.5 turbo plug-in hybrid", "hybrid"]]},
+   {"name": "Cannon / Poer", "body": ["pickup"], "years": [2019, null], "engines": [["2.0 diesel", "diesel"], ["2.4 diesel", "diesel"], ["2.0 turbo", "gas"], ["2.0 hybrid", "hybrid"]]},
+   {"name": "Tank 300", "body": ["suv"], "years": [2020, null], "engines": [["2.0 turbo", "gas"], ["2.4 diesel", "diesel"], ["2.0 hybrid", "hybrid"]]},
+   {"name": "Tank 500", "body": ["suv"], "years": [2021, null], "engines": [["3.0 V6 turbo", "gas"], ["2.4 diesel", "diesel"], ["2.0 hybrid", "hybrid"]]}
+  ]},
+  {"make": "Haval", "models": [
+   {"name": "H1", "body": ["suv"], "years": [2014, 2020], "engines": [["1.5", "gas"]]},
+   {"name": "H2", "body": ["suv"], "years": [2014, 2021], "engines": [["1.5 turbo", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "H6", "body": ["suv"], "years": [2011, null], "engines": [["1.5 turbo", "gas"], ["2.0 turbo", "gas"], ["1.5 hybrid", "hybrid"], ["2.0 diesel", "diesel"]]},
+   {"name": "H6 GT", "body": ["suv"], "years": [2021, null], "engines": [["2.0 turbo", "gas"], ["1.5 plug-in hybrid", "hybrid"]]},
+   {"name": "H8", "body": ["suv"], "years": [2013, 2018], "engines": [["2.0 turbo", "gas"]]},
+   {"name": "H9", "body": ["suv"], "years": [2014, null], "engines": [["2.0 turbo", "gas"], ["2.0 diesel", "diesel"], ["2.4 diesel", "diesel"]]},
+   {"name": "F7", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "Jolion", "body": ["suv"], "years": [2020, null], "engines": [["1.5", "gas"], ["1.5 turbo", "gas"], ["1.5 hybrid", "hybrid"]]},
+   {"name": "Dargo", "body": ["suv"], "years": [2020, null], "engines": [["1.5 turbo", "gas"], ["2.0 turbo", "gas"]]}
+  ]},
+  {"make": "Holden", "models": [
+   {"name": "Commodore", "body": ["sedan", "estate"], "years": [1978, 2020], "engines": [["3.0 V6", "gas", 2009, 2013], ["3.6 V6", "gas", 2004, 2020], ["3.8 V6", "gas", 1988, 2004], ["5.0 V8", "gas", 1978, 1999], ["5.7 V8", "gas", 1999, 2006], ["6.0 V8", "gas", 2006, 2015], ["6.2 V8", "gas", 2015, 2017], ["2.0 turbo", "gas", 2018, 2020], ["2.0 diesel", "diesel", 2018, 2020]]},
+   {"name": "Ute", "body": ["pickup"], "years": [1990, 2017], "engines": [["3.6 V6", "gas", 2004, 2017], ["3.8 V6", "gas", 1990, 2004], ["5.0 V8", "gas", 1990, 1999], ["5.7 V8", "gas", 2000, 2006], ["6.0 V8", "gas", 2006, 2015], ["6.2 V8", "gas", 2015, 2017]]},
+   {"name": "Statesman", "body": ["sedan"], "years": [1990, 2010], "engines": [["3.6 V6", "gas", 2004, 2010], ["3.8 V6", "gas", 1990, 2004], ["5.0 V8", "gas", 1990, 1999], ["5.7 V8", "gas", 1999, 2006], ["6.0 V8", "gas", 2006, 2010]]},
+   {"name": "Caprice", "body": ["sedan"], "years": [1990, 2017], "engines": [["3.6 V6", "gas", 2004, 2017], ["5.0 V8", "gas", 1990, 1999], ["5.7 V8", "gas", 1999, 2006], ["6.0 V8", "gas", 2006, 2015], ["6.2 V8", "gas", 2015, 2017]]},
+   {"name": "Monaro", "body": ["coupe"], "years": [2001, 2005], "engines": [["3.8 V6 supercharged", "gas"], ["5.7 V8", "gas"]]},
+   {"name": "Astra", "body": ["hatchback", "sedan", "estate"], "years": [1984, 2020], "engines": [["1.4 turbo", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.6 turbo", "gas"], ["1.8", "gas"], ["2.0 turbo", "gas"], ["2.2", "gas"], ["1.7 CDTi", "diesel"], ["1.9 CDTi", "diesel"], ["2.0 CDTi", "diesel"]]},
+   {"name": "Barina", "body": ["hatchback", "sedan"], "years": [1985, 2018], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.4", "gas"], ["1.4 turbo", "gas"], ["1.6", "gas"]]},
+   {"name": "Barina Spark", "body": ["hatchback"], "years": [2010, 2015], "engines": [["1.2", "gas"]]},
+   {"name": "Spark", "body": ["hatchback"], "years": [2015, 2018], "engines": [["1.4", "gas"]]},
+   {"name": "Cruze", "body": ["sedan", "hatchback", "estate"], "years": [2009, 2016], "engines": [["1.4 turbo", "gas"], ["1.6 turbo", "gas"], ["1.8", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "Captiva", "body": ["suv"], "years": [2006, 2018], "engines": [["2.4", "gas"], ["3.0 V6", "gas", 2011, 2018], ["3.2 V6", "gas", 2006, 2010], ["2.0 diesel", "diesel", 2006, 2010], ["2.2 diesel", "diesel", 2011, 2018]]},
+   {"name": "Colorado", "body": ["pickup"], "years": [2008, 2020], "engines": [["2.4", "gas", 2008, 2012], ["3.6 V6", "gas", 2008, 2012], ["3.0 diesel", "diesel", 2008, 2012], ["2.5 diesel", "diesel", 2012, 2013], ["2.8 diesel", "diesel", 2012, 2020]]},
+   {"name": "Colorado 7", "body": ["suv"], "years": [2012, 2016], "engines": [["2.8 diesel", "diesel"]]},
+   {"name": "Trailblazer", "body": ["suv"], "years": [2016, 2020], "engines": [["2.8 diesel", "diesel"]]},
+   {"name": "Rodeo", "body": ["pickup"], "years": [1980, 2008], "engines": [["2.0", "gas"], ["2.4", "gas"], ["2.6", "gas"], ["3.2 V6", "gas"], ["3.5 V6", "gas"], ["3.6 V6", "gas"], ["2.5 diesel", "diesel"], ["2.8 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
+   {"name": "Trax", "body": ["suv"], "years": [2013, 2020], "engines": [["1.4 turbo", "gas"], ["1.8", "gas"]]},
+   {"name": "Equinox", "body": ["suv"], "years": [2017, 2020], "engines": [["1.5 turbo", "gas"], ["2.0 turbo", "gas"], ["1.6 diesel", "diesel"]]},
+   {"name": "Acadia", "body": ["suv"], "years": [2018, 2020], "engines": [["3.6 V6", "gas"]]},
+   {"name": "Viva", "body": ["hatchback", "sedan", "estate"], "years": [2005, 2009], "engines": [["1.8", "gas"]]},
+   {"name": "Epica", "body": ["sedan"], "years": [2007, 2011], "engines": [["2.5", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "Vectra", "body": ["sedan", "hatchback", "estate"], "years": [1997, 2006], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.2", "gas"], ["2.5 V6", "gas"], ["2.6 V6", "gas"], ["3.2 V6", "gas"]]},
+   {"name": "Zafira", "body": ["mpv"], "years": [2001, 2005], "engines": [["1.8", "gas"], ["2.2", "gas"]]},
+   {"name": "Frontera", "body": ["suv"], "years": [1995, 2004], "engines": [["2.0", "gas"], ["2.2", "gas"], ["3.2 V6", "gas"]]},
+   {"name": "Jackaroo", "body": ["suv"], "years": [1981, 2002], "engines": [["2.0", "gas"], ["2.3", "gas"], ["2.6", "gas"], ["3.2 V6", "gas"], ["3.5 V6", "gas"], ["2.2 diesel", "diesel"], ["2.8 diesel", "diesel"], ["3.0 diesel", "diesel"], ["3.1 diesel", "diesel"]]},
+   {"name": "Volt", "body": ["hatchback"], "years": [2012, 2015], "engines": [["1.4 plug-in hybrid", "hybrid"]]}
   ]},
   {"make": "Honda", "models": [
    {"name": "Jazz", "body": ["hatchback"], "years": [2002, null]},
@@ -732,7 +929,17 @@
    {"name": "NSX", "body": ["coupe"], "years": [1990, 2005], "engines": [["3.0/3.2 V6", "gas"]], "not_sold": [2006, 2015]},
    {"name": "Crosstour", "body": ["suv"], "years": [2010, 2015], "engines": [["2.4", "gas"], ["3.5 V6", "gas"]]},
    {"name": "CR-X del Sol", "body": ["convertible"], "years": [1992, 1998], "engines": [["1.5/1.6 (102-160 hp)", "gas"]]},
-   {"name": "Clarity", "body": ["sedan"], "years": [2016, 2021], "engines": [["1.5 plug-in hybrid (212 hp)", "hybrid"], ["Electric (161 hp)", "ev"]]}
+   {"name": "Clarity", "body": ["sedan"], "years": [2016, 2021], "engines": [["1.5 plug-in hybrid (212 hp)", "hybrid"], ["Electric (161 hp)", "ev"]]},
+   {"name": "Amaze", "body": ["sedan"], "years": [2013, null], "engines": [["1.2", "gas"], ["1.5 i-DTEC", "diesel", 2013, 2022]]},
+   {"name": "Brio", "body": ["hatchback"], "years": [2011, null], "engines": [["1.2", "gas"]]},
+   {"name": "Mobilio", "body": ["mpv"], "years": [2001, null], "engines": [["1.5", "gas"], ["1.5 i-DTEC", "diesel", 2014, 2017]], "not_sold": [2009, 2013]},
+   {"name": "BR-V", "body": ["suv"], "years": [2015, null], "engines": [["1.5", "gas"], ["1.5 i-DTEC", "diesel", 2016, 2020]]},
+   {"name": "WR-V", "body": ["suv"], "years": [2017, null], "engines": [["1.2", "gas"], ["1.5", "gas"], ["1.5 i-DTEC", "diesel", 2017, 2022]]},
+   {"name": "Elevate", "body": ["suv"], "years": [2023, null], "engines": [["1.5", "gas"]]},
+   {"name": "Vezel", "body": ["suv"], "years": [2013, null], "engines": [["1.5", "gas"], ["1.5 hybrid", "hybrid"]]},
+   {"name": "Freed", "body": ["mpv"], "years": [2008, null], "engines": [["1.5", "gas"], ["1.5 hybrid", "hybrid"]]},
+   {"name": "Stepwgn", "body": ["mpv"], "years": [1996, null], "engines": [["1.5 turbo", "gas"], ["2.0", "gas"], ["2.4", "gas"], ["2.0 hybrid", "hybrid"]]},
+   {"name": "N-Box", "body": ["hatchback"], "years": [2011, null], "engines": [["0.66", "gas"], ["0.66 turbo", "gas"]]}
   ]},
   {"make": "Hongqi", "models": [
    {"name": "E-HS9", "body": ["suv"], "years": [2021, null], "engines": [["Electric", "ev"]]},
@@ -793,7 +1000,19 @@
    {"name": "Excel", "body": ["hatchback", "sedan", "coupe"], "years": [1989, 1994], "engines": [["1.3/1.5 (68-116 hp)", "gas"]]},
    {"name": "S-Coupe", "body": ["hatchback", "sedan", "coupe"], "years": [1990, 1995], "engines": [["1.3/1.5 (68-116 hp)", "gas"]]},
    {"name": "H100", "body": ["van", "mpv"], "years": [1993, 2009], "engines": [["2.4 (110-122 hp)", "gas"], ["2.5 D/TD (73-100 hp)", "diesel"]]},
-   {"name": "H350", "body": ["van"], "years": [2015, 2021], "engines": [["2.5 CRDi (150-170 hp)", "diesel"]]}
+   {"name": "H350", "body": ["van"], "years": [2015, 2021], "engines": [["2.5 CRDi (150-170 hp)", "diesel"]]},
+   {"name": "Creta", "body": ["suv"], "years": [2014, null], "engines": [["1.5", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.4 turbo", "gas"], ["1.5 turbo", "gas"], ["1.4 CRDi", "diesel"], ["1.5 CRDi", "diesel"], ["1.6 CRDi", "diesel"]]},
+   {"name": "Creta Electric", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]},
+   {"name": "Verna", "body": ["sedan"], "years": [2006, null], "engines": [["1.4", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.0 turbo", "gas"], ["1.5 turbo", "gas"], ["1.4 CRDi", "diesel"], ["1.5 CRDi", "diesel"], ["1.6 CRDi", "diesel"]]},
+   {"name": "Grand i10", "body": ["hatchback", "sedan"], "years": [2013, null], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.0 turbo", "gas"], ["1.1 CRDi", "diesel"], ["1.2 CRDi", "diesel"]]},
+   {"name": "Aura", "body": ["sedan"], "years": [2020, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"], ["1.2 CRDi", "diesel"]]},
+   {"name": "Xcent", "body": ["sedan"], "years": [2014, 2020], "engines": [["1.2", "gas"], ["1.1 CRDi", "diesel"], ["1.2 CRDi", "diesel"]]},
+   {"name": "Santro", "body": ["hatchback"], "years": [1998, 2022], "engines": [["1.0", "gas"], ["1.1", "gas"]], "not_sold": [2015, 2017]},
+   {"name": "Eon", "body": ["hatchback"], "years": [2011, 2019], "engines": [["0.8", "gas"], ["1.0", "gas"]]},
+   {"name": "Exter", "body": ["suv"], "years": [2023, null], "engines": [["1.2", "gas"]]},
+   {"name": "Alcazar", "body": ["suv"], "years": [2021, null], "engines": [["1.5 turbo", "gas"], ["2.0", "gas"], ["1.5 CRDi", "diesel"]]},
+   {"name": "Stargazer", "body": ["mpv"], "years": [2022, null], "engines": [["1.5", "gas"]]},
+   {"name": "HB20", "body": ["hatchback", "sedan"], "years": [2012, null], "engines": [["1.0", "gas"], ["1.0 turbo", "gas"], ["1.6", "gas"]]}
   ]},
   {"make": "Ineos", "models": [
    {"name": "Grenadier", "body": ["suv"], "years": [2022, null], "engines": [["3.0 (BMW)", "gas"], ["3.0 diesel (BMW)", "diesel"]]},
@@ -842,10 +1061,24 @@
    {"name": "i-Series", "body": ["pickup"], "years": [2005, 2008], "engines": [["2.8/2.9 (175-185 hp)", "gas"], ["3.5/3.7 five-cylinder (220-242 hp)", "gas"]]},
    {"name": "Hombre", "body": ["pickup"], "years": [1995, 2000], "engines": [["2.2 (118 hp)", "gas"], ["4.3 V6 (175 hp)", "gas"]]},
    {"name": "Pickup", "body": ["pickup"], "years": [1988, 1995], "engines": [["2.3/2.6 (96-120 hp)", "gas"], ["3.1 V6 (120 hp)", "gas"]]},
-   {"name": "VehiCROSS", "body": ["suv"], "years": [1997, 2001], "engines": [["3.2/3.5 V6 (212-218 hp)", "gas"]]}
+   {"name": "VehiCROSS", "body": ["suv"], "years": [1997, 2001], "engines": [["3.2/3.5 V6 (212-218 hp)", "gas"]]},
+   {"name": "MU-X", "body": ["suv"], "years": [2013, null], "engines": [["1.9 diesel", "diesel"], ["2.5 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
+   {"name": "Panther", "body": ["mpv"], "years": [1991, 2020], "engines": [["2.3 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "KB", "body": ["pickup"], "years": [1978, 2022], "engines": [["1.6", "gas"], ["1.9", "gas"], ["2.2", "gas"], ["2.3", "gas"], ["2.4", "gas"], ["2.6", "gas"], ["3.2 V6", "gas"], ["3.5 V6", "gas"], ["1.9 diesel", "diesel"], ["2.5 diesel", "diesel"], ["2.8 diesel", "diesel"], ["3.0 diesel", "diesel"]]}
   ]},
   {"make": "Iveco", "models": [
    {"name": "Daily", "body": ["van"], "years": [1990, null], "engines": [["2.3 diesel", "diesel"], ["2.8 diesel", "diesel"], ["3.0 diesel", "diesel"], ["3.0 CNG", "gas"], ["Electric (eDaily)", "ev"]]}
+  ]},
+  {"make": "JAC", "models": [
+   {"name": "J2", "body": ["hatchback"], "years": [2010, 2017], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.4", "gas"]]},
+   {"name": "J3", "body": ["hatchback", "sedan"], "years": [2008, 2016], "engines": [["1.3", "gas"], ["1.4", "gas"], ["1.5", "gas"]]},
+   {"name": "J7", "body": ["hatchback"], "years": [2020, null], "engines": [["1.5 turbo", "gas"]]},
+   {"name": "S2", "body": ["suv"], "years": [2015, null], "engines": [["1.5", "gas"]]},
+   {"name": "S3", "body": ["suv"], "years": [2014, null], "engines": [["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "S4", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo", "gas"], ["1.6", "gas"]]},
+   {"name": "T6", "body": ["pickup"], "years": [2015, null], "engines": [["2.0 turbo", "gas"], ["2.0 diesel", "diesel"], ["2.8 diesel", "diesel"]]},
+   {"name": "T8", "body": ["pickup"], "years": [2018, null], "engines": [["2.0 turbo", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "T9", "body": ["pickup"], "years": [2023, null], "engines": [["2.0 diesel", "diesel"], ["2.0 turbo", "gas"]]}
   ]},
   {"make": "Jaecoo", "models": [
    {"name": "J7", "body": ["suv"], "years": [2024, null], "engines": [["1.6 TGDI (147-186 hp)", "gas"], ["1.5 turbo plug-in hybrid", "hybrid"]]},
@@ -862,7 +1095,10 @@
    {"name": "E-Pace", "body": ["suv"], "years": [2017, 2024], "engines": [["2.0 P200 / P250 / P300", "gas"], ["2.0 D150 / D180 / D200", "diesel"], ["1.5 P300e plug-in hybrid", "hybrid", 2021, null]]},
    {"name": "F-Pace", "body": ["suv"], "years": [2016, null], "engines": [["2.0 P250 / P300", "gas"], ["3.0 V6 / P400", "gas"], ["5.0 V8 SVR", "gas"], ["2.0 D180 / D200", "diesel"], ["3.0 V6 D", "diesel"], ["P400e plug-in hybrid", "hybrid", 2021, null]]},
    {"name": "I-Pace", "body": ["suv"], "years": [2018, 2024], "engines": [["Electric AWD", "ev"]]},
-   {"name": "XJS", "body": ["coupe", "convertible"], "years": [1975, 1996], "engines": [["3.6/4.0 (221-245 hp)", "gas"], ["5.3/6.0 V12 (264-333 hp)", "gas"]]}
+   {"name": "XJS", "body": ["coupe", "convertible"], "years": [1975, 1996], "engines": [["3.6/4.0 (221-245 hp)", "gas"], ["5.3/6.0 V12 (264-333 hp)", "gas"]]},
+   {"name": "E-Type", "body": ["coupe", "convertible"], "years": [1961, 1974], "engines": [["3.8 six", "gas"], ["4.2 six", "gas"], ["5.3 V12", "gas"]]},
+   {"name": "XJ (classic)", "body": ["sedan", "coupe"], "years": [1968, 1992], "engines": [["2.8 six", "gas"], ["3.4 six", "gas"], ["4.2 six", "gas"], ["5.3 V12", "gas"]]},
+   {"name": "Mark 2", "body": ["sedan"], "years": [1959, 1969], "engines": [["2.4 six", "gas"], ["3.4 six", "gas"], ["3.8 six", "gas"]]}
   ]},
   {"make": "Jeep", "models": [
    {"name": "Renegade", "body": ["suv"], "years": [2014, null]},
@@ -877,7 +1113,15 @@
    {"name": "Wagoneer", "body": ["suv"], "years": [2022, 2025], "engines": [["5.7 V8", "gas"], ["3.0 twin-turbo I6", "gas"]]},
    {"name": "Grand Wagoneer", "body": ["suv"], "years": [2022, 2025], "engines": [["6.4 V8", "gas"], ["3.0 twin-turbo I6", "gas"]]},
    {"name": "Liberty", "body": ["suv"], "years": [2002, 2012], "engines": [["2.4", "gas"], ["3.7 V6", "gas"], ["2.5 / 2.8 CRD diesel", "diesel"]]},
-   {"name": "Comanche", "body": ["suv"], "years": [1985, 1992], "engines": [["2.5 (121-128 hp)", "gas"], ["4.0 six-cylinder (177-193 hp)", "gas"]]}
+   {"name": "Comanche", "body": ["suv"], "years": [1985, 1992], "engines": [["2.5 (121-128 hp)", "gas"], ["4.0 six-cylinder (177-193 hp)", "gas"]]},
+   {"name": "CJ", "body": ["suv"], "years": [1954, 1986], "engines": [["2.2", "gas"], ["2.5", "gas"], ["3.7 V6", "gas"], ["3.8 six", "gas"], ["4.2 six", "gas"], ["5.0 V8", "gas"]]},
+   {"name": "Wagoneer (classic)", "body": ["suv"], "years": [1963, 1993], "engines": [["3.8 six", "gas"], ["4.2 six", "gas"], ["5.4 V8", "gas"], ["5.7 V8", "gas"], ["5.9 V8", "gas"], ["6.6 V8", "gas"]]}
+  ]},
+  {"make": "Jetour", "models": [
+   {"name": "X70", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo", "gas"], ["1.6 turbo", "gas"]]},
+   {"name": "X90", "body": ["suv"], "years": [2019, null], "engines": [["1.5 turbo", "gas"], ["1.6 turbo", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "Dashing", "body": ["suv"], "years": [2022, null], "engines": [["1.5 turbo", "gas"], ["1.6 turbo", "gas"]]},
+   {"name": "T2", "body": ["suv"], "years": [2023, null], "engines": [["1.5 plug-in hybrid", "hybrid"], ["2.0 turbo", "gas"]]}
   ]},
   {"make": "KGM", "models": [
    {"name": "Korando", "body": ["suv"], "years": [2023, 2026], "engines": [["1.5 turbo (163 hp)", "gas"], ["1.6 diesel (136 hp)", "diesel"], ["Electric (190 hp)", "ev"]]},
@@ -931,7 +1175,13 @@
    {"name": "Joice", "body": ["mpv"], "years": [2000, 2003], "engines": [["2.0 (120-139 hp)", "gas"]]},
    {"name": "Retona", "body": ["suv"], "years": [1998, 2003], "engines": [["2.0 (128 hp)", "gas"], ["2.0 TD (83 hp)", "diesel"]]},
    {"name": "EV5", "body": ["suv"], "years": [2025, 2026], "engines": [["Electric (217 hp)", "ev"]]},
-   {"name": "PV5", "body": ["van", "mpv"], "years": [2025, 2026], "engines": [["Electric (122-163 hp)", "ev"]]}
+   {"name": "PV5", "body": ["van", "mpv"], "years": [2025, 2026], "engines": [["Electric (122-163 hp)", "ev"]]},
+   {"name": "Sonet", "body": ["suv"], "years": [2020, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"], ["1.5", "gas"], ["1.5 CRDi", "diesel"]]},
+   {"name": "Syros", "body": ["suv"], "years": [2025, null], "engines": [["1.0 turbo", "gas"], ["1.5 CRDi", "diesel"]]},
+   {"name": "Pegas", "body": ["sedan"], "years": [2017, null], "engines": [["1.4", "gas"]]},
+   {"name": "Carens (India)", "body": ["mpv"], "years": [2022, null], "engines": [["1.5", "gas"], ["1.4 turbo", "gas", 2022, 2023], ["1.5 turbo", "gas", 2023, null], ["1.5 CRDi", "diesel"]]},
+   {"name": "Tasman", "body": ["pickup"], "years": [2025, null], "engines": [["2.5 turbo", "gas"], ["2.2 CRDi", "diesel"]]},
+   {"name": "K2700", "body": ["pickup"], "years": [1997, null], "engines": [["2.5 CRDi", "diesel"], ["2.7 diesel", "diesel"]]}
   ]},
   {"make": "Lada", "models": [
    {"name": "Niva", "body": ["suv"], "years": [1990, null], "engines": [["1.6", "gas"], ["1.7", "gas"], ["1.9 D (Peugeot)", "diesel"]]},
@@ -986,7 +1236,9 @@
    {"name": "Range Rover Evoque", "body": ["suv"], "years": [2011, null], "engines": [["2.0 Si4 / P200 / P250", "gas"], ["2.2 eD4 / TD4 / SD4", "diesel", 2011, 2015], ["2.0 TD4 / D150 / D180 / D200", "diesel", 2015, null], ["1.5 P300e plug-in hybrid", "hybrid", 2020, null]]},
    {"name": "LR3", "body": ["suv"], "years": [2004, 2009], "engines": [["4.0-5.0 petrol (215-510 hp)", "gas"]]},
    {"name": "LR4", "body": ["suv"], "years": [2009, 2016], "engines": [["4.0-5.0 petrol (215-510 hp)", "gas"]]},
-   {"name": "LR2", "body": ["suv"], "years": [2006, 2015], "engines": [["3.2 / 2.0 Si4 (233-240 hp)", "gas"]]}
+   {"name": "LR2", "body": ["suv"], "years": [2006, 2015], "engines": [["3.2 / 2.0 Si4 (233-240 hp)", "gas"]]},
+   {"name": "Series I / II / III", "body": ["suv", "pickup"], "years": [1950, 1985], "engines": [["1.6", "gas"], ["2.0", "gas"], ["2.25", "gas"], ["2.6 six", "gas"], ["3.5 V8", "gas"], ["2.0 diesel", "diesel"], ["2.25 diesel", "diesel"]]},
+   {"name": "90 / 110", "body": ["suv", "pickup"], "years": [1983, 1990], "engines": [["2.25", "gas"], ["2.5", "gas"], ["3.5 V8", "gas"], ["2.25 diesel", "diesel"], ["2.5 diesel", "diesel"], ["2.5 turbo diesel", "diesel"]]}
   ]},
   {"make": "LDV", "models": [
    {"name": "Convoy", "body": ["van"], "years": [1996, 2006], "engines": [["2.4/2.5 diesel", "diesel"]]},
@@ -1017,6 +1269,14 @@
    {"name": "HS", "body": ["sedan"], "years": [2009, 2012], "engines": [["2.4 hybrid (187 hp)", "hybrid"]]},
    {"name": "SC", "body": ["coupe"], "years": [1991, 2000], "engines": [["3.0 (215-228 hp)", "gas"], ["4.0 V8 (250-290 hp)", "gas"]]},
    {"name": "LFA", "body": ["coupe"], "years": [2010, 2012], "engines": [["4.8 V10 (552-563 hp)", "gas"]]}
+  ]},
+  {"make": "Lifan", "models": [
+   {"name": "320", "body": ["hatchback"], "years": [2008, 2015], "engines": [["1.3", "gas"]]},
+   {"name": "520", "body": ["sedan", "hatchback"], "years": [2005, 2013], "engines": [["1.3", "gas"], ["1.6", "gas"]]},
+   {"name": "620 / Solano", "body": ["sedan"], "years": [2008, 2018], "engines": [["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "X50", "body": ["suv"], "years": [2014, 2018], "engines": [["1.5", "gas"]]},
+   {"name": "X60", "body": ["suv"], "years": [2011, 2019], "engines": [["1.8", "gas"]]},
+   {"name": "X70", "body": ["suv"], "years": [2017, 2020], "engines": [["2.0", "gas"]]}
   ]},
   {"make": "Ligier", "models": [
    {"name": "IXO", "body": ["hatchback"], "years": [2009, 2014], "engines": [["0.5 diesel (light quadricycle)", "diesel"]]},
@@ -1057,8 +1317,60 @@
    {"name": "02", "body": ["suv"], "years": [2018, null], "engines": [["Electric", "ev", 2024, null], ["1.5 turbo", "gas"]]},
    {"name": "08", "body": ["suv"], "years": [2023, null], "engines": [["1.5 plug-in hybrid", "hybrid"]]}
   ]},
+  {"make": "Mahindra", "models": [
+   {"name": "Scorpio", "body": ["suv", "pickup"], "years": [2002, null], "engines": [["2.0", "gas"], ["2.2 diesel", "diesel"], ["2.5 diesel", "diesel"], ["2.6 diesel", "diesel"]]},
+   {"name": "Scorpio-N", "body": ["suv"], "years": [2022, null], "engines": [["2.0 turbo", "gas"], ["2.2 diesel", "diesel"]]},
+   {"name": "Thar", "body": ["suv"], "years": [2010, null], "engines": [["1.5 turbo", "gas"], ["2.0 turbo", "gas", 2020, null], ["1.5 diesel", "diesel", 2023, null], ["2.2 diesel", "diesel", 2020, null], ["2.5 diesel", "diesel", 2010, 2020]]},
+   {"name": "Thar Roxx", "body": ["suv"], "years": [2024, null], "engines": [["2.0 turbo", "gas"], ["2.2 diesel", "diesel"]]},
+   {"name": "Bolero", "body": ["suv"], "years": [2000, null], "engines": [["1.5 diesel", "diesel", 2016, null], ["2.5 diesel", "diesel", 2000, 2020]]},
+   {"name": "Bolero Neo", "body": ["suv"], "years": [2021, null], "engines": [["1.5 diesel", "diesel"]]},
+   {"name": "XUV300", "body": ["suv"], "years": [2019, 2024], "engines": [["1.2 turbo", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "XUV 3XO", "body": ["suv"], "years": [2024, null], "engines": [["1.2 turbo", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "XUV400", "body": ["suv"], "years": [2023, null], "engines": [["Electric", "ev"]]},
+   {"name": "XUV500", "body": ["suv"], "years": [2011, 2021], "engines": [["2.2", "gas"], ["2.0 diesel", "diesel"], ["2.2 diesel", "diesel"]]},
+   {"name": "XUV700", "body": ["suv"], "years": [2021, null], "engines": [["2.0 turbo", "gas"], ["2.2 diesel", "diesel"]]},
+   {"name": "KUV100", "body": ["suv"], "years": [2016, 2023], "engines": [["1.2", "gas"], ["1.2 diesel", "diesel"]]},
+   {"name": "TUV300", "body": ["suv"], "years": [2015, 2020], "engines": [["1.5 diesel", "diesel"], ["2.2 diesel", "diesel"]]},
+   {"name": "Marazzo", "body": ["mpv"], "years": [2018, 2024], "engines": [["1.5 diesel", "diesel"]]},
+   {"name": "Xylo", "body": ["mpv"], "years": [2009, 2019], "engines": [["2.0", "gas"], ["2.2 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "Verito", "body": ["sedan"], "years": [2011, 2019], "engines": [["1.4", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Pik Up", "body": ["pickup"], "years": [2006, null], "engines": [["2.2 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "BE 6", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]},
+   {"name": "XEV 9e", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]}
+  ]},
   {"make": "MAN", "models": [
    {"name": "TGE", "body": ["van"], "years": [2017, 2026], "engines": [["2.0 TDI (102-177 hp)", "diesel"], ["Electric (136 hp)", "ev"]]}
+  ]},
+  {"make": "Maruti Suzuki", "models": [
+   {"name": "800", "body": ["hatchback"], "years": [1983, 2014], "engines": [["0.8", "gas"]]},
+   {"name": "Alto", "body": ["hatchback"], "years": [2000, null], "engines": [["0.8", "gas"], ["1.0", "gas"], ["1.1", "gas"]]},
+   {"name": "Alto K10", "body": ["hatchback"], "years": [2010, null], "engines": [["1.0", "gas"]]},
+   {"name": "Swift", "body": ["hatchback"], "years": [2005, null], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.3 DDiS", "diesel", 2007, 2020]]},
+   {"name": "Dzire", "body": ["sedan"], "years": [2008, null], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.3 DDiS", "diesel", 2008, 2020]]},
+   {"name": "Wagon R", "body": ["hatchback"], "years": [1999, null], "engines": [["1.0", "gas"], ["1.1", "gas"], ["1.2", "gas"]]},
+   {"name": "Baleno", "body": ["hatchback"], "years": [2015, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"], ["1.3 DDiS", "diesel", 2015, 2020]]},
+   {"name": "Celerio", "body": ["hatchback"], "years": [2014, null], "engines": [["1.0", "gas"], ["0.8 DDiS", "diesel", 2015, 2017]]},
+   {"name": "Ertiga", "body": ["mpv"], "years": [2012, null], "engines": [["1.4", "gas"], ["1.5", "gas"], ["1.3 DDiS", "diesel", 2012, 2019], ["1.5 DDiS", "diesel", 2019, 2020]]},
+   {"name": "XL6", "body": ["mpv"], "years": [2019, null], "engines": [["1.5", "gas"]]},
+   {"name": "Brezza", "body": ["suv"], "years": [2016, null], "engines": [["1.3 DDiS", "diesel", 2016, 2020], ["1.5", "gas", 2020, null]]},
+   {"name": "Grand Vitara", "body": ["suv"], "years": [2022, null], "engines": [["1.5 mild hybrid", "gas"], ["1.5 hybrid", "hybrid"]]},
+   {"name": "Fronx", "body": ["suv"], "years": [2023, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"]]},
+   {"name": "Victoris", "body": ["suv"], "years": [2025, null], "engines": [["1.5 mild hybrid", "gas"], ["1.5 hybrid", "hybrid"]]},
+   {"name": "Jimny", "body": ["suv"], "years": [2023, null], "engines": [["1.5", "gas"]]},
+   {"name": "Invicto", "body": ["mpv"], "years": [2023, null], "engines": [["2.0 hybrid", "hybrid"]]},
+   {"name": "S-Presso", "body": ["hatchback"], "years": [2019, null], "engines": [["1.0", "gas"]]},
+   {"name": "Ignis", "body": ["hatchback"], "years": [2017, null], "engines": [["1.2", "gas"], ["1.3 DDiS", "diesel", 2017, 2018]]},
+   {"name": "Ciaz", "body": ["sedan"], "years": [2014, 2025], "engines": [["1.4", "gas"], ["1.5", "gas"], ["1.3 DDiS", "diesel"], ["1.5 DDiS", "diesel"]]},
+   {"name": "S-Cross", "body": ["suv"], "years": [2015, 2022], "engines": [["1.5", "gas"], ["1.3 DDiS", "diesel"], ["1.6 DDiS", "diesel"]]},
+   {"name": "SX4", "body": ["sedan"], "years": [2007, 2014], "engines": [["1.6", "gas"], ["1.3 DDiS", "diesel"]]},
+   {"name": "Ritz", "body": ["hatchback"], "years": [2009, 2017], "engines": [["1.2", "gas"], ["1.3 DDiS", "diesel"]]},
+   {"name": "A-Star", "body": ["hatchback"], "years": [2008, 2014], "engines": [["1.0", "gas"]]},
+   {"name": "Zen", "body": ["hatchback"], "years": [1993, 2006], "engines": [["1.0", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Zen Estilo", "body": ["hatchback"], "years": [2006, 2013], "engines": [["1.0", "gas"], ["1.1", "gas"]]},
+   {"name": "Esteem", "body": ["sedan", "estate"], "years": [1994, 2007], "engines": [["1.3", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Eeco", "body": ["van", "mpv"], "years": [2010, null], "engines": [["1.2", "gas"]]},
+   {"name": "Omni", "body": ["van"], "years": [1984, 2019], "engines": [["0.8", "gas"]]},
+   {"name": "Gypsy", "body": ["suv"], "years": [1985, 2018], "engines": [["1.0", "gas"], ["1.3", "gas"]]}
   ]},
   {"make": "Maserati", "models": [
    {"name": "Ghibli", "body": ["sedan"], "years": [2013, 2024], "engines": [["2.0 mild hybrid", "gas", 2021, null], ["3.0 V6 twin-turbo", "gas"], ["3.8 V8", "gas"], ["3.0 V6 diesel", "diesel", 2013, 2021]]},
@@ -1118,7 +1430,12 @@
    {"name": "Navajo", "body": ["suv"], "years": [1991, 1994], "engines": [["4.0 V6 (155-210 hp)", "gas"]]},
    {"name": "B-Series", "body": ["pickup"], "years": [1993, 2009], "engines": [["2.3/2.5 (112-143 hp)", "gas"], ["3.0 V6 (145-154 hp)", "gas"], ["4.0 V6 (160-207 hp)", "gas"]]},
    {"name": "Millenia", "body": ["sedan"], "years": [1994, 2002], "engines": [["2.3 V6 (210 hp)", "gas"], ["2.5 V6 (170 hp)", "gas"]]},
-   {"name": "929", "body": ["sedan", "coupe"], "years": [1986, 1995], "engines": [["2.0/2.2 (90-140 hp)", "gas"], ["3.0 V6 (158-195 hp)", "gas"]]}
+   {"name": "929", "body": ["sedan", "coupe"], "years": [1986, 1995], "engines": [["2.0/2.2 (90-140 hp)", "gas"], ["3.0 V6 (158-195 hp)", "gas"]]},
+   {"name": "Axela", "body": ["hatchback", "sedan"], "years": [2003, 2019], "engines": [["1.5", "gas"], ["2.0", "gas"], ["2.3", "gas"], ["1.5 diesel", "diesel"], ["2.2 diesel", "diesel"], ["2.0 hybrid", "hybrid"]]},
+   {"name": "Atenza", "body": ["sedan", "hatchback", "estate"], "years": [2002, 2019], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.3", "gas"], ["2.5", "gas"], ["2.2 diesel", "diesel"]]},
+   {"name": "Familia", "body": ["hatchback", "sedan", "estate"], "years": [1980, 2003], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["1.7 diesel", "diesel"], ["2.0 diesel", "diesel"]]},
+   {"name": "Bongo", "body": ["van", "mpv"], "years": [1983, 2020], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.5 V6", "gas"], ["2.2 diesel", "diesel"], ["2.5 diesel", "diesel"]]},
+   {"name": "CX-8", "body": ["suv"], "years": [2017, 2024], "engines": [["2.5", "gas"], ["2.5 turbo", "gas"], ["2.2 diesel", "diesel"]]}
   ]},
   {"make": "McLaren", "models": [
    {"name": "570S", "body": ["coupe"], "years": [2015, 2021], "engines": [["3.8 twin-turbo V8", "gas"]]},
@@ -1177,7 +1494,12 @@
    {"name": "SLR McLaren", "body": ["coupe", "convertible"], "years": [2003, 2010], "engines": [["5.4 V8 (617-641 hp)", "gas"]]},
    {"name": "CLE", "body": ["coupe", "convertible"], "years": [2023, 2026], "engines": [["2.0 turbo (204-258 hp)", "gas"], ["3.0 six-cylinder (381-449 hp)", "gas"], ["2.0 diesel (197 hp)", "diesel"], ["2.0 plug-in hybrid (313 hp)", "hybrid"]]},
    {"name": "T-Class", "body": ["mpv"], "years": [2022, 2026], "engines": [["1.3 (102-131 hp)", "gas"], ["1.5 diesel (95-116 hp)", "diesel"], ["Electric (122 hp)", "ev"]]},
-   {"name": "EQT", "body": ["mpv"], "years": [2023, 2026], "engines": [["Electric (122 hp)", "ev"]]}
+   {"name": "EQT", "body": ["mpv"], "years": [2023, 2026], "engines": [["Electric (122 hp)", "ev"]]},
+   {"name": "W123 (200-300)", "body": ["sedan", "estate", "coupe"], "years": [1975, 1986], "engines": [["2.0", "gas"], ["2.3", "gas"], ["2.5 six", "gas"], ["2.8 six", "gas"], ["2.0 diesel", "diesel"], ["2.2 diesel", "diesel"], ["2.4 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
+   {"name": "W115 / W114", "body": ["sedan", "coupe"], "years": [1967, 1976], "engines": [["2.0", "gas"], ["2.2", "gas"], ["2.3", "gas"], ["2.5 six", "gas"], ["2.8 six", "gas"], ["2.0 diesel", "diesel"], ["2.2 diesel", "diesel"], ["2.4 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
+   {"name": "S-Class W116", "body": ["sedan"], "years": [1972, 1980], "engines": [["2.8 six", "gas"], ["3.5 V8", "gas"], ["4.5 V8", "gas"], ["6.9 V8", "gas"], ["3.0 diesel", "diesel"]]},
+   {"name": "S-Class W126", "body": ["sedan", "coupe"], "years": [1979, 1991], "engines": [["2.6 six", "gas"], ["2.8 six", "gas"], ["3.0 six", "gas"], ["3.8 V8", "gas"], ["4.2 V8", "gas"], ["5.0 V8", "gas"], ["5.6 V8", "gas"], ["3.0 diesel", "diesel"], ["3.5 diesel", "diesel"]]},
+   {"name": "SL R107", "body": ["convertible", "coupe"], "years": [1971, 1989], "engines": [["2.8 six", "gas"], ["3.0 six", "gas"], ["3.5 V8", "gas"], ["3.8 V8", "gas"], ["4.2 V8", "gas"], ["4.5 V8", "gas"], ["5.0 V8", "gas"], ["5.6 V8", "gas"]]}
   ]},
   {"make": "Mercury", "models": [
    {"name": "Sable", "body": ["sedan", "estate"], "years": [1986, 2009], "engines": [["3.0/3.5 V6", "gas"]], "not_sold": [2006, 2006]},
@@ -1207,7 +1529,18 @@
    {"name": "MG S5", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]},
    {"name": "MG ZT", "body": ["sedan", "estate"], "years": [2001, 2005], "engines": [["1.8 (K-series)", "gas"], ["2.5 V6", "gas"], ["2.0 CDTi", "diesel"]]},
    {"name": "MG ZR", "body": ["hatchback"], "years": [2001, 2005], "engines": [["1.4", "gas"], ["1.8", "gas"], ["2.0 TD", "diesel"]]},
-   {"name": "MG TF", "body": ["convertible"], "years": [2002, 2011], "engines": [["1.6", "gas"], ["1.8", "gas"]]}
+   {"name": "MG TF", "body": ["convertible"], "years": [2002, 2011], "engines": [["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "MG5 (petrol)", "body": ["sedan"], "years": [2020, null], "engines": [["1.5", "gas"], ["1.5 turbo", "gas"]]},
+   {"name": "MG RX5", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "MG Hector", "body": ["suv"], "years": [2019, null], "engines": [["1.5 turbo", "gas"], ["1.5 hybrid", "hybrid"], ["2.0 diesel", "diesel"]]},
+   {"name": "MG Astor", "body": ["suv"], "years": [2021, null], "engines": [["1.3 turbo", "gas"], ["1.5", "gas"]]},
+   {"name": "MG Gloster", "body": ["suv"], "years": [2020, null], "engines": [["2.0 diesel", "diesel"]]},
+   {"name": "MG Comet EV", "body": ["hatchback"], "years": [2023, null], "engines": [["Electric", "ev"]]},
+   {"name": "MG Windsor EV", "body": ["hatchback"], "years": [2024, null], "engines": [["Electric", "ev"]]},
+   {"name": "MGB", "body": ["convertible", "coupe"], "years": [1962, 1980], "engines": [["1.8", "gas"], ["3.5 V8", "gas", 1973, 1976]]},
+   {"name": "MG Midget", "body": ["convertible"], "years": [1961, 1979], "engines": [["0.95", "gas"], ["1.1", "gas"], ["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "MG F", "body": ["convertible"], "years": [1995, 2002], "engines": [["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "Metro / Maestro / Montego", "body": ["hatchback", "sedan"], "years": [1982, 1991], "engines": [["1.3", "gas"], ["1.6", "gas"], ["2.0", "gas"]]}
   ]},
   {"make": "Microcar", "models": [
    {"name": "M.Go", "body": ["hatchback"], "years": [2009, null], "engines": [["0.5 diesel (light quadricycle)", "diesel"]]}
@@ -1224,7 +1557,8 @@
    {"name": "Coupe", "body": ["coupe"], "years": [2011, 2015], "engines": [["Cooper (1.6)", "gas"], ["Cooper S (1.6 turbo)", "gas"], ["JCW", "gas"], ["Cooper SD", "diesel"]]},
    {"name": "Roadster", "body": ["convertible"], "years": [2012, 2015], "engines": [["Cooper (1.6)", "gas"], ["Cooper S (1.6 turbo)", "gas"], ["JCW", "gas"], ["Cooper SD", "diesel"]]},
    {"name": "Aceman", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
-   {"name": "Cooper Electric", "body": ["hatchback"], "years": [2020, null], "engines": [["Electric", "ev"]]}
+   {"name": "Cooper Electric", "body": ["hatchback"], "years": [2020, null], "engines": [["Electric", "ev"]]},
+   {"name": "Mini (classic)", "body": ["hatchback", "estate", "pickup", "van"], "years": [1959, 2000], "engines": [["0.85", "gas"], ["1.0", "gas"], ["1.1", "gas"], ["1.3", "gas"]]}
   ]},
   {"make": "Mitsubishi", "models": [
    {"name": "Space Star", "body": ["hatchback"], "years": [1998, null], "engines": [["1.0", "gas", 2013, null], ["1.2", "gas", 2013, null], ["1.3", "gas", 1998, 2004], ["1.6", "gas", 1998, 2004], ["1.8 GDI", "gas", 1998, 2004], ["1.9 DI-D", "diesel", 1998, 2004]], "not_sold": [2006, 2012]},
@@ -1258,7 +1592,21 @@
    {"name": "Endeavor", "body": ["suv"], "years": [2003, 2011], "engines": [["3.8 V6 (215-225 hp)", "gas"]]},
    {"name": "Raider", "body": ["pickup"], "years": [2005, 2009], "engines": [["3.7 V6 (210 hp)", "gas"], ["4.7 V8 (230-235 hp)", "gas"]]},
    {"name": "Space Gear", "body": ["van", "mpv"], "years": [1994, 2007], "engines": [["1.6-2.4 (64-147 hp)", "gas"], ["2.5 D/TD (69-115 hp)", "diesel"]]},
-   {"name": "Pajero Pinin", "body": ["suv"], "years": [1998, 2007], "engines": [["1.8/2.0 GDI (114-129 hp)", "gas"]]}
+   {"name": "Pajero Pinin", "body": ["suv"], "years": [1998, 2007], "engines": [["1.8/2.0 GDI (114-129 hp)", "gas"]]},
+   {"name": "Triton", "body": ["pickup"], "years": [1986, null], "engines": [["2.4", "gas"], ["2.5 diesel", "diesel", 1996, 2015], ["2.8 diesel", "diesel", 1996, 2006], ["3.2 diesel", "diesel", 2006, 2009], ["2.4 diesel", "diesel", 2015, null], ["3.0 V6", "gas", 1986, 2009], ["3.5 V6", "gas", 2006, 2009]]},
+   {"name": "Lancer Evolution", "body": ["sedan"], "years": [1992, 2016], "engines": [["2.0 turbo", "gas"]]},
+   {"name": "Shogun", "body": ["suv"], "years": [1982, 2018], "engines": [["3.0 V6", "gas"], ["3.5 V6", "gas"], ["3.8 V6", "gas"], ["2.5 diesel", "diesel"], ["2.8 diesel", "diesel"], ["3.2 diesel", "diesel", 1999, 2018]]},
+   {"name": "Shogun Sport", "body": ["suv"], "years": [1998, 2021], "engines": [["3.0 V6", "gas", 1998, 2008], ["2.5 diesel", "diesel", 1998, 2008], ["2.4 diesel", "diesel", 2018, 2021]], "not_sold": [2009, 2017]},
+   {"name": "Shogun Pinin", "body": ["suv"], "years": [1999, 2006], "engines": [["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Magna", "body": ["sedan", "estate"], "years": [1985, 2005], "engines": [["2.4", "gas"], ["2.6", "gas"], ["3.0 V6", "gas"], ["3.5 V6", "gas"]]},
+   {"name": "380", "body": ["sedan"], "years": [2005, 2008], "engines": [["3.8 V6", "gas"]]},
+   {"name": "Challenger", "body": ["suv"], "years": [1998, 2015], "engines": [["3.0 V6", "gas", 1998, 2006], ["2.5 diesel", "diesel", 2009, 2015]]},
+   {"name": "Xpander", "body": ["mpv"], "years": [2017, null], "engines": [["1.5", "gas"], ["1.6 hybrid", "hybrid", 2024, null]]},
+   {"name": "Attrage", "body": ["sedan"], "years": [2013, null], "engines": [["1.2", "gas"]]},
+   {"name": "Delica", "body": ["van", "mpv"], "years": [1979, null], "engines": [["2.0", "gas"], ["2.4", "gas"], ["3.0 V6", "gas"], ["2.2 diesel", "diesel"], ["2.5 diesel", "diesel"], ["2.8 diesel", "diesel"]]},
+   {"name": "FTO", "body": ["coupe"], "years": [1994, 2000], "engines": [["1.8", "gas"], ["2.0 V6", "gas"]]},
+   {"name": "GTO", "body": ["coupe"], "years": [1990, 2001], "engines": [["3.0 V6", "gas"], ["3.0 V6 twin-turbo", "gas"]]},
+   {"name": "Destinator", "body": ["suv"], "years": [2025, null], "engines": [["1.5 turbo", "gas"]]}
   ]},
   {"make": "Morgan", "models": [
    {"name": "3 Wheeler", "body": ["convertible"], "years": [2011, 2021], "engines": [["2.0 V-twin", "gas"]]},
@@ -1269,6 +1617,10 @@
    {"name": "Plus 8", "body": ["convertible"], "years": [1968, 2018], "engines": [["3.5-4.8 V8", "gas"]]},
    {"name": "Roadster", "body": ["convertible"], "years": [2004, 2020], "engines": [["3.0/3.7 V6 (Ford)", "gas"]]},
    {"name": "Super 3", "body": ["convertible"], "years": [2022, null], "engines": [["1.5 (Ford)", "gas"]]}
+  ]},
+  {"make": "Morris", "models": [
+   {"name": "Minor", "body": ["sedan", "estate", "convertible", "pickup", "van"], "years": [1950, 1971], "engines": [["0.9", "gas"], ["0.8", "gas"], ["0.95", "gas"], ["1.1", "gas"]]},
+   {"name": "Marina / Ital", "body": ["sedan", "estate", "coupe"], "years": [1971, 1984], "engines": [["1.3", "gas"], ["1.7", "gas"], ["1.8", "gas"], ["1.5 diesel", "diesel"]]}
   ]},
   {"make": "Moskvich", "models": [
    {"name": "2140", "body": ["sedan", "estate"], "years": [1976, 1988], "engines": [["1.5", "gas"]]},
@@ -1341,7 +1693,23 @@
    {"name": "Cabstar", "body": ["van"], "years": [1992, 2013], "engines": [["2.3-3.0 diesel (68-150 hp)", "diesel"]]},
    {"name": "Vanette", "body": ["van", "mpv"], "years": [1991, 2002], "engines": [["1.6 (97 hp)", "gas"], ["2.0/2.3 D (67-75 hp)", "diesel"]]},
    {"name": "Stanza", "body": ["sedan"], "years": [1986, 1992], "engines": [["2.0/2.4 (94-138 hp)", "gas"]]},
-   {"name": "NV250", "body": ["van", "mpv"], "years": [2019, 2021], "engines": [["1.5 dCi (70-110 hp)", "diesel"]]}
+   {"name": "NV250", "body": ["van", "mpv"], "years": [2019, 2021], "engines": [["1.5 dCi (70-110 hp)", "diesel"]]},
+   {"name": "Magnite", "body": ["suv"], "years": [2020, null], "engines": [["1.0", "gas"], ["1.0 turbo", "gas"]]},
+   {"name": "March", "body": ["hatchback"], "years": [1992, 2022], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "Grand Livina", "body": ["mpv"], "years": [2006, null], "engines": [["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "Sylphy", "body": ["sedan"], "years": [2000, null], "engines": [["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Bluebird", "body": ["sedan"], "years": [1983, 2001], "engines": [["1.6", "gas"], ["1.8", "gas"], ["1.8 turbo", "gas"], ["2.0", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "Teana", "body": ["sedan"], "years": [2003, 2020], "engines": [["2.0", "gas"], ["2.3 V6", "gas"], ["2.5", "gas"], ["2.5 V6", "gas"], ["3.5 V6", "gas"]]},
+   {"name": "Dualis", "body": ["suv"], "years": [2007, 2014], "engines": [["2.0", "gas"], ["1.6 dCi", "diesel"], ["2.0 dCi", "diesel"]]},
+   {"name": "Tsuru", "body": ["sedan"], "years": [1992, 2017], "engines": [["1.6", "gas"]]},
+   {"name": "Silvia", "body": ["coupe"], "years": [1975, 2002], "engines": [["1.8", "gas"], ["1.8 turbo", "gas"], ["2.0", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "Elgrand", "body": ["mpv"], "years": [1997, null], "engines": [["2.5", "gas"], ["3.3 V6", "gas"], ["3.5 V6", "gas"], ["3.2 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
+   {"name": "NP200", "body": ["pickup"], "years": [2008, 2024], "engines": [["1.6", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "Urvan", "body": ["van", "mpv"], "years": [1973, null], "engines": [["2.5", "gas"], ["2.5 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
+   {"name": "AD", "body": ["estate", "van"], "years": [1990, null], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "Wingroad", "body": ["estate"], "years": [1996, 2018], "engines": [["1.5", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Cefiro", "body": ["sedan", "estate"], "years": [1988, 2003], "engines": [["2.0", "gas"], ["2.5 V6", "gas"], ["3.0 V6", "gas"]]},
+   {"name": "Stagea", "body": ["estate"], "years": [1996, 2007], "engines": [["2.0", "gas"], ["2.5", "gas"], ["2.5 turbo", "gas"], ["2.6 twin-turbo", "gas"], ["3.5 V6", "gas"]]}
   ]},
   {"make": "Oldsmobile", "models": [
    {"name": "Alero", "body": ["sedan", "coupe"], "years": [1999, 2004], "engines": [["2.2/2.4", "gas"], ["3.4 V6", "gas"]]},
@@ -1402,7 +1770,26 @@
    {"name": "Ampera-e", "body": ["hatchback", "suv"], "years": [2017, 2019], "engines": [["Electric, 60-66 kWh (200 hp)", "ev"]]},
    {"name": "Monterey", "body": ["suv"], "years": [1992, 1999], "engines": [["3.2/3.5 V6 (174-230 hp)", "gas"], ["3.0 TD (159 hp)", "diesel"]]},
    {"name": "Cascada", "body": ["convertible"], "years": [2013, 2019], "engines": [["1.4 turbo (120-140 hp)", "gas"], ["1.6 turbo (170-200 hp)", "gas"], ["2.0 CDTI (130-195 hp)", "diesel"]]},
-   {"name": "Ampera", "body": ["hatchback"], "years": [2011, 2015], "engines": [["1.4 plug-in hybrid (149-151 hp)", "hybrid"]]}
+   {"name": "Ampera", "body": ["hatchback"], "years": [2011, 2015], "engines": [["1.4 plug-in hybrid (149-151 hp)", "hybrid"]]},
+   {"name": "Kadett (classic)", "body": ["sedan", "hatchback", "estate", "coupe"], "years": [1962, 1984], "engines": [["1.0", "gas"], ["1.1", "gas"], ["1.2", "gas"], ["1.3", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["1.6 diesel", "diesel"]]},
+   {"name": "Ascona", "body": ["sedan", "hatchback"], "years": [1970, 1988], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["1.9", "gas"], ["2.0", "gas"], ["1.6 diesel", "diesel"], ["2.0 diesel", "diesel"]]},
+   {"name": "Manta", "body": ["coupe", "hatchback"], "years": [1970, 1988], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["1.9", "gas"], ["2.0", "gas"]]},
+   {"name": "Rekord", "body": ["sedan", "estate"], "years": [1953, 1986], "engines": [["1.7", "gas"], ["1.8", "gas"], ["1.9", "gas"], ["2.0", "gas"], ["2.2", "gas"], ["2.1 diesel", "diesel"], ["2.3 diesel", "diesel"]]},
+   {"name": "GT (classic)", "body": ["coupe"], "years": [1968, 1973], "engines": [["1.1", "gas"], ["1.9", "gas"]]}
+  ]},
+  {"make": "Perodua", "models": [
+   {"name": "Myvi", "body": ["hatchback"], "years": [2005, null], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Axia", "body": ["hatchback"], "years": [2014, null], "engines": [["1.0", "gas"]]},
+   {"name": "Bezza", "body": ["sedan"], "years": [2016, null], "engines": [["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Ativa", "body": ["suv"], "years": [2021, null], "engines": [["1.0 turbo", "gas"], ["1.2 hybrid", "hybrid"]]},
+   {"name": "Alza", "body": ["mpv"], "years": [2009, null], "engines": [["1.5", "gas"]]},
+   {"name": "Aruz", "body": ["suv"], "years": [2019, null], "engines": [["1.5", "gas"]]},
+   {"name": "Viva", "body": ["hatchback"], "years": [2007, 2014], "engines": [["0.66", "gas"], ["0.85", "gas"], ["1.0", "gas"]]},
+   {"name": "Kancil", "body": ["hatchback"], "years": [1994, 2009], "engines": [["0.66", "gas"], ["0.85", "gas"]]},
+   {"name": "Nippa", "body": ["hatchback"], "years": [1997, 2001], "engines": [["0.85", "gas"]]},
+   {"name": "Kelisa", "body": ["hatchback"], "years": [2001, 2007], "engines": [["0.85", "gas"], ["1.0", "gas"]]},
+   {"name": "Kenari", "body": ["hatchback"], "years": [2000, 2009], "engines": [["0.85", "gas"], ["1.0", "gas"]]},
+   {"name": "Kembara", "body": ["suv"], "years": [1998, 2008], "engines": [["1.3", "gas"]]}
   ]},
   {"make": "Peugeot", "models": [
    {"name": "106", "body": ["hatchback"], "years": [1991, 2003], "engines": [["1.0", "gas"], ["1.1", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.5 D", "diesel"]]},
@@ -1443,7 +1830,15 @@
    {"name": "405", "body": ["sedan", "estate"], "years": [1987, 1997], "engines": [["1.4-1.9 (65-158 hp)", "gas"], ["1.9 D/TD (69-92 hp)", "diesel"]]},
    {"name": "301", "body": ["sedan"], "years": [2012, 2020], "engines": [["1.2 (72-82 hp)", "gas"], ["1.6 VTi (115 hp)", "gas"], ["1.6 HDi/1.5 BlueHDi (92-102 hp)", "diesel"]]},
    {"name": "J5", "body": ["van"], "years": [1981, 1994], "engines": [["1.8/2.0 (69-84 hp)", "gas"], ["1.9/2.5 D/TD (70-95 hp)", "diesel"]]},
-   {"name": "206+", "body": ["hatchback"], "years": [2009, 2013], "engines": [["1.1/1.4 (60-75 hp)", "gas"], ["1.4 HDi (68 hp)", "diesel"]]}
+   {"name": "206+", "body": ["hatchback"], "years": [2009, 2013], "engines": [["1.1/1.4 (60-75 hp)", "gas"], ["1.4 HDi (68 hp)", "diesel"]]},
+   {"name": "Landtrek", "body": ["pickup"], "years": [2020, null], "engines": [["2.4 turbo", "gas"], ["1.9 diesel", "diesel"], ["2.2 diesel", "diesel"]]},
+   {"name": "Pars", "body": ["sedan"], "years": [1999, 2023], "engines": [["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "104", "body": ["hatchback", "coupe"], "years": [1972, 1988], "engines": [["1.0", "gas"], ["1.1", "gas"], ["1.2", "gas"], ["1.4", "gas"]]},
+   {"name": "304", "body": ["sedan", "estate", "coupe", "convertible"], "years": [1969, 1980], "engines": [["1.1", "gas"], ["1.3", "gas"], ["1.4 diesel", "diesel"]]},
+   {"name": "305", "body": ["sedan", "estate"], "years": [1977, 1989], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.9", "gas"], ["1.5 diesel", "diesel"], ["1.9 diesel", "diesel"]]},
+   {"name": "404", "body": ["sedan", "estate", "coupe", "pickup"], "years": [1960, 1991], "engines": [["1.5", "gas"], ["1.6", "gas"], ["1.9 diesel", "diesel"]]},
+   {"name": "504", "body": ["sedan", "estate", "coupe", "convertible", "pickup"], "years": [1968, 2006], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.7 V6", "gas"], ["1.9 diesel", "diesel"], ["2.1 diesel", "diesel"], ["2.3 diesel", "diesel"]]},
+   {"name": "505", "body": ["sedan", "estate"], "years": [1979, 1997], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.2", "gas"], ["2.8 V6", "gas"], ["2.3 diesel", "diesel"], ["2.5 diesel", "diesel"]]}
   ]},
   {"make": "Plymouth", "models": [
    {"name": "Neon", "body": ["sedan", "coupe"], "years": [1995, 2001], "engines": [["2.0", "gas"]]},
@@ -1453,7 +1848,10 @@
    {"name": "Prowler", "body": ["convertible"], "years": [1997, 2001], "engines": [["3.5 V6 (214-253 hp)", "gas"]]},
    {"name": "Acclaim", "body": ["sedan"], "years": [1988, 1995], "engines": [["2.5 (100-152 hp)", "gas"], ["3.0 V6 (141 hp)", "gas"]]},
    {"name": "Sundance", "body": ["hatchback", "sedan"], "years": [1986, 1994], "engines": [["2.2/2.5 (93-152 hp)", "gas"], ["3.0 V6 (141 hp)", "gas"]]},
-   {"name": "Laser", "body": ["coupe"], "years": [1989, 1994], "engines": [["1.8/2.0 (92-140 hp)", "gas"], ["2.0 turbo (180-210 hp)", "gas"]]}
+   {"name": "Laser", "body": ["coupe"], "years": [1989, 1994], "engines": [["1.8/2.0 (92-140 hp)", "gas"], ["2.0 turbo (180-210 hp)", "gas"]]},
+   {"name": "Barracuda", "body": ["coupe", "convertible"], "years": [1964, 1974], "engines": [["2.8 six", "gas"], ["3.2 six", "gas"], ["3.7 six", "gas"], ["4.5 V8", "gas"], ["5.2 V8", "gas"], ["5.6 V8", "gas"], ["5.9 V8", "gas"], ["6.3 V8", "gas"], ["7.0 V8", "gas"], ["7.2 V8", "gas"]]},
+   {"name": "Road Runner", "body": ["coupe", "convertible"], "years": [1968, 1980], "engines": [["3.7 six", "gas"], ["5.2 V8", "gas"], ["5.6 V8", "gas"], ["5.9 V8", "gas"], ["6.3 V8", "gas"], ["6.6 V8", "gas"], ["7.0 V8", "gas"], ["7.2 V8", "gas"]]},
+   {"name": "Valiant", "body": ["sedan", "coupe", "estate"], "years": [1960, 1976], "engines": [["2.8 six", "gas"], ["3.2 six", "gas"], ["3.7 six", "gas"], ["4.5 V8", "gas"], ["5.2 V8", "gas"], ["5.6 V8", "gas"], ["5.9 V8", "gas"]]}
   ]},
   {"make": "Polestar", "models": [
    {"name": "Polestar 2", "body": ["hatchback"], "years": [2020, null], "engines": [["Electric single motor", "ev"], ["Electric dual motor", "ev"]]},
@@ -1479,7 +1877,9 @@
    {"name": "Solstice", "body": ["convertible", "coupe"], "years": [2005, 2009], "engines": [["2.4 (177 hp)", "gas"], ["2.0 turbo (260-264 hp)", "gas"]]},
    {"name": "Torrent", "body": ["suv"], "years": [2005, 2009], "engines": [["3.4 V6 (185 hp)", "gas"], ["3.6 V6 (264 hp)", "gas"]]},
    {"name": "Sunbird", "body": ["sedan", "coupe", "convertible"], "years": [1982, 1994], "engines": [["1.8-2.0 (84-165 hp)", "gas"], ["3.1 V6 (140 hp)", "gas"]]},
-   {"name": "G3", "body": ["hatchback"], "years": [2009, 2009], "engines": [["1.6 (107 hp)", "gas"]]}
+   {"name": "G3", "body": ["hatchback"], "years": [2009, 2009], "engines": [["1.6 (107 hp)", "gas"]]},
+   {"name": "Firebird (classic)", "body": ["coupe", "convertible"], "years": [1967, 1981], "engines": [["3.8 six", "gas"], ["4.1 six", "gas"], ["3.8 V6", "gas"], ["4.9 V8", "gas"], ["5.0 V8", "gas"], ["5.3 V8", "gas"], ["5.7 V8", "gas"], ["6.6 V8", "gas"], ["7.5 V8", "gas"]]},
+   {"name": "GTO (classic)", "body": ["coupe", "convertible"], "years": [1963, 1974], "engines": [["5.7 V8", "gas"], ["6.4 V8", "gas"], ["6.6 V8", "gas"], ["7.5 V8", "gas"]]}
   ]},
   {"make": "Porsche", "models": [
    {"name": "911", "body": ["coupe", "convertible"], "years": [1990, null], "engines": [["3.4 / 3.6 / 3.8 flat-six", "gas"], ["3.0 twin-turbo (Carrera)", "gas", 2016, null], ["3.6 / 3.8 Turbo", "gas"], ["4.0 GT3", "gas"], ["3.6 T-Hybrid", "hybrid", 2024, null]]},
@@ -1494,13 +1894,29 @@
    {"name": "924", "body": ["coupe", "convertible"], "years": [1976, 1988], "engines": [["2.0 (125-170 hp)", "gas"], ["2.5/2.7 (150-250 hp)", "gas"], ["3.0 (211-240 hp)", "gas"]]},
    {"name": "944", "body": ["coupe", "convertible"], "years": [1982, 1991], "engines": [["2.5/2.7 (150-250 hp)", "gas"], ["3.0 (211-240 hp)", "gas"]]},
    {"name": "968", "body": ["coupe", "convertible"], "years": [1991, 1995], "engines": [["3.0 (211-240 hp)", "gas"]]},
-   {"name": "928", "body": ["coupe"], "years": [1977, 1995], "engines": [["4.5-5.4 V8 (240-350 hp)", "gas"]]}
+   {"name": "928", "body": ["coupe"], "years": [1977, 1995], "engines": [["4.5-5.4 V8 (240-350 hp)", "gas"]]},
+   {"name": "911 (classic)", "body": ["coupe", "convertible"], "years": [1964, 1989], "engines": [["2.0", "gas"], ["2.2", "gas"], ["2.4", "gas"], ["2.7", "gas"], ["3.0", "gas"], ["3.2", "gas"], ["3.3 turbo", "gas"]]},
+   {"name": "356", "body": ["coupe", "convertible"], "years": [1950, 1965], "engines": [["1.1", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["2.0", "gas"]]},
+   {"name": "914", "body": ["convertible"], "years": [1969, 1976], "engines": [["1.7", "gas"], ["1.8", "gas"], ["2.0", "gas"]]}
   ]},
   {"make": "Proton", "models": [
    {"name": "Gen-2", "body": ["hatchback"], "years": [2004, 2013], "engines": [["1.3/1.6", "gas"]]},
    {"name": "Persona / Wira", "body": ["sedan", "hatchback"], "years": [1993, 2007], "engines": [["1.3-1.8", "gas"], ["2.0 D/TD", "diesel"]]},
    {"name": "Satria", "body": ["hatchback"], "years": [1994, 2015], "engines": [["1.3-1.8", "gas"]]},
-   {"name": "Savvy", "body": ["hatchback"], "years": [2005, 2013], "engines": [["1.2 (Renault)", "gas"]]}
+   {"name": "Savvy", "body": ["hatchback"], "years": [2005, 2013], "engines": [["1.2 (Renault)", "gas"]]},
+   {"name": "Saga", "body": ["sedan"], "years": [1985, null], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "Persona", "body": ["sedan"], "years": [2007, null], "engines": [["1.6", "gas"]]},
+   {"name": "Iriz", "body": ["hatchback"], "years": [2014, null], "engines": [["1.3", "gas"], ["1.6", "gas"]]},
+   {"name": "Waja / Impian", "body": ["sedan"], "years": [2000, 2011], "engines": [["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "Perdana", "body": ["sedan"], "years": [1995, 2020], "engines": [["2.0", "gas"], ["2.0 V6", "gas"], ["2.4", "gas"]]},
+   {"name": "Preve", "body": ["sedan"], "years": [2012, 2020], "engines": [["1.6", "gas"], ["1.6 turbo", "gas"]]},
+   {"name": "Suprima S", "body": ["hatchback"], "years": [2013, 2019], "engines": [["1.6", "gas"], ["1.6 turbo", "gas"]]},
+   {"name": "Exora", "body": ["mpv"], "years": [2009, 2023], "engines": [["1.6", "gas"], ["1.6 turbo", "gas"]]},
+   {"name": "X50", "body": ["suv"], "years": [2020, null], "engines": [["1.5 turbo", "gas"]]},
+   {"name": "X70", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo", "gas"], ["1.8 turbo", "gas"]]},
+   {"name": "X90", "body": ["suv"], "years": [2023, null], "engines": [["1.5 turbo mild hybrid", "gas"]]},
+   {"name": "S70", "body": ["sedan"], "years": [2023, null], "engines": [["1.5 turbo", "gas"]]},
+   {"name": "e.MAS 7", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]}
   ]},
   {"make": "Ram", "models": [
    {"name": "1500", "body": ["pickup"], "years": [2011, null], "engines": [["3.6 V6 (eTorque)", "gas"], ["5.7 V8 (eTorque)", "gas"], ["3.0 EcoDiesel V6", "diesel", 2014, null], ["3.0 twin-turbo I6", "gas", 2025, null], ["6.2 V8 supercharged (TRX)", "gas", 2021, 2024]]},
@@ -1509,6 +1925,10 @@
    {"name": "3500", "body": ["pickup"], "years": [2011, null], "engines": [["6.4 V8", "gas"], ["6.7 Cummins diesel", "diesel"]]},
    {"name": "ProMaster", "body": ["van"], "years": [2014, null], "engines": [["3.6 V6", "gas"], ["3.0 EcoDiesel", "diesel"], ["Electric", "ev"]]},
    {"name": "ProMaster City", "body": ["van"], "years": [2015, 2022], "engines": [["2.4", "gas"]]}
+  ]},
+  {"make": "Reliant", "models": [
+   {"name": "Robin", "body": ["hatchback", "estate"], "years": [1973, 2001], "engines": [["0.75", "gas"], ["0.85", "gas"]]},
+   {"name": "Scimitar", "body": ["estate", "coupe"], "years": [1964, 1986], "engines": [["2.6 six", "gas"], ["2.8 V6", "gas"], ["3.0 V6", "gas"]]}
   ]},
   {"make": "Renault", "models": [
    {"name": "Twingo", "body": ["hatchback"], "years": [1993, null], "engines": [["1.2", "gas", 1993, 2014], ["0.9 TCe", "gas", 2014, null], ["1.0 SCe", "gas", 2014, null], ["1.2 TCe", "gas", 2008, 2014], ["1.6 (RS)", "gas", 2008, 2013], ["1.5 dCi", "diesel", 2007, 2014], ["Electric", "ev", 2020, null]]},
@@ -1550,7 +1970,25 @@
    {"name": "Wind", "body": ["convertible"], "years": [2010, 2013], "engines": [["1.2 TCe / 1.6", "gas"]]},
    {"name": "19", "body": ["hatchback", "sedan", "convertible"], "years": [1988, 1997], "engines": [["1.2-1.4 (54-80 hp)", "gas"], ["1.7/1.8 (73-135 hp)", "gas"], ["1.9 D/TD (64-90 hp)", "diesel"]]},
    {"name": "Alaskan", "body": ["pickup"], "years": [2017, 2020], "engines": [["2.3 dCi / 220 d-250 d (160-190 hp)", "diesel"]]},
-   {"name": "4", "body": ["suv"], "years": [2025, 2026], "engines": [["Electric (122-150 hp)", "ev"]]}
+   {"name": "4", "body": ["suv"], "years": [2025, 2026], "engines": [["Electric (122-150 hp)", "ev"]]},
+   {"name": "Kwid", "body": ["hatchback"], "years": [2015, null], "engines": [["0.8", "gas"], ["1.0", "gas"]]},
+   {"name": "Triber", "body": ["mpv"], "years": [2019, null], "engines": [["1.0", "gas"]]},
+   {"name": "Kiger", "body": ["suv"], "years": [2021, null], "engines": [["1.0", "gas"], ["1.0 turbo", "gas"]]},
+   {"name": "Kardian", "body": ["suv"], "years": [2024, null], "engines": [["1.0 turbo", "gas"], ["1.6", "gas"]]},
+   {"name": "Duster", "body": ["suv"], "years": [2010, null], "engines": [["1.0 turbo", "gas"], ["1.3 turbo", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.5 dCi", "diesel"], ["1.6 hybrid", "hybrid"]]},
+   {"name": "Oroch", "body": ["pickup"], "years": [2015, null], "engines": [["1.3 turbo", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "Logan", "body": ["sedan", "estate"], "years": [2004, null], "engines": [["0.9 turbo", "gas"], ["1.0", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "Sandero", "body": ["hatchback"], "years": [2007, null], "engines": [["0.9 turbo", "gas"], ["1.0", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "Stepway", "body": ["hatchback"], "years": [2008, null], "engines": [["0.9 turbo", "gas"], ["1.0", "gas"], ["1.6", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "Lodgy", "body": ["mpv"], "years": [2012, 2022], "engines": [["1.6", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "Dokker", "body": ["van", "mpv"], "years": [2012, 2021], "engines": [["1.6", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "Taliant", "body": ["sedan"], "years": [2021, null], "engines": [["1.0 TCe", "gas"]]},
+   {"name": "Clio Symbol", "body": ["sedan"], "years": [1999, 2013], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.5 dCi", "diesel"]]},
+   {"name": "4 (classic)", "body": ["hatchback", "van"], "years": [1961, 1994], "engines": [["0.75", "gas"], ["0.85", "gas"], ["0.95", "gas"], ["1.1", "gas"]]},
+   {"name": "5 (classic)", "body": ["hatchback"], "years": [1972, 1985], "engines": [["0.85", "gas"], ["0.95", "gas"], ["1.1", "gas"], ["1.3", "gas"], ["1.4", "gas"]]},
+   {"name": "9 / 11", "body": ["sedan", "hatchback"], "years": [1981, 1989], "engines": [["1.1", "gas"], ["1.2", "gas"], ["1.4", "gas"], ["1.7", "gas"], ["1.6 diesel", "diesel"]]},
+   {"name": "12", "body": ["sedan", "estate"], "years": [1969, 1980], "engines": [["1.3", "gas"], ["1.6", "gas"]]},
+   {"name": "18", "body": ["sedan", "estate"], "years": [1978, 1986], "engines": [["1.4", "gas"], ["1.6", "gas"], ["2.0", "gas"], ["2.1 diesel", "diesel"]]}
   ]},
   {"make": "Rivian", "models": [
    {"name": "R1T", "body": ["pickup"], "years": [2022, null], "engines": [["Electric dual / quad motor", "ev"]]},
@@ -1574,7 +2012,11 @@
    {"name": "600", "body": ["sedan"], "years": [1993, 1999], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.3", "gas"], ["2.0 TD", "diesel"]]},
    {"name": "Streetwise", "body": ["hatchback"], "years": [2003, 2005], "engines": [["1.4", "gas"], ["1.6", "gas"], ["2.0 TD", "diesel"]]},
    {"name": "100", "body": ["hatchback"], "years": [1990, 1998], "engines": [["1.1-1.4", "gas"], ["1.4/1.5 D", "diesel"]]},
-   {"name": "800", "body": ["sedan", "coupe"], "years": [1986, 1999], "engines": [["2.0", "gas"], ["2.5/2.7 V6", "gas"], ["2.5 TD", "diesel"]]}
+   {"name": "800", "body": ["sedan", "coupe"], "years": [1986, 1999], "engines": [["2.0", "gas"], ["2.5/2.7 V6", "gas"], ["2.5 TD", "diesel"]]},
+   {"name": "Mini", "body": ["hatchback"], "years": [1988, 2000], "engines": [["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Metro", "body": ["hatchback"], "years": [1987, 1994], "engines": [["1.1", "gas"], ["1.4", "gas"], ["1.4 diesel", "diesel"]]},
+   {"name": "SD1", "body": ["hatchback"], "years": [1976, 1986], "engines": [["2.0", "gas"], ["2.3", "gas"], ["2.6", "gas"], ["3.5 V8", "gas"], ["2.4 diesel", "diesel"]]},
+   {"name": "P6", "body": ["sedan"], "years": [1963, 1977], "engines": [["2.0", "gas"], ["2.2", "gas"], ["3.5 V8", "gas"]]}
   ]},
   {"make": "Saab", "models": [
    {"name": "9-3", "body": ["sedan", "estate", "convertible"], "years": [1998, 2012], "engines": [["1.8", "gas"], ["1.8t / 2.0t", "gas"], ["2.0 T (Aero)", "gas"], ["2.8 V6 turbo", "gas", 2005, null], ["1.9 TiD / TTiD", "diesel", 2004, null], ["2.2 TiD", "diesel", 1998, 2004]]},
@@ -1583,7 +2025,9 @@
    {"name": "9000", "body": ["hatchback", "sedan"], "years": [1990, 1998], "engines": [["2.0 / 2.3", "gas"], ["2.0 / 2.3 turbo", "gas"], ["3.0 V6", "gas"]]},
    {"name": "9-2X", "body": ["sedan", "estate"], "years": [2004, 2006], "engines": [["1.5-2.0 (95-265 hp)", "gas"], ["2.5 (165-300 hp)", "gas"]]},
    {"name": "9-7X", "body": ["suv"], "years": [2004, 2009], "engines": [["4.2 six-cylinder (270-291 hp)", "gas"], ["5.3/6.0 V8 (290-395 hp)", "gas"]]},
-   {"name": "9-4X", "body": ["suv"], "years": [2010, 2011], "engines": [["3.0 V6 (265 hp)", "gas"], ["2.8 turbo V6 (300 hp)", "gas"]]}
+   {"name": "9-4X", "body": ["suv"], "years": [2010, 2011], "engines": [["3.0 V6 (265 hp)", "gas"], ["2.8 turbo V6 (300 hp)", "gas"]]},
+   {"name": "96", "body": ["sedan", "estate"], "years": [1960, 1980], "engines": [["0.85 two-stroke", "gas"], ["1.5 V4", "gas"]]},
+   {"name": "99", "body": ["sedan", "hatchback"], "years": [1968, 1984], "engines": [["1.7", "gas"], ["1.85", "gas"], ["2.0", "gas"], ["2.0 turbo", "gas"]]}
   ]},
   {"make": "Saturn", "models": [
    {"name": "S-Series", "body": ["sedan", "coupe", "estate"], "years": [1990, 2002], "engines": [["1.9", "gas"]]},
@@ -1645,7 +2089,12 @@
    {"name": "Favorit", "body": ["hatchback", "estate"], "years": [1987, 1995], "engines": [["1.3 (54-68 hp)", "gas"]]},
    {"name": "Forman", "body": ["hatchback", "estate"], "years": [1990, 1995], "engines": [["1.3 (54-68 hp)", "gas"]]},
    {"name": "120", "body": ["sedan", "coupe"], "years": [1976, 1990], "engines": [["1.0-1.3 (46-62 hp)", "gas"]]},
-   {"name": "Praktik", "body": ["van"], "years": [2007, 2015], "engines": [["1.2/1.4 (64-86 hp)", "gas"], ["1.4/1.6/1.9 TDI (70-105 hp)", "diesel"], ["1.2 TSI (86-105 hp)", "gas"]]}
+   {"name": "Praktik", "body": ["van"], "years": [2007, 2015], "engines": [["1.2/1.4 (64-86 hp)", "gas"], ["1.4/1.6/1.9 TDI (70-105 hp)", "diesel"], ["1.2 TSI (86-105 hp)", "gas"]]},
+   {"name": "Kushaq", "body": ["suv"], "years": [2021, null], "engines": [["1.0 TSI", "gas"], ["1.5 TSI", "gas"]]},
+   {"name": "Slavia", "body": ["sedan"], "years": [2022, null], "engines": [["1.0 TSI", "gas"], ["1.5 TSI", "gas"]]},
+   {"name": "Kylaq", "body": ["suv"], "years": [2025, null], "engines": [["1.0 TSI", "gas"]]},
+   {"name": "105", "body": ["sedan"], "years": [1976, 1990], "engines": [["1.0", "gas"]]},
+   {"name": "130", "body": ["sedan", "coupe"], "years": [1984, 1990], "engines": [["1.3", "gas"]]}
   ]},
   {"make": "Smart", "models": [
    {"name": "Fortwo", "body": ["coupe", "convertible"], "years": [1998, 2024], "engines": [["0.6 / 0.7", "gas", 1998, 2007], ["0.8 CDI", "diesel", 1999, 2014], ["1.0", "gas", 2007, 2014], ["1.0 turbo", "gas", 2007, 2014], ["0.9 turbo", "gas", 2014, 2019], ["Electric (ED / EQ)", "ev", 2012, null]]},
@@ -1685,7 +2134,9 @@
    {"name": "SVX", "body": ["coupe"], "years": [1991, 1996], "engines": [["3.3 (220-230 hp)", "gas"]]},
    {"name": "Libero", "body": ["van"], "years": [1983, 1998], "engines": [["1.0/1.2 (50-54 hp)", "gas"]]},
    {"name": "Leone", "body": ["sedan", "estate", "hatchback"], "years": [1984, 1994], "engines": [["1.6/1.8 boxer (74-120 hp)", "gas"]]},
-   {"name": "Loyale", "body": ["sedan", "estate", "hatchback"], "years": [1989, 1994], "engines": [["1.6/1.8 boxer (74-120 hp)", "gas"]]}
+   {"name": "Loyale", "body": ["sedan", "estate", "hatchback"], "years": [1989, 1994], "engines": [["1.6/1.8 boxer (74-120 hp)", "gas"]]},
+   {"name": "Liberty", "body": ["sedan", "estate"], "years": [1989, 2020], "engines": [["2.0", "gas"], ["2.0 turbo", "gas"], ["2.2", "gas"], ["2.5", "gas"], ["2.5 turbo", "gas"], ["3.0 six", "gas"], ["3.6 six", "gas"], ["2.0 diesel", "diesel"]]},
+   {"name": "Exiga", "body": ["mpv"], "years": [2008, 2018], "engines": [["2.0", "gas"], ["2.0 turbo", "gas"], ["2.5", "gas"]]}
   ]},
   {"make": "Suzuki", "models": [
    {"name": "Alto", "body": ["hatchback"], "years": [1994, 2014], "engines": [["0.8", "gas"], ["1.0", "gas"], ["1.1", "gas"]]},
@@ -1716,7 +2167,19 @@
    {"name": "Verona", "body": ["sedan"], "years": [2003, 2006], "engines": [["2.5 six-cylinder (155-156 hp)", "gas"]]},
    {"name": "X-90", "body": ["suv"], "years": [1995, 1998], "engines": [["1.6 (95-97 hp)", "gas"]]},
    {"name": "Carry", "body": ["van"], "years": [1979, 2005], "engines": [["1.0/1.3 (45-78 hp)", "gas"]]},
-   {"name": "Equator", "body": ["pickup"], "years": [2008, 2012], "engines": [["2.5 (152 hp)", "gas"], ["4.0 V6 (261 hp)", "gas"]]}
+   {"name": "Equator", "body": ["pickup"], "years": [2008, 2012], "engines": [["2.5 (152 hp)", "gas"], ["4.0 V6 (261 hp)", "gas"]]},
+   {"name": "Dzire", "body": ["sedan"], "years": [2008, null], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.3 DDiS", "diesel"]]},
+   {"name": "Ertiga", "body": ["mpv"], "years": [2012, null], "engines": [["1.4", "gas"], ["1.5", "gas"], ["1.3 DDiS", "diesel"]]},
+   {"name": "Fronx", "body": ["suv"], "years": [2023, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"], ["1.5", "gas"]]},
+   {"name": "XL7 (2020)", "body": ["suv"], "years": [2020, null], "engines": [["1.5", "gas"]]},
+   {"name": "Ciaz", "body": ["sedan"], "years": [2014, 2024], "engines": [["1.4", "gas"], ["1.5", "gas"]]},
+   {"name": "S-Presso", "body": ["hatchback"], "years": [2019, null], "engines": [["1.0", "gas"]]},
+   {"name": "APV", "body": ["van", "mpv"], "years": [2004, null], "engines": [["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "Wagon R", "body": ["hatchback"], "years": [1993, null], "engines": [["0.66", "gas"], ["1.0", "gas"], ["1.2", "gas"]]},
+   {"name": "Mehran", "body": ["hatchback"], "years": [1989, 2019], "engines": [["0.8", "gas"]]},
+   {"name": "Cultus", "body": ["hatchback", "sedan"], "years": [1983, null], "engines": [["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Bolan", "body": ["van"], "years": [1979, 2024], "engines": [["0.8", "gas"]]},
+   {"name": "Every", "body": ["van"], "years": [1982, null], "engines": [["0.66", "gas"]]}
   ]},
   {"make": "SWM", "models": [
    {"name": "G01", "body": ["suv"], "years": [2018, null], "engines": [["1.5 turbo", "gas"]]},
@@ -1725,7 +2188,28 @@
   ]},
   {"make": "Tata", "models": [
    {"name": "Indica", "body": ["hatchback"], "years": [1998, 2018], "engines": [["1.2/1.4", "gas"], ["1.3/1.4 diesel", "diesel"]]},
-   {"name": "Safari", "body": ["suv"], "years": [1998, 2019], "engines": [["2.0-3.0 diesel", "diesel"]]}
+   {"name": "Safari", "body": ["suv"], "years": [1998, null], "engines": [["2.0-3.0 diesel", "diesel"], ["2.0 diesel", "diesel", 2021, null]]},
+   {"name": "Nexon", "body": ["suv"], "years": [2017, null], "engines": [["1.2 turbo", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Nexon EV", "body": ["suv"], "years": [2020, null], "engines": [["Electric", "ev"]]},
+   {"name": "Punch", "body": ["suv"], "years": [2021, null], "engines": [["1.2", "gas"]]},
+   {"name": "Punch EV", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
+   {"name": "Tiago", "body": ["hatchback"], "years": [2016, null], "engines": [["1.2", "gas"], ["1.05 diesel", "diesel", 2016, 2020]]},
+   {"name": "Tiago EV", "body": ["hatchback"], "years": [2022, null], "engines": [["Electric", "ev"]]},
+   {"name": "Tigor", "body": ["sedan"], "years": [2017, null], "engines": [["1.2", "gas"], ["1.05 diesel", "diesel", 2017, 2020]]},
+   {"name": "Tigor EV", "body": ["sedan"], "years": [2019, null], "engines": [["Electric", "ev"]]},
+   {"name": "Altroz", "body": ["hatchback"], "years": [2020, null], "engines": [["1.2", "gas"], ["1.2 turbo", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Harrier", "body": ["suv"], "years": [2019, null], "engines": [["2.0 diesel", "diesel"]]},
+   {"name": "Harrier EV", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]},
+   {"name": "Curvv", "body": ["suv"], "years": [2024, null], "engines": [["1.2 turbo", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Curvv EV", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
+   {"name": "Nano", "body": ["hatchback"], "years": [2009, 2018], "engines": [["0.6", "gas"]]},
+   {"name": "Indigo", "body": ["sedan", "estate"], "years": [2002, 2018], "engines": [["1.2", "gas"], ["1.4", "gas"], ["1.4 diesel", "diesel"]]},
+   {"name": "Zest", "body": ["sedan"], "years": [2014, 2019], "engines": [["1.2 turbo", "gas"], ["1.3 diesel", "diesel"]]},
+   {"name": "Bolt", "body": ["hatchback"], "years": [2015, 2019], "engines": [["1.2 turbo", "gas"], ["1.3 diesel", "diesel"]]},
+   {"name": "Hexa", "body": ["suv"], "years": [2017, 2020], "engines": [["2.2 diesel", "diesel"]]},
+   {"name": "Aria", "body": ["suv"], "years": [2010, 2017], "engines": [["2.2 diesel", "diesel"]]},
+   {"name": "Sumo", "body": ["suv"], "years": [1994, 2019], "engines": [["2.0 diesel", "diesel"], ["2.2 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
+   {"name": "Xenon", "body": ["pickup"], "years": [2007, 2017], "engines": [["2.2 diesel", "diesel"], ["3.0 diesel", "diesel"]]}
   ]},
   {"make": "Tesla", "models": [
    {"name": "Model S", "body": ["hatchback"], "years": [2012, null]},
@@ -1800,11 +2284,67 @@
    {"name": "Cressida", "body": ["sedan"], "years": [1988, 1992], "engines": [["3.0 six-cylinder (190 hp)", "gas"]]},
    {"name": "GR Corolla", "body": ["hatchback"], "years": [2022, 2026], "engines": [["1.6 turbo (300 hp)", "gas"]]},
    {"name": "Proace Max", "body": ["van"], "years": [2024, 2026], "engines": [["2.2 diesel (120-180 hp)", "diesel"], ["Electric (279 hp)", "ev"]]},
-   {"name": "Prius v", "body": ["mpv"], "years": [2011, 2017], "engines": [["1.8 hybrid (136 hp)", "hybrid"]]}
+   {"name": "Prius v", "body": ["mpv"], "years": [2011, 2017], "engines": [["1.8 hybrid (136 hp)", "hybrid"]]},
+   {"name": "Fortuner", "body": ["suv"], "years": [2004, null], "engines": [["2.7", "gas"], ["4.0 V6", "gas"], ["2.5 diesel", "diesel", 2005, 2015], ["3.0 diesel", "diesel", 2004, 2015], ["2.4 diesel", "diesel", 2015, null], ["2.8 diesel", "diesel", 2015, null]]},
+   {"name": "Innova", "body": ["mpv"], "years": [2004, null], "engines": [["2.0", "gas"], ["2.7", "gas"], ["2.5 diesel", "diesel", 2004, 2016], ["2.4 diesel", "diesel", 2015, null], ["2.8 diesel", "diesel", 2015, 2020], ["2.0 hybrid", "hybrid", 2022, null]]},
+   {"name": "Etios", "body": ["sedan", "hatchback"], "years": [2010, 2023], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.4 diesel", "diesel"]]},
+   {"name": "Vios", "body": ["sedan"], "years": [2002, null], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.5 hybrid", "hybrid", 2023, null]]},
+   {"name": "Avanza", "body": ["mpv"], "years": [2003, null], "engines": [["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Rush", "body": ["suv"], "years": [2006, null], "engines": [["1.5", "gas"]]},
+   {"name": "Raize", "body": ["suv"], "years": [2019, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"], ["1.2 hybrid", "hybrid"]]},
+   {"name": "Wigo", "body": ["hatchback"], "years": [2014, null], "engines": [["1.0", "gas"]]},
+   {"name": "Agya", "body": ["hatchback"], "years": [2013, null], "engines": [["1.0", "gas"], ["1.2", "gas"]]},
+   {"name": "Glanza", "body": ["hatchback"], "years": [2019, null], "engines": [["1.2", "gas"]]},
+   {"name": "Vitz", "body": ["hatchback"], "years": [1999, 2020], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.5 hybrid", "hybrid", 2017, 2020]]},
+   {"name": "Belta", "body": ["sedan"], "years": [2005, 2012], "engines": [["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Corolla Axio", "body": ["sedan"], "years": [2006, 2025], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.8", "gas"], ["1.5 hybrid", "hybrid", 2013, 2025]]},
+   {"name": "Corolla Fielder", "body": ["estate"], "years": [2000, 2025], "engines": [["1.5", "gas"], ["1.8", "gas"], ["1.5 hybrid", "hybrid", 2013, 2025]]},
+   {"name": "Corolla Spacio", "body": ["mpv"], "years": [1997, 2007], "engines": [["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "Probox", "body": ["estate", "van"], "years": [2002, null], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.4 diesel", "diesel"], ["1.5 hybrid", "hybrid", 2018, null]]},
+   {"name": "Premio", "body": ["sedan"], "years": [2001, 2021], "engines": [["1.5", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Allion", "body": ["sedan"], "years": [2001, 2021], "engines": [["1.5", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Passo", "body": ["hatchback"], "years": [2004, 2023], "engines": [["1.0", "gas"], ["1.3", "gas"]]},
+   {"name": "Aqua", "body": ["hatchback"], "years": [2011, null], "engines": [["1.5 hybrid", "hybrid"]]},
+   {"name": "Ist", "body": ["hatchback"], "years": [2002, 2016], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.8", "gas"]]},
+   {"name": "Ractis", "body": ["mpv"], "years": [2005, 2016], "engines": [["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Porte", "body": ["mpv"], "years": [2004, 2020], "engines": [["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Sienta", "body": ["mpv"], "years": [2003, null], "engines": [["1.5", "gas"], ["1.5 hybrid", "hybrid", 2015, null]]},
+   {"name": "Wish", "body": ["mpv"], "years": [2003, 2017], "engines": [["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Noah", "body": ["mpv"], "years": [2001, null], "engines": [["2.0", "gas"], ["1.8 hybrid", "hybrid", 2014, null]]},
+   {"name": "Voxy", "body": ["mpv"], "years": [2001, null], "engines": [["2.0", "gas"], ["1.8 hybrid", "hybrid", 2014, null]]},
+   {"name": "Alphard", "body": ["mpv"], "years": [2002, null], "engines": [["2.4", "gas"], ["2.5", "gas"], ["3.0 V6", "gas"], ["3.5 V6", "gas"], ["2.4 hybrid", "hybrid"], ["2.5 hybrid", "hybrid"]]},
+   {"name": "Vellfire", "body": ["mpv"], "years": [2008, null], "engines": [["2.4", "gas"], ["2.5", "gas"], ["3.5 V6", "gas"], ["2.4 turbo", "gas"], ["2.4 hybrid", "hybrid"], ["2.5 hybrid", "hybrid"]]},
+   {"name": "Estima", "body": ["mpv"], "years": [1990, 2019], "engines": [["2.4", "gas"], ["3.0 V6", "gas"], ["3.5 V6", "gas"], ["2.4 hybrid", "hybrid"]]},
+   {"name": "Harrier", "body": ["suv"], "years": [1997, null], "engines": [["2.0", "gas"], ["2.4", "gas"], ["3.0 V6", "gas"], ["3.5 V6", "gas"], ["2.0 turbo", "gas"], ["2.5 hybrid", "hybrid"], ["3.3 hybrid", "hybrid"]]},
+   {"name": "Mark X", "body": ["sedan"], "years": [2004, 2019], "engines": [["2.5 V6", "gas"], ["3.0 V6", "gas"], ["3.5 V6", "gas"]]},
+   {"name": "Mark II", "body": ["sedan"], "years": [1968, 2004], "engines": [["2.0", "gas"], ["2.2", "gas"], ["2.5", "gas"], ["2.5 turbo", "gas"], ["3.0", "gas"], ["2.4 diesel", "diesel"]]},
+   {"name": "Chaser", "body": ["sedan"], "years": [1977, 2001], "engines": [["2.0", "gas"], ["2.5", "gas"], ["2.5 turbo", "gas"], ["3.0", "gas"]]},
+   {"name": "Altezza", "body": ["sedan", "estate"], "years": [1998, 2005], "engines": [["2.0", "gas"], ["2.0 six", "gas"], ["3.0 six", "gas"]]},
+   {"name": "Caldina", "body": ["estate"], "years": [1992, 2007], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.0 turbo", "gas"]]},
+   {"name": "Tarago", "body": ["mpv"], "years": [1983, 2019], "engines": [["2.2", "gas"], ["2.4", "gas"], ["3.5 V6", "gas"]]},
+   {"name": "Kluger", "body": ["suv"], "years": [2000, null], "engines": [["2.4", "gas"], ["2.7", "gas"], ["3.3 V6", "gas"], ["3.5 V6", "gas"], ["2.4 turbo", "gas"], ["2.5 hybrid", "hybrid"]]},
+   {"name": "Aurion", "body": ["sedan"], "years": [2006, 2017], "engines": [["3.5 V6", "gas"]]},
+   {"name": "Hilux Surf", "body": ["suv"], "years": [1984, 2009], "engines": [["2.4 diesel", "diesel"], ["2.7", "gas"], ["3.0 diesel", "diesel"], ["3.0 V6", "gas"], ["3.4 V6", "gas"]]},
+   {"name": "Land Cruiser 70", "body": ["suv", "pickup"], "years": [1984, null], "engines": [["2.4 diesel", "diesel"], ["2.8 diesel", "diesel"], ["3.4 diesel", "diesel"], ["4.2 diesel", "diesel"], ["4.5 V8 diesel", "diesel"], ["4.0 V6", "gas"], ["4.5 six", "gas"]]},
+   {"name": "Land Cruiser 40", "body": ["suv", "pickup"], "years": [1960, 1984], "engines": [["3.9 six", "gas"], ["4.2 six", "gas"], ["3.0 diesel", "diesel"], ["3.4 diesel", "diesel"], ["3.6 diesel", "diesel"], ["4.0 diesel", "diesel"]]},
+   {"name": "HiAce (Asia, Australia)", "body": ["van", "mpv"], "years": [2005, null], "engines": [["2.7", "gas"], ["3.5 V6", "gas", 2019, null], ["2.5 diesel", "diesel"], ["3.0 diesel", "diesel"], ["2.8 diesel", "diesel", 2015, null]]},
+   {"name": "Quantum", "body": ["van", "mpv"], "years": [2005, null], "engines": [["2.7", "gas"], ["2.5 diesel", "diesel"], ["2.8 diesel", "diesel"]]},
+   {"name": "Tazz", "body": ["hatchback"], "years": [1996, 2006], "engines": [["1.3", "gas"], ["1.6", "gas"]]},
+   {"name": "Celica (classic)", "body": ["coupe", "hatchback", "convertible"], "years": [1970, 1989], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.2", "gas"], ["2.4", "gas"]]}
   ]},
   {"make": "Trabant", "models": [
    {"name": "1.1", "body": ["sedan", "estate"], "years": [1990, 1991], "engines": [["1.1 (VW Polo engine, 40 hp)", "gas"]]},
    {"name": "601", "body": ["sedan", "estate"], "years": [1964, 1990], "engines": [["0.6 two-stroke (26 hp)", "gas"]]}
+  ]},
+  {"make": "Triumph", "models": [
+   {"name": "Spitfire", "body": ["convertible"], "years": [1962, 1980], "engines": [["1.1", "gas"], ["1.3", "gas"], ["1.5", "gas"]]},
+   {"name": "Herald", "body": ["sedan", "convertible", "estate"], "years": [1959, 1971], "engines": [["0.95", "gas"], ["1.1", "gas"], ["1.2", "gas"], ["1.3", "gas"]]},
+   {"name": "GT6", "body": ["coupe"], "years": [1966, 1973], "engines": [["2.0 six", "gas"]]},
+   {"name": "TR4 / TR5 / TR6", "body": ["convertible"], "years": [1961, 1976], "engines": [["2.1", "gas"], ["2.5 six", "gas"]]},
+   {"name": "TR7 / TR8", "body": ["coupe", "convertible"], "years": [1974, 1981], "engines": [["2.0", "gas"], ["3.5 V8", "gas"]]},
+   {"name": "Stag", "body": ["convertible"], "years": [1970, 1977], "engines": [["3.0 V8", "gas"]]},
+   {"name": "Dolomite", "body": ["sedan"], "years": [1972, 1980], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.85", "gas"], ["2.0", "gas"]]},
+   {"name": "Acclaim", "body": ["sedan"], "years": [1981, 1984], "engines": [["1.3", "gas"]]}
   ]},
   {"make": "TVR", "models": [
    {"name": "Cerbera", "body": ["coupe"], "years": [1996, 2006], "engines": [["4.0 six-cylinder", "gas"], ["4.2/4.5 V8", "gas"]]},
@@ -1841,7 +2381,14 @@
    {"name": "Monterey", "body": ["suv"], "years": [1994, 1999], "engines": [["3.2/3.5 V6 (174-230 hp)", "gas"], ["3.0 TD (159 hp)", "diesel"]]},
    {"name": "Cascada", "body": ["convertible"], "years": [2013, 2018], "engines": [["1.4 turbo (120-140 hp)", "gas"], ["1.6 turbo (170-200 hp)", "gas"], ["2.0 CDTI (130-195 hp)", "diesel"]]},
    {"name": "Ampera", "body": ["hatchback"], "years": [2012, 2015], "engines": [["1.4 plug-in hybrid (149-151 hp)", "hybrid"]]},
-   {"name": "VX220", "body": ["convertible"], "years": [2000, 2005], "engines": [["2.2 (147 hp)", "gas"], ["2.0 turbo (200-220 hp)", "gas"]]}
+   {"name": "VX220", "body": ["convertible"], "years": [2000, 2005], "engines": [["2.2 (147 hp)", "gas"], ["2.0 turbo (200-220 hp)", "gas"]]},
+   {"name": "Agila", "body": ["hatchback"], "years": [2000, 2014], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.3 CDTi", "diesel"]]},
+   {"name": "Antara", "body": ["suv"], "years": [2007, 2015], "engines": [["2.4", "gas"], ["2.0 CDTi", "diesel"], ["2.2 CDTi", "diesel"]]},
+   {"name": "Cavalier", "body": ["sedan", "hatchback"], "years": [1975, 1995], "engines": [["1.3", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.5 V6", "gas"], ["1.6 diesel", "diesel"], ["1.7 diesel", "diesel"]]},
+   {"name": "Carlton", "body": ["sedan", "estate"], "years": [1978, 1994], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.6 six", "gas"], ["3.0 six", "gas"], ["2.3 diesel", "diesel"]]},
+   {"name": "Nova", "body": ["hatchback", "sedan"], "years": [1983, 1993], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.3", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.5 diesel", "diesel"]]},
+   {"name": "Senator", "body": ["sedan"], "years": [1978, 1993], "engines": [["2.5", "gas"], ["2.6", "gas"], ["3.0", "gas"]]},
+   {"name": "Chevette", "body": ["hatchback", "sedan", "estate"], "years": [1975, 1984], "engines": [["1.3", "gas"]]}
   ]},
   {"make": "VinFast", "models": [
    {"name": "VF 6", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
@@ -1901,7 +2448,27 @@
    {"name": "Eurovan", "body": ["mpv"], "years": [1992, 2003], "engines": [["2.5 five-cylinder (109-115 hp)", "gas"], ["2.8 VR6 (140-201 hp)", "gas"], ["2.4 diesel (77 hp)", "diesel"]]},
    {"name": "Routan", "body": ["mpv"], "years": [2008, 2014], "engines": [["3.8/4.0 V6 (197-253 hp)", "gas"], ["3.6 V6 (283 hp)", "gas"]]},
    {"name": "Cabriolet", "body": ["convertible"], "years": [1979, 1993], "engines": [["1.6/1.8 (75-112 hp)", "gas"]]},
-   {"name": "GTI", "body": ["hatchback", "estate"], "years": [2006, 2009], "engines": [["2.0 TFSI GTI (200 hp)", "gas"]]}
+   {"name": "GTI", "body": ["hatchback", "estate"], "years": [2006, 2009], "engines": [["2.0 TFSI GTI (200 hp)", "gas"]]},
+   {"name": "Gol", "body": ["hatchback"], "years": [1980, 2022], "engines": [["1.0", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Voyage", "body": ["sedan"], "years": [1981, 2022], "engines": [["1.0", "gas"], ["1.6", "gas"], ["1.8", "gas"]], "not_sold": [1997, 2007]},
+   {"name": "Saveiro", "body": ["pickup"], "years": [1982, null], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Parati", "body": ["estate"], "years": [1982, 2012], "engines": [["1.0", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "Virtus", "body": ["sedan"], "years": [2018, null], "engines": [["1.0 TSI", "gas"], ["1.4 TSI", "gas"], ["1.5 TSI", "gas"], ["1.6", "gas"]]},
+   {"name": "Nivus", "body": ["suv"], "years": [2020, null], "engines": [["1.0 TSI", "gas"]]},
+   {"name": "Tera", "body": ["suv"], "years": [2025, null], "engines": [["1.0", "gas"], ["1.0 TSI", "gas"]]},
+   {"name": "Taigun", "body": ["suv"], "years": [2021, null], "engines": [["1.0 TSI", "gas"], ["1.5 TSI", "gas"]]},
+   {"name": "Ameo", "body": ["sedan"], "years": [2016, 2020], "engines": [["1.0", "gas"], ["1.2", "gas"], ["1.5 TDI", "diesel"]]},
+   {"name": "Polo Vivo", "body": ["hatchback", "sedan"], "years": [2010, null], "engines": [["1.0 TSI", "gas"], ["1.4", "gas"], ["1.6", "gas"]]},
+   {"name": "Citi Golf", "body": ["hatchback"], "years": [1984, 2009], "engines": [["1.3", "gas"], ["1.4", "gas"], ["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "Kombi", "body": ["van", "mpv"], "years": [1950, 2013], "engines": [["1.2", "gas"], ["1.4", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.6 diesel", "diesel"]]},
+   {"name": "Beetle (classic)", "body": ["sedan", "convertible"], "years": [1950, 2003], "engines": [["1.1", "gas"], ["1.2", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "Golf Mk1", "body": ["hatchback"], "years": [1974, 1983], "engines": [["1.1", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.8 GTI", "gas"], ["1.5 diesel", "diesel"], ["1.6 diesel", "diesel"]]},
+   {"name": "Golf Mk2", "body": ["hatchback"], "years": [1983, 1992], "engines": [["1.0", "gas"], ["1.3", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["1.8 G60", "gas"], ["1.6 diesel", "diesel"], ["1.6 turbo diesel", "diesel"]]},
+   {"name": "Jetta (classic)", "body": ["sedan"], "years": [1979, 1992], "engines": [["1.3", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["1.6 diesel", "diesel"]]},
+   {"name": "Scirocco (classic)", "body": ["coupe"], "years": [1974, 1992], "engines": [["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"]]},
+   {"name": "Transporter T3", "body": ["van", "mpv", "pickup"], "years": [1979, 1992], "engines": [["1.6", "gas"], ["1.9", "gas"], ["2.0", "gas"], ["2.1", "gas"], ["1.6 diesel", "diesel"], ["1.7 diesel", "diesel"]]},
+   {"name": "Karmann Ghia", "body": ["coupe", "convertible"], "years": [1955, 1974], "engines": [["1.2", "gas"], ["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"]]},
+   {"name": "Passat (classic)", "body": ["hatchback", "sedan", "estate"], "years": [1973, 1988], "engines": [["1.3", "gas"], ["1.5", "gas"], ["1.6", "gas"], ["1.8", "gas"], ["1.9", "gas"], ["2.0", "gas"], ["2.2", "gas"], ["1.5 diesel", "diesel"], ["1.6 diesel", "diesel"]]}
   ]},
   {"make": "Volvo", "models": [
    {"name": "S40", "body": ["sedan"], "years": [1995, 2012], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"], ["2.4", "gas"], ["2.5 T5", "gas"], ["1.6 D", "diesel"], ["1.9 D", "diesel"], ["2.0 D", "diesel"], ["2.4 D5", "diesel"]]},
@@ -1937,7 +2504,10 @@
    {"name": "360", "body": ["hatchback", "sedan"], "years": [1982, 1989], "engines": [["2.0 (92-115 hp)", "gas"]]},
    {"name": "480", "body": ["coupe"], "years": [1986, 1995], "engines": [["1.7/2.0 (95-122 hp)", "gas"]]},
    {"name": "760", "body": ["sedan", "estate", "coupe"], "years": [1982, 1990], "engines": [["2.3 turbo (155-182 hp)", "gas"], ["2.8 V6 (156-170 hp)", "gas"], ["2.4 TD (106-129 hp)", "diesel"]]},
-   {"name": "780", "body": ["sedan", "estate", "coupe"], "years": [1986, 1990], "engines": [["2.3 turbo (155-182 hp)", "gas"], ["2.8 V6 (156-170 hp)", "gas"], ["2.4 TD (106-129 hp)", "diesel"]]}
+   {"name": "780", "body": ["sedan", "estate", "coupe"], "years": [1986, 1990], "engines": [["2.3 turbo (155-182 hp)", "gas"], ["2.8 V6 (156-170 hp)", "gas"], ["2.4 TD (106-129 hp)", "diesel"]]},
+   {"name": "Amazon", "body": ["sedan", "estate"], "years": [1956, 1970], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "P1800", "body": ["coupe", "estate"], "years": [1961, 1973], "engines": [["1.8", "gas"], ["2.0", "gas"]]},
+   {"name": "140", "body": ["sedan", "estate"], "years": [1966, 1974], "engines": [["1.8", "gas"], ["2.0", "gas"]]}
   ]},
   {"make": "Voyah", "models": [
    {"name": "Courage", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},

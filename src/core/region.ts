@@ -98,7 +98,7 @@ export function historyLinks(r: Region = region): { label: string; url: string; 
   return [];
 }
 
-/** Currency used for car prices in listings: Romanian listings are usually in euros. */
+/** Currency of a region, for the part prices in our data (Romanian listings are usually in euros too). */
 export function currencySymbol(r: Region = region): string {
   return { us: '$', uk: '£', ro: '€', eu: '€', other: '' }[r];
 }
@@ -122,12 +122,73 @@ export function formatDate(when: number | string, r: Region = region): string {
   return [day, month, year].join(r === 'ro' || r === 'eu' ? '.' : '/');
 }
 
+type Affix = { prefix?: string; suffix?: string };
+const DOLLAR: Affix = { prefix: '$' };
+/** What cars are priced in where it isn't the region's own currency (Poland is in "Other Europe", but not in euros). */
+const COUNTRY_CURRENCY: Record<string, Affix> = {
+  PL: { suffix: 'zł' },
+  CZ: { suffix: 'Kč' },
+  HU: { suffix: 'Ft' },
+  SE: { suffix: 'kr' },
+  NO: { suffix: 'kr' },
+  DK: { suffix: 'kr' },
+  IS: { suffix: 'kr' },
+  CH: { prefix: 'CHF ' },
+  UA: DOLLAR,
+  AU: DOLLAR,
+  NZ: DOLLAR,
+  CA: DOLLAR,
+  MX: DOLLAR,
+  AR: DOLLAR,
+  CL: DOLLAR,
+  CO: DOLLAR,
+  SG: DOLLAR,
+  BR: { prefix: 'R$ ' },
+  IN: { prefix: '₹' },
+  PK: { prefix: 'Rs ' },
+  LK: { prefix: 'Rs ' },
+  BD: { prefix: '৳' },
+  ZA: { prefix: 'R ' },
+  NG: { prefix: '₦' },
+  KE: { prefix: 'KSh ' },
+  GH: { prefix: 'GH₵ ' },
+  EG: { prefix: 'EGP ' },
+  MA: { suffix: 'MAD' },
+  JP: { prefix: '¥' },
+  CN: { prefix: '¥' },
+  KR: { prefix: '₩' },
+  MY: { prefix: 'RM ' },
+  TH: { prefix: '฿' },
+  PH: { prefix: '₱' },
+  ID: { prefix: 'Rp ' },
+  VN: { suffix: '₫' },
+  TR: { suffix: 'TL' },
+  IL: { prefix: '₪' },
+  AE: { prefix: 'AED ' },
+  SA: { prefix: 'SAR ' },
+  QA: { prefix: 'QAR ' },
+  KW: { prefix: 'KWD ' },
+  KZ: { suffix: '₸' },
+  GE: { prefix: '$' },
+};
+const countryOf = (locale: string | undefined | null) => (locale ?? '').split(/[-_]/)[1]?.toUpperCase();
+const phoneLocale = deviceLocale();
+
 /** Where the currency goes in a price field: before the number for $ and £, after it for € (like money() below). */
-export function currencyAffix(r: Region = region): { prefix?: string; suffix?: string } {
+export function currencyAffix(r: Region = region, locale: string | undefined = phoneLocale): Affix {
+  // The phone's own country, unless another region was picked in Settings.
+  const local = regionFromLocale(locale) === r ? COUNTRY_CURRENCY[countryOf(locale) ?? ''] : undefined;
+  if (local) return local;
   const sym = currencySymbol(r);
   if (!sym) return {};
   return sym === '€' ? { suffix: sym } : { prefix: sym };
 }
+
+/** The currency next to a price here, on its own ("$", "zł"). */
+export const currencyShown = (r: Region = region): string => {
+  const { prefix, suffix } = currencyAffix(r);
+  return (prefix ?? suffix ?? '').trim();
+};
 
 /** "$15,900" / "£8,500" / "8.500 €" (Romania, Europe) / "8,500" (no symbol for "other"). */
 export function money(n: number, r: Region = region): string {

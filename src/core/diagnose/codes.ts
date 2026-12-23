@@ -37,10 +37,17 @@ export function lookupCode(input: string, codes: readonly ObdCode[] = OBD_CODES)
   return manufacturer ? { kind: 'manufacturer', code, system } : { kind: 'unknown_generic', code, system };
 }
 
+/** Every full code in what was typed: "P0420, P0171", "error p 0301 after service". */
+export function codesIn(input: string): string[] {
+  return [...new Set([...input.toUpperCase().matchAll(/\b([PCBU])[ -]?([0-3][0-9A-F]{3})\b/g)].map((m) => m[1] + m[2]))];
+}
+
 /** Search by code prefix ("P03") or words in the title/system ("misfire", "oxygen"). */
 export function searchCodes(query: string, codes: readonly ObdCode[] = OBD_CODES, limit = 30): ObdCode[] {
   const q = query.trim();
   if (!q) return [];
+  const several = codesIn(q);
+  if (several.length) return several.flatMap((x) => codes.filter((c) => c.code === x));
   const asCode = normalizeCode(q);
   if (/^[PCBU][0-9A-F]{0,4}$/.test(asCode)) {
     const byCode = codes.filter((c) => c.code.startsWith(asCode));

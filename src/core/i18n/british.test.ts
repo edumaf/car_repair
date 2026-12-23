@@ -26,7 +26,7 @@ describe('English outside the US', () => {
 
   it('has no American words left in any text shown outside the US', () => {
     // Texts only shown in the US (its own selling papers and the penny test).
-    const usOnly = /DMV|lien release|US: put a penny|Low compression from worn rotor/;
+    const usOnly = /DMV|lien release|Put a penny|Low compression from worn rotor/;
     const left = all.filter((x) => !usOnly.test(x) && AMERICAN.test(englishFor(x, 'uk'))).map((x) => englishFor(x, 'uk'));
     expect(left).toEqual([]);
   });

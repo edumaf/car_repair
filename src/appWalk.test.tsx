@@ -13,6 +13,7 @@ import { setApiMode } from '@/core/api/mode';
 import { tr } from '@/core/i18n/i18n';
 import { createTestDb } from '@/db/__testutils__/nodeSqlDb';
 import { router } from '@/navigation';
+import { getListingDraft } from '@/state/listingDraft';
 
 const mockSql = createTestDb({ migrated: false });
 const mockDb = {
@@ -285,6 +286,42 @@ it('plans the sale of your own car', async () => {
   find('button', 'After the sale');
 }, 60_000);
 
+it('checks an ad on its own, then takes it along when the car is added', async () => {
+  await go('/check');
+  await side('Buying');
+  await press(/^Check an ad/, 1000);
+  expect(at()).toBe('/listing');
+  await type(0, 'https://example.com/ad/123');
+  sees(/This is only a link/);
+  await type(0, 'Golf 6 2.0 TDI, salvage title, no test drive. $7,900, 121,000 miles');
+  await press('Check the ad');
+  sees('Ask questions');
+  sees('Serious warning');
+  sees(/7,900/);
+  // Going back before adding: the ad doesn't end up on the next car.
+  await press('Add this car', 1000);
+  expect(at()).toBe('/add/model');
+  await act(async () => router.back());
+  await settle(1000);
+  expect(getListingDraft()).toBeNull();
+  await press('Add this car', 1000);
+  await type(0, 'golf 6');
+  await press(/^Volkswagen Golf, Mk6/);
+  await press(/^2\.0 TDI/);
+  await press('2011');
+  await press('Save and see the report', 2500);
+  const id = await savedCar();
+  const car = await mockSql.getFirstAsync<{ listing_text: string; asking_price: number; mileage: number }>(
+    'SELECT listing_text, asking_price, mileage FROM cars WHERE id = ?',
+    id,
+  );
+  expect(car).toEqual({ listing_text: expect.stringContaining('salvage title'), asking_price: 7900, mileage: 121000 });
+  expect(getListingDraft()).toBeNull();
+  await go(`/car/${id}/verdict`);
+  sees('Walk away');
+  await mockSql.runAsync('DELETE FROM cars WHERE id = ?', id);
+}, 60_000);
+
 it('looks up a model without adding a car', async () => {
   const cars = await mockSql.getAllAsync('SELECT id FROM cars');
   await go('/check');
@@ -312,7 +349,7 @@ it.each(['English', 'Română'])(
     await flip('Simulate Premium', true);
     const cars = [golf, altima, mine];
     for (const path of [
-      ...['/', '/check', '/diagnose', '/learn', '/paywall?placement=premium_feature', '/dev/design'],
+      ...['/', '/check', '/listing', '/diagnose', '/learn', '/paywall?placement=premium_feature', '/dev/design'],
       ...['/add/scan', '/add/vin', '/add/ymm', '/add/model', `/add/model?carId=${golf}`, '/add/model?for=parts'],
       ...['/add/model?for=look', '/add/ymm?for=look', '/look?make=BMW&entry=bmw_3_e46:3 Series', '/look?make=BMW&entry=nope'],
       ...['/look?year=2018&make=Honda&model=Civic&powertrain=gas', '/look?make=Skoda&entry=nope'],

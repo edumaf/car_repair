@@ -79,7 +79,8 @@ export function computeVerdict(input: VerdictInput): VerdictResult {
   if (criticalFlags.length) reasons.push(REASON.criticalFlag(criticalFlags.length));
   if (coverage < INCOMPLETE_COVERAGE) reasons.push(REASON.lowCoverage(Math.round(coverage * 100)));
   major.forEach((i) => reasons.push(REASON.majorProblem(i.problem)));
-  notSureCritical.forEach((i) => reasons.push(REASON.notSureCritical(i.title)));
+  if (notSureCritical.length > 2) reasons.push(REASON.notSureMany(notSureCritical.map((i) => i.title)));
+  else notSureCritical.forEach((i) => reasons.push(REASON.notSureCritical(i.title)));
   if (majorFlags.length) reasons.push(REASON.majorFlag(majorFlags.length));
   minor.forEach((i) => reasons.push(REASON.minorProblem(i.problem)));
   if (input.pricePosition === 'above') reasons.push(REASON.priceAbove);

@@ -66,6 +66,8 @@ export const repairCostsFileSchema = z.object({
 export const listingFlagSchema = z.object({
   id,
   match: z.array(z.string().min(1)).min(1),
+  /** "No accidents as far as I know": the "no" doesn't take this one away. */
+  even_if_denied: z.boolean().optional(),
   severity: z.enum(FLAG_SEVERITIES),
   explanation: z.string().min(1),
   ask_seller: z.string().min(1),

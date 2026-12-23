@@ -41,6 +41,16 @@ export const REASON = {
       : tr('Only {pct}% of the checks are done, so there may be more to find.', { pct }),
   majorProblem: (problem: string) => tr('{problem}: can be costly.', { problem: capital(tr(problem)) }),
   notSureCritical: (title: string) => tr('{title}: important, and you weren’t sure.', { title: tr(title) }),
+  /** Many "Not sure" answers: one line that names the first few, not a line for each. */
+  notSureMany: (titles: readonly string[]) =>
+    tr('{n} important points you weren’t sure about: {points}.', {
+      n: titles.length,
+      points:
+        titles
+          .slice(0, 3)
+          .map((x) => tr(x))
+          .join(', ') + (titles.length > 3 ? '…' : ''),
+    }).replace('….', '…'),
   majorFlag: (n: number) =>
     n === 1
       ? tr('The listing has a warning sign that needs proof from the seller.')

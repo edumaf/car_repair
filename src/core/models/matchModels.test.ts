@@ -19,7 +19,7 @@ import {
   modelOfCar,
   adviceFor,
 } from './matchModels';
-import { searchAllMakes, searchGroups, searchMakes } from './searchCars';
+import { searchAllMakes, searchCars, searchGroups, searchHelp, searchMakes, shorten, typedCar } from './searchCars';
 
 describe('modelYearFromVin', () => {
   it.each([
@@ -218,6 +218,21 @@ describe('the model picker: every model once, then its generations', () => {
     }
   });
 
+  it('never lists the same car of the same years twice', () => {
+    const twice = listAllMakes().flatMap((make) =>
+      modelGroupsForMake(make).flatMap((g) =>
+        g.entries.flatMap((a, i) =>
+          g.entries.slice(i + 1).flatMap((b) => {
+            if (a.kind !== 'page' || b.kind !== 'page' || a.model.generation !== b.model.generation) return [];
+            const shared = Math.min(a.model.years[1], b.model.years[1]) - Math.max(a.model.years[0], b.model.years[0]);
+            return shared >= 2 ? [`${make} ${g.name}: ${a.model.id}, ${b.model.id}`] : [];
+          }),
+        ),
+      ),
+    );
+    expect(twice).toEqual([]);
+  });
+
   it('finds cars the way people type them', () => {
     expect(codes('BMW', 'e36')).toContain('3 Series E36');
     expect(codes('Volkswagen', 'golf 6')).toEqual(['Golf Mk6', 'Golf Variant Mk6']);
@@ -308,6 +323,79 @@ describe('the model picker: every model once, then its generations', () => {
       expect(searchMakes('mercedez')).toEqual(['Mercedes-Benz']);
       expect(searchMakes('hiundai')).toEqual(['Hyundai']);
       expect(searchMakes('zzzzz')).toEqual([]);
+    });
+
+    // The 60 critics (2026-12-22): what else people type into this box.
+    const first = (q: string) => {
+      const r = searchCars(q, 30, false, 2026);
+      const x = r.cars[0];
+      return x ? `${x.make} ${x.entry.kind === 'page' ? x.entry.model.model : x.entry.name.name}` : (r.makes[0] ?? r.help);
+    };
+    it.each([
+      ['yamaha', 'other_vehicle'],
+      ['cbr 600', 'other_vehicle'],
+      ['r1200gs', 'other_vehicle'],
+      ['tractor', 'other_vehicle'],
+      ['scooter', 'other_vehicle'],
+      ['camion', 'other_vehicle'],
+      ['AB12 CDE', 'plate'],
+      ['B 123 ABC', 'plate'],
+      ['cj-12-abc', 'plate'],
+      ['suv', 'words'],
+      ['mașină de familie', 'words'],
+      ['7 locuri', 'words'],
+      ['diesel automat', 'words'],
+      ['🚗', 'words'],
+      ['4x4', 'Lada 4x4'],
+      ['supra', 'Toyota Supra'],
+      ['cupra', 'Cupra'],
+      ['beetle', 'Volkswagen Beetle'],
+      ['broscuta', 'Volkswagen Beetle'],
+      ['miata', 'Mazda MX-5'],
+      ['evo 8', 'Mitsubishi Lancer Evolution'],
+      ['golf!!!', 'Volkswagen Golf'],
+      ['up!', 'Volkswagen up!'],
+      ['cr v', 'Honda CR-V'],
+      ['landrover discovery', 'Land Rover Discovery'],
+      ['лада', 'Lada'],
+      ['бмв 320', 'BMW 3 Series'],
+      ['golf 1', 'Volkswagen Golf Mk1'],
+      ['w123', 'Mercedes-Benz W123 (200-300)'],
+      ['holden commodore', 'Holden Commodore'],
+      ['tata nexon', 'Tata Nexon'],
+      ['tank 300', 'Great Wall Tank 300'],
+      ['swift', 'Suzuki Swift'],
+      ['duster 7 locuri', 'Dacia Duster'],
+      ['kia ev 6', 'Kia EV6'],
+    ])('"%s" → %s', (q, answer) => expect(first(q)).toBe(answer));
+
+    it('shows only what was typed exactly when something is', () => {
+      expect(searchCars('supra').makes).toEqual([]);
+      expect(searchCars('cupra').cars).toEqual([]);
+      expect(searchCars('').makes).toEqual(listAllMakes());
+    });
+
+    it('never takes a car on the list for a plate, a motorbike or a wish', () => {
+      const wrong = listAllMakes().flatMap((make) =>
+        modelGroupsForMake(make)
+          .map((g) => `${make} ${g.name}`)
+          .filter((name) => searchCars(name, 1).help !== null),
+      );
+      expect(wrong).toEqual([]);
+      expect(searchHelp('')).toBeNull();
+      expect(searchHelp('golf 5')).toBeNull();
+    });
+
+    it('fills in “my car isn’t listed” from what was typed', () => {
+      expect(typedCar('vw brasilia 1975')).toEqual({ make: 'Volkswagen', model: 'Brasilia', year: '1975' });
+      expect(typedCar('land rover x 2020')).toEqual({ make: 'Land Rover', model: 'X', year: '2020' });
+      expect(typedCar('bristol fighter')).toEqual({ make: 'Bristol', model: 'Fighter', year: '' });
+      expect(typedCar('AB12 CDE')).toEqual({ make: '', model: '', year: '' });
+    });
+
+    it('cuts a pasted text before repeating it', () => {
+      expect(shorten('  golf   6 ')).toBe('golf 6');
+      expect(shorten('x'.repeat(200))).toHaveLength(41);
     });
 
     it('finds every car on the list by its own name', () => {

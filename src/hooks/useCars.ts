@@ -6,6 +6,7 @@ import { photosOfCar } from '@/db/answersRepository';
 import { getDb, saveSide } from '@/db/db';
 import { deletePhotoFile } from '@/media/photos';
 import { sideOf } from '@/core/side';
+import { getListingDraft, setListingDraft } from '@/state/listingDraft';
 
 export const carKeys = {
   all: ['cars'] as const,
@@ -26,8 +27,10 @@ export function useCar(id: string | undefined) {
 export function useCreateCar() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: NewCar) => createCar(getDb(), input),
+    // An ad checked just before adding the car goes with it.
+    mutationFn: (input: NewCar) => createCar(getDb(), { listingText: getListingDraft()?.text ?? null, ...input }),
     onSuccess: async (_, input) => {
+      setListingDraft(null);
       await saveSide(input.purpose === 'sell' ? 'sell' : 'buy'); // the garage opens where the new car is
       return qc.invalidateQueries({ queryKey: carKeys.all });
     },

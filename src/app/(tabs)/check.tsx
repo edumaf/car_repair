@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { listingClient } from '@/core/api/clients';
@@ -20,6 +21,7 @@ import { openLookUp } from '@/features/model/openLookUp';
 import { useFlags } from '@/hooks/useFlags';
 import { router } from '@/navigation';
 import { setFlags } from '@/state/appFlags';
+import { setListingDraft } from '@/state/listingDraft';
 
 /** Where the VIN is: a car outline with the two usual spots marked in road-paint yellow. */
 function VinSpots() {
@@ -40,6 +42,9 @@ export default function CheckScreen() {
   const { adding } = useFlags();
   const selling = adding === 'sell';
   const [reading, setReading] = useState(false);
+
+  // An ad on its way into a car stays with that car only.
+  useFocusEffect(useCallback(() => setListingDraft(null), []));
 
   // VIN photo → our server reads the 17 characters (free, daily cap) → the user checks them on the VIN screen.
   const readVinPhoto = async (source: PhotoSource) => {
@@ -122,6 +127,17 @@ export default function CheckScreen() {
         Just looking?
       </AppText>
       <Card>
+        {selling ? null : (
+          <>
+            <Row
+              icon="newspaper-outline"
+              title="Check an ad"
+              subtitle="Paste its text and see the warning signs"
+              onPress={() => router.push('/listing')}
+            />
+            <Divider />
+          </>
+        )}
         <Row icon="book-outline" title="Look up a model" subtitle="Known problems and recalls, without adding a car" onPress={openLookUp} />
       </Card>
       <AppText variant="caption" tone="muted">

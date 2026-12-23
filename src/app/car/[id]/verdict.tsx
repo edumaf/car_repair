@@ -129,6 +129,7 @@ export default function VerdictScreen() {
   const checked = Math.round(result.coverage * inspection.entries.length);
   // After the quick check the full verdict still waits, but its problems are already worth talking about.
   const quick = progress(inspection.quick, answers);
+  const quickUnsure = inspection.quick.filter((e) => answers[e.item.id] === 'not_sure').length;
   const allTouched = progress(inspection.entries, answers).touched;
   const quickDone = result.verdict === 'INCOMPLETE' && quick.touched === quick.total && quick.checked > 0;
   // A good verdict says which parts of the car it doesn't cover ("Test drive").
@@ -159,12 +160,16 @@ export default function VerdictScreen() {
           <AppText variant="heading">
             {result.problemItems.length
               ? plural(result.problemItems.length, 'Quick check done: 1 problem found', 'Quick check done: {n} problems found')
-              : 'Quick check done: no problems found'}
+              : quickUnsure
+                ? tr('Quick check done: you weren’t sure about {n} of {total} points', { n: quickUnsure, total: quick.total })
+                : 'Quick check done: no problems found'}
           </AppText>
           <AppText variant="label" tone="muted">
             {result.problemItems.length
               ? 'That’s already enough to ask for a lower price. Before you pay, do the full check too: it looks at things the quick one skips.'
-              : 'A good first sign, not a verdict. Before you pay, do the full check too: it looks at things the quick one skips.'}
+              : quickUnsure
+                ? 'That’s fine, but it means they aren’t checked. Look at them again with someone who knows cars, or have a mechanic check them before you pay.'
+                : 'A good first sign, not a verdict. Before you pay, do the full check too: it looks at things the quick one skips.'}
           </AppText>
         </Card>
       ) : null}

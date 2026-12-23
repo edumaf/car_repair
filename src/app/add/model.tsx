@@ -4,9 +4,10 @@
 // (nothing is saved to the garage) and swaps itself for that car's parts. With for=look it only picks a model and
 // opens its page (/look), which comes back here with make + entry to add that car.
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { makeModel } from '@/core/models/carName';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { CarModel, Engine } from '@/core/data/knowledgeSchema';
@@ -26,7 +27,7 @@ import {
   yearsFor,
   type ModelGroup,
 } from '@/core/models/matchModels';
-import { searchAllMakes, searchGroups, searchMakes } from '@/core/models/searchCars';
+import { searchCars, searchGroups, shorten, typedCar, type SearchHelp } from '@/core/models/searchCars';
 import { partsCarToParams } from '@/core/parts/params';
 import { partsCarTitle, type PartsCar } from '@/core/parts/parts';
 import type { Powertrain } from '@/core/types';
@@ -113,8 +114,26 @@ function Row({
   );
 }
 
+/** What to say when the words name no car: a motorbike, a number plate, or "family car". */
+const HELP: Record<SearchHelp, string> = {
+  plate: 'That looks like a license plate. We can’t look a car up by its plate: type the make and model, or use the VIN.',
+  other_vehicle:
+    'This app is for cars, vans and pickups. It doesn’t cover motorcycles, heavy trucks, tractors or trailers. For a camper, pick the van it’s built on.',
+  words: 'Type the name of a car, for example {example}. Or type only the make to see its models.',
+};
+function NotACar({ help, example, onVin }: { help: SearchHelp; example: string; onVin?: () => void }) {
+  return (
+    <View style={{ gap: space.md, marginBottom: space.md }}>
+      <AppText variant="body" tone="muted">
+        {tr(HELP[help], { example })}
+      </AppText>
+      {help === 'plate' && onVin ? <Button label="Type the VIN" icon="keypad-outline" kind="secondary" onPress={onVin} /> : null}
+    </View>
+  );
+}
+
 /** "Renault Trafic · 3rd gen", the generation in the app's language. */
-const titleOf = (m: CarModel) => [`${m.make} ${m.model}`, trGen(m.generation)].filter(Boolean).join(' · ');
+const titleOf = (m: CarModel) => [makeModel(m.make, m.model), trGen(m.generation)].filter(Boolean).join(' · ');
 type Entry = ModelGroup['entries'][number];
 const posBetween = (before: boolean, after: boolean): Pos => (before ? (after ? 'middle' : 'last') : after ? 'first' : 'only');
 const entryYears = (e: Entry): [number, number | null] => (e.kind === 'page' ? e.model.years : e.name.years);
@@ -147,7 +166,7 @@ export default function PickModel() {
   }, [forParts, forLook, nav]);
   // The search over every make needs its lists built once: do it while the screen is still, not at the first letter.
   useEffect(() => {
-    const warm = setTimeout(() => searchAllMakes('warm'), 500);
+    const warm = setTimeout(() => searchCars('warm'), 500);
     return () => clearTimeout(warm);
   }, []);
   const vinMatch = useMemo(() => (p.vin ? findModelsByVin(p.vin) : null), [p.vin]);
@@ -180,6 +199,10 @@ export default function PickModel() {
   const [unsureFuel, setUnsureFuel] = useState<Powertrain | null>(null);
   const create = useCreateCar();
   const update = useUpdateCar(p.carId ?? '');
+
+  // The letters show at once; the list follows a moment later, so typing never waits for the search.
+  const later = useDeferredValue(search);
+  const found = useMemo(() => searchCars(later, 30, region === 'uk'), [later, region]);
 
   const vinCandidates = new Set(vinMatch?.candidates.map((m) => m.id) ?? []);
   const s = search.trim().toLowerCase();
@@ -316,6 +339,9 @@ export default function PickModel() {
     </View>
   );
 
+  const adding = !attaching && !forLook && !forParts;
+  const typeVin = () => router.push('/add/vin');
+
   const searchBox = (placeholder: string, params?: Record<string, string>) => (
     <SearchBox value={search} onChange={setSearch} placeholder={placeholder} vars={params} />
   );
@@ -327,8 +353,9 @@ export default function PickModel() {
       onPress={() => {
         setManual((m) => ({
           ...m,
-          make: make?.split(' / ')[0] ?? m.make,
-          model: '',
+          // What was searched for is most of what the form asks.
+          ...(make ? { model: '' } : typedCar(search)),
+          ...(make ? { make: make.split(' / ')[0] } : {}),
           bodies: [...BODY_TYPES],
           body: null,
           engine: { engine: null, fuel: 'gas', size: null },
@@ -374,13 +401,13 @@ export default function PickModel() {
 
   if (step === 'make') {
     // A search finds makes and, straight away, cars: "golf 6", "bmw e36" (when linking a saved car, pages only).
-    const makes = searchMakes(search);
-    const cars = searchAllMakes(search, 30, region === 'uk').filter((x) => !attaching || x.entry.kind === 'page');
+    const { makes } = found;
+    const cars = found.cars.filter((x) => !attaching || x.entry.kind === 'page');
     const items = [
       ...makes.map((name) => ({ key: name, title: name, make: name, entry: null as Entry | null })),
       ...cars.map((x) => ({
         key: `${x.make}:${entryKey(x.entry)}`,
-        title: `${x.make.split(' / ')[0]} ${entryName(x.entry)}`,
+        title: makeModel(x.make.split(' / ')[0], entryName(x.entry)),
         make: x.make,
         entry: x.entry,
       })),
@@ -418,11 +445,15 @@ export default function PickModel() {
           />
         )}
         ListEmptyComponent={
-          <AppText variant="label" tone="muted" style={{ marginBottom: space.md }}>
-            {tr('No car matches “{search}”.', { search: search.trim() })}
-          </AppText>
+          found.help ? (
+            <NotACar help={found.help} example={region === 'us' ? 'Civic, F-150' : 'Golf, Duster'} onVin={adding ? typeVin : undefined} />
+          ) : (
+            <AppText variant="label" tone="muted" style={{ marginBottom: space.md }}>
+              {tr('No car matches “{search}”.', { search: shorten(search) })}
+            </AppText>
+          )
         }
-        ListFooterComponent={attaching || forLook ? undefined : notListed}
+        ListFooterComponent={!adding || found.help ? undefined : notListed}
       />
     );
   }
@@ -485,7 +516,7 @@ export default function PickModel() {
         }}
         ListEmptyComponent={
           <AppText variant="label" tone="muted" style={{ marginBottom: space.md }}>
-            {tr('No {make} model matches “{search}”.', { make, search: search.trim() })}
+            {tr('No {make} model matches “{search}”.', { make, search: shorten(search) })}
           </AppText>
         }
         ListFooterComponent={
@@ -508,7 +539,7 @@ export default function PickModel() {
   if (step === 'generation' && make && group) {
     return (
       <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.list}>
-        {header('Which generation?', `${make.split(' / ')[0]} ${group.name}`)}
+        {header('Which generation?', makeModel(make.split(' / ')[0], group.name))}
         <AppText variant="label" tone="muted">
           Pick it by the year. Years can overlap when the new model came out.
         </AppText>
@@ -590,7 +621,7 @@ export default function PickModel() {
             <AppText variant="overline" tone="brand">
               From your VIN
             </AppText>
-            <AppText variant="title">{`${model.make} ${model.model} ${trGen(model.generation)}`.trim()}</AppText>
+            <AppText variant="title">{`${makeModel(model.make, model.model)} ${trGen(model.generation)}`.trim()}</AppText>
             <AppText variant="label" tone="muted">
               {vinMatch?.year
                 ? tr('Built {years} · probably {year}', { years: yearsLabel(model), year: vinMatch.year })
@@ -733,7 +764,7 @@ export default function PickModel() {
       <FormScroll contentContainerStyle={styles.list}>
         <CarHeader
           overline="You picked"
-          title={[year, model.make, model.model].filter(Boolean).join(' ')}
+          title={[year, makeModel(model.make, model.model)].filter(Boolean).join(' ')}
           trim={model.generation || null}
           engineDesc={engine ? (isFuelOnlyEngine(engine.name) ? fuelLabel(engine.fuel, region) : engine.name) : tr('Engine not chosen')}
           powertrain={engine?.fuel ?? unsureFuel ?? (askFuel ? null : model.engines[0].fuel)}
@@ -744,9 +775,9 @@ export default function PickModel() {
         {sisters.length > 1 ? (
           <ChoiceChips
             label="Which model?"
-            choices={sisters.map((c) => ({ value: `${c.make} ${c.model}`, label: `${c.make} ${c.model}` }))}
-            value={`${model.make} ${model.model}`}
-            onChange={(v) => setModel(sisters.find((c) => `${c.make} ${c.model}` === v) ?? model)}
+            choices={sisters.map((c) => ({ value: makeModel(c.make, c.model), label: makeModel(c.make, c.model) }))}
+            value={makeModel(model.make, model.model)}
+            onChange={(v) => setModel(sisters.find((c) => makeModel(c.make, c.model) === v) ?? model)}
           />
         ) : null}
         {pageBodies.length > 1 ? <BodyChoice bodies={pageBodies} value={pageBody} onChange={setPageBody} /> : null}

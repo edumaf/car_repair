@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import guideJson from '../../../data/selling_guide.json';
 import { REGIONS, type Region } from '../region';
+import type { Powertrain } from '../types';
 
 const text = z.string().min(1);
 const region = z.enum(['us', 'uk', 'ro', 'eu', 'other']);
@@ -35,6 +36,12 @@ export const sellingSteps = (r: Region): SellingStep[] => {
   const order = { before: 0, sale: 1, after: 2 };
   return SELLING_GUIDE.steps.filter((s) => s.regions.includes(r)).sort((a, b) => order[a.when] - order[b.when]);
 };
+
+/** What buyers ask. An electric car has no oil to change. */
+export const buyerQuestions = (powertrain: Powertrain): string[] =>
+  SELLING_GUIDE.buyer_questions.map((q) =>
+    powertrain === 'ev' && /oil change/.test(q) ? 'When was the last service, and is there an invoice?' : q,
+  );
 
 /** Problems in the file (empty = fine), for the tests. */
 export function validateSellingGuide(raw: unknown): string[] {

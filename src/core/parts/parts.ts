@@ -1,6 +1,7 @@
 // "Parts for each car": which part categories, purposes and brands apply to a car (data/parts.json). Fitment is
 // never decided here (or by AI): the app tells the user to give the parts shop or mechanic the car's VIN. Pure TS.
 import { PART_CATEGORIES } from '../data/parts';
+import { makeModel } from '../models/carName';
 import type { PartBrand, PartCategory, PartFitting, PartMarket, PartNote } from '../data/partsSchema';
 import type { Region } from '../region';
 import type { Powertrain } from '../types';
@@ -121,7 +122,7 @@ export function partsForCar(
 
 /** "2011 Volkswagen Golf" (+ generation) for headers. */
 export function partsCarTitle(car: PartsCar): string {
-  return [car.year, car.make, car.model].filter((x) => x != null && x !== '').join(' ');
+  return [car.year, makeModel(car.make, car.model)].filter(Boolean).join(' ');
 }
 
 export const TIER_LEVEL: Record<PartBrand['tier'], 1 | 2 | 3> = { budget: 1, mid: 2, premium: 3 };

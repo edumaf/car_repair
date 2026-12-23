@@ -1,5 +1,6 @@
 // Cars the user is checking (the `cars` table). The vehicle report is stored with the car so it works offline.
 import type { Car, CarPurpose, CarStatus, MileageUnit, Powertrain, SellerType } from '@/core/types';
+import { makeModel } from '@/core/models/carName';
 import type { VehicleReport } from '@/core/vehicle/types';
 
 import { newId } from './ids';
@@ -96,6 +97,8 @@ export interface NewCar {
   modelId?: string | null;
   engineId?: string | null;
   purpose?: CarPurpose;
+  /** The ad checked before the car was added. */
+  listingText?: string | null;
 }
 
 export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Promise<string> {
@@ -103,8 +106,8 @@ export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Pro
   const d = input.report.decode;
   await db.runAsync(
     `INSERT INTO cars (id, created_at, updated_at, vin, year, make, model, trim, body, powertrain, engine_desc, drive,
-       asking_price, mileage, seller_type, status, vehicle_report_json, mileage_unit, model_id, engine_id, purpose)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'considering', ?, ?, ?, ?, ?)`,
+       asking_price, mileage, seller_type, status, vehicle_report_json, mileage_unit, model_id, engine_id, purpose, listing_text)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'considering', ?, ?, ?, ?, ?, ?)`,
     id,
     now,
     now,
@@ -125,6 +128,7 @@ export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Pro
     input.modelId ?? null,
     input.engineId ?? null,
     input.purpose ?? 'buy',
+    input.listingText ?? null,
   );
   return id;
 }
@@ -205,5 +209,5 @@ export async function deleteCar(db: SqlDb, id: string): Promise<void> {
 /** "2018 Honda Civic EX" (or the nickname). */
 export function carTitle(car: Pick<Car, 'year' | 'make' | 'model'> & { nickname?: string | null }): string {
   if (car.nickname) return car.nickname;
-  return [car.year, car.make, car.model].filter(Boolean).join(' ') || 'Unknown car';
+  return [car.year, makeModel(car.make, car.model)].filter(Boolean).join(' ') || 'Unknown car';
 }

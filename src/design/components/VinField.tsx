@@ -24,12 +24,14 @@ export function VinField({
   onChange,
   autoFocus,
   onSubmit,
+  onBlur,
 }: {
   value: string;
   onChange: (v: string) => void;
   autoFocus?: boolean;
   /** Enter on the keyboard: look the VIN up (the field closes the keyboard either way). */
   onSubmit?: () => void;
+  onBlur?: () => void;
 }) {
   const t = useTheme();
   const [width, setWidth] = useState(0);
@@ -86,6 +88,7 @@ export function VinField({
             returnKeyType="search"
             submitBehavior="blurAndSubmit"
             onSubmitEditing={onSubmit}
+            onBlur={onBlur}
             allowFontScaling={false}
             accessibilityLabel={tr('VIN, 17 characters')}
             accessibilityHint={message ?? undefined}

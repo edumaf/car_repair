@@ -43389,7 +43389,7 @@
    "generation": "",
    "years": [
     2007,
-    2009
+    2010
    ],
    "markets": [
     "eu",
@@ -75225,18 +75225,6 @@
       2006,
       2009
      ]
-    },
-    {
-     "make": "Opel",
-     "model": "GT",
-     "generation": "",
-     "years": [
-      2007,
-      2010
-     ],
-     "engines": [
-      "e2"
-     ]
     }
    ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
@@ -82308,26 +82296,6 @@
    ],
    "buying_tips": [
     "At this age, condition matters more than the engine: look hard for rust and service history"
-   ],
-   "names": [
-    {
-     "make": "Toyota",
-     "model": "Tercel",
-     "generation": "3rd-5th gen",
-     "years": [
-      1987,
-      1999
-     ]
-    },
-    {
-     "make": "Toyota",
-     "model": "Paseo",
-     "generation": "",
-     "years": [
-      1991,
-      1999
-     ]
-    }
    ],
    "review": "2026-12 classics: AI-drafted, needs the mechanic review"
   },

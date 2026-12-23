@@ -47,6 +47,13 @@ function headline(car: CarRecord, d: Deal): { top: string; value: string | null;
   const top = tr('Before you buy');
   if (d.payAtMost === null)
     return { top, value: null, text: tr('What can you sell it for? Write it below and see the most you can pay.'), tone: 'plain' };
+  if (d.payAtMost === 0)
+    return {
+      top,
+      value: null,
+      text: tr('Nothing is left to pay for the car: the costs and the profit you want add up to all you can sell it for.'),
+      tone: 'stop',
+    };
   const over = car.askingPrice === null ? null : car.askingPrice - d.payAtMost;
   // Never a green "the price fits" on a car the checks say to leave.
   if (car.verdict === 'WALK_AWAY')

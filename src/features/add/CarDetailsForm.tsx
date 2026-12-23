@@ -1,7 +1,7 @@
 // Optional details when adding a car: asking price, mileage (in the region's unit), seller type.
 import { View } from 'react-native';
 
-import { currencyAffix, defaultMileageUnit, formatNumber } from '@/core/region';
+import { currencyAffix, defaultMileageUnit, formatNumber, getRegion } from '@/core/region';
 import type { CarPurpose, MileageUnit, SellerType } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
@@ -10,6 +10,7 @@ import { TextField } from '@/design/components/TextField';
 import { space } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
 import { getFlags } from '@/state/appFlags';
+import { getListingDraft } from '@/state/listingDraft';
 import { tr } from '@/core/i18n/i18n';
 
 export interface CarDetails {
@@ -19,8 +20,16 @@ export interface CarDetails {
   seller: SellerType | 'me';
 }
 
-/** Nothing filled in yet, except who is selling when it's their own car. */
-export const newDetails = (): CarDetails => ({ price: '', mileage: '', seller: getFlags().adding === 'sell' ? 'me' : 'unknown' });
+/** Nothing filled in yet, except who is selling when it's their own car, and what an ad they just checked says. */
+export const newDetails = (): CarDetails => {
+  const ad = getListingDraft();
+  const sameUnit = !ad?.mileageUnit || ad.mileageUnit === defaultMileageUnit(getRegion());
+  return {
+    price: ad?.askingPrice ? String(ad.askingPrice) : '',
+    mileage: ad?.mileage && sameUnit ? String(ad.mileage) : '',
+    seller: getFlags().adding === 'sell' ? 'me' : 'unknown',
+  };
+};
 
 /** The seller choice as it is saved with the car. */
 export const sellerValues = (seller: CarDetails['seller']): { sellerType: SellerType; purpose: CarPurpose } =>

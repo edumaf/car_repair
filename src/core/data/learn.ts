@@ -2,6 +2,7 @@
 import { z } from 'zod';
 
 import learnJson from '../../../content/learn.json';
+import type { Region } from '../region';
 
 export const guideSchema = z.object({
   id: z.string().regex(/^[a-z0-9_]+$/),
@@ -14,6 +15,11 @@ export const guideSchema = z.object({
         heading: z.string().optional(),
         text: z.array(z.string().min(1)).optional(),
         bullets: z.array(z.string().min(1)).optional(),
+        /** Only shown in these regions (coins, papers); everywhere when missing. */
+        regions: z
+          .array(z.enum(['us', 'uk', 'ro', 'eu', 'other']))
+          .min(1)
+          .optional(),
       }),
     )
     .min(1),
@@ -26,4 +32,6 @@ export const learnFileSchema = z.object({
 export type Guide = z.infer<typeof guideSchema>;
 export const rawLearn: unknown = learnJson;
 export const GUIDES: readonly Guide[] = (learnJson as unknown as z.infer<typeof learnFileSchema>).guides;
+/** A guide's sections for one region: a reader in Romania doesn't need the US papers. */
+export const guideSections = (g: Guide, region: Region) => g.sections.filter((s) => !s.regions || s.regions.includes(region));
 export const getGuide = (id: string) => GUIDES.find((g) => g.id === id);

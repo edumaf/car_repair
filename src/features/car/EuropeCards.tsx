@@ -114,8 +114,8 @@ export function EuRecallsCard({ recalls }: { recalls: EuRecall[] }) {
   );
 }
 
-/** One bar with its share: this model, or the average car of the same age. */
-function ShareBar({ label, pct, max, strong }: { label: string; pct: number; max: number; strong?: boolean }) {
+/** One bar out of 100, so 23% looks like 23%: this model, or the average car of the same age. */
+function ShareBar({ label, pct, strong }: { label: string; pct: number; strong?: boolean }) {
   const t = useTheme();
   return (
     <View style={{ gap: space.xs }} accessible accessibilityLabel={`${tr(label)}: ${pct}%`}>
@@ -128,7 +128,7 @@ function ShareBar({ label, pct, max, strong }: { label: string; pct: number; max
         </AppText>
       </View>
       <View style={[styles.track, { backgroundColor: t.sunken }]}>
-        <View style={[styles.fill, { width: `${Math.max(3, (pct / max) * 100)}%`, backgroundColor: strong ? t.brand : t.faint }]} />
+        <View style={[styles.fill, { width: `${Math.max(2, pct)}%`, backgroundColor: strong ? t.brand : t.faint }]} />
       </View>
     </View>
   );
@@ -143,11 +143,10 @@ const times = (pct: number, avg: number) => {
 
 export function YearlyTestCard({ stat }: { stat: InspectionStat }) {
   const t = useTheme();
-  const max = Math.max(stat.fail, stat.avg) * 1.15;
   return (
     <Card>
-      <ShareBar label="This model" pct={stat.fail} max={max} strong />
-      <ShareBar label="Average car of the same age" pct={stat.avg} max={max} />
+      <ShareBar label="This model" pct={stat.fail} strong />
+      <ShareBar label="Average car of the same age" pct={stat.avg} />
       {stat.worse.length ? (
         <>
           <Divider />

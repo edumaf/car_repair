@@ -6,40 +6,31 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } 
 import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { listingClient, vehicleClient } from '@/core/api/clients';
-import { aiIsSample } from '@/core/api/mode';
-import { ApiError, type VehicleLookup } from '@/core/api/types';
-import { isOnlyLink } from '@/core/listing/onlyLink';
-import { listingFlagsForCar } from '@/core/listing/fieldFlags';
-import { listingFacts } from '@/core/listing/listingFacts';
-import { listingOverall } from '@/core/listing/matchListingFlags';
-import type { PriceCheckResult } from '@/core/price/priceCheck';
-import { currencySymbol, formatDate, formatNumber, historyLinks, money } from '@/core/region';
+import { vehicleClient } from '@/core/api/clients';
+import { type VehicleLookup } from '@/core/api/types';
+import { formatDate, historyLinks } from '@/core/region';
 import { fuelLabel } from '@/core/vehicle/labels';
 import { mergeReport } from '@/core/vehicle/mergeReport';
-import { carTitle, type CarRecord } from '@/db/carsRepository';
+import { carTitle } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
-import { FLAG_COLOR, flagTagLabel } from '@/features/car/listingFlagStyle';
 import { ProblemAreasCard, RecallsCard, SafetyCard } from '@/features/car/UsReportCards';
 import { Divider, Row } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
-import { Tag } from '@/design/components/Tag';
-import { TextField } from '@/design/components/TextField';
 import { space, useTheme } from '@/design/tokens';
 import { saveFlag } from '@/db/db';
+import { ListingCard } from '@/features/listing/ListingCard';
 import { ModelCard } from '@/features/model/ModelCard';
 import { useKeyboardShown } from '@/hooks/useKeyboardShown';
 import { usePremium } from '@/hooks/usePremium';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
-import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media/photos';
 import { getFlags } from '@/state/appFlags';
 import { useCar, useCars, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { infoLine, quoted, tr, trGen } from '@/core/i18n/i18n';
+import { infoLine, tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
@@ -57,198 +48,6 @@ import { MoneyRow } from '@/features/deal/MoneyRow';
 import { CheckStart } from '@/features/inspection/CheckStart';
 import { useCheckProgress, useStartInspection } from '@/features/inspection/useStartInspection';
 import { useFlags } from '@/hooks/useFlags';
-
-const OVERALL = {
-  looks_normal: { label: 'Looks normal', color: 'go', icon: 'checkmark-circle' },
-  ask_questions: { label: 'Ask questions', color: 'caution', icon: 'help-circle' },
-  possible_scam: { label: 'Possible scam', color: 'stop', icon: 'warning' },
-} as const;
-
-type ListingFill = { askingPrice?: number; mileage?: number; mileageUnit?: 'mi' | 'km' };
-
-/** Listing check, pasted text (CLAUDE.md §6.6): instant, on-device matching against our red-flag list. */
-function ListingCard({
-  car,
-  priceResult,
-  premium,
-  onSave,
-  onFill,
-  onTyping,
-}: {
-  car: CarRecord;
-  priceResult: PriceCheckResult | null;
-  premium: boolean;
-  onSave: (text: string | null) => void;
-  /** Asking price / mileage read from screenshots, for the fields the user hasn't filled in. */
-  onFill: (fields: ListingFill) => void;
-  /** The listing box got the keyboard: bring the card into view. */
-  onTyping: () => void;
-}) {
-  // A saved link was never an ad we could check: open the box again instead of a verdict on it.
-  const [editing, setEditing] = useState(!car.listingText || isOnlyLink(car.listingText));
-  const [text, setText] = useState(car.listingText ?? '');
-  const [reading, setReading] = useState(false);
-  const [readFrom, setReadFrom] = useState<'ai' | 'sample' | null>(null);
-  const [filled, setFilled] = useState<ListingFill | null>(null);
-  const matches = listingFlagsForCar(car, priceResult);
-  const overall = OVERALL[listingOverall(matches)];
-  const onlyLink = isOnlyLink(text);
-
-  // Screenshots of the ad → our server reads the text (Premium, CLAUDE.md §9) → the user checks it, then we match.
-  const readScreenshots = async () => {
-    if (!premium) {
-      router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
-      return;
-    }
-    let uris: string[] = [];
-    try {
-      uris = await pickScreenshots(3);
-      if (!uris.length) return;
-      setReading(true);
-      const r = await listingClient.extractListing(uris);
-      setText(r.extracted_text);
-      setReadFrom(aiIsSample() ? 'sample' : 'ai');
-      setEditing(true);
-      const fill: ListingFill = {};
-      if (car.askingPrice == null && r.fields.price) fill.askingPrice = r.fields.price;
-      if (car.mileage == null && r.fields.mileage) fill.mileage = r.fields.mileage;
-      if (Object.keys(fill).length) onFill(fill);
-    } catch (e) {
-      if (e instanceof PhotoPermissionError)
-        showAlert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
-      else if (e instanceof ApiError && e.code === 'quota_exceeded')
-        router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
-      else showAlert('Couldn’t read the screenshots', errorText(e));
-    } finally {
-      deleteTempImages(uris);
-      setReading(false);
-    }
-  };
-
-  return (
-    <Card>
-      {editing ? (
-        <>
-          <Button
-            label="Read it from screenshots"
-            icon={premium ? 'images-outline' : 'lock-closed-outline'}
-            accessibilityHint={premium ? undefined : tr('Premium feature')}
-            kind="secondary"
-            loading={reading}
-            onPress={readScreenshots}
-          />
-          {readFrom ? (
-            <AppText variant="caption" tone={readFrom === 'sample' ? 'caution' : 'muted'}>
-              {readFrom === 'sample'
-                ? 'Sample text: reading screenshots needs our server, which isn’t switched on yet.'
-                : 'Read by AI from your screenshots, which were then deleted. Check the text: AI can misread.'}
-            </AppText>
-          ) : null}
-          <TextField
-            label="Or paste the listing text"
-            multiline
-            value={text}
-            onChangeText={setText}
-            onFocus={onTyping}
-            placeholder={tr('Copy the ad’s description from Facebook Marketplace, Craigslist or a dealer site and paste it here.')}
-          />
-          {onlyLink ? (
-            <AppText variant="label" tone="caution">
-              This is only a link, and the app can’t open it. Open the ad, copy its text and paste it here.
-            </AppText>
-          ) : null}
-          <Button
-            label={!text.trim() && car.listingText ? 'Remove the listing text' : 'Check the listing'}
-            icon={!text.trim() && car.listingText ? 'trash-outline' : 'search'}
-            kind="secondary"
-            disabled={onlyLink || (!text.trim() && !car.listingText)}
-            onPress={() => {
-              const saved = text.trim() || null;
-              if (!saved) {
-                onSave(null);
-                setReadFrom(null);
-                return;
-              }
-              track('listing_check_result', {
-                overall: listingOverall(listingFlagsForCar({ ...car, listingText: saved }, priceResult)),
-                source: readFrom ? 'screenshot' : 'paste',
-              });
-              onSave(saved);
-              setEditing(false);
-              const facts = listingFacts(saved, currencySymbol());
-              const fill: ListingFill = {};
-              if (car.askingPrice == null && facts.price) fill.askingPrice = facts.price;
-              if (car.mileage == null && facts.mileage) Object.assign(fill, { mileage: facts.mileage, mileageUnit: facts.mileageUnit });
-              const any = Object.keys(fill).length > 0;
-              if (any) onFill(fill);
-              setFilled(any ? fill : null);
-            }}
-          />
-          {car.listingText ? (
-            <Button
-              label="Cancel"
-              kind="ghost"
-              onPress={() => {
-                setText(car.listingText ?? '');
-                setReadFrom(null);
-                setEditing(false);
-              }}
-            />
-          ) : null}
-          <AppText variant="caption" tone="muted">
-            Pasted text is checked on your phone. Nothing is uploaded.
-          </AppText>
-        </>
-      ) : (
-        <>
-          <Tag label={overall.label} color={overall.color} icon={overall.icon} />
-          {filled ? (
-            <AppText variant="label" tone="muted">
-              {tr('Filled in from the ad: {facts}', {
-                facts: [
-                  filled.askingPrice != null ? money(filled.askingPrice) : null,
-                  filled.mileage != null ? `${formatNumber(filled.mileage)} ${filled.mileageUnit}` : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · '),
-              })}
-            </AppText>
-          ) : null}
-          {matches.length === 0 ? (
-            <AppText variant="label" tone="muted">
-              No common warning signs in the listing text. Still meet in a safe place and see the title before you pay.
-            </AppText>
-          ) : (
-            matches.map((m) => (
-              <View key={m.flag.id} style={{ gap: space.xs }}>
-                <Divider />
-                <Tag label={flagTagLabel(m)} color={FLAG_COLOR[m.flag.severity]} />
-                {m.matched.length ? <AppText variant="bodyStrong">{m.matched.map(quoted).join(', ')}</AppText> : null}
-                <AppText variant="label">{m.flag.explanation}</AppText>
-                <AppText variant="label" tone="brand">
-                  {tr('Ask: {question}', { question: tr(m.flag.ask_seller) })}
-                </AppText>
-              </View>
-            ))
-          )}
-          {matches.length ? (
-            <AppText variant="caption" tone="muted">
-              These are common warning signs, not proof of anything. Ask the seller about them.
-            </AppText>
-          ) : null}
-          <Button
-            label="Edit the listing text"
-            kind="ghost"
-            onPress={() => {
-              setFilled(null);
-              setEditing(true);
-            }}
-          />
-        </>
-      )}
-    </Card>
-  );
-}
 
 /** Official history checks for the region (the UK's MOT); for a US car picked by name, how to see its official data. */
 function HistoryCard({ hasVin, us }: { hasVin: boolean; us: boolean }) {
@@ -461,7 +260,6 @@ export default function CarReport() {
       <ListingCard
         car={c}
         priceResult={priceResult}
-        premium={premium}
         onSave={(text) => update.mutate({ listingText: text })}
         onFill={(fields) => update.mutate(fields)}
         onTyping={() => setTimeout(() => jump('listing'), 250)}
@@ -634,7 +432,11 @@ export default function CarReport() {
           <AppText tone="muted">No report saved yet. Pull down to load it.</AppText>
         )}
         {moneyFirst ? null : moneyCard}
-        <Pressable accessibilityRole="button" onPress={confirmDelete} style={({ pressed }) => [styles.remove, pressed && { opacity: 0.6 }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr('Remove from garage')}
+          onPress={confirmDelete}
+          style={({ pressed }) => [styles.remove, pressed && { opacity: 0.6 }]}>
           <Ionicons name="trash-outline" size={16} color={t.faint} />
           <AppText variant="label" tone="faint">
             Remove from garage

@@ -41,9 +41,9 @@ function isDenied(phrase: string, before: string): boolean {
 }
 
 /** Which mention of the phrase counts (0 = the first one), or -1 when there is none or each one is denied. */
-function mention(hay: string, phrase: string): number {
+function mention(hay: string, phrase: string, evenIfDenied = false): number {
   const re = new RegExp(`(?<![a-z0-9])${escape(phrase).replace(/ /g, '\\s')}(?![a-z0-9])`, 'g');
-  return [...hay.matchAll(re)].findIndex((m) => !isDenied(phrase, hay.slice(Math.max(0, m.index - 60), m.index)));
+  return [...hay.matchAll(re)].findIndex((m) => evenIfDenied || !isDenied(phrase, hay.slice(Math.max(0, m.index - 60), m.index)));
 }
 
 /** That mention as the ad wrote it ("Mașina e în depozit"), not cleaned up like the text we search. */
@@ -63,7 +63,7 @@ export function matchListingFlags(text: string, flags: readonly ListingFlag[] = 
   for (const flag of flags) {
     const matched = flag.match.flatMap((m) => {
       const phrase = clean(m);
-      const nth = mention(hay, phrase);
+      const nth = mention(hay, phrase, flag.even_if_denied);
       return nth < 0 ? [] : [asWritten(text, phrase, nth)];
     });
     if (matched.length) out.push({ flag, matched });

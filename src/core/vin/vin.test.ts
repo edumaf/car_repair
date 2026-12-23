@@ -1,4 +1,4 @@
-import { sameVin, checkVin, computeCheckDigit, groupVin, maskVin, normalizeVin, vinFromBarcode, vinProblemMessage } from './vin';
+import { sameVin, checkVin, computeCheckDigit, groupVin, maskVin, normalizeVin, vinFromBarcode, vinIn, vinProblemMessage } from './vin';
 
 describe('computeCheckDigit', () => {
   it.each([
@@ -88,4 +88,11 @@ describe('vinFromBarcode', () => {
     expect(vinFromBarcode('hello world')).toBeNull();
     expect(vinFromBarcode('GVWR 3900 LB TYPE PASSENGER CAR 2019 BLACK')).toBeNull();
   });
+});
+
+it('finds a VIN written in an ad, and nothing else', () => {
+  expect(vinIn('Honda Accord, VIN: 1hgcm82633a004352, clean')).toBe('1HGCM82633A004352');
+  expect(vinIn('Golf 6, serie WVWZZZ1KZBW000001. Sun la 0722 123 456')).toBe('WVWZZZ1KZBW000001');
+  expect(vinIn('Call 12345678901234567 or see AUTOMATTRANSMSSN')).toBeNull();
+  expect(vinIn('No VIN here')).toBeNull();
 });
