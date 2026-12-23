@@ -86,15 +86,15 @@ export function ListingCard({
           setReadFrom(from);
           fill(fields);
         }}
-        onTyping={onTyping}
-      />
-      <Button
-        label={removing ? 'Remove the listing text' : 'Check the listing'}
-        icon={removing ? 'trash-outline' : 'search'}
-        kind="secondary"
-        disabled={isOnlyLink(text) || (!text.trim() && !removing)}
-        onPress={check}
-      />
+        onTyping={onTyping}>
+        <Button
+          label={removing ? 'Remove the listing text' : 'Check the listing'}
+          icon={removing ? 'trash-outline' : 'search'}
+          kind="secondary"
+          disabled={isOnlyLink(text) || (!text.trim() && !removing)}
+          onPress={check}
+        />
+      </ListingBox>
       {car.listingText ? (
         <Button
           label="Cancel"

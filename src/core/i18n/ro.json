@@ -584,10 +584,10 @@
   "Sample VIN: reading photos needs our server, which isn’t switched on yet.": "VIN de test: citirea pozelor are nevoie de serverul nostru, care nu e pornit încă.",
   "Read by AI from your photo (then deleted). Check every character against the sticker before you look it up.": "Citit de AI din poza ta (apoi ștearsă). Verifică fiecare caracter cu eticheta înainte să cauți.",
   "Couldn’t read the screenshots": "Nu am putut citi capturile de ecran",
-  "Read it from screenshots": "Citește-l din capturi de ecran",
+  "Or read it from screenshots": "Sau din capturi de ecran",
   "Sample text: reading screenshots needs our server, which isn’t switched on yet.": "Text de test: citirea capturilor are nevoie de serverul nostru, care nu e pornit încă.",
   "Read by AI from your screenshots, which were then deleted. Check the text: AI can misread.": "Citit de AI din capturile tale, care au fost apoi șterse. Verifică textul: AI-ul poate greși.",
-  "Or paste the listing text": "Sau lipește textul anunțului",
+  "Paste the listing text": "Lipește textul anunțului",
   "Ask: {question}": "Întreabă: {question}",
   "Couldn’t read the screenshot": "Nu am putut citi captura de ecran",
   "Ask why it’s so cheap": "Întreabă de ce e atât de ieftină",
@@ -1255,10 +1255,11 @@
   "That looks like a license plate. We can’t look a car up by its plate: type the VIN, or pick the make and model.": "Pare un număr de înmatriculare. Nu putem căuta o mașină după număr: scrie seria VIN sau alege marca și modelul.",
   "What the ad says": "Ce spune anunțul",
   "We look at the words in the ad. Only seeing the car tells you what it’s really like.": "Ne uităm la cuvintele din anunț. Cum e mașina cu adevărat vezi doar la fața locului.",
-  "Scams, hidden damage, missing papers: see the warning signs before you call or drive there.": "Țepe, avarii ascunse, acte lipsă: vezi semnele de avertizare înainte să suni sau să mergi la ea.",
   "In the ad: {facts}": "În anunț: {facts}",
   "Add this car": "Adaugă mașina asta",
   "The ad goes with it, and you see the known problems of that model.": "Anunțul rămâne la ea și vezi problemele cunoscute ale modelului.",
   "Check another ad": "Verifică alt anunț",
-  "Check the ad": "Verifică anunțul"
+  "Check the ad": "Verifică anunțul",
+  "Scams, hidden damage, missing papers: paste the ad and see its warning signs.": "Țepe, avarii ascunse, acte lipsă: lipește anunțul și vezi semnele de avertizare.",
+  "Before you call the seller": "Înainte să suni vânzătorul"
 }

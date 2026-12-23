@@ -13,6 +13,8 @@ interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   prefix?: string;
   suffix?: string;
   hint?: string;
+  /** Multi-line boxes: how many lines are there before it grows. */
+  lines?: number;
 }
 
 /** Number fields keep digits and separators ("£1,000" pasted next to our own £), and not more than a price needs. */
@@ -23,7 +25,7 @@ const onlyNumber = (text: string) =>
     .trimStart()
     .slice(0, MAX_NUMBER);
 
-export function TextField({ label, prefix, suffix, hint, multiline, onChangeText, ...rest }: TextFieldProps) {
+export function TextField({ label, prefix, suffix, hint, multiline, lines = 4, onChangeText, ...rest }: TextFieldProps) {
   const t = useTheme();
   // Every keyboard can be closed: Enter closes it (also in multi-line boxes), number pads get a Done bar.
   const doneId = useId();
@@ -43,7 +45,7 @@ export function TextField({ label, prefix, suffix, hint, multiline, onChangeText
           multiline={multiline}
           accessibilityLabel={tr(label)}
           placeholderTextColor={t.faint}
-          style={[type.body, styles.input, { color: t.ink }, multiline && styles.multiInput]}
+          style={[type.body, styles.input, { color: t.ink }, multiline && [styles.multiInput, { minHeight: lines * 22 }]]}
         />
         {suffix ? <AppText tone="muted">{suffix}</AppText> : null}
       </View>
@@ -70,5 +72,5 @@ const styles = StyleSheet.create({
   },
   input: { flex: 1, minWidth: 0, paddingVertical: space.sm },
   multi: { alignItems: 'flex-start', paddingVertical: space.xs },
-  multiInput: { minHeight: 88, textAlignVertical: 'top' },
+  multiInput: { textAlignVertical: 'top' },
 });

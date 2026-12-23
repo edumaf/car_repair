@@ -1,6 +1,6 @@
 // Where an ad goes in: paste its text, or have it read from screenshots (Premium: our server's AI reads them,
 // CLAUDE.md §9). Used on a car's page and on the "Check an ad" page.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { track } from '@/analytics/analytics';
 import { listingClient } from '@/core/api/clients';
@@ -39,6 +39,7 @@ export function ListingBox({
   readFrom,
   onRead,
   onTyping,
+  children,
 }: {
   text: string;
   onText: (text: string) => void;
@@ -47,6 +48,8 @@ export function ListingBox({
   onRead: (text: string, from: ReadFrom, fields: ListingFill) => void;
   /** The box got the keyboard: bring it into view. */
   onTyping?: () => void;
+  /** The button that checks the text, right under the box. */
+  children: ReactNode;
 }) {
   const premium = usePremium();
   const [reading, setReading] = useState(false);
@@ -78,14 +81,6 @@ export function ListingBox({
   };
   return (
     <>
-      <Button
-        label="Read it from screenshots"
-        icon={premium ? 'images-outline' : 'lock-closed-outline'}
-        accessibilityHint={premium ? undefined : tr('Premium feature')}
-        kind="secondary"
-        loading={reading}
-        onPress={readScreenshots}
-      />
       {readFrom ? (
         <AppText variant="caption" tone={readFrom === 'sample' ? 'caution' : 'muted'}>
           {readFrom === 'sample'
@@ -94,8 +89,9 @@ export function ListingBox({
         </AppText>
       ) : null}
       <TextField
-        label="Or paste the listing text"
+        label="Paste the listing text"
         multiline
+        lines={6}
         value={text}
         onChangeText={onText}
         onFocus={onTyping}
@@ -106,6 +102,15 @@ export function ListingBox({
           This is only a link, and the app can’t open it. Open the ad, copy its text and paste it here.
         </AppText>
       ) : null}
+      {children}
+      <Button
+        label="Or read it from screenshots"
+        icon={premium ? 'images-outline' : 'lock-closed-outline'}
+        accessibilityHint={premium ? undefined : tr('Premium feature')}
+        kind="ghost"
+        loading={reading}
+        onPress={readScreenshots}
+      />
     </>
   );
 }

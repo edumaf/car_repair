@@ -55,12 +55,12 @@ export default function CheckAnAd() {
     <FormScroll ref={scroll} contentContainerStyle={styles.content}>
       <View style={{ gap: space.xs }}>
         <AppText variant="title" accessibilityRole="header">
-          {checked ? 'What the ad says' : 'Check an ad'}
+          {checked ? 'What the ad says' : 'Before you call the seller'}
         </AppText>
         <AppText tone="muted">
           {checked
             ? 'We look at the words in the ad. Only seeing the car tells you what it’s really like.'
-            : 'Scams, hidden damage, missing papers: see the warning signs before you call or drive there.'}
+            : 'Scams, hidden damage, missing papers: paste the ad and see its warning signs.'}
         </AppText>
       </View>
       {checked ? (
@@ -95,18 +95,18 @@ export default function CheckAnAd() {
                 setText(read);
                 setReadFrom(from);
                 setFields(found);
-              }}
-            />
+              }}>
+              <Button
+                label="Check the ad"
+                icon="search"
+                disabled={!text.trim() || isOnlyLink(text)}
+                onPress={() => {
+                  trackListing(listingOverall(matches), readFrom);
+                  show(true);
+                }}
+              />
+            </ListingBox>
           </Card>
-          <Button
-            label="Check the ad"
-            icon="search"
-            disabled={!text.trim() || isOnlyLink(text)}
-            onPress={() => {
-              trackListing(listingOverall(matches), readFrom);
-              show(true);
-            }}
-          />
           <AppText variant="caption" tone="muted" align="center">
             Pasted text is checked on your phone. Nothing is uploaded.
           </AppText>

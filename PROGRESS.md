@@ -23,17 +23,17 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-22** (final sweep, 8 rounds: every screen polished, cars from 1992 to 2026; PR
+Last updated: **2026-12-23** (final sweep, 9 rounds: every screen polished, cars from 1992 to 2026; PR
 edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-12-21: interface pass
 (dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
 ## ▶ NEXT CHAT: START HERE
 
-**State (2026-12-22):**
+**State (2026-12-23):**
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 8, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **903 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 9, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **985 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
   (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
   check EN + RO, light + dark, iPhone SE + Pro Max.
@@ -436,6 +436,29 @@ with their own phone size, language and goal. No errors in any walk. Fixed from 
 - **Open, owner decides:** icon, name, and when the paywall first shows (now on the first report; Claude suggests after the
   first verdict).
 
+**Round 9 (2026-12-22/23, owner: "60 critics, each with their own goal, maybe some aren't interested at all"):**
+Claude played all 60 (10 people the app isn't for, 16 buyers, 7 private sellers, 6 dealers, 9 owners with a fault, 12 experts and
+odd cases), each with their own phone, language and goal. No app errors in any walk. Fixed from what they found:
+- **"Check an ad"** (Check tab, `src/app/listing.tsx`): paste an ad before calling, see its warning signs, then **Add this car** takes
+  the ad, its price and mileage along (`state/listingDraft.ts`, memory only, dropped when they go back). The ad box and the signs
+  are shared with the car's page (`features/listing/`). The free paste box comes before the Premium screenshots.
+- **Ads:** "as far as I know" / "din câte știu" / "laut Vorbesitzer" (also after "no accidents") and "trade or export only".
+- **Search:** nicknames (Miata), short makes, Cyrillic, "7 seats" in a name search; says so when it's a number plate (also on the VIN
+  page), a motorbike, a truck, or only words like "family car". Typing stays smooth (the list follows the letters).
+- **538 more names** in the picker: Holden, Ford Falcon, Maruti Suzuki, Mahindra, Tata, Haval, JAC, Perodua, Proton, South American and Asian
+  models, classics (Beetle, Golf Mk1/Mk2, W123, 2CV). 145 makes, 2,245 names (`scripts/catalog/world_2026.py`), next to 1,649 model
+  pages. "MG4", no longer "MG MG4".
+- **Diagnose:** 4 new symptoms (other warning lights, loud exhaust, water inside, electric car won't charge) and "the trunk won't
+  open": 34 symptoms. Several codes typed at once. An airbag light says the airbags may not work in a crash.
+- **"Not sure" is no longer "no problems found":** the quick check says how many points weren't checked; the verdict says many unsure
+  points in one line.
+- **Yearly test bars** are out of 100 now (23% looks like 23%).
+- **Money:** prices use the phone's own currency in "Other Europe" and "Rest of world" (zł, kr, ₹, A$ as $); "nothing is left to pay"
+  instead of a price of 0; number fields take only numbers.
+- **Learn:** coins and papers only for the reader's own country; new guide **Buying a used electric car**.
+- **Selling plan:** "Is the car in your name?" first (inherited cars); no oil-change question for electric cars.
+- **Still open, owner decides:** icon, name, when the paywall first shows.
+
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)
 - Owner: the car report looked "too AI-made". Two mockups (A "job card", B "dashboard") → owner picked **B** and asked
   for the best possible version plus a pass over the whole app.
@@ -766,7 +789,7 @@ Car report: tap a tile (e.g. **Known problems**) → it scrolls to that section.
 lights up the part you're checking (papers, body, wheels, bonnet, cabin…). Verdict: the lamps sweep, then stop on
 the verdict.
 
-**T. Interface pass + final sweep** (PRs #7 + #8, updated 2026-12-22; covers test S below). Setup on the PC:
+**T. Interface pass + final sweep** (PRs #7 + #8, updated 2026-12-23; covers test S below). Setup on the PC:
 `git fetch`, `git checkout claude/nice-davinci-o4z8bu`, `git pull`, `npm install`, `npx expo start --clear`, then close
 Expo Go fully on the phone and scan the QR code.
 0. **New on 2026-12-22, for dealers, sellers and the curious:**
@@ -780,7 +803,9 @@ Expo Go fully on the phone and scan the QR code.
    e. Check → **Look up a model** → `golf 7` → problems, recalls, yearly test. Nothing is added to the garage.
    f. The car → tap the small **camera** on the car drawing → Take a photo → it shows on the car's page and in the Garage. Tap it
       again → **Remove the photo** → the drawing is back.
-   g. Diagnose → type what you'd say, e.g. `masina nu porneste` or `scartaie la frane` → the right symptom is first.
+   g. Check → **Check an ad** → paste `Golf 6 2.0 TDI, 198.000 km, 4.900 euro, fără accidente din câte știu, trimiteți avans` → **Check the
+      ad** → two warning signs, the price and mileage → **Add this car** → pick it: price and mileage are already filled in.
+   h. Diagnose → type what you'd say, e.g. `masina nu porneste` or `scartaie la frane` → the right symptom is first.
 1. **Garage:** "Your list" on Buying, "Your cars" on Selling (no capitals anywhere except the welcome screen). The car you last
    answered checks on is first. The yellow **Continue** button reopens it; its card shows the gauge without a second
    "Continue". With Premium off, **Compare cars** shows a lock.

@@ -3405,6 +3405,10 @@
        "outcome": "elec_lock"
       },
       {
+       "label": "The trunk won’t open",
+       "outcome": "elec_trunk"
+      },
+      {
        "label": "Lights",
        "outcome": "elec_lights"
       }
@@ -3468,6 +3472,28 @@
        "text": "Weak key fob battery",
        "likelihood": "possible",
        "diy_check": "Replace the key fob battery"
+      }
+     ],
+     "see_mechanic_if": []
+    },
+    {
+     "id": "elec_trunk",
+     "title": "Trunk lock or its wiring",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "Worn trunk lock or release button",
+       "likelihood": "common",
+       "diy_check": "Try the metal key or the emergency release (see the owner’s manual)"
+      },
+      {
+       "text": "Broken wires where the trunk lid bends",
+       "likelihood": "possible"
+      },
+      {
+       "text": "Weak 12 V battery",
+       "likelihood": "possible",
+       "diy_check": "See if the lights are dim or the key works only sometimes"
       }
      ],
      "see_mechanic_if": []
