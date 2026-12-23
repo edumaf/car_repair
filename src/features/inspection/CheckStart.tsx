@@ -26,7 +26,7 @@ function Tile({
   onPress: () => void;
 }) {
   const t = useTheme();
-  const fg = primary ? t.onBrand : t.brand;
+  const fg = primary ? t.onBrand : t.text.brand;
   return (
     <Pressable
       accessibilityRole="button"
@@ -38,7 +38,7 @@ function Tile({
       }}
       style={({ pressed }) => [
         styles.tile,
-        { backgroundColor: primary ? t.brand : t.surface, borderColor: primary ? t.brand : t.borderStrong },
+        { backgroundColor: primary ? t.fill.brand : t.surface, borderColor: primary ? t.fill.brand : t.borderStrong },
         pressed && { opacity: 0.85, transform: [{ scale: 0.985 }] },
       ]}>
       <Ionicons name={icon} size={20} color={fg} />

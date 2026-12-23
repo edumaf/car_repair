@@ -9,6 +9,9 @@ describe('normalizeCode', () => {
     [' P 0301 ', 'P0301'],
     ['0420', 'P0420'],
     ['u0100', 'U0100'],
+    ['po420', 'P0420'],
+    ['PO3O1', 'P0301'],
+    ['pool', 'POOL'],
   ])('%j → %s', (i, o) => expect(normalizeCode(i)).toBe(o));
 });
 
@@ -57,6 +60,8 @@ it('reads several codes typed together (a reader often shows more than one)', ()
   expect(codesIn('P0420, p0171')).toEqual(['P0420', 'P0171']);
   expect(codesIn('eroare p 0301 si U0100')).toEqual(['P0301', 'U0100']);
   expect(codesIn('golf 1.9')).toEqual([]);
+  expect(codesIn('check engine po420')).toEqual(['P0420']);
+  expect(codesIn('car pulls, cold, call, bill')).toEqual([]);
   expect(searchCodes('P0420, P0171').map((c) => c.code)).toEqual(['P0420', 'P0171']);
   expect(searchCodes('error P0420').map((c) => c.code)).toEqual(['P0420']);
 });
@@ -77,6 +82,14 @@ it('sorts causes by likelihood', () => {
 
 describe('searchSymptoms', () => {
   const ids = (q: string) => searchSymptoms(q).map((s) => s.id);
+  it.each([
+    ['battery dies overnight', 'wont_start'],
+    ['bateria nu ține', 'wont_start'],
+    ['coolant disappears', 'leak'],
+    ['pată sub mașină', 'leak'],
+    ['tyre keeps losing air', 'tpms_light'],
+    ['hard to put in reverse', 'gear_manual'],
+  ])('"%s" is about %s', (q, id) => expect(ids(q)).toEqual([id]));
 
   it('has everyday words for every symptom, and only for symptoms that exist', () => {
     expect(Object.keys(SYMPTOM_WORDS).sort()).toEqual(SYMPTOMS.map((s) => s.id).sort());

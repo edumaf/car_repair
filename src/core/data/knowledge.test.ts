@@ -35,6 +35,18 @@ describe('knowledge files', () => {
   });
 });
 
+// CLAUDE.md §2.5: brakes, steering, airbags and high voltage always go to a mechanic. Looking at the brake lights is fine.
+it('gives no home checks for brakes, steering, airbags or high-voltage parts', () => {
+  const NEVER = /\bbrak(?!e[ -]lights?\b)|steering|caliper|airbag|high[ -]voltage/i;
+  const checks = [
+    ...SYMPTOMS.flatMap((s) => s.outcomes.flatMap((o) => o.causes.map((c) => ({ of: s.id, ...c })))),
+    ...OBD_CODES.flatMap((x) => x.causes.map((c) => ({ of: x.code, ...c }))),
+  ].filter((c) => c.diy_check);
+  const wrong = checks.filter((c) => NEVER.test(c.text) || ['brake_pedal', 'steering_feel', 'noise_brakes', 'airbag_light'].includes(c.of));
+  // Reading a code or the owner's manual isn't working on the brakes.
+  expect(wrong.filter((c) => !/look the light up/.test(c.diy_check!)).map((c) => `${c.of}: ${c.diy_check}`)).toEqual([]);
+});
+
 describe('validateKnowledge catches broken data', () => {
   const clone = () => JSON.parse(JSON.stringify(rawKnowledge));
   it.each<[string, (k: any) => void, RegExp]>([

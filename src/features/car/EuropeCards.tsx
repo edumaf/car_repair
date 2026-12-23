@@ -159,7 +159,7 @@ export function YearlyTestCard({ stat }: { stat: InspectionStat }) {
                 style={styles.worse}
                 accessible
                 accessibilityLabel={tr('{part}: {n} the average', { part: tr(INSPECTION_PART_LABEL[part]), n: times(pct, avg) })}>
-                <Ionicons name="alert-circle-outline" size={17} color={t.scheme === 'light' ? '#B45309' : t.lane} />
+                <Ionicons name="alert-circle-outline" size={17} color={t.scheme === 'light' ? t.text.caution : t.lane} />
                 <AppText variant="label" style={{ flex: 1 }}>
                   {INSPECTION_PART_LABEL[part]}
                 </AppText>

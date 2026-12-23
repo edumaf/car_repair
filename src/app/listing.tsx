@@ -7,7 +7,7 @@ import { StyleSheet, View, type ScrollView } from 'react-native';
 import { tr } from '@/core/i18n/i18n';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
-import { isOnlyLink } from '@/core/listing/onlyLink';
+import { cantCheck } from '@/core/listing/onlyLink';
 import { vinIn } from '@/core/vin/vin';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
@@ -99,7 +99,7 @@ export default function CheckAnAd() {
               <Button
                 label="Check the ad"
                 icon="search"
-                disabled={!text.trim() || isOnlyLink(text)}
+                disabled={!text.trim() || !!cantCheck(text)}
                 onPress={() => {
                   trackListing(listingOverall(matches), readFrom);
                   show(true);

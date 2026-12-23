@@ -87,7 +87,6 @@
   "Codes with a 1 in the second place mean different things for each make. Look it up for your exact car (the owner’s forum or a repair manual), or ask a mechanic with a scanner for your brand.": "Codurile cu 1 pe a doua poziție înseamnă lucruri diferite pentru fiecare marcă. Caută-l pentru mașina ta exactă (forumul proprietarilor sau un manual de reparații) sau întreabă un mecanic cu tester pentru marca ta.",
   "Colors, type and signature components": "Culori, fonturi și componente",
   "Common": "Frecventă",
-  "Common model problems": "Probleme frecvente ale modelului",
   "Compare": "Compară",
   "Compare cars": "Compară mașini",
   "Compare {n} cars": "Compară {n} mașini",
@@ -756,7 +755,7 @@
   "Reading the VIN…": "Citesc VIN-ul…",
   "Every US model in NHTSA’s list": "Orice model american din lista NHTSA",
   "P0301 or “shakes”": "P0301 sau „tremură”",
-  "Check-engine light on? A cheap OBD2 reader (about $20) or any parts store can read the code. Then search it above.": "S-a aprins martorul de motor? Un cititor OBD2 ieftin (cam 100 lei) sau orice service îți poate citi codul. Apoi caută-l mai sus.",
+  "Check-engine light on? A cheap OBD2 reader (about $20) or any parts store can read the code. Then search it above.": "S-a aprins martorul de motor? Un cititor OBD2 ieftin (cam 100 de lei) sau orice service îți poate citi codul. Apoi caută-l mai sus.",
   "Premium feature": "Funcție Premium",
   "Language and region": "Limba și regiunea",
   "About": "Despre aplicație",
@@ -970,7 +969,7 @@
   "Needs the VIN": "Trebuie seria VIN",
   "EU alerts": "Alerte UE",
   "fail": "pică",
-  "Too few tests": "Prea puține teste",
+  "Too few tests": "Puține teste",
   "US test": "Test SUA",
   "Yearly test": "La ITP",
   "How often this model fails the yearly inspection the first time": "Cât de des pică modelul la inspecția anuală din prima",
@@ -1261,5 +1260,6 @@
   "Check another ad": "Verifică alt anunț",
   "Check the ad": "Verifică anunțul",
   "Scams, hidden damage, missing papers: paste the ad and see its warning signs.": "Țepe, avarii ascunse, acte lipsă: lipește anunțul și vezi semnele de avertizare.",
-  "Before you call the seller": "Înainte să suni vânzătorul"
+  "Before you call the seller": "Înainte să-l suni pe vânzător",
+  "That’s too short to check. Paste the whole ad: its description, the price and the mileage.": "E prea puțin ca să verificăm. Lipește tot anunțul: descrierea, prețul și kilometrajul."
 }

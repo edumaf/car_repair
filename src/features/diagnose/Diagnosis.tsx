@@ -74,7 +74,7 @@ const URGENCY: Record<
 export function UrgencyBanner({ urgency }: { urgency: Urgency }) {
   const t = useTheme();
   const u = URGENCY[urgency];
-  const fg = u.color === 'caution' && t.scheme === 'light' ? '#B45309' : t[u.color];
+  const fg = t.text[u.color];
   return (
     <View
       style={[styles.banner, { backgroundColor: t.tint[u.color], borderColor: fg }]}

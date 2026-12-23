@@ -83,7 +83,7 @@ export default function RootLayout() {
   const pushedHeader = {
     headerShown: true,
     headerBackTitle: tr('Back'),
-    headerTintColor: t.brand,
+    headerTintColor: t.text.brand,
     headerShadowVisible: false,
     headerStyle: { backgroundColor: t.bg },
     headerTitleStyle: { fontFamily: fonts.sansBold, color: t.ink },

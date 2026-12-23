@@ -17,11 +17,12 @@ export function priceFarBelowSimilar(askingPrice: number | null, price: PriceChe
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+const UNIT = String.raw`(?:mi|miles?|km|kms|kilomet\w*)\b`;
 const MILEAGE_PATTERNS = [
-  /\b\d{1,3}(?:[,. ]\d{3})+\s*(?:mi|miles|km|kms|kilomet\w*)\b/, // 112,000 miles · 180.000 km
-  /\b\d{2,7}\s*(?:mi|miles|km|kms|kilomet\w*)\b/, // 98000 miles · 180000km
-  /\b\d{1,3}(?:[.,]\d)?\s*k\b/, // 112k · 112k miles · 150k km
-  /\b(?:mileage|odometer|odo|kilometraj|rulaj|km reali)\s*[:\-]?\s*\d/, // Mileage: 112000 · rulaj 180000
+  new RegExp(String.raw`\b\d{1,3}(?:[,.' ]\d{3})+\s*(?:de )?${UNIT}`), // 112,000 miles · 180.000 km · 60.000 de mile
+  new RegExp(String.raw`\b\d{2,7}\s*(?:de )?${UNIT}`), // 98000 miles · 180000km
+  /\b\d{1,3}(?:[.,]\d)?\s*(?:k|tkm|tys\.? km|mii(?: de)? (?:km|kilomet\w*|mile))\b/, // 112k · 150k km · 180 mii km · 150 tkm
+  /\b(?:mileage|odometer|odo|kilometraj|rulaj|km reali|parcurs|kilometerstand|laufleistung)\s*[:\-]?\s*(?:de |ca\.? |aprox\.? )?\d/, // Mileage: 112000 · rulaj 180000
 ];
 
 /** Does the listing text state the mileage anywhere? Errs on "yes" (a missed warning is a caution only). */

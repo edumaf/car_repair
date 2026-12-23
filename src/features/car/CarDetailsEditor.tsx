@@ -9,6 +9,7 @@ import { tr } from '@/core/i18n/i18n';
 import { formatNumber, money } from '@/core/region';
 import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { parseNumber } from '@/core/parseNumber';
@@ -87,17 +88,18 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
     return (
       <Card>
         <View style={styles.row}>
-          <AppText variant="label" tone="muted" style={{ flex: 1 }}>
-            {[
+          <InfoLine
+            style={{ flex: 1 }}
+            variant="label"
+            tone="muted"
+            parts={[
               price != null
                 ? tr(bought || seller === 'me' ? 'I’m asking {price}' : 'Asking {price}', { price: money(price) })
                 : tr('No asking price'),
               car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : tr('No mileage'),
               bought ? null : tr(SELLER_LABELS[seller]),
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </AppText>
+            ]}
+          />
         </View>
         {missing && hint ? <AppText variant="label">{hint}</AppText> : null}
         <Button

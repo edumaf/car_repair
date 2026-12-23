@@ -41,6 +41,10 @@ describe('mentionsMileage', () => {
     'Golf 6, 180.000 km reali',
     'Rulaj 210000, carte service',
     'kilometraj: 145000',
+    'Accord din SUA, 60.000 mile',
+    'Logan, 180 mii km',
+    'Passat B8, 150 tkm',
+    'Laufleistung ca. 180000',
   ])('finds it in "%s"', (text) => expect(mentionsMileage(text)).toBe(true));
   it.each(['Runs great, cold AC, new tires. $4,900 OBO', 'Vând Logan 2012, stare foarte bună, acte la zi'])('finds none in "%s"', (text) =>
     expect(mentionsMileage(text)).toBe(false),

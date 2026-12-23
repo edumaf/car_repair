@@ -14,8 +14,8 @@ export const SYMPTOM_WORDS: Readonly<Record<string, string>> = {
   abs_light: 'abs, esp, esc, asr, traction, stability, abs light, traction control, martor* abs, martor* esp, control* tractiun*',
   airbag_light: 'airbag*, srs, air bag, airbag light, martor* airbag*, bec* airbag*',
   tpms_light:
-    'tpms, tire pressure, tyre pressure, tire light, tyre light, flat tire, flat tyre, low tire, low tyre, puncture*, ' +
-    'presiun* rot*, presiun* cauciuc*, presiun* anvelop*, presiun* pneu*, pana, dezumflat*, roat* dezumflat*, martor* rot*',
+    'tpms, tire pressure, tyre pressure, tire light, tyre light, flat tire, flat tyre, low tire, low tyre, puncture*, tire* air, tyre* air, losing air, loses air, ' +
+    'presiun* rot*, presiun* cauciuc*, presiun* anvelop*, presiun* pneu*, pana, dezumflat*, roat* dezumflat*, martor* rot*, pierd* aer, roat* pierd*, cauciuc* pierd*',
   shakes_idle:
     'shak* idle, vibrat* idle, idle, idling, rough idle, engine shak*, engine vibrat*, runs rough, engine rough, shak*, vibrat*, shudder*, trembl*, misfir*, ' +
     'tremur*, vibr*, scutur*, trepid*, ralanti*, relanti*, tremur* motor*, vibr* motor*, tremur* loc, vibr* loc, tremur* ralanti*, vibr* ralanti*, rpm*, revs, rev* up down, idle up down, hunt*, turati*, turati* oscil*, turati* variaz*, turati* fluctu*, oscil*, ' +
@@ -47,13 +47,13 @@ export const SYMPTOM_WORDS: Readonly<Record<string, string>> = {
     'fum*, fum negru, fum alb, fum albastru, scoate fum, afum*, arde ulei*, consum* ulei*, manan* ulei*, bea ulei*, scade ulei*, esapament* fum*',
   smell:
     'smell*, stink*, odor*, odour*, burning smell*, smell* burn*, smell* gas*, smell* petrol, smell* fuel, smell* egg*, smell* sweet, rotten egg*, burn* oil, ' +
-    'miros*, miroas*, pute, put, miroas* ars*, miroas* benzin*, miroas* motorin*, miroas* ulei*, miroas* mucegai*, miroas* oua, miros* ars*, miros* benzin*, umezeal*, mucegai*, igrasi*',
+    'miros*, miroas*, pute, miroas* ars*, miroas* benzin*, miroas* motorin*, miroas* ulei*, miroas* mucegai*, miroas* oua, miros* ars*, miros* benzin*, umezeal*, mucegai*, igrasi*',
   leak:
-    'leak*, drip*, puddle*, spill*, oil leak*, coolant leak*, water leak*, fuel leak*, losing coolant, loses coolant, losing oil, loses oil, oil under, water under, fluid under, ' +
-    'curg*, picur*, picaj*, scurg*, balta, balti, pierd* ulei*, pierd* antigel*, pierd* apa, pierd* lichid*, pierd* motorin*, pierd* benzin*, scade antigel*, curg* ulei*, curg* apa, curg* antigel*, curg* motor*, pata ulei*, pete ulei*',
+    'leak*, drip*, puddle*, spill*, oil leak*, coolant leak*, water leak*, fuel leak*, losing coolant, loses coolant, coolant disappear*, coolant drop*, coolant low, low coolant, coolant gone, losing oil, loses oil, oil under, water under, fluid under, ' +
+    'curg*, picur*, picaj*, scurg*, balta, balti, pierd* ulei*, pierd* antigel*, pierd* apa, pierd* lichid*, pierd* motorin*, pierd* benzin*, scade antigel*, curg* ulei*, curg* apa, curg* antigel*, curg* motor*, pata ulei*, pete ulei*, pata sub, pete sub, dispar* antigel*, not antigel*',
   wont_start:
-    'not start*, starting, start*, not crank*, crank*, not turn over, hard start*, slow start*, starts hard, click*, click* start*, dead, dead battery, battery dead, flat battery, battery flat, battery drain*, drain* battery, jump start*, starter, immobili*, key not detect*, key not recogni*, not detect* key, not recogni* key, not read* key, no key, keyless, smart key, ' +
-    'not porn*, porn*, not mai porn*, porn* greu, porn* rece, porn* dimineat*, bateri* moart*, bateri* descarc*, descarc*, electromotor*, demaror*, not demar*, not invart*, imobilizator*, not cheie*, not recunoa* cheia, not detect* cheia, not vede cheia, not citeste cheia, cheie nedetectat*',
+    'not start*, starting, start*, not crank*, crank*, not turn over, hard start*, slow start*, starts hard, click*, click* start*, dead, dead battery, battery dead, flat battery, battery flat, battery drain*, drain* battery, battery die*, battery dying, battery overnight, battery empty, battery not hold*, jump start*, starter, immobili*, key not detect*, key not recogni*, not detect* key, not recogni* key, not read* key, no key, keyless, smart key, ' +
+    'not porn*, porn*, not mai porn*, porn* greu, porn* rece, porn* dimineat*, bateri* moart*, bateri* descarc*, bateri* not tin*, descarc*, electromotor*, demaror*, not demar*, not invart*, imobilizator*, not cheie*, not recunoa* cheia, not detect* cheia, not vede cheia, not citeste cheia, cheie nedetectat*',
   stalls:
     'stall*, dies, dying, cuts out, cut out, cutting out, shuts off, shut off, turns off, switches off, engine dies, engine stop*, stops driving, ' +
     'opreste, se opreste, opreste mers, opreste motor*, moare, motor* moare, stinge, motor* stinge, cala, caleaza, taie motor*',
@@ -70,13 +70,13 @@ export const SYMPTOM_WORDS: Readonly<Record<string, string>> = {
     'mpg, fuel consumption, fuel economy, fuel use, uses fuel, using fuel, uses gas, gas mileage, bad mileage, bad mpg, thirsty, too much fuel, much fuel, ' +
     'consum*, consum* mult, consum* mare, consum* benzin*, consum* motorin*, mult* benzin*, mult* motorin*, inghite',
   gearbox_auto:
-    'gearbox, transmission, automatic, dsg, slip*, gear* slip*, transmission slip*, hard shift*, harsh shift*, shift*, delayed shift*, gear* jerk*, shift* jerk*, jerks gear*, automatic gearbox, rev* not speed, rev* speed, ' +
-    'cutie*, cutia, cutie* automat*, cutia automat*, cutie* vitez*, cutia vitez*, patineaz* cuti*, smuce* cuti*, smuce* schimb*, schimb* smuci*, schimb* greu, vitez*, treapt*, trept*',
+    'gearbox, transmission, automatic, dsg, slip*, gear* slip*, transmission slip*, hard shift*, harsh shift*, shift*, delayed shift*, gear* jerk*, shift* jerk*, jerks gear*, automatic gearbox, gearbox noise*, gearbox whin*, transmission noise*, transmission whin*, rev* not speed, rev* speed, ' +
+    'cutie*, cutia, cutie* automat*, cutia automat*, cutie* vitez*, cutia vitez*, patineaz* cuti*, smuce* cuti*, smuce* schimb*, schimb* smuci*, schimb* greu, zgomot* cuti*, vitez*, treapt*, trept*',
   clutch:
     'clutch, clutch slip*, slip* clutch, clutch burn*, burn* clutch, flywheel, mass flywheel, rev* not speed, rev* speed, turati* vitez*, ambreiaj*, patineaz*, patineaz* ambreiaj*, ambreiaj* patineaz*, volanta',
   gear_manual:
-    'hard gear*, hard shift*, stiff gear*, not gear*, not go gear*, not get gear*, gear* stuck, gear* crunch*, gear* grind*, grind* gear*, pops gear, jumps gear, jumps out gear, pops out gear, reverse, manual gearbox, gear*, ' +
-    'not intr* vitez*, not intr* treapt*, intr* greu vitez*, intr* greu, sare vitez*, sar* vitez*, sare treapt*, scart* vitez*, haraie vitez*, marsarier*, marsalier*, schimb* greu, schimbator*, vitez*, treapt*',
+    'hard gear*, hard shift*, stiff gear*, not gear*, not go gear*, not get gear*, gear* stuck, gear* crunch*, gear* grind*, grind* gear*, pops gear, jumps gear, jumps out gear, pops out gear, reverse, manual gearbox, gearbox noise*, gearbox whin*, gear*, ' +
+    'not intr* vitez*, not intr* treapt*, intr* greu vitez*, intr* greu, sare vitez*, sar* vitez*, sare treapt*, scart* vitez*, haraie vitez*, marsarier*, marsalier*, schimb* greu, schimbator*, zgomot* cuti*, vitez*, treapt*',
   ac_not_cold:
     'ac, aircon, air con, air conditioning, air conditioner, conditioning, climate, ac not cold, ac not work*, ac warm, ac hot, not cool*, warm air, hot air, freon, refrigerant, ' +
     'aer* conditionat*, clima, climatizar*, climatronic, ac not merge, ac not rac*, aer cald, not racest*, not raceste, not racea*',
@@ -101,7 +101,7 @@ export const SYMPTOM_WORDS: Readonly<Record<string, string>> = {
     'ev, not charg*, ev not charg*, not charg* home, not charg* station, electric* not charg*, charg*, charger*, charging port, charging station, charging slow*, slow charg*, wallbox, range, less range, range drop*, lost range, low range, ' +
     'autonomi*, autonomi* mica, autonomi* scazut*, not incarc*, electric* not incarc*, incarc*, incarc* greu, incarc* lent, statie incarc*, statii incarc*, priza',
   electrical:
-    'electric*, electrics, fuse*, window*, power window*, window not work*, windows not work*, window stuck, central locking, lock*, door lock*, trunk, boot, tailgate, trunk not open*, boot not open*, tailgate not open*, door not open*, stuck trunk, stuck boot, key fob, remote, bulb*, headlight*, lights not work*, light not work*, light out, lights out, horn, wiper*, radio, dashboard dead, bluetooth, touchscreen, screen*, display*, navigation, sat nav, camera*, parking sensor*, ' +
+    'electric*, electrics, fuse*, window*, power window*, window not work*, windows not work*, window stuck, central locking, lock*, door lock*, trunk, boot, tailgate, trunk not open*, boot not open*, tailgate not open*, door not open*, stuck trunk, stuck boot, key fob, remote, bulb*, headlight*, lights not work*, light not work*, light out, lights out, horn, wiper*, radio, radio dead, dashboard dead, bluetooth, touchscreen, screen*, display*, navigation, sat nav, camera*, parking sensor*, ' +
     'geam*, geam*, geam* not merge, geam* not urca, geam* not coboara, geam* blocat, ecran*, navigati*, camera*, senzor* parcare, inchider*, inchidere* centraliz*, telecomand*, portbagaj*, haion*, portbagaj* not deschid*, haion* not deschid*, portbagaj* blocat, haion* blocat, usa* not deschid*, usi* not deschid*, sigurant*, bec* ars*, bec* not merg*, far*, faruri*, far* not merg*, claxon*, stergato*, instalati* electric*, electrica, bord* stins, usa* not inchid*, not merge geam*',
 };
 

@@ -174,7 +174,7 @@ export default function Paywall() {
                       </AppText>
                     </View>
                     {p.badge ? (
-                      <View style={[styles.badge, { backgroundColor: t.brand }]}>
+                      <View style={[styles.badge, { backgroundColor: t.fill.brand }]}>
                         <AppText variant="overline" maxFontSizeMultiplier={1.1} style={{ color: t.onBrand }}>
                           {p.badge}
                         </AppText>

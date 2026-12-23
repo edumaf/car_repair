@@ -1,5 +1,5 @@
 import { daysBetween, formatDay, monthGrid, today } from './day';
-import { dealOf, isMine, priceWanted, resellsCars, stageOf, stockOf } from './deal';
+import { costKindOf, dealOf, isMine, priceWanted, resellsCars, stageOf, stockOf } from './deal';
 
 const base = {
   id: 'a',
@@ -134,4 +134,22 @@ describe('days', () => {
     expect(dec.flat().filter(Boolean)).toHaveLength(31);
     expect(dec.every((w) => w.length === 7)).toBe(true);
   });
+});
+
+describe('costKindOf', () => {
+  it.each([
+    ['ITP', 'papers'],
+    ['taxe înmatriculare', 'papers'],
+    ['plăcuțe frână față', 'parts'],
+    ['front brake pads', 'parts'],
+    ['4 anvelope de iarnă', 'parts'],
+    ['Schimb ulei și filtre', 'parts'],
+    ['spălat și polish', 'cosmetic'],
+    ['vopsit aripa', 'cosmetic'],
+    ['manoperă distribuție', 'repair'],
+    ['transport din Germania', 'transport'],
+    ['motorină', 'transport'],
+    ['cafea', null],
+    ['', null],
+  ])('%s → %s', (note, kind) => expect(costKindOf(note)).toBe(kind));
 });

@@ -1,5 +1,6 @@
 // React Query hooks over the local cars table. Reads are cached; every write invalidates the car lists.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRef } from 'react';
 
 import { type CarPatch, createCar, deleteCar, getCar, listCars, type NewCar, updateCar } from '@/db/carsRepository';
 import { photosOfCar } from '@/db/answersRepository';
@@ -24,9 +25,14 @@ export function useCar(id: string | undefined) {
   return useQuery({ queryKey: carKeys.one(id ?? ''), queryFn: () => getCar(getDb(), id as string), enabled: !!id });
 }
 
+/**
+ * Saves a new car, once: the button is still there for a moment while the car's page slides in, and a second
+ * tap would add the same car again. That tap gets null; after a failed save the button works again.
+ */
 export function useCreateCar() {
   const qc = useQueryClient();
-  return useMutation({
+  const saved = useRef(false);
+  const { mutateAsync, isPending } = useMutation({
     // An ad checked just before adding the car goes with it.
     mutationFn: (input: NewCar) => createCar(getDb(), { listingText: getListingDraft()?.text ?? null, ...input }),
     onSuccess: async (_, input) => {
@@ -35,6 +41,19 @@ export function useCreateCar() {
       return qc.invalidateQueries({ queryKey: carKeys.all });
     },
   });
+  const save = async (input: NewCar): Promise<string | null> => {
+    if (saved.current) return null;
+    saved.current = true;
+    try {
+      const id = await mutateAsync(input);
+      setTimeout(() => (saved.current = false), 2000); // long after the tap: this screen is gone by then
+      return id;
+    } catch (e) {
+      saved.current = false;
+      throw e;
+    }
+  };
+  return { save, isPending };
 }
 
 export function useUpdateCar(id: string) {

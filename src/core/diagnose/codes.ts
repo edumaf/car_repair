@@ -7,9 +7,16 @@ import { FILLER, SYMPTOM_WORDS } from './symptomWords';
 
 export const CODE_PATTERN = /^[PCBU][0-3][0-9A-F]{3}$/;
 
+/** "PO42O", "P0I71": letters read off a screen instead of digits. With fewer than two real digits it's a word. */
+const misread = (code: string): string =>
+  /^[PCBU]?[0-3OIL][0-9A-FOIL]{3}$/.test(code) && code.replace(/\D/g, '').length >= 2
+    ? code[0].replace(/[OIL]/, digit) + code.slice(1).replace(/[OIL]/g, digit)
+    : code;
+const digit = (letter: string) => (letter === 'O' ? '0' : '1');
+
 /** "p 0301" / "P0301 " → "P0301"; also accepts a missing leading letter for powertrain ("0301" → "P0301"). */
 export function normalizeCode(input: string): string {
-  const s = input.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const s = misread(input.toUpperCase().replace(/[^A-Z0-9]/g, ''));
   return /^[0-3][0-9A-F]{3}$/.test(s) ? `P${s}` : s;
 }
 
@@ -39,7 +46,8 @@ export function lookupCode(input: string, codes: readonly ObdCode[] = OBD_CODES)
 
 /** Every full code in what was typed: "P0420, P0171", "error p 0301 after service". */
 export function codesIn(input: string): string[] {
-  return [...new Set([...input.toUpperCase().matchAll(/\b([PCBU])[ -]?([0-3][0-9A-F]{3})\b/g)].map((m) => m[1] + m[2]))];
+  const found = [...input.toUpperCase().matchAll(/\b([PCBU])[ -]?([0-3OIL][0-9A-FOIL]{3})\b/g)].map((m) => misread(m[1] + m[2]));
+  return [...new Set(found.filter((x) => CODE_PATTERN.test(x)))];
 }
 
 /** Search by code prefix ("P03") or words in the title/system ("misfire", "oxygen"). */

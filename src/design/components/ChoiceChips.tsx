@@ -47,7 +47,7 @@ export function ChoiceChips<T extends string>({
               style={[
                 styles.chip,
                 narrow && styles.chipNarrow,
-                { backgroundColor: on ? t.brand : t.surface, borderColor: on ? t.brand : t.border },
+                { backgroundColor: on ? t.fill.brand : t.surface, borderColor: on ? t.fill.brand : t.border },
               ]}>
               <AppText variant="label" style={{ color: on ? t.onBrand : t.ink }}>
                 {c.label}

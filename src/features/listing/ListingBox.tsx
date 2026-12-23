@@ -9,7 +9,7 @@ import { ApiError } from '@/core/api/types';
 import { tr } from '@/core/i18n/i18n';
 import { listingFacts } from '@/core/listing/listingFacts';
 import type { ListingOverall } from '@/core/listing/matchListingFlags';
-import { isOnlyLink } from '@/core/listing/onlyLink';
+import { cantCheck } from '@/core/listing/onlyLink';
 import { currencyShown } from '@/core/region';
 import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
@@ -53,6 +53,7 @@ export function ListingBox({
 }) {
   const premium = usePremium();
   const [reading, setReading] = useState(false);
+  const why = cantCheck(text);
   const readScreenshots = async () => {
     if (!premium) {
       router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
@@ -97,9 +98,11 @@ export function ListingBox({
         onFocus={onTyping}
         placeholder={tr('Copy the ad’s description from Facebook Marketplace, Craigslist or a dealer site and paste it here.')}
       />
-      {isOnlyLink(text) ? (
-        <AppText variant="label" tone="caution">
-          This is only a link, and the app can’t open it. Open the ad, copy its text and paste it here.
+      {why ? (
+        <AppText variant="label" tone={why === 'link' ? 'caution' : 'muted'}>
+          {why === 'link'
+            ? 'This is only a link, and the app can’t open it. Open the ad, copy its text and paste it here.'
+            : 'That’s too short to check. Paste the whole ad: its description, the price and the mileage.'}
         </AppText>
       ) : null}
       {children}

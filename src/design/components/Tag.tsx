@@ -14,7 +14,7 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 /** A small pill: colored dot/icon + words (color is never the only signal). */
 export function Tag({ label, color, icon }: { label: string; color: SignalColor; icon?: IconName }) {
   const t = useTheme();
-  const fg = color === 'caution' && t.scheme === 'light' ? '#B45309' : t[color];
+  const fg = t.text[color];
   return (
     <View style={[styles.tag, { backgroundColor: t.tint[color] }]} accessible accessibilityLabel={tr(label)}>
       {icon ? <Ionicons name={icon} size={13} color={fg} /> : <View style={[styles.dot, { backgroundColor: t[color] }]} />}

@@ -31,7 +31,7 @@ export function SearchBox({
         placeholderTextColor={t.faint}
         autoCorrect={false}
         accessibilityLabel={tr(placeholder, vars)}
-        style={[type.body, { flex: 1, color: t.ink, paddingVertical: space.sm }]}
+        style={[type.body, { flex: 1, minHeight: minTouch, color: t.ink, paddingVertical: space.sm }]}
       />
     </View>
   );

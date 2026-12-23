@@ -11,11 +11,12 @@ import { FIELD_FLAGS } from '@/core/data/seed';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 
 import { isMine, priceWanted } from '@/core/deal/deal';
-import { currencyAffix, formatNumber, money, moneyRange, type Region } from '@/core/region';
+import { currencyAffix, exampleAmount, formatNumber, money, moneyRange, type Region } from '@/core/region';
 import type { PricePosition } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { FormScroll } from '@/design/components/FormScroll';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
 import { Button } from '@/design/components/Button';
@@ -233,9 +234,15 @@ export default function PriceCheckScreen() {
             <View style={styles.compRow}>
               <View style={{ flex: 1 }}>
                 <AppText variant="bodyStrong">{money(x.price, region)}</AppText>
-                <AppText variant="caption" tone="muted">
-                  {[x.mileage != null ? `${formatNumber(x.mileage)} ${unit}` : tr('mileage ?'), x.year, x.note].filter(Boolean).join(' · ')}
-                </AppText>
+                <InfoLine
+                  variant="caption"
+                  tone="muted"
+                  parts={[
+                    x.mileage != null ? `${formatNumber(x.mileage)} ${unit}` : tr('mileage ?'),
+                    x.year ? String(x.year) : null,
+                    x.note,
+                  ]}
+                />
               </View>
               <Pressable
                 accessibilityRole="button"
@@ -262,7 +269,7 @@ export default function PriceCheckScreen() {
           keyboardType="number-pad"
           value={form.price}
           onChangeText={(v) => setForm({ ...form, price: v })}
-          placeholder={tr('e.g. {n}', { n: formatNumber(7900, region) })}
+          placeholder={tr('e.g. {n}', { n: exampleAmount(7900, region) })}
         />
         <View style={styles.twoCols}>
           <View style={{ flex: 1 }}>

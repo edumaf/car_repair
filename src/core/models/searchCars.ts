@@ -48,6 +48,55 @@ const NICKNAMES: readonly [RegExp, string][] = [
   [/\brollsroyce\b/g, 'rolls royce'],
   [/\bastonmartin\b/g, 'aston martin'],
   [/\bgelandewagen\b/g, 'g class'],
+  [/\bml\b(?! ?\d)/g, 'm class'],
+  // The same car under the name of another country.
+  [/\b(?:fiat )?egea\b/g, 'fiat tipo'],
+  [/\b(?:toyota )?aristo\b/g, 'lexus gs'],
+  [/\b(?:mitsubishi )?rvr\b/g, 'mitsubishi asx'],
+  [/\b(?:hyundai )?solaris\b/g, 'hyundai accent'],
+  [/\b(?:dacia )?papuc\b/g, 'dacia pick-up'],
+  [/\bgaz[- ]?(?:24|31\d*)\b/g, 'gaz volga'],
+  // A version that isn't on our lists by its own name.
+  [/\b(?:toyota )?(?:corolla )?ae ?86\b/g, 'toyota corolla'],
+  [/\bsupra mk ?4\b/g, 'supra a80'],
+  [/\b(x[3-6]) ?m\b/g, '$1'],
+  [/\b(?:rs ?q|sq)(\d)\b/g, 'q$1'],
+  [/\bxj ?(?:6|8|12|r)\b/g, 'xj'],
+  [/\b190 ?[ed]\b/g, '190'],
+  [/\b(?:911 )?(?:carrera|gt[23])(?: ?(?:4s|4|s))?\b/g, '911'],
+  [/\b([sv][4-9]0) cross country\b/g, '$1'],
+  // "bmw e 90", "mercedes w 204": the letter belongs to the number.
+  [/\b([efgw]) (\d{2,3})\b/g, '$1$2'],
+  [/\b911 turbo s\b/g, '911 turbo'],
+  [/\b(20[5-9]|30[5-8]|megane|micra) ?cc\b/g, '$1'],
+  [/\b508 rxh\b/g, '508'],
+  [/\b(one|cooper) d\b/g, '$1 diesel'],
+  [/\bcooper sd\b/g, 'cooper s diesel'],
+  [/\bg-tec\b/g, 'gtec'],
+  [/\bdelta integrale\b/g, 'lancia delta'],
+];
+/** Mercedes badges, also with a space: "e 220 d", "ml 270 cdi", "s 500" (never a number plate). */
+const MERC_BADGE = /\b(ml|gl[abces]?|cl[aks]?|slk?|[abces]) ?(\d{3})(?: ?(de|d|e|cdi|bluetec))?\b/g;
+/** A version people type alone, and the cars that had it, from which year. Next to a car's name it's only a detail. */
+const VERSIONS: readonly [RegExp, number, readonly string[]][] = [
+  [/\b(?:srt )?hellcat(?: redeye)?\b/, 2015, ['dodge challenger', 'dodge charger', 'dodge durango']],
+  [/\bscat ?pack\b/, 2015, ['dodge challenger', 'dodge charger']],
+  [/\bdemon\b/, 2018, ['dodge challenger']],
+  [/\btrackhawk\b/, 2018, ['jeep grand cherokee']],
+  [/\braptor\b/, 2010, ['ford f-150', 'ford ranger', 'ford bronco']],
+  [/\bshelby(?: gt ?\d+)?\b/, 2007, ['ford mustang']],
+  [/\bsti\b/, 2001, ['subaru wrx', 'subaru impreza']],
+  [/\b(?:vxr|opc)\b/, 1999, ['opel corsa', 'opel astra', 'opel insignia', 'opel zafira', 'opel meriva']],
+  [/\brenaultsport\b/, 1999, ['renault clio', 'renault megane', 'renault twingo']],
+  [/\ba ?(?:35|45)(?: ?s)?(?: amg)?\b/, 2013, ['mercedes a class']],
+  [/\bc ?(?:43|63)(?: ?s)?(?: amg)?\b/, 2008, ['mercedes c class']],
+  [/\be ?(?:55|63)(?: ?s)?(?: amg)?\b/, 2002, ['mercedes e class']],
+  [/\bg ?63(?: amg)?\b/, 2012, ['mercedes g class']],
+  [/\bs ?(?:63|65)(?: amg)?\b/, 2002, ['mercedes s class']],
+  [/\bcla ?(?:35|45)(?: ?s)?(?: amg)?\b/, 2013, ['mercedes cla']],
+  [/\bgla ?(?:35|45)(?: ?s)?(?: amg)?\b/, 2014, ['mercedes gla']],
+  [/\bglc ?(?:43|63)(?: ?s)?(?: amg)?\b/, 2016, ['mercedes glc']],
+  [/\bgle ?(?:43|53|63)(?: ?s)?(?: amg)?\b/, 2015, ['mercedes gle']],
 ];
 /** Romanian model words, and generations written in Roman numerals ("golf iv"; "v" and "i" are left alone: Variant, i30). */
 const SAME: Record<string, string> = {
@@ -73,13 +122,14 @@ const DETAIL_WORDS = new Set(
     'combi kombi break variant estate avant touring caravan wagon sw sedan berlina limuzina limousine hatchback hatch ' +
     'coupe cabrio cabriolet convertible saloon van duba suv pickup truck usi locuri doors door seats ' +
     'quattro 4x4 4wd awd 2wd fwd rwd 4motion xdrive sdrive 4matic allgrip haldex ' +
+    'gte vxr vrs raptor nismo integrale cosworth trackhawk hellcat gta qv veloce ' +
     'automat automata automatic manual manuala dsg stronic tiptronic cvt steptronic ' +
     'an anul din cu si facelift lci masina car second hand sh km cai cp hp ps kw bhp euro unic proprietar de vanzare'
   ).split(' '),
 );
 /** Words that name an engine. They put the generations that had it first. */
 const ENGINE_WORDS =
-  /^(tdi|sdi|tsi|etsi|tfsi|fsi|hdi|bluehdi|dci|dti|cdti|dtec|crdi|tdci|tddi|cdi|bluetec|d4d|jtd|jtdm|multijet|mjet|mpi|gdi|tgdi|vvti|vtec|ivtec|tce|sce|ecoboost|ecoblue|puretech|thp|skyactiv|turbo|tb|td|tds|v6|v8|r6|vr6|16v|8v)$/;
+  /^(tdi|sdi|tsi|etsi|tfsi|fsi|hdi|bluehdi|dci|dti|cdti|dtec|crdi|tdci|tddi|cdi|bluetec|d4d|jtd|jtdm|multijet|mjet|mpi|gdi|tgdi|vvti|vtec|ivtec|tce|sce|ecoboost|ecoblue|puretech|thp|skyactiv|gtec|tgi|ecofuel|turbo|tb|td|tds|v6|v8|r6|vr6|16v|8v)$/;
 const FUEL_WORDS: Record<string, Engine['fuel']> = {
   diesel: 'diesel',
   motorina: 'diesel',
@@ -104,6 +154,11 @@ const BADGE = /^([a-z]{0,3})(\d{3})(cdi|bluetec|[a-z]{0,2})$/;
 function wordsOf(query: string): string[] {
   return (
     NICKNAMES.reduce((text, [said, name]) => text.replace(said, name), plain(query).trim())
+      .replace(MERC_BADGE, '$1$2$3')
+      // "euro 6" is the emissions class: "golf 5 euro 4" isn't a Golf 4.
+      .replace(/\beuro ?[1-7](?:d-temp|[a-d])?\b/g, ' ')
+      // "masina cu gaz" runs on LPG; GAZ is also a make.
+      .replace(/\b(cu|pe)( instalatie)?( de)? gaz\b/g, 'gpl')
       // "7 locuri", "5 doors": how many, not a model called 7 or 5.
       .replace(/\b\d\s*-?\s*(locuri|usi|portiere|doors?|dr|seats?|seaters?)\b/g, ' ')
       // The exclamation mark belongs to the up!, not to "golf!!!".
@@ -149,6 +204,8 @@ const badgesIn = (s: string): Searchable['engines'][number]['badges'] =>
 
 const mkNumber = (word: string): string[] => /^mk(\d+)$/.exec(word)?.slice(1) ?? [];
 
+const BMW_BADGES = [16, 18, 20, 23, 25, 28, 30, 35, 40, 45, 50];
+
 /** Worked out once per car: the search runs over every car at each letter typed. */
 const known = new WeakMap<Entry, Searchable>();
 function searchableOf(e: Entry): Searchable {
@@ -170,6 +227,9 @@ function searchableOf(e: Entry): Searchable {
       .replace(/d-4d/g, 'd4d');
     // Bare numbers and letters say nothing ("1.6" isn't a 6, "C 300 e" isn't an E-Class); a Cooper S is an S.
     const words = split(s).filter((x) => (x.length > 1 && !/^\d+$/.test(x)) || (x === 's' && /cooper s\b/.test(s)));
+    // A BMW "xDrive30d" is typed as "30d", and so is a "16d-40d".
+    for (const [, a, x, b, y] of s.matchAll(/(?:[xs]drive|\b)(\d\d)([a-z]?)(?:-(\d\d)([a-z]))?\b/g))
+      words.push(...(b ? BMW_BADGES.filter((n) => n >= Number(a) && n <= Number(b)).map((n) => `${n}${y}`) : x ? [`${a}${x}`] : []));
     return { fuel, sizes: new Set(sizesIn(s)), words: new Set(words), badges: badgesIn(s) };
   });
   const out = { key: modelKey(name), name: split(name), generation, engines };
@@ -187,6 +247,8 @@ function engineHas(engine: Searchable['engines'][number], word: string, model: S
     const n = Number(number);
     return engine.badges.some((b) => {
       if (n < b.from || n > b.to) return false;
+      // "C180-C300" covers the C 220, not 204 or 211: those are the W204 and the W211.
+      if (n > b.from && n < b.to && (n % 100 < 10 ? n % 100 > 0 : !/[0568]$/.test(number) && n % 100 !== 23)) return false;
       if (pre ? pre !== b.pre && pre !== model.name[0] : b.pre && !makeTyped) return false; // "320d" is a BMW, "c220" a Mercedes
       if (!end || end === b.end) return true;
       return /^(d|cdi|td|tds|bl)/.test(end)
@@ -256,8 +318,12 @@ interface Hit {
 }
 
 /** How well a car fits the words, or null when it doesn't. `makeTyped`: the make is known, so an engine alone is enough. */
-function fit(e: Entry, words: readonly string[], makeTyped: boolean, mode: Mode, thisYear: number): Hit | null {
-  const car = searchableOf(e);
+function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode, thisYear: number): Hit | null {
+  const known = searchableOf(e);
+  // The Mazda6 is just a "6" once the make was typed.
+  const short = (x: string) => (makeTyped ? x.replace(/^(mazda|mg|ds)(?=\d)/, '') : x);
+  const car = { ...known, key: short(known.key), name: known.name.map(short) };
+  const words = typed.map(short);
   const [from, to] = e.kind === 'page' ? e.model.years : e.name.years;
   const free = [
     ...car.name.map((x) => ({ x, name: true })),
@@ -295,7 +361,10 @@ function fit(e: Entry, words: readonly string[], makeTyped: boolean, mode: Mode,
     return { unknown: 0, found: words.length, named: words.length, rank: car.key === joined ? 0 : 1, page };
   for (const w of words) {
     if (take(w, (x) => x === w)) continue;
-    if (w.length > 2 && car.key.length > 2 && w === car.key) {
+    // A CLK "W209" is a C209, a C-Class "S204" estate a W204 (but a "C220" is an engine, not the W220).
+    if (/^(w\d{3}|[acs]\d\d[1-9]|s210)$/.test(w) && take(w, (x) => /^[wacrsv]\d{3}$/.test(x) && x.slice(1) === w.slice(1))) continue;
+    // "mazda 6 gh": the make is known, so a 6 alone is the model.
+    if (w === car.key && (makeTyped || w.length > 2)) {
       named.push(w);
       strong = true;
       continue;
@@ -326,6 +395,8 @@ function fit(e: Entry, words: readonly string[], makeTyped: boolean, mode: Mode,
       continue;
     }
     if (/^\d\.\d$/.test(w) || ENGINE_WORDS.test(w) || FUEL_WORDS[w] || ANY_WORD.test(w) || DETAIL_WORDS.has(w)) continue;
+    // "smart 451", "mercedes 204": the number of a C451, a W204.
+    if (makeTyped && /^\d{3}$/.test(w) && take(w, (x) => /^[a-z]{1,2}\d{3}$/.test(x) && x.endsWith(w))) continue;
     // "is220", "ml270": the model's own letters with an engine we don't list.
     const badge = BADGE.exec(w);
     if (mode !== 'strict' && badge?.[1] && badge[1] === car.name[0] && take(badge[1], (x) => x === badge[1])) continue;
@@ -338,8 +409,9 @@ function fit(e: Entry, words: readonly string[], makeTyped: boolean, mode: Mode,
   const badgeAlone = engineWords.some((w) => BADGE.test(w) && /[a-z]/.test(w));
   if (!strong && !badgeAlone && !(makeTyped && (engine > 0 || years > 0))) return null;
   // When words were let go, what's left must be a real name: "golf", "cx5", "i30", not "a" or "7".
-  if (unknown && !named.some((w) => /[a-z]{3}/.test(w) || (/[a-z]/.test(w) && /\d/.test(w)))) return null;
   const typedName = named.join('');
+  const wholeName = makeTyped && typedName === car.key;
+  if (unknown && !wholeName && !named.some((w) => /[a-z]{3}/.test(w) || (/[a-z]/.test(w) && /\d/.test(w)))) return null;
   const rank =
     typedName && car.key === typedName
       ? 0
@@ -495,7 +567,9 @@ const WISH_WORDS = new Set(
     'masina masini auto car cars vehicle vehicul autoturism family familie mica mic mare small big cheap ieftina ieftin buna bun best good ' +
     'fiabila fiabil reliable economica economic for pentru de a an the which care what ce first prima used sh second hand city oras new noua nou old ' +
     'veche vechi rulata rulate me mine i want vreau caut looking cumpar cumpara buy sell vand vanzare a the red rosie rosu alb alba negru neagra ' +
-    'black white blue albastra gri grey gray sport sports break oferta deal'
+    'black white blue albastra gri grey gray sport sports break oferta deal ulez compliant wheelchair access accessible adapted disabled ' +
+    'kei rhd lhd import imported importat japanese german germana japoneza americana american french franceza european learner student ' +
+    'volan dreapta stanga mpv monovolum minivan crossover tax insurance range long roomy safe sigura'
   ).split(' '),
 );
 const saysNothing = (w: string) =>
@@ -516,12 +590,43 @@ export interface CarSearch {
   help: SearchHelp | null;
 }
 
+/** "hellcat", "c63 amg", "corsa vxr": the cars that had this version, or the one typed next to it. */
+function searchVersion(query: string, limit: number, uk: boolean, thisYear: number): CarSearch['cars'] {
+  const text = plain(query).trim();
+  const version = VERSIONS.find(([re]) => re.test(text));
+  if (!version) return [];
+  const [re, since, names] = version;
+  const rest = text
+    .replace(re, ' ')
+    .replace(/\b(?:srt|amg)\b/g, ' ')
+    .trim();
+  const find = (q: string) =>
+    searchAllMakes(q, limit, uk, thisYear, ['strict']).filter(({ entry }) => {
+      const [, to] = entry.kind === 'page' ? entry.model.years : entry.name.years;
+      return (to ?? thisYear) >= since && searchableOf(entry).name.every((w) => plain(q).includes(w));
+    });
+  // "bmw e63", "opc" next to a name: the words around it say which car. "e63 w211" says which E-Class.
+  const words = rest.split(/\s+/).filter(Boolean);
+  const codes = words.filter((w) => /^[a-z]{1,2}\d{2,3}$/.test(w));
+  const others = words.filter((w) => !codes.includes(w)).join(' ');
+  const make = searchMakes(others, undefined, false);
+  if (others && !(make.length && names.some((n) => n.startsWith(plain(make[0]).slice(0, 4))))) return [];
+  const own = names.flatMap((n) => find([uk ? n.replace(/^opel/, 'vauxhall') : n, ...codes].join(' ')));
+  // The same letters can also be a car of its own (E63 is a BMW 6 Series too).
+  const same = searchAllMakes(query, limit, uk, thisYear, ['strict']).filter(
+    (x) => !rest && searchableOf(x.entry).generation.includes(text),
+  );
+  return [...own, ...same.filter((x) => !own.some((y) => y.entry === x.entry))].slice(0, limit);
+}
+
 /**
  * What the "which make?" box finds. What was typed exactly comes alone: "supra" is the Toyota, not also the make Cupra;
  * guesses (typing slips, words let go) only when nothing fits, and never for a motorbike or a number plate.
  */
 export function searchCars(query: string, limit = 30, uk = false, thisYear: number = new Date().getFullYear()): CarSearch {
   if (!query.trim()) return { makes: listAllMakes(), cars: [], help: null };
+  const version = searchVersion(query, limit, uk, thisYear);
+  if (version.length) return { makes: [], cars: version, help: null };
   const makes = searchMakes(query, undefined, false);
   // "suv", "diesel": a wish, not a name, unless a car is called exactly that (Lada 4x4, Ford GT).
   const words = wordsOf(query);

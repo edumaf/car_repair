@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { track } from '@/analytics/analytics';
 import { vehicleClient } from '@/core/api/clients';
 import { europeOfCar } from '@/core/europe/europe';
-import { infoLine, tr, trGen } from '@/core/i18n/i18n';
+import { tr, trGen } from '@/core/i18n/i18n';
 import { manualReport } from '@/core/models/manualReport';
 import { engineOfCar, findModelsByName, isCatalogModel, modelByEntryKey, modelOfCar, problemsFor } from '@/core/models/matchModels';
 import { formatDate } from '@/core/region';
@@ -121,7 +121,7 @@ function Look({ found, params }: { found: LookCar; params: Params }) {
     decimal: region === 'ro' || region === 'eu' ? ',' : '.',
   });
   const onLamp = (id: LampId) => jump(id === 'problems' || (!us && !europe?.recalls) ? 'model' : id === 'crash' ? 'safety' : id);
-  const amber = t.scheme === 'light' ? '#B45309' : t.lane;
+  const amber = t.scheme === 'light' ? t.text.caution : t.lane;
   const recallColor = lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? amber : t.faint;
 
   const years = listed ? `${listed.years[0]}–${listed.years[1] >= new Date().getFullYear() ? tr('now') : listed.years[1]}` : null;
@@ -145,11 +145,7 @@ function Look({ found, params }: { found: LookCar; params: Params }) {
       <ScrollView ref={scroll} contentContainerStyle={styles.content}>
         <ReportCluster
           title={carTitle(car)}
-          spec={infoLine(
-            page?.generation ? trGen(page.generation) : null,
-            us ? null : years,
-            us ? tr(fuelLabel(car.powertrain, region)) : null,
-          )}
+          spec={[page?.generation ? trGen(page.generation) : null, us ? null : years, us ? tr(fuelLabel(car.powertrain, region)) : null]}
           vin={null}
           kind={bodyKind(car.body, listed?.body[0] ?? null)}
           lamps={lamps}

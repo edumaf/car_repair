@@ -143,7 +143,7 @@ export default function DiagnoseScreen() {
                 <Ionicons name={CATEGORY_ICON[cat] ?? 'help-circle-outline'} size={19} color={t.lane} />
                 {urgent ? <View style={[styles.urgentDot, { backgroundColor: t.stop, borderColor: t.night }]} /> : null}
               </View>
-              <AppText variant="label" align="center" numberOfLines={2} style={on ? { color: t.brand } : undefined}>
+              <AppText variant="label" align="center" numberOfLines={2} style={on ? { color: t.text.brand } : undefined}>
                 {cat}
               </AppText>
             </Pressable>

@@ -38,8 +38,8 @@ interface Column {
   repairEstimate: CostRange | null;
   possibleScam: boolean;
   problemAreas: string[];
-  /** Common problems for the engine and year; 'too_new' for a brand-new generation; null without a model page. */
-  commonProblems: number | 'too_new' | null;
+  /** Known problems for the engine and year; 'too_new' for a brand-new generation; null without a model page. */
+  knownProblems: number | 'too_new' | null;
 }
 
 async function loadColumn(id: string): Promise<Column | null> {
@@ -58,11 +58,8 @@ async function loadColumn(id: string): Promise<Column | null> {
     repairEstimate: result.repairEstimate,
     possibleScam: result.possibleScam,
     problemAreas: topGroups.slice(0, 3).map((g) => tr(complaintGroupLabel(g))),
-    commonProblems: model?.too_new
-      ? 'too_new'
-      : model && !model.not_listed
-        ? modelProblems.filter((p) => p.frequency === 'common').length
-        : null,
+    // All of them, like the problem areas above: "Fuel system" next to "0 problems" made no sense.
+    knownProblems: model?.too_new ? 'too_new' : model && !model.not_listed ? modelProblems.length : null,
   };
 }
 
@@ -141,10 +138,10 @@ export default function CompareScreen() {
       ),
     },
     {
-      label: 'Common model problems',
+      label: 'Known problems',
       render: (c) => (
         <AppText variant="label">
-          {c.commonProblems === 'too_new' ? 'Too new' : c.commonProblems == null ? '—' : String(c.commonProblems)}
+          {c.knownProblems === 'too_new' ? 'Too new' : c.knownProblems == null ? '—' : String(c.knownProblems)}
         </AppText>
       ),
     },

@@ -451,8 +451,7 @@
      "causes": [
       {
        "text": "Low brake fluid (worn pads or a leak)",
-       "likelihood": "common",
-       "diy_check": "Look at the brake fluid reservoir level only; do not drive if it is low"
+       "likelihood": "common"
       },
       {
        "text": "Brake hydraulic fault",
@@ -1234,8 +1233,7 @@
      "causes": [
       {
        "text": "Low power steering fluid (hydraulic systems)",
-       "likelihood": "common",
-       "diy_check": "Check the power steering reservoir level, if your car has one"
+       "likelihood": "common"
       },
       {
        "text": "Failing power steering pump",
@@ -2623,7 +2621,6 @@
       {
        "text": "Sticking brake caliper",
        "likelihood": "common",
-       "diy_check": "After a drive, carefully feel near (not on) each wheel: one much hotter than the others",
        "repair_cost_id": "brake_caliper"
       },
       {

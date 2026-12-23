@@ -1184,7 +1184,7 @@
     {
      "text": "Damaged injector wiring or connector",
      "likelihood": "common",
-     "diy_check": "Check the injector connector"
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
     }
    ],
    "notes": "Usually comes with a misfire on cylinder 1."
@@ -1204,7 +1204,7 @@
     {
      "text": "Damaged injector wiring or connector",
      "likelihood": "common",
-     "diy_check": "Check the injector connector"
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
     }
    ],
    "notes": "Usually comes with a misfire on cylinder 2."
@@ -1224,7 +1224,7 @@
     {
      "text": "Damaged injector wiring or connector",
      "likelihood": "common",
-     "diy_check": "Check the injector connector"
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
     }
    ],
    "notes": "Usually comes with a misfire on cylinder 3."
@@ -1244,7 +1244,7 @@
     {
      "text": "Damaged injector wiring or connector",
      "likelihood": "common",
-     "diy_check": "Check the injector connector"
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
     }
    ],
    "notes": "Usually comes with a misfire on cylinder 4."
@@ -1264,7 +1264,7 @@
     {
      "text": "Damaged injector wiring or connector",
      "likelihood": "common",
-     "diy_check": "Check the injector connector"
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
     }
    ],
    "notes": "Usually comes with a misfire on cylinder 5."
@@ -1284,7 +1284,7 @@
     {
      "text": "Damaged injector wiring or connector",
      "likelihood": "common",
-     "diy_check": "Check the injector connector"
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
     }
    ],
    "notes": "Usually comes with a misfire on cylinder 6."

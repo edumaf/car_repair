@@ -57,7 +57,7 @@ export function PhotoFindingChip({
             accessibilityRole="button"
             accessibilityLabel={`${tr(confirmLabel)}: ${tr(title)}`}
             onPress={onConfirm}
-            style={[styles.btn, { backgroundColor: t.warn }]}>
+            style={[styles.btn, { backgroundColor: t.fill.warn }]}>
             <AppText variant="label" style={{ color: '#fff' }}>
               {confirmLabel}
             </AppText>

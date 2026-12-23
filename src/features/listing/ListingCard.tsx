@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { tr } from '@/core/i18n/i18n';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
-import { isOnlyLink } from '@/core/listing/onlyLink';
+import { cantCheck, isOnlyLink } from '@/core/listing/onlyLink';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
 import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
@@ -91,7 +91,7 @@ export function ListingCard({
           label={removing ? 'Remove the listing text' : 'Check the listing'}
           icon={removing ? 'trash-outline' : 'search'}
           kind="secondary"
-          disabled={isOnlyLink(text) || (!text.trim() && !removing)}
+          disabled={!!cantCheck(text) || (!text.trim() && !removing)}
           onPress={check}
         />
       </ListingBox>

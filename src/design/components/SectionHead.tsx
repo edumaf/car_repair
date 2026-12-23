@@ -26,7 +26,7 @@ export function SectionHead({
   const t = useTheme();
   // The lamp square is night-dark in both themes: colors made for the light page (faint grey, dark amber) would
   // disappear on it, so they're lit for the night instead (a dim lamp stays visible, amber stays amber).
-  const lamp = color === t.faint ? 'rgba(244,247,251,0.45)' : color === '#B45309' ? t.lane : color;
+  const lamp = color === t.faint ? 'rgba(244,247,251,0.45)' : color === t.text.caution ? t.lane : color;
   return (
     // With a line of text under the title, the lamp stays next to the title instead of floating in the middle.
     <View style={[styles.sectionHead, sub ? styles.withSub : null, style]}>

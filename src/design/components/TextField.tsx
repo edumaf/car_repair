@@ -22,7 +22,7 @@ const MAX_NUMBER = 12;
 const onlyNumber = (text: string) =>
   text
     .replace(/[^\d.,\s]/g, '')
-    .trimStart()
+    .replace(/^\D+/, '')
     .slice(0, MAX_NUMBER);
 
 export function TextField({ label, prefix, suffix, hint, multiline, lines = 4, onChangeText, ...rest }: TextFieldProps) {
@@ -40,7 +40,11 @@ export function TextField({ label, prefix, suffix, hint, multiline, lines = 4, o
           submitBehavior="blurAndSubmit"
           inputAccessoryViewID={doneBar ? doneId : undefined}
           {...rest}
-          onChangeText={rest.keyboardType === 'number-pad' ? (text) => onChangeText?.(onlyNumber(text)) : onChangeText}
+          onChangeText={
+            rest.keyboardType && /^(number|decimal)-pad$/.test(rest.keyboardType)
+              ? (text) => onChangeText?.(onlyNumber(text))
+              : onChangeText
+          }
           placeholder={rest.placeholder ? tr(rest.placeholder) : undefined}
           multiline={multiline}
           accessibilityLabel={tr(label)}
@@ -70,7 +74,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     minHeight: minTouch + 4,
   },
-  input: { flex: 1, minWidth: 0, paddingVertical: space.sm },
+  input: { flex: 1, minWidth: 0, minHeight: minTouch, paddingVertical: space.sm },
   multi: { alignItems: 'flex-start', paddingVertical: space.xs },
   multiInput: { textAlignVertical: 'top' },
 });

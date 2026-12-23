@@ -130,7 +130,7 @@ function Calendar({
                 onPress={() => onPick(day)}
                 style={({ pressed }) => [
                   styles.day,
-                  on && { backgroundColor: t.brand },
+                  on && { backgroundColor: t.fill.brand },
                   !on && day === today && { borderWidth: 1, borderColor: t.brand },
                   pressed && { opacity: 0.6 },
                 ]}>

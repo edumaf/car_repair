@@ -107,9 +107,9 @@ export default function ConfirmCar() {
   const engine = matched ? engineFromDecode(matched, powertrain, d.engineDesc) : null;
 
   const save = async () => {
-    let id: string;
+    let id: string | null;
     try {
-      id = await create.mutateAsync({
+      id = await create.save({
         report: r,
         powertrain,
         modelId: matched?.id ?? null,
@@ -120,6 +120,7 @@ export default function ConfirmCar() {
       showAlert('Couldn’t save the car', errorText(e));
       return;
     }
+    if (!id) return;
     track('car_added', { method: p.method ?? (p.vin ? 'vin_typed' : 'ymm'), powertrain, has_report: true });
     openCar(id);
   };

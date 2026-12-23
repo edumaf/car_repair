@@ -1,4 +1,4 @@
-import { curlyQuotes } from '../i18n/i18n';
+import { curlyQuotes, tr } from '../i18n/i18n';
 import { CHECKLIST_ITEMS, LISTING_FLAGS } from '../data/seed';
 import { PPI_QUESTION, negotiationScript, politeNo, roundTo50, sellerQuestions, suggestedOffer } from './negotiation';
 
@@ -27,7 +27,7 @@ describe('sellerQuestions', () => {
   it('has a real question for every check, and asks about recalls once', () => {
     for (const i of CHECKLIST_ITEMS) {
       expect(i.ask_seller).toMatch(/\?$/);
-      expect(sellerQuestions({ listingFlags: [], problemItems: [i], recalls: [] })[0]).toBe(i.ask_seller);
+      expect(sellerQuestions({ listingFlags: [], problemItems: [i], recalls: [] })[0]).toBe(tr(i.ask_seller));
     }
     const recallCheck = CHECKLIST_ITEMS.find((i) => i.id === 'open_recalls')!;
     expect(sellerQuestions({ listingFlags: [], problemItems: [recallCheck], recalls: [{ campaign: '20V314000' }] })).toEqual([

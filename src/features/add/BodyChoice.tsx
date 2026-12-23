@@ -54,7 +54,7 @@ export function BodyChoice({
                 { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : pressed ? t.sunken : t.surface },
               ]}>
               <CarArt kind={bodyKind(b)} width={84} color={on ? t.brand : t.ink} />
-              <AppText variant="label" style={{ color: on ? t.brand : t.ink }}>
+              <AppText variant="label" style={{ color: on ? t.text.brand : t.ink }}>
                 {bodyLabel(b)}
               </AppText>
             </Pressable>

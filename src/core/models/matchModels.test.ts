@@ -1,5 +1,6 @@
 import type { CarModel } from '../data/knowledgeSchema';
-import { getModel, MODELS } from '../data/knowledge';
+import { CATALOG } from '../data/catalog';
+import { getModel, keepYearsCurrent, LISTED_UNTIL, MODELS, rawKnowledge } from '../data/knowledge';
 import { computeCheckDigit } from '../vin/vin';
 import {
   modelPagesForMake,
@@ -15,6 +16,7 @@ import {
   problemsFor,
   listAllMakes,
   modelGroupsForMake,
+  otherModelsForMake,
   carsOnPage,
   modelOfCar,
   adviceFor,
@@ -369,6 +371,40 @@ describe('the model picker: every model once, then its generations', () => {
       ['kia ev 6', 'Kia EV6'],
     ])('"%s" → %s', (q, answer) => expect(first(q)).toBe(answer));
 
+    // The 100 critics (2026-12-23): other names, spaces in codes, versions, and words around the car.
+    const found = (q: string) => {
+      const x = searchCars(q, 30, false, 2026).cars[0];
+      return x
+        ? `${x.make} ${x.entry.kind === 'page' ? `${x.entry.model.model} ${x.entry.model.generation}` : x.entry.name.name}`.trim()
+        : null;
+    };
+    it.each([
+      ['fiat egea', 'Fiat Tipo'],
+      ['toyota aristo', 'Lexus GS'],
+      ['mitsubishi rvr', 'Mitsubishi ASX'],
+      ['ae86', 'Toyota Corolla'],
+      ['911 carrera 4s', 'Porsche 911 992'],
+      ['bmw e 90', 'BMW 3 Series E90/E91/E92/E93'],
+      ['mercedes 204', 'Mercedes-Benz C-Class W204'],
+      ['e 220 d w213', 'Mercedes-Benz E-Class W213'],
+      ['e 220 d', 'Mercedes-Benz E-Class W214'],
+      ['c220 s204', 'Mercedes-Benz C-Class W204'],
+      ['clk 200 w209', 'Mercedes-Benz CLK C209'],
+      ['ml w164', 'Mercedes-Benz M-Class W164'],
+      ['e 63 amg w211', 'Mercedes-Benz E-Class W211'],
+      ['x5 e70 30d', 'BMW X5 E70'],
+      ['x3 f25 20d', 'BMW X3 F25'],
+      ['x1 e84 18d', 'BMW X1 E84'],
+      ['smart 451', 'Smart Fortwo C451'],
+      ['mazda 6 gh', 'Mazda Mazda6 GH'],
+      ['hellcat', 'Dodge Challenger'],
+      ['raptor', 'Ford F-150'],
+      ['sti', 'Subaru'],
+      ['corsa opc', 'Opel Corsa'],
+      ['golf 5 euro 4', 'Volkswagen Golf Mk5'],
+      ['golf 7 ulez compliant', 'Volkswagen Golf Mk7'],
+    ])('"%s" finds %s', (q, answer) => expect(found(q)?.startsWith(answer) ? answer : found(q)).toBe(answer));
+
     it('shows only what was typed exactly when something is', () => {
       expect(searchCars('supra').makes).toEqual([]);
       expect(searchCars('cupra').cars).toEqual([]);
@@ -487,6 +523,19 @@ describe('every generation since 1992 (owner, 2026-12-21)', () => {
         .map((g) => `${make} ${g.name}`),
     );
     expect(gaps).toEqual([]);
+  });
+
+  // The 100 critics (2026-12-23): on January 1 every "2020-now" would have ended at 2026, with 558 empty "2027" rows.
+  it.each([2026, 2027, 2028])('cars still on sale stay up to date in %s', (year) => {
+    const models = keepYearsCurrent((rawKnowledge.models as { models: CarModel[] }).models, year);
+    const golf8 = models.find((m) => m.id === 'vw_golf_mk8')!;
+    expect(golf8.years[1]).toBeGreaterThanOrEqual(year);
+    const thisYearOnly = CATALOG.flatMap((c) =>
+      otherModelsForMake(c.make, CATALOG, models, year).filter((m) => m.partial && m.years[0] > LISTED_UNTIL),
+    );
+    expect(thisYearOnly.map((m) => m.name)).toEqual([]);
+    // Replaced generations stay ended.
+    expect(models.find((m) => m.id === 'renault_clio_5')!.years[1]).toBe(2026);
   });
 });
 

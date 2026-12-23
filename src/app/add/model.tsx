@@ -133,6 +133,9 @@ function NotACar({ help, example, onVin }: { help: SearchHelp; example: string; 
 }
 
 /** "Renault Trafic · 3rd gen", the generation in the app's language. */
+// One engine: nothing to ask. (A page may leave out a rare petrol version, so only when it's electric.)
+const oneEngine = (m: CarModel) => m.engines.length === 1 && (isCatalogModel(m) || m.engines[0].fuel === 'ev');
+
 const titleOf = (m: CarModel) => [makeModel(m.make, m.model), trGen(m.generation)].filter(Boolean).join(' · ');
 type Entry = ModelGroup['entries'][number];
 const posBetween = (before: boolean, after: boolean): Pos => (before ? (after ? 'middle' : 'last') : after ? 'first' : 'only');
@@ -174,7 +177,9 @@ export default function PickModel() {
   const only = vinMatch && vinMatch.candidates.length === 1 ? vinMatch.candidates[0] : null;
   // Coming from a model's own page: the model (and the engine, if they picked one there) is already picked.
   const [preset] = useState(() => (p.make && p.entry ? modelByEntryKey(p.make, p.entry) : null));
-  const [presetEngine] = useState(() => preset?.engines.find((e) => e.id === p.engine) ?? null);
+  const [presetEngine] = useState(
+    () => preset?.engines.find((e) => e.id === p.engine) ?? (preset && oneEngine(preset) ? preset.engines[0] : null),
+  );
   const [step, setStep] = useState<Step>(presetEngine ? 'year' : only || preset ? 'engine' : vinMatch?.make ? 'model' : 'make');
   const [make, setMake] = useState<string | null>(only?.make ?? vinMatch?.make ?? (preset ? p.make! : null));
   const [model, setModel] = useState<CarModel | null>(only ?? preset);
@@ -229,9 +234,6 @@ export default function PickModel() {
   // "Not sure" of the engine on a model with petrol and diesel (etc.): the fuel decides which parts apply.
   const needsFuel = (m: CarModel, e: Engine | null) => !e && new Set(m.engines.map((x) => x.fuel)).size > 1;
 
-  // One engine: nothing to ask. (A page may leave out a rare petrol version, so only when it's electric.)
-  const oneEngine = (m: CarModel) => m.engines.length === 1 && (isCatalogModel(m) || m.engines[0].fuel === 'ev');
-
   const pickYear = (m: CarModel, e: Engine | null) => {
     if (attaching) {
       update.mutate({ modelId: m.id, engineId: e?.id ?? null, ...(e ? { powertrain: e.fuel } : {}) }, { onSuccess: () => router.back() });
@@ -261,9 +263,9 @@ export default function PickModel() {
       body: pageBody,
       powertrain: engine ? null : unsureFuel,
     });
-    let id: string;
+    let id: string | null;
     try {
-      id = await create.mutateAsync({
+      id = await create.save({
         report,
         modelId: listed ? null : model.id,
         engineId: listed ? null : (engine?.id ?? null),
@@ -273,6 +275,7 @@ export default function PickModel() {
       showAlert('Couldn’t save the car', errorText(e));
       return;
     }
+    if (!id) return;
     track('car_added', { method: 'model_list', powertrain: report.decode.powertrain, has_report: false });
     openCar(id);
   };
@@ -287,13 +290,14 @@ export default function PickModel() {
       body: manual.body,
       vin: p.vin ?? null,
     });
-    let id: string;
+    let id: string | null;
     try {
-      id = await create.mutateAsync({ report, ...values });
+      id = await create.save({ report, ...values });
     } catch (e) {
       showAlert('Couldn’t save the car', errorText(e));
       return;
     }
+    if (!id) return;
     track('car_added', { method: 'model_list', powertrain: report.decode.powertrain, has_report: false });
     openCar(id);
   };
@@ -771,7 +775,8 @@ export default function PickModel() {
           vin={p.vin ?? null}
           kind={bodyKind(pageBody ?? model.body[0])}
         />
-        <Button label="Change" kind="ghost" onPress={() => setStep('engine')} />
+        {/* With one engine there's no engine page to go back to (only the VIN's "Not this car?"). */}
+        <Button label="Change" kind="ghost" onPress={() => setStep(oneEngine(model) && only?.id !== model.id ? 'year' : 'engine')} />
         {sisters.length > 1 ? (
           <ChoiceChips
             label="Which model?"

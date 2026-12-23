@@ -43,6 +43,18 @@ const tap = async (role: string, name: string | RegExp, ms?: number) => {
   await settle(ms);
 };
 const press = (name: string | RegExp, ms?: number) => tap('button', name, ms);
+/** Two quick taps on the same button, the second before the screen could react to the first. */
+const pressTwice = async (name: string | RegExp, ms?: number) => {
+  const el = find('button', name);
+  const event = { stopPropagation: () => {}, nativeEvent: {} };
+  await act(async () => {
+    el.props.onClick(event);
+    el.props.onClick(event);
+  });
+  await settle(ms);
+};
+const count = async (table: 'cars' | 'costs' | 'comparables') =>
+  (await mockSql.getAllAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`))[0].n;
 const pick = (name: string | RegExp, ms?: number) => tap('radio', name, ms);
 /** The switch on top of the garage and of "Add a car". */
 const side = (name: 'Buying' | 'Selling') => tap('tab', new RegExp(`^${tr(name)}`));
@@ -181,7 +193,9 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   await press(/TDI/);
   await press('2015');
   await fill(0, '8000');
-  await press('Save and see the report', 2500);
+  const before = await count('cars');
+  await pressTwice('Save and see the report', 2500);
+  expect(await count('cars')).toBe(before + 1); // tapped twice, one car
   const octavia = await savedCar();
 
   // The quick check: ten checks, then the problems it found.
@@ -204,7 +218,8 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   await fill(-1, '1000');
   await press('Add a cost');
   await type(-2, '300');
-  await press('Add');
+  await pressTwice('Add');
+  expect(await count('costs')).toBe(1);
   sees(/The asking price fits/);
   await press('I bought it');
   await type(-1, '7500');
@@ -319,7 +334,35 @@ it('checks an ad on its own, then takes it along when the car is added', async (
   expect(getListingDraft()).toBeNull();
   await go(`/car/${id}/verdict`);
   sees('Walk away');
-  await mockSql.runAsync('DELETE FROM cars WHERE id = ?', id);
+  // Removed from the garage: asked first, then gone, and back where they came from.
+  const before = await count('cars');
+  await go('/');
+  await go(`/car/${id}`);
+  await press('Remove from garage');
+  expect(await count('cars')).toBe(before);
+  await act(async () => alerts.at(-1)!.press('Remove'));
+  await settle(1000);
+  expect(await count('cars')).toBe(before - 1);
+  expect(at()).toBe('/');
+}, 60_000);
+
+it('goes back from the save page of a car with one engine (an electric car) to its years, not to an empty page', async () => {
+  await go('/add/model');
+  await type(0, 'nissan leaf');
+  await press(/^Nissan Leaf/);
+  await press('2019');
+  await press('Change');
+  sees('Which year?');
+  await press('2018');
+  await press('Save and see the report', 2500);
+  expect(at()).toMatch(/^\/car\//);
+  await mockSql.runAsync('DELETE FROM cars WHERE id = ?', await savedCar());
+  // The same car from "Look up a model".
+  await go('/add/model?for=look');
+  await type(0, 'nissan leaf');
+  await press(/^Nissan Leaf/, 1000);
+  await press('Check a car like this', 1000);
+  sees('Which year?');
 }, 60_000);
 
 it('looks up a model without adding a car', async () => {

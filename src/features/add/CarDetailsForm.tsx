@@ -1,7 +1,7 @@
 // Optional details when adding a car: asking price, mileage (in the region's unit), seller type.
 import { View } from 'react-native';
 
-import { currencyAffix, defaultMileageUnit, formatNumber, getRegion } from '@/core/region';
+import { currencyAffix, defaultMileageUnit, exampleAmount, formatNumber, getRegion } from '@/core/region';
 import type { CarPurpose, MileageUnit, SellerType } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
@@ -84,7 +84,7 @@ export function CarDetailsForm({
         keyboardType="number-pad"
         value={value.price}
         onChangeText={(price) => onChange({ ...value, price })}
-        placeholder={tr('e.g. {n}', { n: formatNumber(region === 'us' ? 15900 : 8500, region) })}
+        placeholder={tr('e.g. {n}', { n: exampleAmount(region === 'us' ? 15900 : 8500, region) })}
       />
       <TextField
         label="Mileage"

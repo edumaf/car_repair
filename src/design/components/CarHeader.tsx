@@ -1,6 +1,6 @@
 // Year make model + trim/engine/drive line + powertrain tag (+ VIN). Used on confirm and report screens.
 // With `kind` (body type), it becomes a night-road panel with our line-art drawing of that body type.
-import { infoLine, trGen } from '@/core/i18n/i18n';
+import { trGen } from '@/core/i18n/i18n';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,6 +11,7 @@ import { useRegion } from '@/hooks/useRegion';
 
 import { radius, space, useTheme } from '../tokens';
 import { AppText } from './AppText';
+import { InfoLine } from './InfoLine';
 import { CarArt } from './CarArt';
 import { NightPanel } from './NightPanel';
 import { Tag } from './Tag';
@@ -34,12 +35,7 @@ interface CarHeaderProps {
 export function CarHeader(props: CarHeaderProps) {
   const t = useTheme();
   const region = useRegion();
-  const details = infoLine(
-    props.trim ? trGen(props.trim) : null,
-    props.engineDesc ? trGen(props.engineDesc) : null,
-    props.drive,
-    props.body,
-  );
+  const details = [props.trim ? trGen(props.trim) : null, props.engineDesc ? trGen(props.engineDesc) : null, props.drive, props.body];
   if (props.kind) {
     return (
       <NightPanel style={styles.night}>
@@ -55,7 +51,7 @@ export function CarHeader(props: CarHeaderProps) {
         <AppText variant="display" tone="onNight" accessibilityRole="header">
           {props.title}
         </AppText>
-        {details ? <AppText tone="onNightMuted">{details}</AppText> : null}
+        <InfoLine parts={details} tone="onNightMuted" />
         {props.powertrain ? (
           <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
             <Ionicons name={PT_ICON[props.powertrain]} size={13} color={t.lane} />
@@ -78,7 +74,7 @@ export function CarHeader(props: CarHeaderProps) {
       <AppText variant="display" accessibilityRole="header">
         {props.title}
       </AppText>
-      {details ? <AppText tone="muted">{details}</AppText> : null}
+      <InfoLine parts={details} tone="muted" />
       <View style={styles.tags}>
         {props.powertrain ? <Tag label={fuelLabel(props.powertrain, region)} color="brand" icon={PT_ICON[props.powertrain]} /> : null}
       </View>

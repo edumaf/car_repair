@@ -251,7 +251,8 @@ export function modelGroupsForMake(make: string, pagesOnly = false, thisYear: nu
     g.entries.push(entry);
   };
   for (const m of modelPagesForMake(make)) add(m.model, m.years[0], m.years[1] >= thisYear ? null : m.years[1], { kind: 'page', model: m });
-  if (!pagesOnly) for (const n of otherModelsForMake(make)) add(n.name, n.years[0], n.years[1], { kind: 'name', name: n });
+  if (!pagesOnly)
+    for (const n of otherModelsForMake(make, CATALOG, MODELS, thisYear)) add(n.name, n.years[0], n.years[1], { kind: 'name', name: n });
   const start = (e: ModelGroup['entries'][number]) => (e.kind === 'page' ? e.model.years[0] : e.name.years[0]);
   for (const g of groups.values()) g.entries.sort((a, b) => start(b) - start(a));
   return [...groups.values()].sort((a, b) => byName(a.name, b.name));

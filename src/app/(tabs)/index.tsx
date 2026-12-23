@@ -19,6 +19,7 @@ import { POSSIBLE_SCAM_HEADLINE, VERDICT_HEADLINE } from '@/core/verdict/strings
 import { carTitle, type CarRecord } from '@/db/carsRepository';
 import { comparablesByCar } from '@/db/comparablesRepository';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { Button } from '@/design/components/Button';
 import { CarArt } from '@/design/components/CarArt';
 import { NightPanel } from '@/design/components/NightPanel';
@@ -120,7 +121,7 @@ function NextStep({
             numberOfLines={2}
             style={{
               flex: 1,
-              color: verdictColor[next.verdict] === 'caution' && t.scheme === 'light' ? '#B45309' : t[verdictColor[next.verdict]],
+              color: t.text[verdictColor[next.verdict]],
             }}>
             {next.label}
           </AppText>
@@ -203,12 +204,17 @@ function CarCard({
   const recalls = owned || deal.stage === 'sold' ? null : recallCountOf(car); // a reason to buy or not; once it's bought, the car's own page has them
   const facts = [
     !owned && car.askingPrice != null ? money(car.askingPrice) : null,
-    owned && deal.days !== null ? (deal.stage === 'sold' ? tr('Sold') + ' ' + soldInText(deal.days) : boughtAgoText(deal.days)) : null,
     car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null,
-    recalls ? plural(recalls, '{n} recall', '{n} recalls', '{n} de rechemări') : null,
-  ]
-    .filter((x) => x !== null)
-    .map((x) => x.replace(/ /g, '\u00a0')); // a long line breaks between facts, never "12 / recalls"
+  ];
+  // On a line of its own: next to the price it broke the line in two, with a dot left hanging.
+  const note =
+    owned && deal.days !== null
+      ? deal.stage === 'sold'
+        ? tr('Sold') + ' ' + soldInText(deal.days)
+        : boughtAgoText(deal.days)
+      : recalls
+        ? plural(recalls, '{n} recall', '{n} recalls', '{n} de rechemări')
+        : null;
   // Which half of the garage it's in says the rest.
   const tag = deal.stage === 'sold' ? 'Sold' : deal.stage === 'passed' ? 'Passed' : owned && deal.days === null ? 'Bought' : null;
   return (
@@ -234,9 +240,10 @@ function CarCard({
               {infoLine(car.trim ? trGen(car.trim) : null, car.engineDesc ? trGen(car.engineDesc).replace(/ \([^)]*\)$/, '') : null)}
             </AppText>
           ) : null}
-          {facts.length ? (
-            <AppText variant="label" tone="muted">
-              {infoLine(...facts).replace(/ · /g, '\u00a0· ') /* a new line never starts with a dot */}
+          <InfoLine parts={facts} variant="label" tone="muted" />
+          {note ? (
+            <AppText variant="label" tone="muted" raw>
+              {note}
             </AppText>
           ) : null}
           {tag ? (
@@ -367,14 +374,14 @@ export default function GarageScreen() {
             <StockPanel stock={stock} oldestName={oldest ? carTitle(oldest) : null} />
           ) : (
             <>
-              <AppText variant="label" tone="onNightMuted">
-                {[
+              <InfoLine
+                parts={[
                   plural(list.length, '1 car', '{n} cars', '{n} de mașini'),
                   decided ? plural(decided, '1 with a verdict', '{n} with a verdict') : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </AppText>
+                ]}
+                variant="label"
+                tone="onNightMuted"
+              />
               <RoadScene hero={bodyKind(list[0].body)} heroWidth={120} height={92} />
             </>
           )}

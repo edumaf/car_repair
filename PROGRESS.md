@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 9, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **985 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 10, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **1,104 Jest tests**, 24 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
   (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
   check EN + RO, light + dark, iPhone SE + Pro Max.
@@ -457,6 +457,32 @@ odd cases), each with their own phone, language and goal. No app errors in any w
   instead of a price of 0; number fields take only numbers.
 - **Learn:** coins and papers only for the reader's own country; new guide **Buying a used electric car**.
 - **Selling plan:** "Is the car in your name?" first (inherited cars); no oil-change question for electric cars.
+- **Still open, owner decides:** icon, name, when the paywall first shows.
+
+**Round 10 (2026-12-23, owner: "the last sweep before testing: 100 critics"):**
+Claude played all 100 (a phone set to 2027, buyers, sellers, dealers, owners with a fault, people in other countries, impatient and odd users, and six
+readers: contrast, Romanian, American and British English, a mechanic, a programmer / App Store reviewer), then repeated the 94 walks on
+the fixed app. Fixed from what they found:
+- **January 1, 2027:** cars still built in 2026 had an end year, so "2027" was refused. Now they stay current (`core/data/knowledge.ts`
+  `keepYearsCurrent`); `src/core` tests also pass with the clock on 2027.
+- **A double tap** on Save made two cars or two costs (`Button` ignores a second tap within 0.35 s; `useCreateCar().save` saves once).
+- **An empty page:** "Change" on the save page of a car with one engine (every electric car) opened a page with nothing on it, and so did
+  "Check a car like this" for them. Found by random tapping, tested in `appWalk.test.tsx`.
+- **Words per country** (`core/i18n/british.ts`): American, British and European English over all texts, checked word by word by a test (no
+  "petrol" in the US, no "gas tank" in the UK, miles only where people drive miles).
+- **Numbers and prices** the way each country writes them ("35 000 zł", "€9.500", "CHF 9’500"); cents kept on small amounts; examples in empty
+  fields fit the currency.
+- **Search:** other names (Egea, Aristo, RVR), versions (Hellcat, Raptor, OPC, C63), spaced codes ("e 220 d", "bmw e 90", "clk w209",
+  "x5 e70 30d"), "euro 6" and "ulez" ignored.
+- **Ads:** "60.000 mile", "180 mii km", "150 tkm" are read; one or two words are "too short to check", never "looks normal"; more warning
+  words (Copart, airbags replaced, lovită față).
+- **Diagnose:** "po420" with a letter O works; flat battery, lost coolant, losing air, gearbox noise go to the right symptom. **Home checks on
+  brakes and steering removed** (rule §2.5), with a test that keeps them out.
+- **Contrast:** small gray text and colored words were too pale for sunlight. `tokens.ts` now has `text` and `fill` shades, at least 4.5:1 on
+  every surface, light and dark (`tokens.test.ts`). Input fields are 44 pt tall inside.
+- **No hanging "·"** at the end of a line (`design/components/InfoLine.tsx`); recalls and "bought 3 days ago" have their own line.
+- **Compare:** "Known problems" counts all of them, so it agrees with "Known problem areas". Money: the note picks the cost type ("ITP" → papers).
+- **Data:** "rust around the tailgate" fixed on 19 cars that have a trunk lid.
 - **Still open, owner decides:** icon, name, when the paywall first shows.
 
 ### Session 2026-12-21, interface pass (PR edumaf/car_repair#7)

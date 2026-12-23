@@ -67,7 +67,10 @@ function deviceLocale(): string | undefined {
   }
 }
 
-let region: Region = regionFromLocale(deviceLocale());
+const countryOf = (locale: string | undefined | null) => (locale ?? '').split(/[-_]/)[1]?.toUpperCase();
+const phoneLocale = deviceLocale();
+
+let region: Region = regionFromLocale(phoneLocale);
 const listeners = new Set<(r: Region) => void>();
 
 export const getRegion = (): Region => region;
@@ -103,12 +106,24 @@ export function currencySymbol(r: Region = region): string {
   return { us: '$', uk: '£', ro: '€', eu: '€', other: '' }[r];
 }
 
-/** Thousands separator as people write it there: "118,000" in the US/UK, "118.000" in Romania and Europe. */
-export function formatNumber(n: number, r: Region = region): string {
-  const sep = r === 'ro' || r === 'eu' ? '.' : ',';
+/** How a country writes thousands, where it isn't the way of its whole region. No-break: "35 000 zł" stays together. */
+const GROUP_OF: readonly (readonly [RegExp, string])[] = [
+  [/^(FR|LU|PL|CZ|SK|HU|SE|NO|FI|EE|LV|LT|UA|BG|KZ|RU|BY|UZ|ZA|MA|DZ|TN)$/, '\u00a0'],
+  [/^(TR|BR|AR|CL|CO|UY|PY|VE|EC|ID|VN)$/, '.'],
+  [/^(IE|MT)$/, ','],
+  [/^(CH|LI)$/, '’'],
+];
+
+/** The thousands separator here: the phone's own country inside "Other Europe" and "Rest of world". */
+const groupOf = (r: Region, locale: string | undefined): string =>
+  (regionFromLocale(locale) === r ? GROUP_OF.find(([re]) => re.test(countryOf(locale) ?? ''))?.[1] : undefined) ??
+  (r === 'ro' || r === 'eu' ? '.' : ',');
+
+/** Thousands as people write them there: "118,000" in the US/UK, "118.000" in Romania and Germany, "118 000" in Poland. */
+export function formatNumber(n: number, r: Region = region, locale: string | undefined = phoneLocale): string {
   const digits = Math.round(Math.abs(n))
     .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+    .replace(/\B(?=(\d{3})+(?!\d))/g, groupOf(r, locale));
   return n < 0 ? `-${digits}` : digits;
 }
 
@@ -126,6 +141,11 @@ type Affix = { prefix?: string; suffix?: string };
 const DOLLAR: Affix = { prefix: '$' };
 /** What cars are priced in where it isn't the region's own currency (Poland is in "Other Europe", but not in euros). */
 const COUNTRY_CURRENCY: Record<string, Affix> = {
+  // The euro sign goes first in these.
+  IE: { prefix: '€' },
+  MT: { prefix: '€' },
+  NL: { prefix: '€ ' },
+  AT: { prefix: '€ ' },
   PL: { suffix: 'zł' },
   CZ: { suffix: 'Kč' },
   HU: { suffix: 'Ft' },
@@ -171,8 +191,6 @@ const COUNTRY_CURRENCY: Record<string, Affix> = {
   KZ: { suffix: '₸' },
   GE: { prefix: '$' },
 };
-const countryOf = (locale: string | undefined | null) => (locale ?? '').split(/[-_]/)[1]?.toUpperCase();
-const phoneLocale = deviceLocale();
 
 /** Where the currency goes in a price field: before the number for $ and £, after it for € (like money() below). */
 export function currencyAffix(r: Region = region, locale: string | undefined = phoneLocale): Affix {
@@ -190,10 +208,35 @@ export const currencyShown = (r: Region = region): string => {
   return (prefix ?? suffix ?? '').trim();
 };
 
+/** Small amounts keep their cents ("85,50"); on the price of a car they'd only be noise. */
+function amount(n: number, r: Region, locale: string | undefined): string {
+  const cents = Math.round(Math.abs(n) * 100);
+  if (cents >= 100_000 || cents % 100 === 0 || Math.abs(cents - Math.abs(n) * 100) > 1e-6) return formatNumber(n, r, locale);
+  const group = groupOf(r, locale);
+  return `${n < 0 ? '-' : ''}${Math.floor(cents / 100)}${group === ',' || group === '’' ? '.' : ','}${String(cents % 100).padStart(2, '0')}`;
+}
+
 /** "$15,900" / "£8,500" / "8.500 €" (Romania, Europe) / "8,500" (no symbol for "other"). */
-export function money(n: number, r: Region = region): string {
-  const { prefix = '', suffix } = currencyAffix(r);
-  return `${prefix}${formatNumber(n, r)}${suffix ? ` ${suffix}` : ''}`;
+export function money(n: number, r: Region = region, locale: string | undefined = phoneLocale): string {
+  const { prefix = '', suffix } = currencyAffix(r, locale);
+  return `${prefix}${amount(n, r, locale)}${suffix ? `\u00a0${suffix}` : ''}`;
+}
+
+/** How many times bigger the numbers are in that country's money, roughly: only for the examples in empty fields. */
+const DIGITS: Record<string, number> = Object.fromEntries(
+  (
+    'PL:4 CZ:25 HU:400 SE:11 NO:12 DK:7.5 IS:140 MX:20 CL:1000 CO:4000 BR:6 IN:90 PK:300 LK:300 BD:120 ZA:20 NG:1700 KE:140 ' +
+    'GH:15 EG:50 MA:10 JP:150 CN:8 KR:1500 MY:5 TH:38 PH:60 ID:17000 VN:27000 TR:40 IL:4 AE:4 SA:4 QA:4 KW:0.3 KZ:550'
+  )
+    .split(' ')
+    .map((x) => x.split(':'))
+    .map(([country, times]) => [country, Number(times)]),
+);
+/** "e.g. 9.500" next to a € reads right; next to Ft or ₦ it would be the price of a lunch. Two digits are enough. */
+export function exampleAmount(euros: number, r: Region = region, locale: string | undefined = phoneLocale): string {
+  const times = regionFromLocale(locale) === r ? DIGITS[countryOf(locale) ?? ''] : undefined;
+  if (!times) return formatNumber(euros, r, locale);
+  return formatNumber(Number((euros * times).toPrecision(2)), r, locale);
 }
 
 /** A profit or a loss: "+1.230 €", "−$300". */

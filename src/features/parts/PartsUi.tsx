@@ -4,13 +4,14 @@ import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { PartBrand, PartFitting } from '@/core/data/partsSchema';
-import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
+import { plural, tr, trGen } from '@/core/i18n/i18n';
 import { TIER_LEVEL, type Gearbox, type PartsCar, type ShownCategory } from '@/core/parts/parts';
 import { partsCarTitle } from '@/core/parts/parts';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { fuelLabel } from '@/core/vehicle/labels';
 import { useRegion } from '@/hooks/useRegion';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { CarArt } from '@/design/components/CarArt';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { NightPanel } from '@/design/components/NightPanel';
@@ -30,7 +31,6 @@ const PT_ICON = { gas: 'flame', diesel: 'water', hybrid: 'leaf', ev: 'flash' } a
 export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: () => void }) {
   const t = useTheme();
   const region = useRegion();
-  const details = infoLine(car.generation ? trGen(car.generation) : null, car.engine ? trGen(car.engine) : null);
   const small = useWindowDimensions().width < 400;
   return (
     <NightPanel style={styles.hero}>
@@ -39,7 +39,7 @@ export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: (
           <AppText variant={small ? 'title' : 'display'} tone="onNight" accessibilityRole="header">
             {partsCarTitle(car)}
           </AppText>
-          {details ? <AppText tone="onNightMuted">{details}</AppText> : null}
+          <InfoLine parts={[car.generation ? trGen(car.generation) : null, car.engine ? trGen(car.engine) : null]} tone="onNightMuted" />
         </View>
         <CarArt kind={bodyKind(car.body)} width={small ? 84 : 110} color={t.onNight} style={{ marginTop: space.sm }} />
       </View>
@@ -140,7 +140,7 @@ export function CategoryTile({ category, onPress }: { category: ShownCategory; o
 
 function MiniTag({ label, icon, color }: { label: string; icon: IconName; color: SignalColor }) {
   const t = useTheme();
-  const fg = color === 'caution' && t.scheme === 'light' ? '#B45309' : t[color];
+  const fg = t.text[color];
   return (
     <View style={[styles.miniTag, { backgroundColor: t.tint[color] }]}>
       <Ionicons name={icon} size={11} color={fg} />
@@ -204,7 +204,7 @@ export function BrandCard({ brand, symbol }: { brand: PartBrand; symbol: string 
 /** A tinted note box (RAR approval, "have it fitted by a mechanic", "only if"…). */
 export function NoteBox({ text, color, icon, strong }: { text: string; color: SignalColor; icon: IconName; strong?: string }) {
   const t = useTheme();
-  const fg = color === 'caution' && t.scheme === 'light' ? '#B45309' : t[color];
+  const fg = t.text[color];
   return (
     <View style={[styles.note, { backgroundColor: t.tint[color], borderColor: fg }]} accessible>
       <Ionicons name={icon} size={20} color={fg} style={{ marginTop: 1 }} />

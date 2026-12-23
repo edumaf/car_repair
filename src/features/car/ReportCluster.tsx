@@ -11,6 +11,7 @@ import { tr } from '@/core/i18n/i18n';
 import { gaugeSegments, NEEDS_VIN, NO_US_DATA, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
 import type { BodyKind } from '@/core/vehicle/bodyKind';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { CarArt } from '@/design/components/CarArt';
 import { NightPanel } from '@/design/components/NightPanel';
 import { VinText } from '@/design/components/VinText';
@@ -200,7 +201,7 @@ export function ReportCluster({
   onInspect,
 }: {
   title: string;
-  spec: string;
+  spec: readonly (string | null)[];
   vin: string | null;
   kind: BodyKind;
   /** The user's own photo of the car, instead of the drawing. */
@@ -234,11 +235,7 @@ export function ReportCluster({
           <AppText variant={small ? 'title' : 'display'} tone="onNight" accessibilityRole="header">
             {title}
           </AppText>
-          {spec ? (
-            <AppText variant="label" tone="onNightMuted">
-              {spec.replace(/ · /g, '\u00a0· ') /* a new line never starts with a dot */}
-            </AppText>
-          ) : null}
+          <InfoLine parts={spec} variant="label" tone="onNightMuted" />
         </View>
         {onPhoto ? (
           <Pressable
@@ -320,7 +317,7 @@ export function ToolLamp({
         {art ?? (icon ? <Ionicons name={icon} size={26} color={color} style={disabled ? undefined : glow(color)} /> : null)}
         {locked ? (
           <View style={[styles.lock, { backgroundColor: t.surface, borderColor: t.border }]}>
-            <Ionicons name="lock-closed" size={11} color={t.scheme === 'light' ? '#B45309' : t.lane} />
+            <Ionicons name="lock-closed" size={11} color={t.scheme === 'light' ? t.text.caution : t.lane} />
           </View>
         ) : null}
       </View>

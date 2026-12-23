@@ -30,7 +30,7 @@ import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { getFlags } from '@/state/appFlags';
 import { useCar, useCars, useDeleteCar, useUpdateCar } from '@/hooks/useCars';
 import { useRegion } from '@/hooks/useRegion';
-import { infoLine, tr, trGen } from '@/core/i18n/i18n';
+import { tr, trGen } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { modelOfCar, engineOfCar, findModelsByName, problemsFor } from '@/core/models/matchModels';
 import { track } from '@/analytics/analytics';
@@ -233,13 +233,13 @@ export default function CarReport() {
     );
   const fuel = tr(fuelLabel(c.powertrain, region));
   const engineName = engine ? trGen(engine.name) : c.engineDesc ? tr(trGen(c.engineDesc)) : null;
-  const spec = infoLine(
+  const spec = [
     model ? trGen(model.generation) : c.trim ? trGen(c.trim) : null,
     engineName,
     c.drive ? tr(c.drive) : null,
     engineName?.toLowerCase().includes(fuel.toLowerCase()) ? null : fuel,
-  );
-  const amber = t.scheme === 'light' ? '#B45309' : t.lane;
+  ];
+  const amber = t.scheme === 'light' ? t.text.caution : t.lane;
   const recallColor = lamps[1].state === 'alert' ? t.stop : lamps[1].state === 'lit' ? amber : t.faint;
   const modelCard = (
     <ModelCard

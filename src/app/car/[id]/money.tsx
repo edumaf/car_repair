@@ -6,10 +6,10 @@ import { type ComponentRef, useRef, useState } from 'react';
 import { Pressable, type ScrollView, StyleSheet, View } from 'react-native';
 
 import { track } from '@/analytics/analytics';
-import { COST_KIND_LABEL, COST_KINDS, dealOf, priceWanted, type Cost, type CostKind } from '@/core/deal/deal';
+import { COST_KIND_LABEL, COST_KINDS, costKindOf, dealOf, priceWanted, type Cost, type CostKind } from '@/core/deal/deal';
 import { tr } from '@/core/i18n/i18n';
 import { parseNumber } from '@/core/parseNumber';
-import { currencyAffix, formatNumber, money, type Region } from '@/core/region';
+import { currencyAffix, exampleAmount, money, type Region } from '@/core/region';
 import { carTitle, type CarPatch } from '@/db/carsRepository';
 import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
@@ -30,18 +30,21 @@ import { useCar, useUpdateCar } from '@/hooks/useCars';
 import { useCosts } from '@/hooks/useCosts';
 import { useRegion } from '@/hooks/useRegion';
 
-const example = (n: number, region: Region) => tr('e.g. {n}', { n: formatNumber(n, region) });
+const example = (n: number, region: Region) => tr('e.g. {n}', { n: exampleAmount(n, region) });
 
 function CostsCard({ costs, onAdd, onRemove }: { costs: Cost[]; onAdd: (c: Omit<Cost, 'id'>) => void; onRemove: (id: string) => void }) {
   const t = useTheme();
   const region = useRegion();
   const [adding, setAdding] = useState(false);
-  const [kind, setKind] = useState<CostKind>('repair');
+  const [picked, setPicked] = useState<CostKind | null>(null);
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
   const value = parseNumber(amount);
+  // Not picked by hand: "ITP" in the note is papers, "brake pads" parts.
+  const kind = picked ?? costKindOf(note) ?? 'repair';
   const close = () => {
     setAdding(false);
+    setPicked(null);
     setAmount('');
     setNote('');
   };
@@ -93,12 +96,12 @@ function CostsCard({ costs, onAdd, onRemove }: { costs: Cost[]; onAdd: (c: Omit<
             label="What was it for?"
             choices={COST_KINDS.map((k) => ({ value: k, label: COST_KIND_LABEL[k] }))}
             value={kind}
-            onChange={setKind}
+            onChange={setPicked}
           />
           <TextField
             label="Amount"
             {...currencyAffix(region)}
-            keyboardType="number-pad"
+            keyboardType="decimal-pad"
             value={amount}
             onChangeText={setAmount}
             placeholder={example(150, region)}

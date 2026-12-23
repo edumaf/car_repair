@@ -60,7 +60,7 @@ export function EngineChoice({
                   styles.row,
                   { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : pressed ? t.sunken : t.surface },
                 ]}>
-                <AppText variant="bodyStrong" style={{ flex: 1, color: on ? t.brand : t.ink }}>
+                <AppText variant="bodyStrong" style={{ flex: 1, color: on ? t.text.brand : t.ink }}>
                   {trGen(e.name)}
                 </AppText>
                 <Tag label={FUEL_LABEL[e.fuel]} color={e.fuel === 'ev' ? 'go' : e.fuel === 'hybrid' ? 'brand' : 'slate'} />
@@ -75,7 +75,7 @@ export function EngineChoice({
               styles.row,
               { borderColor: notSure ? t.brand : t.border, backgroundColor: notSure ? t.tint.brand : pressed ? t.sunken : t.surface },
             ]}>
-            <AppText variant="bodyStrong" style={{ flex: 1, color: notSure ? t.brand : t.ink }}>
+            <AppText variant="bodyStrong" style={{ flex: 1, color: notSure ? t.text.brand : t.ink }}>
               Not sure
             </AppText>
           </Pressable>

@@ -84,9 +84,7 @@ export function VerdictSignal({
         <AppText variant="overline" style={{ color: night ? t.lane : t.muted }}>
           Verdict
         </AppText>
-        <AppText
-          variant="display"
-          style={{ color: night ? lit(active) : active === 'caution' && t.scheme === 'light' ? '#B45309' : t[active] }}>
+        <AppText variant="display" style={{ color: night ? lit(active) : t.text[active] }}>
           {headline}
         </AppText>
         {verdict === 'LOOKS_GOOD_SO_FAR' ? (

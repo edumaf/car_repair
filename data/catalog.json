@@ -8,7 +8,7 @@
    {"name": "124 Spider", "body": ["convertible"], "years": [2016, 2019], "engines": [["1.4 MultiAir Turbo (170 hp)", "gas"]]},
    {"name": "Punto", "body": ["hatchback"], "years": [2008, 2015], "engines": [["1.4 T-Jet (155-180 hp)", "gas"]]},
    {"name": "600e", "body": ["suv"], "years": [2024, null], "engines": [["Electric", "ev"]]},
-   {"name": "500e", "body": ["hatchback", "convertible"], "years": [2023, 2026], "engines": [["Electric Abarth (155 hp)", "ev"]]}
+   {"name": "500e", "body": ["hatchback", "convertible"], "years": [2023, null], "engines": [["Electric Abarth (155 hp)", "ev"]]}
   ]},
   {"make": "Acura", "models": [
    {"name": "ILX", "body": ["sedan"], "years": [2013, 2022], "engines": [["2.0", "gas"], ["2.4", "gas"], ["1.5 hybrid", "hybrid", 2013, 2014]]},
@@ -27,7 +27,7 @@
    {"name": "RL", "body": ["sedan"], "years": [1995, 2004], "engines": [["3.5 V6 (210-225 hp)", "gas"]]},
    {"name": "CL", "body": ["coupe"], "years": [1996, 1999], "engines": [["2.2/2.3 (145-150 hp)", "gas"], ["3.0 V6 (200 hp)", "gas"]]},
    {"name": "Vigor", "body": ["sedan"], "years": [1991, 1994], "engines": [["2.5 five-cylinder (176 hp)", "gas"]]},
-   {"name": "ADX", "body": ["suv"], "years": [2025, 2026], "engines": [["1.5 turbo (190 hp)", "gas"]]}
+   {"name": "ADX", "body": ["suv"], "years": [2025, null], "engines": [["1.5 turbo (190 hp)", "gas"]]}
   ]},
   {"make": "Aiways", "models": [
    {"name": "U5", "body": ["suv"], "years": [2020, null], "engines": [["Electric", "ev"]]},
@@ -1124,12 +1124,12 @@
    {"name": "T2", "body": ["suv"], "years": [2023, null], "engines": [["1.5 plug-in hybrid", "hybrid"], ["2.0 turbo", "gas"]]}
   ]},
   {"make": "KGM", "models": [
-   {"name": "Korando", "body": ["suv"], "years": [2023, 2026], "engines": [["1.5 turbo (163 hp)", "gas"], ["1.6 diesel (136 hp)", "diesel"], ["Electric (190 hp)", "ev"]]},
-   {"name": "Tivoli", "body": ["suv"], "years": [2023, 2026], "engines": [["1.6 (128 hp)", "gas"], ["1.6 diesel (115-136 hp)", "diesel"], ["1.2/1.5 turbo (128-163 hp)", "gas"]]},
-   {"name": "Rexton", "body": ["suv", "pickup"], "years": [2023, 2026], "engines": [["2.2 diesel (181-202 hp)", "diesel"], ["2.0 turbo (225 hp)", "gas"]]},
-   {"name": "Musso", "body": ["suv", "pickup"], "years": [2023, 2026], "engines": [["2.2 diesel (181-202 hp)", "diesel"], ["2.0 turbo (225 hp)", "gas"]]},
-   {"name": "Torres", "body": ["suv"], "years": [2023, 2026], "engines": [["1.5 turbo (163-170 hp)", "gas"], ["Electric (207 hp)", "ev"]]},
-   {"name": "Actyon", "body": ["suv"], "years": [2024, 2026], "engines": [["1.5 turbo (163-170 hp)", "gas"], ["1.5 hybrid (204 hp)", "hybrid"]]}
+   {"name": "Korando", "body": ["suv"], "years": [2023, null], "engines": [["1.5 turbo (163 hp)", "gas"], ["1.6 diesel (136 hp)", "diesel"], ["Electric (190 hp)", "ev"]]},
+   {"name": "Tivoli", "body": ["suv"], "years": [2023, null], "engines": [["1.6 (128 hp)", "gas"], ["1.6 diesel (115-136 hp)", "diesel"], ["1.2/1.5 turbo (128-163 hp)", "gas"]]},
+   {"name": "Rexton", "body": ["suv", "pickup"], "years": [2023, null], "engines": [["2.2 diesel (181-202 hp)", "diesel"], ["2.0 turbo (225 hp)", "gas"]]},
+   {"name": "Musso", "body": ["suv", "pickup"], "years": [2023, null], "engines": [["2.2 diesel (181-202 hp)", "diesel"], ["2.0 turbo (225 hp)", "gas"]]},
+   {"name": "Torres", "body": ["suv"], "years": [2023, null], "engines": [["1.5 turbo (163-170 hp)", "gas"], ["Electric (207 hp)", "ev"]]},
+   {"name": "Actyon", "body": ["suv"], "years": [2024, null], "engines": [["1.5 turbo (163-170 hp)", "gas"], ["1.5 hybrid (204 hp)", "hybrid"]]}
   ]},
   {"make": "Kia", "models": [
    {"name": "Picanto", "body": ["hatchback"], "years": [2004, null]},
@@ -1174,8 +1174,8 @@
    {"name": "Pregio", "body": ["van"], "years": [1995, 2006], "engines": [["2.5/2.7 D/TD (80-94 hp)", "diesel"]]},
    {"name": "Joice", "body": ["mpv"], "years": [2000, 2003], "engines": [["2.0 (120-139 hp)", "gas"]]},
    {"name": "Retona", "body": ["suv"], "years": [1998, 2003], "engines": [["2.0 (128 hp)", "gas"], ["2.0 TD (83 hp)", "diesel"]]},
-   {"name": "EV5", "body": ["suv"], "years": [2025, 2026], "engines": [["Electric (217 hp)", "ev"]]},
-   {"name": "PV5", "body": ["van", "mpv"], "years": [2025, 2026], "engines": [["Electric (122-163 hp)", "ev"]]},
+   {"name": "EV5", "body": ["suv"], "years": [2025, null], "engines": [["Electric (217 hp)", "ev"]]},
+   {"name": "PV5", "body": ["van", "mpv"], "years": [2025, null], "engines": [["Electric (122-163 hp)", "ev"]]},
    {"name": "Sonet", "body": ["suv"], "years": [2020, null], "engines": [["1.0 turbo", "gas"], ["1.2", "gas"], ["1.5", "gas"], ["1.5 CRDi", "diesel"]]},
    {"name": "Syros", "body": ["suv"], "years": [2025, null], "engines": [["1.0 turbo", "gas"], ["1.5 CRDi", "diesel"]]},
    {"name": "Pegas", "body": ["sedan"], "years": [2017, null], "engines": [["1.4", "gas"]]},
@@ -1339,7 +1339,7 @@
    {"name": "XEV 9e", "body": ["suv"], "years": [2025, null], "engines": [["Electric", "ev"]]}
   ]},
   {"make": "MAN", "models": [
-   {"name": "TGE", "body": ["van"], "years": [2017, 2026], "engines": [["2.0 TDI (102-177 hp)", "diesel"], ["Electric (136 hp)", "ev"]]}
+   {"name": "TGE", "body": ["van"], "years": [2017, null], "engines": [["2.0 TDI (102-177 hp)", "diesel"], ["Electric (136 hp)", "ev"]]}
   ]},
   {"make": "Maruti Suzuki", "models": [
    {"name": "800", "body": ["hatchback"], "years": [1983, 2014], "engines": [["0.8", "gas"]]},
@@ -1484,17 +1484,17 @@
    {"name": "AMG GT", "body": ["coupe", "convertible"], "years": [2014, null], "engines": [["4.0 V8 biturbo", "gas"], ["4.0 V8 plug-in hybrid (63 S E)", "hybrid"]]},
    {"name": "190", "body": ["sedan"], "years": [1982, 1993], "engines": [["190/190 E 1.8-2.6 (90-204 hp)", "gas"], ["190 D 2.0/2.5 (72-126 hp)", "diesel"]]},
    {"name": "Vaneo", "body": ["hatchback", "mpv"], "years": [2001, 2005], "engines": [["A 140-A 210 (82-140 hp)", "gas"], ["A 160/A 170 CDI (60-95 hp)", "diesel"]]},
-   {"name": "EQV", "body": ["van", "mpv"], "years": [2020, 2026], "engines": [["eVito / EQV electric (116-204 hp)", "ev"]]},
-   {"name": "eVito", "body": ["van", "mpv"], "years": [2018, 2026], "engines": [["eVito / EQV electric (116-204 hp)", "ev"]]},
+   {"name": "EQV", "body": ["van", "mpv"], "years": [2020, null], "engines": [["eVito / EQV electric (116-204 hp)", "ev"]]},
+   {"name": "eVito", "body": ["van", "mpv"], "years": [2018, null], "engines": [["eVito / EQV electric (116-204 hp)", "ev"]]},
    {"name": "Metris", "body": ["van", "mpv"], "years": [2015, 2023], "engines": [["2.0 petrol (211-231 hp)", "gas"]]},
    {"name": "CL", "body": ["coupe"], "years": [1999, 2006], "engines": [["CL 500 V8 (306 hp)", "gas"], ["CL 55 AMG / CL 600 (360-612 hp)", "gas"]]},
    {"name": "CLC", "body": ["coupe"], "years": [2008, 2011], "engines": [["1.6/1.8 Kompressor (129-184 hp)", "gas"], ["2.5/3.5 V6 (204-272 hp)", "gas"], ["200/220 CDI (122-150 hp)", "diesel"]]},
    {"name": "SLS AMG", "body": ["coupe", "convertible"], "years": [2010, 2014], "engines": [["6.2 V8 (571-631 hp)", "gas"]]},
    {"name": "MB 100", "body": ["van"], "years": [1981, 1995], "engines": [["2.4 D (72-75 hp)", "diesel"]]},
    {"name": "SLR McLaren", "body": ["coupe", "convertible"], "years": [2003, 2010], "engines": [["5.4 V8 (617-641 hp)", "gas"]]},
-   {"name": "CLE", "body": ["coupe", "convertible"], "years": [2023, 2026], "engines": [["2.0 turbo (204-258 hp)", "gas"], ["3.0 six-cylinder (381-449 hp)", "gas"], ["2.0 diesel (197 hp)", "diesel"], ["2.0 plug-in hybrid (313 hp)", "hybrid"]]},
-   {"name": "T-Class", "body": ["mpv"], "years": [2022, 2026], "engines": [["1.3 (102-131 hp)", "gas"], ["1.5 diesel (95-116 hp)", "diesel"], ["Electric (122 hp)", "ev"]]},
-   {"name": "EQT", "body": ["mpv"], "years": [2023, 2026], "engines": [["Electric (122 hp)", "ev"]]},
+   {"name": "CLE", "body": ["coupe", "convertible"], "years": [2023, null], "engines": [["2.0 turbo (204-258 hp)", "gas"], ["3.0 six-cylinder (381-449 hp)", "gas"], ["2.0 diesel (197 hp)", "diesel"], ["2.0 plug-in hybrid (313 hp)", "hybrid"]]},
+   {"name": "T-Class", "body": ["mpv"], "years": [2022, null], "engines": [["1.3 (102-131 hp)", "gas"], ["1.5 diesel (95-116 hp)", "diesel"], ["Electric (122 hp)", "ev"]]},
+   {"name": "EQT", "body": ["mpv"], "years": [2023, null], "engines": [["Electric (122 hp)", "ev"]]},
    {"name": "W123 (200-300)", "body": ["sedan", "estate", "coupe"], "years": [1975, 1986], "engines": [["2.0", "gas"], ["2.3", "gas"], ["2.5 six", "gas"], ["2.8 six", "gas"], ["2.0 diesel", "diesel"], ["2.2 diesel", "diesel"], ["2.4 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
    {"name": "W115 / W114", "body": ["sedan", "coupe"], "years": [1967, 1976], "engines": [["2.0", "gas"], ["2.2", "gas"], ["2.3", "gas"], ["2.5 six", "gas"], ["2.8 six", "gas"], ["2.0 diesel", "diesel"], ["2.2 diesel", "diesel"], ["2.4 diesel", "diesel"], ["3.0 diesel", "diesel"]]},
    {"name": "S-Class W116", "body": ["sedan"], "years": [1972, 1980], "engines": [["2.8 six", "gas"], ["3.5 V8", "gas"], ["4.5 V8", "gas"], ["6.9 V8", "gas"], ["3.0 diesel", "diesel"]]},
@@ -1970,7 +1970,7 @@
    {"name": "Wind", "body": ["convertible"], "years": [2010, 2013], "engines": [["1.2 TCe / 1.6", "gas"]]},
    {"name": "19", "body": ["hatchback", "sedan", "convertible"], "years": [1988, 1997], "engines": [["1.2-1.4 (54-80 hp)", "gas"], ["1.7/1.8 (73-135 hp)", "gas"], ["1.9 D/TD (64-90 hp)", "diesel"]]},
    {"name": "Alaskan", "body": ["pickup"], "years": [2017, 2020], "engines": [["2.3 dCi / 220 d-250 d (160-190 hp)", "diesel"]]},
-   {"name": "4", "body": ["suv"], "years": [2025, 2026], "engines": [["Electric (122-150 hp)", "ev"]]},
+   {"name": "4", "body": ["suv"], "years": [2025, null], "engines": [["Electric (122-150 hp)", "ev"]]},
    {"name": "Kwid", "body": ["hatchback"], "years": [2015, null], "engines": [["0.8", "gas"], ["1.0", "gas"]]},
    {"name": "Triber", "body": ["mpv"], "years": [2019, null], "engines": [["1.0", "gas"]]},
    {"name": "Kiger", "body": ["suv"], "years": [2021, null], "engines": [["1.0", "gas"], ["1.0 turbo", "gas"]]},
@@ -2282,8 +2282,8 @@
    {"name": "Yaris iA", "body": ["sedan"], "years": [2016, 2020], "engines": [["1.5 (106 hp)", "gas"]]},
    {"name": "Corolla iM", "body": ["hatchback"], "years": [2016, 2018], "engines": [["1.8 (137 hp)", "gas"]]},
    {"name": "Cressida", "body": ["sedan"], "years": [1988, 1992], "engines": [["3.0 six-cylinder (190 hp)", "gas"]]},
-   {"name": "GR Corolla", "body": ["hatchback"], "years": [2022, 2026], "engines": [["1.6 turbo (300 hp)", "gas"]]},
-   {"name": "Proace Max", "body": ["van"], "years": [2024, 2026], "engines": [["2.2 diesel (120-180 hp)", "diesel"], ["Electric (279 hp)", "ev"]]},
+   {"name": "GR Corolla", "body": ["hatchback"], "years": [2022, null], "engines": [["1.6 turbo (300 hp)", "gas"]]},
+   {"name": "Proace Max", "body": ["van"], "years": [2024, null], "engines": [["2.2 diesel (120-180 hp)", "diesel"], ["Electric (279 hp)", "ev"]]},
    {"name": "Prius v", "body": ["mpv"], "years": [2011, 2017], "engines": [["1.8 hybrid (136 hp)", "hybrid"]]},
    {"name": "Fortuner", "body": ["suv"], "years": [2004, null], "engines": [["2.7", "gas"], ["4.0 V6", "gas"], ["2.5 diesel", "diesel", 2005, 2015], ["3.0 diesel", "diesel", 2004, 2015], ["2.4 diesel", "diesel", 2015, null], ["2.8 diesel", "diesel", 2015, null]]},
    {"name": "Innova", "body": ["mpv"], "years": [2004, null], "engines": [["2.0", "gas"], ["2.7", "gas"], ["2.5 diesel", "diesel", 2004, 2016], ["2.4 diesel", "diesel", 2015, null], ["2.8 diesel", "diesel", 2015, 2020], ["2.0 hybrid", "hybrid", 2022, null]]},
@@ -2377,7 +2377,7 @@
    {"name": "Signum", "body": ["sedan", "hatchback", "estate"], "years": [2003, 2008], "engines": [["1.6-2.2 (100-155 hp)", "gas"], ["2.0 T / 2.8 V6 (175-280 hp)", "gas"], ["1.9 CDTI (100-150 hp)", "diesel"], ["2.0/2.2 DTI, 3.0 CDTI (100-184 hp)", "diesel"]]},
    {"name": "Omega", "body": ["sedan", "estate"], "years": [1994, 2003], "engines": [["2.0/2.2 (116-144 hp)", "gas"], ["2.5-3.2 V6 (170-218 hp)", "gas"], ["2.0/2.2 DTI, 2.5 TD (100-150 hp)", "diesel"]]},
    {"name": "Calibra", "body": ["coupe"], "years": [1989, 1997], "engines": [["2.0 (115-204 hp)", "gas"], ["2.5 V6 (170 hp)", "gas"]]},
-   {"name": "Frontera", "body": ["suv"], "years": [2024, 2026], "engines": [["1.2 hybrid (100-145 hp, 48 V)", "hybrid"], ["Electric (113 hp)", "ev"]]},
+   {"name": "Frontera", "body": ["suv"], "years": [2024, null], "engines": [["1.2 hybrid (100-145 hp, 48 V)", "hybrid"], ["Electric (113 hp)", "ev"]]},
    {"name": "Monterey", "body": ["suv"], "years": [1994, 1999], "engines": [["3.2/3.5 V6 (174-230 hp)", "gas"], ["3.0 TD (159 hp)", "diesel"]]},
    {"name": "Cascada", "body": ["convertible"], "years": [2013, 2018], "engines": [["1.4 turbo (120-140 hp)", "gas"], ["1.6 turbo (170-200 hp)", "gas"], ["2.0 CDTI (130-195 hp)", "diesel"]]},
    {"name": "Ampera", "body": ["hatchback"], "years": [2012, 2015], "engines": [["1.4 plug-in hybrid (149-151 hp)", "hybrid"]]},
@@ -2499,7 +2499,7 @@
    {"name": "240", "body": ["sedan", "estate"], "years": [1974, 1993], "engines": [["2.0/2.3", "gas"], ["2.4 D", "diesel"]]},
    {"name": "850", "body": ["sedan", "estate"], "years": [1991, 1997], "engines": [["2.0-2.5 five-cylinder (126-250 hp)", "gas"], ["2.5 TDI (140 hp)", "diesel"]]},
    {"name": "S70", "body": ["sedan", "estate"], "years": [1996, 2000], "engines": [["2.0-2.5 five-cylinder (126-250 hp)", "gas"], ["2.5 TDI (140 hp)", "diesel"]]},
-   {"name": "EC40", "body": ["suv"], "years": [2024, 2026], "engines": [["Electric (231-408 hp)", "ev"]]},
+   {"name": "EC40", "body": ["suv"], "years": [2024, null], "engines": [["Electric (231-408 hp)", "ev"]]},
    {"name": "340", "body": ["hatchback", "sedan"], "years": [1976, 1991], "engines": [["1.4/1.7 (63-82 hp)", "gas"], ["2.0 (92-115 hp)", "gas"], ["1.6 D (54 hp)", "diesel"]]},
    {"name": "360", "body": ["hatchback", "sedan"], "years": [1982, 1989], "engines": [["2.0 (92-115 hp)", "gas"]]},
    {"name": "480", "body": ["coupe"], "years": [1986, 1995], "engines": [["1.7/2.0 (95-122 hp)", "gas"]]},

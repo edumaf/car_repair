@@ -176,7 +176,7 @@ export function ModelCard({
   const engineMatters = engineChangesProblems(model);
   const picking = choosing || (!engine && engineMatters);
 
-  const amber = t.scheme === 'light' ? '#B45309' : t.lane;
+  const amber = t.scheme === 'light' ? t.text.caution : t.lane;
   return (
     <View style={styles.sections}>
       <View style={styles.section}>

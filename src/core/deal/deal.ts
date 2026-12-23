@@ -15,6 +15,26 @@ export const COST_KIND_LABEL: Record<CostKind, string> = {
   other: 'Other',
 };
 
+/** The first that fits: "ITP" is papers, "plăcuțe frână" parts. Prefixes of words, English and Romanian, without accents. */
+const COST_WORDS: readonly [CostKind, RegExp][] = [
+  ['papers', /\b(itp|mot\b|tax|inspection|inmatricul|radier|registr|rca|asigur|insur|acte|notar|viniet|numere|title|dmv|v5)/],
+  ['transport', /\b(transport|platforma|tractar|tow|trailer|motorina|benzina|combustibil|fuel|petrol|gas\b|ferry|drum\b|delivery)/],
+  ['cosmetic', /\b(spal|wash|detail|polish|clean|curat|cosmet|vopsi|paint|respray|dent|tapit|upholster|ozon)/],
+  ['repair', /\b(repar|repair|manoper|labou?r|service|revizi|mecanic|mechanic|diagno)/],
+  [
+    'parts',
+    /\b(part|pies|parbriz|anvelop|cauciuc|tyre|tire|jant|wheel|rim|filt|bateri|batter|acumul|placut|pads?\b|disc|ulei|oil|belt|curea|distribut|kit|bec|bulb|bujii|plugs?\b|amortiz|shock|ambreiaj|clutch|volant|turbo|inject)/,
+  ],
+];
+/** What a cost was for, from the words of its note; null when they don't say. */
+export function costKindOf(note: string): CostKind | null {
+  const text = note
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  return COST_WORDS.find(([, words]) => words.test(text))?.[0] ?? null;
+}
+
 export interface Cost {
   id: string;
   kind: CostKind;

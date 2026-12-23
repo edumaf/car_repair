@@ -1,7 +1,7 @@
 import { Children, type ReactNode } from 'react';
 import { Text, type TextProps } from 'react-native';
 
-import { useTheme, type Theme } from '../tokens';
+import { useTheme, type SignalColor, type Theme } from '../tokens';
 import { type, type TypeVariant } from '../typography';
 import { curlyQuotes, tr } from '@/core/i18n/i18n';
 
@@ -15,7 +15,7 @@ export interface AppTextProps extends TextProps {
   raw?: boolean;
 }
 
-const toneColor = (t: Theme, tone: Tone) => (tone === 'caution' && t.scheme === 'light' ? '#B45309' : t[tone]);
+const toneColor = (t: Theme, tone: Tone) => (tone in t.text ? t.text[tone as SignalColor] : t[tone as Exclude<Tone, SignalColor>]);
 
 const shown = (text: string) => curlyQuotes(tr(text));
 

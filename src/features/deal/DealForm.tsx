@@ -5,7 +5,7 @@ import { type ScrollView, View } from 'react-native';
 import { today } from '@/core/deal/day';
 import { tr } from '@/core/i18n/i18n';
 import { parseNumber } from '@/core/parseNumber';
-import { currencyAffix, formatNumber } from '@/core/region';
+import { currencyAffix, exampleAmount } from '@/core/region';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { DayField } from '@/design/components/DayField';
@@ -54,7 +54,7 @@ export function DealForm({
           keyboardType="number-pad"
           value={price}
           onChangeText={setPrice}
-          placeholder={tr('e.g. {n}', { n: formatNumber(region === 'us' ? 14500 : 7800, region) })}
+          placeholder={tr('e.g. {n}', { n: exampleAmount(region === 'us' ? 14500 : 7800, region) })}
         />
         <DayField label={LABELS[kind].day} value={day} min={notBefore} onChange={setDay} />
         <Button label="Save" icon="checkmark" disabled={value === null} onPress={() => onSave(value!, day)} />
