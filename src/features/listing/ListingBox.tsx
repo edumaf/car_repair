@@ -17,7 +17,7 @@ import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { TextField } from '@/design/components/TextField';
 import { usePremium } from '@/hooks/usePremium';
-import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media/photos';
+import { deleteTempImages, pickScreenshots } from '@/media/photos';
 import { router } from '@/navigation';
 
 /** Where the text came from: typed or pasted, read by AI, or the sample shown while our server is off. */
@@ -72,9 +72,7 @@ export function ListingBox({
         ...(fields.mileage ? { mileage: fields.mileage } : {}),
       });
     } catch (e) {
-      if (e instanceof PhotoPermissionError)
-        showAlert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
-      else if (e instanceof ApiError && e.code === 'quota_exceeded')
+      if (e instanceof ApiError && e.code === 'quota_exceeded')
         router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
       else showAlert('Couldn’t read the screenshots', errorText(e));
     } finally {

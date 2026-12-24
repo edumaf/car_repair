@@ -33,7 +33,10 @@ export const VIN_LENGTH = 17;
 
 /** Uppercases and removes spaces, dashes and dots that people type or OCR picks up. */
 export function normalizeVin(input: string): string {
-  return input.toUpperCase().replace(/[\s\-.]/g, '');
+  return input
+    .toUpperCase()
+    .replace(/^\s*(?:VIN|FIN|SERIE(?: SASIU| ȘASIU)?|CHASSIS)(?: ?(?:NO|NR|NUMBER))?\s*[:.#-]*\s+(?=\S)|^\s*(?:VIN|FIN)\s*[:#]/, '')
+    .replace(/[\s\-.]/g, '');
 }
 
 /** The expected check digit ('0'–'9' or 'X') for a 17-character VIN, or null if it has invalid characters. */

@@ -27,6 +27,7 @@ const priceOf = (car: CarRecord) => (isBought(car) ? priceWanted(car) : car.aski
 const fromCar = (car: CarRecord): CarDetails => ({
   price: priceOf(car) != null ? String(priceOf(car)) : '',
   mileage: car.mileage != null ? String(car.mileage) : '',
+  unit: car.mileageUnit,
   seller: sellerOf(car),
 });
 
@@ -114,7 +115,7 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
 
   return (
     <Card>
-      <CarDetailsForm value={form} onChange={setForm} heading={null} unit={car.mileageUnit} bought={bought} />
+      <CarDetailsForm value={form} onChange={setForm} heading={null} bought={bought} />
       <Button
         label="Save"
         icon="checkmark"
@@ -122,8 +123,13 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
         onPress={() =>
           update.mutate(
             bought
-              ? { targetPrice: parsePrice(form.price), mileage: parseNumber(form.mileage) }
-              : { askingPrice: parsePrice(form.price), mileage: parseNumber(form.mileage), ...sellerValues(form.seller) },
+              ? { targetPrice: parsePrice(form.price), mileage: parseNumber(form.mileage), mileageUnit: form.unit }
+              : {
+                  askingPrice: parsePrice(form.price),
+                  mileage: parseNumber(form.mileage),
+                  mileageUnit: form.unit,
+                  ...sellerValues(form.seller),
+                },
             { onSuccess: () => setEditing(false) },
           )
         }

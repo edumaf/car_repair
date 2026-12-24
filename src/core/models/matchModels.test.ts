@@ -62,11 +62,32 @@ describe('findModelsByVin', () => {
     expect(findModelsByVin('WVWZZZ1KZ5W123456', MODELS, 2026).candidates.map((m) => m.id)).toEqual(['vw_golf_mk5']);
   });
 
-  it('knows the make from the manufacturer code (Dacia) and lists its models for the year', () => {
-    const r = findModelsByVin('UU1HSDACN45123456', MODELS, 2026);
-    expect(r.make).toBe('Dacia');
-    expect(r.candidates.length).toBeGreaterThan(0);
-    expect(r.candidates.every((m) => m.make === 'Dacia')).toBe(true);
+  it('names only the make when the VIN says no more: a guess would bring another car’s problems', () => {
+    // Every Dacia used to come out as "Logan 1st gen", a Kia as a Hyundai, a Focus of 2007 as "Mk4, probably 2025".
+    for (const [vin, make] of [
+      ['UU1HSDACN45123456', 'Dacia'],
+      ['VF1JZ1GB642123456', 'Renault'],
+      ['WF0SXXGCDS7A12345', 'Ford'],
+      ['U5YHN516AAL123456', 'Kia'],
+      ['WBAVC31000A123456', 'BMW'],
+    ])
+      expect(findModelsByVin(vin, MODELS, 2026)).toMatchObject({ make, year: null, candidates: [] });
+  });
+
+  // Built for Europe: the series in characters 4 to 6, and a 1 or 2 where others write the year ("2001").
+  it.each([
+    ['WDD2040021A123456', 'C-Class', 'W204'],
+    ['WDD2049022F123456', 'GLK', 'X204'],
+    ['WDD2050041R123456', 'C-Class', 'W205'],
+    ['WDB2110061A123456', 'E-Class', 'W211'],
+    ['WDB1240221B123456', 'E-Class', 'W124'],
+    ['WDD2452081J123456', 'B-Class', 'W245'],
+    ['WDC1641221A123456', 'M-Class', 'W164'],
+    ['WDD2210221A123456', 'S-Class', 'W221'],
+  ])('a European Mercedes: %s is a %s %s', (vin, model, generation) => {
+    const r = findModelsByVin(vin, MODELS, 2026);
+    expect(r.year).toBeNull();
+    expect(r.candidates.map((m) => [m.model, m.generation])).toEqual([[model, generation]]);
   });
 
   it('returns nothing for an unknown manufacturer', () => {

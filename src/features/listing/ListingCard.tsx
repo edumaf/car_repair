@@ -62,6 +62,7 @@ export function ListingCard({
       <Card>
         <ListingSigns
           matches={listingFlagsForCar(car, priceResult)}
+          text={car.listingText ?? ''}
           note={filled ? tr('Filled in from the ad: {facts}', { facts: fillText(filled) }) : null}
         />
         <Button

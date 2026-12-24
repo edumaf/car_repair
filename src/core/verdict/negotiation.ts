@@ -1,6 +1,7 @@
 // Seller questions, suggested offer and negotiation script (CLAUDE.md §8.3). Template-based; no LLM.
 import type { ChecklistItem, ListingFlag } from '../data/seedSchema';
 import { curlyQuotes, plural, tr } from '../i18n/i18n';
+import { money } from '../region';
 import type { CostRange } from '../types';
 import type { Recall } from '../vehicle/types';
 
@@ -9,6 +10,7 @@ export const MAX_RECALL_QUESTIONS = 3;
 
 export function sellerQuestions(input: {
   listingFlags: readonly Pick<ListingFlag, 'ask_seller'>[];
+  /** Problems found, and serious checks they weren't sure about. */
   problemItems: readonly ChecklistItem[];
   recalls: readonly Pick<Recall, 'campaign'>[];
   /** EU alerts for the model (no campaign numbers to ask about one by one). */
@@ -41,19 +43,24 @@ export function sellerQuestions(input: {
 
 export const roundTo50 = (n: number) => Math.round(n / 50) * 50;
 
-/**
- * asking − midpoint(repair estimate), floored at the low end of the comparables' fair range if known,
- * rounded to $50. Null when there's no asking price or nothing to subtract.
- */
-export function suggestedOffer(askingPrice: number | null, estimate: CostRange | null, fairRangeLow: number | null = null): number | null {
-  if (askingPrice == null || askingPrice <= 0 || !estimate) return null;
-  let offer = askingPrice - (estimate.low + estimate.high) / 2;
-  // (A car already priced under the fair range has no floor: repairs still come off its price.)
-  if (fairRangeLow != null && fairRangeLow < askingPrice) offer = Math.max(offer, fairRangeLow);
-  return Math.max(0, roundTo50(offer));
-}
+/** Repairs that reach half the price: subtracting them gives an insult ("Would you take $0?"), not an offer. */
+export const repairsTooMuch = (askingPrice: number | null, estimate: CostRange | null): boolean =>
+  !!askingPrice && !!estimate && (estimate.low + estimate.high) / 2 >= askingPrice / 2;
 
-const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+/**
+ * What to offer: the asking price, or the top of what similar cars cost if that's less, minus the middle of the repair
+ * estimate; never under the low end of the fair range. Rounded to 50. Null when there's no asking price, nothing to take
+ * off, or when the repairs cost too much for any offer.
+ */
+export function suggestedOffer(askingPrice: number | null, estimate: CostRange | null, fair: CostRange | null = null): number | null {
+  if (askingPrice == null || askingPrice <= 0 || repairsTooMuch(askingPrice, estimate)) return null;
+  const from = fair ? Math.min(askingPrice, fair.high) : askingPrice;
+  if (!estimate && from === askingPrice) return null;
+  let offer = from - (estimate ? (estimate.low + estimate.high) / 2 : 0);
+  // (A car already priced under the fair range has no floor: repairs still come off its price.)
+  if (fair && fair.low < askingPrice) offer = Math.max(offer, fair.low);
+  return roundTo50(offer);
+}
 
 export type Tone = 'friendly' | 'firm';
 
@@ -65,25 +72,56 @@ const listed = (issues: readonly string[]) => {
   return b ? tr(twoAnds ? '{a}, plus {b}' : '{a} and {b}', { a, b }) : a;
 };
 
-/** The script the buyer can read or copy. `issues`: names of the found problems (problemNames), most serious first. */
+/**
+ * The script the buyer can read or copy. `issues`: names of the found problems (problemNames), most serious first; none when
+ * only the price is too high. `mechanicFirst`: the verdict says to have it checked, so nothing is promised for today.
+ */
 export function negotiationScript(
   tone: Tone,
-  input: { issues: readonly string[]; estimate: CostRange | null; offer: number | null },
+  input: {
+    issues: readonly string[];
+    estimate: CostRange | null;
+    offer: number | null;
+    /** What similar cars cost (the user's own listings). */
+    fair?: CostRange | null;
+    mechanicFirst?: boolean;
+  },
 ): string {
+  if (!input.issues.length) {
+    const prices = { low: money(input.fair?.low ?? 0), high: money(input.fair?.high ?? 0), offer: money(input.offer ?? 0) };
+    return tr(
+      tone === 'friendly'
+        ? 'I really like the car, thanks for letting me look at it. Similar cars I found cost {low}–{high}. Would you take {offer}?'
+        : 'I’m interested, but similar cars I found cost {low}–{high}. My offer is {offer}.',
+      prices,
+    );
+  }
   const issues = listed(input.issues);
   const cost = input.estimate
-    ? tr(', which typically cost {low}–{high} to fix', { low: usd(input.estimate.low), high: usd(input.estimate.high) })
+    ? tr(', which typically cost {low}–{high} to fix', { low: money(input.estimate.low), high: money(input.estimate.high) })
     : '';
   if (tone === 'friendly') {
     const offer =
       input.offer != null
-        ? tr(' Would you take {offer}? I can do it today.', { offer: usd(input.offer) })
+        ? tr(
+            input.mechanicFirst
+              ? ' If my mechanic finds nothing more, would you take {offer}?'
+              : ' Would you take {offer}? I can do it today.',
+            {
+              offer: money(input.offer),
+            },
+          )
         : tr(' Is there some room on the price?');
     return tr('I really like the car, thanks for letting me look at it. The inspection showed {issues}{cost}.', { issues, cost }) + offer;
   }
   const offer =
     input.offer != null
-      ? tr(' My offer is {offer}, and I can do it today.', { offer: usd(input.offer) })
+      ? tr(
+          input.mechanicFirst ? ' My offer is {offer}, if my mechanic finds nothing more.' : ' My offer is {offer}, and I can do it today.',
+          {
+            offer: money(input.offer),
+          },
+        )
       : tr(' I need the price to reflect that.');
   return tr('I’m interested, but the inspection showed {issues}{cost}.', { issues, cost }) + offer;
 }

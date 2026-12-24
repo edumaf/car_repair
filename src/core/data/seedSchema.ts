@@ -66,6 +66,8 @@ export const repairCostsFileSchema = z.object({
 export const listingFlagSchema = z.object({
   id,
   match: z.array(z.string().min(1)).min(1),
+  /** The same words when they mean something else: "no title issues", "tax write off". */
+  unless: z.array(z.string().min(1)).optional(),
   /** "No accidents as far as I know": the "no" doesn't take this one away. */
   even_if_denied: z.boolean().optional(),
   severity: z.enum(FLAG_SEVERITIES),

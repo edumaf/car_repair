@@ -2,6 +2,7 @@
 // data/listing_red_flags.json. Flags are "common warning signs — ask about it", never accusations (§2.6).
 import { LISTING_FLAGS } from '../data/seed';
 import type { ListingFlag } from '../data/seedSchema';
+import { isDenied } from './denied';
 
 export interface ListingFlagMatch {
   flag: ListingFlag;
@@ -27,23 +28,18 @@ const clean = (s: string) =>
     .replace(/\s*\n\s*/g, '\n')
     .replace(/[^\S\n]+/g, ' ');
 
-// "No accidents", "never flooded", "nu are rugină", "fără daună totală", "kein Unfallwagen" say the opposite of the warning sign. The "no"
-// has to be in the same sentence and at most 3 words before; "nothing but", "only" and "doar" turn it around again.
-const DENIED =
-  /(?:^|[^a-z0-9'])(?:no|not|never|without|zero|nu|n-a|n-are|fara|nici|niciun|nicio|niciodata|kein|keine|keinen|keinerlei|nicht|nie|niemals|ohne|[a-z]+n't)((?: [a-z0-9'-]+){0,3}) ?$/;
-const EXCEPTION = /\b(?:but|only|except|just|decat|doar|numai|nur|aber|ausser)\b/;
-const OWN_NEGATION = /^(?:no|not|nu|fara|kein|keine|ohne|nicht)\b/;
+const wordsOf = (phrase: string) => new RegExp(`(?<![a-z0-9])${escape(phrase).replace(/ /g, '\\s')}(?![a-z0-9])`, 'g');
 
-function isDenied(phrase: string, before: string): boolean {
-  if (OWN_NEGATION.test(phrase)) return false; // "no title", "nu porneste"
-  const m = before.match(DENIED);
-  return m !== null && !EXCEPTION.test(m[1]);
-}
-
-/** Which mention of the phrase counts (0 = the first one), or -1 when there is none or each one is denied. */
-function mention(hay: string, phrase: string, evenIfDenied = false): number {
-  const re = new RegExp(`(?<![a-z0-9])${escape(phrase).replace(/ /g, '\\s')}(?![a-z0-9])`, 'g');
-  return [...hay.matchAll(re)].findIndex((m) => evenIfDenied || !isDenied(phrase, hay.slice(Math.max(0, m.index - 60), m.index)));
+/**
+ * Which mention of the phrase counts (0 = the first one), or -1 when there is none or each one is denied. `harmless`: where
+ * the flag's `unless` phrases stand ("no title issues" isn't "no title").
+ */
+function mention(hay: string, phrase: string, flag: ListingFlag, harmless: readonly [number, number][]): number {
+  return [...hay.matchAll(wordsOf(phrase))].findIndex((m) => {
+    const end = m.index + m[0].length;
+    if (harmless.some(([from, to]) => m.index < to && end > from)) return false;
+    return flag.even_if_denied || !isDenied(phrase, hay.slice(Math.max(0, m.index - 200), m.index), hay.slice(end, end + 120));
+  });
 }
 
 /** That mention as the ad wrote it ("Mașina e în depozit"), not cleaned up like the text we search. */
@@ -61,12 +57,18 @@ export function matchListingFlags(text: string, flags: readonly ListingFlag[] = 
   const hay = clean(text);
   const out: ListingFlagMatch[] = [];
   for (const flag of flags) {
+    const harmless = (flag.unless ?? []).flatMap((u) =>
+      [...hay.matchAll(wordsOf(clean(u)))].map((m): [number, number] => [m.index, m.index + m[0].length]),
+    );
     const matched = flag.match.flatMap((m) => {
       const phrase = clean(m);
-      const nth = mention(hay, phrase, flag.even_if_denied);
+      const nth = mention(hay, phrase, flag, harmless);
       return nth < 0 ? [] : [asWritten(text, phrase, nth)];
     });
-    if (matched.length) out.push({ flag, matched });
+    // "check engine light on" says it all: not also "check engine light" and "engine light on".
+    const said = matched.map((m) => m.toLowerCase());
+    const longest = matched.filter((_, i) => !said.some((x, k) => k !== i && x.includes(said[i]) && (x.length > said[i].length || k < i)));
+    if (longest.length) out.push({ flag, matched: longest });
   }
   return sortMatches(out);
 }

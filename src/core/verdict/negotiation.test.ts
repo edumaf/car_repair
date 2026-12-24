@@ -1,6 +1,6 @@
 import { curlyQuotes, tr } from '../i18n/i18n';
 import { CHECKLIST_ITEMS, LISTING_FLAGS } from '../data/seed';
-import { PPI_QUESTION, negotiationScript, politeNo, roundTo50, sellerQuestions, suggestedOffer } from './negotiation';
+import { PPI_QUESTION, negotiationScript, politeNo, roundTo50, sellerQuestions, repairsTooMuch, suggestedOffer } from './negotiation';
 
 describe('sellerQuestions', () => {
   it('combines flags, problem items, recalls and always the PPI question (deduped)', () => {
@@ -38,16 +38,27 @@ describe('sellerQuestions', () => {
 });
 
 describe('suggestedOffer', () => {
-  it.each<[number | null, { low: number; high: number } | null, number | null, number | null]>([
+  type Range = { low: number; high: number };
+  it.each<[number | null, Range | null, Range | null, number | null]>([
     [10000, { low: 400, high: 900 }, null, 9350], // 10000 − 650
     [10000, { low: 410, high: 900 }, null, 9350], // 9345 → rounds to 9350
-    [10000, { low: 3000, high: 5000 }, 7500, 7500], // floored at the comps' fair-range low
-    [10000, { low: 100, high: 200 }, 12000, 9850], // already priced under the fair range: repairs still come off
-    [500, { low: 3000, high: 5000 }, null, 0], // never negative
+    [10000, { low: 3000, high: 5000 }, { low: 7500, high: 10500 }, 7500], // never under what similar cars cost
+    [10000, { low: 100, high: 200 }, { low: 12000, high: 14000 }, 9850], // already priced under the fair range: repairs still come off
+    [9900, { low: 700, high: 1200 }, { low: 7100, high: 7850 }, 7100], // too dear: from the top of the fair range, not from the price asked
+    [9900, null, { low: 7100, high: 7850 }, 7850], // nothing wrong with it, only the price
+    [7500, null, { low: 7100, high: 7850 }, null], // a fair price and no repairs: nothing to take off
+    [500, { low: 3000, high: 5000 }, null, null], // "would you take $0?" is no offer
+    [1500, { low: 700, high: 900 }, null, null],
     [null, { low: 100, high: 200 }, null, null],
     [10000, null, null, null],
-  ])('asking %p, estimate %p, floor %p → %p', (asking, est, floor, out) => {
-    expect(suggestedOffer(asking, est, floor)).toBe(out);
+  ])('asking %p, repairs %p, similar cars %p → %p', (asking, est, fair, out) => {
+    expect(suggestedOffer(asking, est, fair)).toBe(out);
+  });
+
+  it('says when the repairs cost too much for any offer', () => {
+    expect(repairsTooMuch(1500, { low: 700, high: 900 })).toBe(true);
+    expect(repairsTooMuch(10000, { low: 700, high: 900 })).toBe(false);
+    expect(repairsTooMuch(null, { low: 700, high: 900 })).toBe(false);
   });
 
   it('rounds to $50', () => {
@@ -88,6 +99,19 @@ describe('negotiationScript', () => {
     expect(negotiationScript('friendly', { issues: ['worn tires'], estimate: null, offer: null })).toMatch(
       /worn tires\. Is there some room on the price\?$/,
     );
+  });
+
+  it('talks about the price alone when nothing is wrong with the car', () => {
+    const say = negotiationScript('firm', { issues: [], estimate: null, offer: 7850, fair: { low: 7100, high: 7850 } });
+    expect(say).toBe('I’m interested, but similar cars I found cost $7,100–$7,850. My offer is $7,850.');
+  });
+
+  it('promises nothing for today when a mechanic has to look first', () => {
+    for (const tone of ['friendly', 'firm'] as const) {
+      const say = negotiationScript(tone, { ...base, mechanicFirst: true });
+      expect(say).toMatch(/my mechanic finds nothing more/);
+      expect(say).not.toMatch(/today/);
+    }
   });
 
   it('never says "and" twice in a row', () => {

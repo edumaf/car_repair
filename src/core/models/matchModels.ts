@@ -349,10 +349,14 @@ export function engineYearsLabel(e: [number, number], model: [number, number], t
 export const modelTitle = (m: CarModel) => `${makeModel(m.make, m.model)}${m.generation ? ` · ${m.generation}` : ''}`;
 
 export interface VinMatch {
-  /** Make guessed from the manufacturer code (first 3 characters), if we know it. */
+  /** Make told by the manufacturer code (first 3 characters), if we know it. */
   make: string | null;
+  /** Only where the VIN really says it (see YEAR_IN_VIN). */
   year: number | null;
-  /** Model generations that fit the VIN (manufacturer code, VW-group model code, year), best first. */
+  /**
+   * The cars the VIN names, best first. Empty when it only tells the make: "Fits your VIN" next to a guess would bring the
+   * known problems, recalls and checks of another car.
+   */
   candidates: CarModel[];
 }
 
@@ -360,22 +364,57 @@ export interface VinMatch {
 const teslaModel = (letter: string): string | undefined =>
   '3SXY'.includes(letter) ? `Model ${letter}` : { R: 'Roadster', C: 'Cybertruck' }[letter];
 
+/**
+ * The 10th character is the model year in North America (US law), and the Volkswagen group and Tesla use it everywhere.
+ * Others put something else there: a Mercedes built for Europe has 1 or 2, which would read as 2001 or 2002.
+ */
+const YEAR_IN_VIN = /^(?:[1-5]|7SA|LRW|XP7|WV[W12G]|WA[U1]|WUA|TRU|TMB|VSS)/;
+
+/** Codes shared on our pages ("Hyundai / Kia"), or used by one make for a car built with another. */
+const MAKE_OF_CODE: readonly [RegExp, string][] = [
+  [/^(?:U5Y|U6Y|KN[ACDE]|3KP|5XX|5XY)/, 'Kia'],
+  [/^(?:KM[H8]|TMA|NLH|MAL|5NP|5NM)/, 'Hyundai'],
+  [/^(?:1G1|KL1)/, 'Chevrolet'],
+  [/^(?:VF3|VR3)/, 'Peugeot'],
+  [/^(?:VF7|VR7)/, 'Citroën'],
+  [/^WV[12]/, 'Volkswagen'],
+];
+
+/**
+ * A Mercedes built for Europe has its series in characters 4 to 6 (WDD 212 022…: a W212). SUVs that share the number of a
+ * car (X204 GLK, X164 and X166 GL) have an 8 or 9 after it.
+ */
+function mercedesBySeries(v: string, models: readonly CarModel[]): CarModel[] {
+  const series = v.slice(3, 6);
+  if (!/^\d{3}$/.test(series)) return [];
+  const cars = models
+    .filter((m) => m.make.includes('Mercedes'))
+    .flatMap(carsOnPage)
+    .filter((c) => c.make.includes('Mercedes'))
+    .flatMap((car) => {
+      const code = [...(car.generation ?? '').matchAll(/\b([A-Z]{1,2})(\d{3})\b/g)].find((m) => m[2] === series);
+      return code ? [{ car, suv: code[1] === 'X' }] : [];
+    });
+  const suv = v[6] >= '8';
+  const right = cars.filter((c) => c.suv === suv);
+  return (right.length ? right : cars).map((c) => c.car);
+}
+
 export function findModelsByVin(vin: string, models: readonly CarModel[] = MODELS, currentYear?: number): VinMatch {
   const v = vin.toUpperCase();
   const wmi = v.slice(0, 3);
-  const code = v.slice(6, 8);
-  const year = modelYearFromVin(v, currentYear);
+  const year = YEAR_IN_VIN.test(v) ? modelYearFromVin(v, currentYear) : null;
   const byWmi = models.filter((m) => m.vin?.wmi.includes(wmi));
   if (byWmi.length === 0) return { make: null, year, candidates: [] };
-  const make = mostCommon(byWmi.map((m) => m.make));
-  // A VW-group model code (positions 7-8) is specific; otherwise all models of the manufacturer are candidates.
-  const withCode = byWmi.filter((m) => m.vin?.model_codes?.includes(code));
+  const make = MAKE_OF_CODE.find(([code]) => code.test(v))?.[1] ?? mostCommon(byWmi.map((m) => m.make));
+  if (make.includes('Mercedes')) return { make, year, candidates: mercedesBySeries(v, models) };
   const tesla = make === 'Tesla' && v[3] ? teslaModel(v[3]) : undefined;
-  const pool = tesla ? models.filter((m) => m.make === make && m.model === tesla) : withCode.length ? withCode : byWmi;
-  // European VINs don't always encode the year, so only narrow by year if something still matches.
+  // The Volkswagen group writes the model in characters 7 and 8.
+  const pool = tesla
+    ? models.filter((m) => m.make === make && m.model === tesla)
+    : byWmi.filter((m) => m.vin?.model_codes?.includes(v.slice(6, 8)));
   const byYear = pool.filter((m) => inYears(m, year, 0));
-  const candidates = (byYear.length ? byYear : pool).sort((a, b) => b.years[0] - a.years[0]);
-  return { make, year, candidates };
+  return { make, year, candidates: (byYear.length ? byYear : pool).sort((a, b) => b.years[0] - a.years[0]) };
 }
 
 function mostCommon(xs: string[]): string {

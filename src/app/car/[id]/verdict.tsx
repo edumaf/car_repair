@@ -8,10 +8,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { complaintGroupLabel } from '@/core/vehicle/labels';
-import { negotiationScript, politeNo, sellerQuestions, suggestedOffer, type Tone } from '@/core/verdict/negotiation';
+import { negotiationScript, politeNo, repairsTooMuch, sellerQuestions, suggestedOffer, type Tone } from '@/core/verdict/negotiation';
 import { REPAIR_COST_DISCLAIMER, SELF_CHECK_DISCLAIMER } from '@/core/verdict/strings';
 import { assessCar } from '@/core/verdict/carVerdict';
-import { INCOMPLETE_COVERAGE, problemNames } from '@/core/verdict/verdict';
+import { INCOMPLETE_COVERAGE, NOT_TO_THEIR_FACE, problemNames } from '@/core/verdict/verdict';
 import { confirmedAnswers } from '@/db/answersRepository';
 import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
@@ -35,7 +35,7 @@ import { useUpdateCar } from '@/hooks/useCars';
 import { useInspection } from '@/hooks/useInspection';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
-import { formatNumber, showRepairCosts } from '@/core/region';
+import { formatNumber, money, showRepairCosts } from '@/core/region';
 import { plural, quoted, tr } from '@/core/i18n/i18n';
 import { progress, sectionsNotChecked } from '@/core/checklist/buildChecklist';
 import { track } from '@/analytics/analytics';
@@ -114,18 +114,23 @@ export default function VerdictScreen() {
   const { listing: listingMatches, price: priceResult } = assessment;
   const questions = sellerQuestions({
     listingFlags: listingMatches.map((m) => m.flag),
-    problemItems: result.problemItems,
+    problemItems: [...result.problemItems, ...result.unsureItems],
     recalls: car.report?.recalls ?? [],
     modelRecalls: car.report?.coverage === 'none' ? result.openRecallCount : 0,
   });
-  const fairLow = priceResult.fairRange?.low ?? null;
-  const offer = costs ? suggestedOffer(car.askingPrice, result.repairEstimate, fairLow) : null;
-  // Repairs would push the offer under what similar cars sell for: the offer stops there, so say that instead.
-  const atFairLow = offer != null && fairLow != null && offer > (suggestedOffer(car.askingPrice, result.repairEstimate) ?? 0);
-  const issues = problemNames(result);
+  // Outside the US there are no repair prices, but a price above similar cars is still something to talk about.
+  const fair = priceResult.fairRange;
+  const estimate = costs ? result.repairEstimate : null;
+  const offer = suggestedOffer(car.askingPrice, estimate, fair);
+  const tooMuch = repairsTooMuch(car.askingPrice, estimate);
+  // Where the number comes from: repairs off the asking price, or what similar cars cost.
+  const fromFair = offer != null && fair != null && offer !== suggestedOffer(car.askingPrice, estimate);
   // "Walk away" and an offer for the same car would contradict each other: there it's a polite way to say no.
   const walkAway = result.verdict === 'WALK_AWAY';
-  const script = walkAway ? politeNo(issues) : negotiationScript(tone, { issues, estimate: costs ? result.repairEstimate : null, offer });
+  const issues = problemNames(result, walkAway ? NOT_TO_THEIR_FACE : undefined);
+  const script = walkAway
+    ? politeNo(issues)
+    : negotiationScript(tone, { issues, estimate, offer, fair, mechanicFirst: result.verdict === 'GET_PRO_INSPECTION' });
   const checked = Math.round(result.coverage * inspection.entries.length);
   // After the quick check the full verdict still waits, but its problems are already worth talking about.
   const quick = progress(inspection.quick, answers);
@@ -134,7 +139,10 @@ export default function VerdictScreen() {
   const quickDone = result.verdict === 'INCOMPLETE' && quick.touched === quick.total && quick.checked > 0;
   // A good verdict says which parts of the car it doesn't cover ("Test drive").
   const notChecked = walkAway || result.verdict === 'INCOMPLETE' ? [] : sectionsNotChecked(inspection.sections, answers);
-  const showScript = walkAway ? !result.possibleScam : result.problemItems.length > 0 && (result.verdict !== 'INCOMPLETE' || quickDone);
+  const tooDear = result.verdict === 'NEGOTIATE' && !result.problemItems.length && offer != null;
+  const showScript = walkAway
+    ? !result.possibleScam
+    : tooDear || (result.problemItems.length > 0 && (result.verdict !== 'INCOMPLETE' || quickDone));
   const scriptNeeds = Math.ceil(INCOMPLETE_COVERAGE * inspection.entries.length);
 
   const copy = async (text: string, what: 'questions' | 'script') => {
@@ -285,10 +293,16 @@ export default function VerdictScreen() {
             </View>
           ) : offer != null ? (
             <AppText variant="label">
-              Suggested offer: <AppText variant="bodyStrong">{usd(offer)}</AppText>{' '}
-              {atFairLow
-                ? '(the low end of the fair range for similar cars)'
-                : tr('(asking {price} minus the middle of the repair range)', { price: usd(car.askingPrice ?? 0) })}
+              Suggested offer: <AppText variant="bodyStrong">{money(offer)}</AppText>{' '}
+              {fromFair
+                ? estimate
+                  ? '(what similar cars cost, minus the repairs)'
+                  : '(the high end of what similar cars cost)'
+                : tr('(asking {price} minus the middle of the repair range)', { price: money(car.askingPrice ?? 0) })}
+            </AppText>
+          ) : tooMuch ? (
+            <AppText variant="label">
+              The likely repairs cost half the asking price or more. Have a mechanic price them before you offer anything.
             </AppText>
           ) : null}
           <View style={[styles.script, { backgroundColor: t.sunken }]}>

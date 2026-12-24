@@ -41,7 +41,8 @@ anyone. Meet in a safe place and never pay before you've seen the car and its pa
 - **30-day Car Hunt Pass**: one payment, no subscription. Premium ends automatically 30 days after purchase.
 - **Pro, yearly**: an auto-renewing subscription. It renews unless you cancel at least 24 hours before the end of the
   period, in your Apple ID settings (Settings → [your name] → Subscriptions).
-- Payments are handled by Apple. Refunds follow Apple's rules (reportaproblem.apple.com).
+- Payments are handled by Apple. Refunds follow Apple's rules: **Settings → Ask Apple for a refund** in the app, or
+  reportaproblem.apple.com. When Apple refunds a purchase, its Premium ends.
 - You can restore purchases on the paywall or in Settings.
 - Free use includes vehicle reports, the pasted-text listing check, guides and one full inspection a month
   (with 10 AI photo checks); limits are shown in the app and may change.

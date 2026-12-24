@@ -2,7 +2,7 @@ import { buildChecklist, flattenChecklist } from '../checklist/buildChecklist';
 import { getRepairCost, LISTING_FLAGS } from '../data/seed';
 import { matchListingFlags } from '../listing/matchListingFlags';
 import type { Answer, Powertrain, PricePosition } from '../types';
-import { computeVerdict, type VerdictInput } from './verdict';
+import { computeVerdict, type VerdictInput, NOT_TO_THEIR_FACE, problemNames } from './verdict';
 
 const itemsFor = (pt: Powertrain) => flattenChecklist(buildChecklist({ powertrain: pt }, [])).map((e) => e.item);
 const allAnswered = (pt: Powertrain, a: Answer = 'ok') => Object.fromEntries(itemsFor(pt).map((i) => [i.id, a]));
@@ -64,6 +64,27 @@ describe('verdict rules (CLAUDE.md §8.2), in priority order', () => {
     expect(r.verdict).toBe('INCOMPLETE');
   });
 
+  it('never "looks good so far" with the serious checks skipped, and names the ones still open', () => {
+    const serious = itemsFor('gas').filter((i) => i.severity === 'critical');
+    const skip = (n: number) => ({ ...allAnswered('gas'), ...Object.fromEntries(serious.slice(0, n).map((i) => [i.id, 'skip' as const])) });
+    const all = computeVerdict(input({ answers: skip(serious.length) }));
+    expect(all.verdict).toBe('INCOMPLETE');
+    expect(all.reasons.join(' ')).toContain(`Serious checks still to do: ${serious[0].title}`);
+    const two = computeVerdict(input({ answers: skip(2) }));
+    expect(two.verdict).toBe('LOOKS_GOOD_SO_FAR');
+    expect(two.reasons.join(' ')).toContain(serious[1].title);
+  });
+
+  it('asks the seller about a serious check they weren’t sure about', () => {
+    const r = computeVerdict(input({ answers: { ...allAnswered('gas'), title_status: 'not_sure', keys_count: 'not_sure' } }));
+    expect(r.unsureItems.map((i) => i.id)).toEqual(['title_status']);
+  });
+
+  it('a polite no doesn’t accuse the seller', () => {
+    const r = computeVerdict(input({ answers: { ...allAnswered('gas'), odometer_plausible: 'problem', tire_tread: 'problem' } }));
+    expect(problemNames(r, NOT_TO_THEIR_FACE)).toEqual(['worn tires']);
+  });
+
   it('sits exactly at the 40% boundary', () => {
     const items = itemsFor('gas').slice(0, 10);
     const answers = Object.fromEntries(items.slice(0, 4).map((i) => [i.id, 'ok' as Answer]));
@@ -74,15 +95,15 @@ describe('verdict rules (CLAUDE.md §8.2), in priority order', () => {
 });
 
 describe('repair estimate', () => {
-  it('sums distinct repair_cost_ids once (oil level + sludge share the head-gasket range)', () => {
+  it('sums distinct repair_cost_ids once (both flood checks share one range)', () => {
     const r = computeVerdict(
-      input({ answers: { ...allAnswered('gas'), oil_level_condition: 'problem', oil_cap_sludge: 'problem', dents_scratches: 'problem' } }),
+      input({ answers: { ...allAnswered('gas'), carpet_water: 'problem', flood_signs_exterior: 'problem', dents_scratches: 'problem' } }),
     );
-    const hg = cost('head_gasket');
+    const flood = cost('flood_damage');
     const dent = cost('dent_repair');
-    expect(r.repairs.map((l) => l.cost.id)).toEqual(['head_gasket', 'dent_repair']);
-    expect(r.repairs[0].itemIds).toEqual(['oil_level_condition', 'oil_cap_sludge']);
-    expect(r.repairEstimate).toEqual({ low: hg.low + dent.low, high: hg.high + dent.high });
+    expect(r.repairs.map((l) => l.cost.id)).toEqual(['flood_damage', 'dent_repair']);
+    expect(r.repairs[0].itemIds).toEqual(['flood_signs_exterior', 'carpet_water']);
+    expect(r.repairEstimate).toEqual({ low: flood.low + dent.low, high: flood.high + dent.high });
   });
 
   it('is null when no problem has a cost, and ignores not_sure items', () => {

@@ -1,13 +1,14 @@
 import type { PriceCheckResult } from '../price/priceCheck';
 import { FAR_BELOW_SHARE, listingFlagsForCar, mentionsMileage, priceFarBelowSimilar } from './fieldFlags';
 
-const fit = (predicted: number): PriceCheckResult => ({
-  position: 'within',
+const fit = (predicted: number, position: PriceCheckResult['position'] = 'below'): PriceCheckResult => ({
+  position,
   predicted,
   fairRange: { low: predicted * 0.9, high: predicted * 1.1 },
   stats: { min: predicted * 0.8, median: predicted, max: predicted * 1.2, count: 4 },
   note: 'ok',
   compsUsed: 4,
+  leftOut: [],
 });
 const statsOnly = (median: number, count: number): PriceCheckResult => ({
   position: 'unknown',
@@ -16,11 +17,13 @@ const statsOnly = (median: number, count: number): PriceCheckResult => ({
   stats: { min: median, median, max: median, count },
   note: 'need_more_comps',
   compsUsed: count,
+  leftOut: [],
 });
 
 describe('priceFarBelowSimilar', () => {
   it.each([
     [7000, fit(10000), true],
+    [7000, fit(10000, 'within'), false], // never "far below" and "in line with similar cars" together
     [7500, fit(10000), false], // exactly 75% is not "far below"
     [9000, fit(10000), false],
     [6000, statsOnly(10000, 2), true],

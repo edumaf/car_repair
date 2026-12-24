@@ -1,12 +1,12 @@
 import Constants from 'expo-constants';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { Linking, Switch } from 'react-native';
+import { Linking, Platform, Switch } from 'react-native';
 
 import { quotaClient } from '@/core/api/clients';
 import { availableModes, getApiMode, onApiModeChange, type ApiMode } from '@/core/api/mode';
 import { signOutLocal } from '@/core/api/supabase';
-import { PRIVACY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/core/legal';
+import { MANAGE_SUBSCRIPTIONS_URL, PRIVACY_URL, REFUND_URL, SUPPORT_EMAIL, TERMS_URL } from '@/core/legal';
 import { CHECKLIST_ITEMS, DATA_VERSION, LISTING_FLAGS, REPAIR_COSTS } from '@/core/data/seed';
 import { SELF_CHECK_DISCLAIMER } from '@/core/verdict/strings';
 import { showAlert } from '@/design/alert';
@@ -78,7 +78,8 @@ function RegionPicker() {
       <LanguagePicker />
       <ChoiceChips label="Your region" choices={REGIONS} value={region} onChange={(r) => saveRegion(r)} />
       <AppText variant="caption" tone="muted">
-        Sets km or miles, the currency, which official history checks we link to, and whether US repair prices are shown. Prices you already wrote aren’t converted.
+        Sets km or miles, the currency, which official history checks we link to, and whether US repair prices are shown. Prices you already
+        wrote aren’t converted.
       </AppText>
     </Card>
   );
@@ -102,6 +103,25 @@ function PremiumCard() {
         title="Restore purchases"
         onPress={() => showAlert('Nothing to restore yet', 'Purchases arrive with the test build.')}
       />
+      {/* Whoever paid must not have to search for the way out. Both are Apple's own pages. */}
+      {premium && Platform.OS === 'ios' ? (
+        <>
+          <Divider />
+          <Row
+            icon="card-outline"
+            title="Manage or cancel the subscription"
+            subtitle="The 30-day pass has nothing to cancel: it ends by itself."
+            onPress={() => Linking.openURL(MANAGE_SUBSCRIPTIONS_URL).catch(() => undefined)}
+          />
+          <Divider />
+          <Row
+            icon="cash-outline"
+            title="Ask Apple for a refund"
+            subtitle="Apple takes the payments, so Apple decides."
+            onPress={() => Linking.openURL(REFUND_URL).catch(() => undefined)}
+          />
+        </>
+      ) : null}
     </Card>
   );
 }

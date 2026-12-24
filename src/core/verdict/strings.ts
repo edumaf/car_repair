@@ -51,6 +51,15 @@ export const REASON = {
           .map((x) => tr(x))
           .join(', ') + (titles.length > 3 ? '…' : ''),
     }).replace('….', '…'),
+  /** Serious checks skipped or not reached. */
+  openCritical: (titles: readonly string[]) =>
+    tr('Serious checks still to do: {points}.', {
+      points:
+        titles
+          .slice(0, 4)
+          .map((x) => tr(x))
+          .join(', ') + (titles.length > 4 ? '…' : ''),
+    }).replace('….', '…'),
   majorFlag: (n: number) =>
     n === 1
       ? tr('The listing has a warning sign that needs proof from the seller.')

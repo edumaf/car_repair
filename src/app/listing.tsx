@@ -66,7 +66,11 @@ export default function CheckAnAd() {
       {checked ? (
         <>
           <Card>
-            <ListingSigns matches={matches} note={fillText(facts) ? tr('In the ad: {facts}', { facts: fillText(facts) }) : null} />
+            <ListingSigns
+              matches={matches}
+              text={text}
+              note={fillText(facts) ? tr('In the ad: {facts}', { facts: fillText(facts) }) : null}
+            />
           </Card>
           <Button label="Add this car" icon="add" onPress={add} />
           <AppText variant="caption" tone="muted" align="center">

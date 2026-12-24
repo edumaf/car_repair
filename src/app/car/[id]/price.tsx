@@ -32,7 +32,7 @@ import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
 import { plural, tr } from '@/core/i18n/i18n';
 import { SectionHead } from '@/design/components/SectionHead';
-import { PhotoPermissionError, deleteTempImages, pickScreenshots } from '@/media/photos';
+import { deleteTempImages, pickScreenshots } from '@/media/photos';
 import { track } from '@/analytics/analytics';
 
 const POSITION: Record<PricePosition, { label: string; color: SignalColor; text: string }> = {
@@ -104,9 +104,7 @@ export default function PriceCheckScreen() {
       });
       setReadFrom(aiIsSample() ? 'sample' : 'ai');
     } catch (e) {
-      if (e instanceof PhotoPermissionError)
-        showAlert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
-      else showAlert('Couldn’t read the screenshot', errorText(e));
+      showAlert('Couldn’t read the screenshot', errorText(e));
     } finally {
       deleteTempImages(uris);
       setReading(false);
@@ -171,8 +169,10 @@ export default function PriceCheckScreen() {
               {result.note === 'need_mileage'
                 ? 'Add this car’s mileage for a fair range.'
                 : result.note === 'too_different'
-                  ? 'This car has far more mileage than these listings. Add some with a similar mileage.'
-                  : 'For a fair range, add at least 3 listings with mileage, from the same year or one year apart.'}
+                  ? 'These listings are too different from this car, or from each other. Add some with the same engine and a similar mileage.'
+                  : result.note === 'other_years'
+                    ? 'These listings are all from other years. Add some from the same year or one year apart.'
+                    : 'For a fair range, add at least 3 listings with mileage, from the same year or one year apart.'}
             </AppText>
           </>
         ) : (
@@ -180,6 +180,13 @@ export default function PriceCheckScreen() {
             Add at least 3 listings with mileage for a fair range.
           </AppText>
         )}
+        {result?.leftOut.length ? (
+          <AppText variant="label" tone="caution">
+            {tr('Left out: {prices}. It’s far from the others: a typing mistake?', {
+              prices: result.leftOut.map((x) => money(x, region)).join(', '),
+            })}
+          </AppText>
+        ) : null}
         {farBelow ? (
           <View style={{ gap: space.xs }}>
             <Divider />

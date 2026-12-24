@@ -16,6 +16,10 @@ describe('parseNumber', () => {
     ['1.234,56', 1234.56],
     ['2019', 2019],
     ['7900.', 7900],
+    ['€ 7.900,- VB', 7900],
+    ['4,50,000', 450000], // India
+    ['₹12,50,000', 1250000],
+    ['1,25,000.50', 125000.5],
   ])('%s is %d', (text, n) => expect(parseNumber(text)).toBe(n));
 
   it.each(['', '  ', 'abc', '€', '.', '1.2.3'])('"%s" is no number', (text) => expect(parseNumber(text)).toBeNull());
