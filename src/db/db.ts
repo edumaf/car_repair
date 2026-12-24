@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 
 import { setApiMode, type ApiMode } from '@/core/api/mode';
 import { setLang, type Lang } from '@/core/i18n/i18n';
-import { getRegion, setRegion, type Region } from '@/core/region';
+import { getRegion, setRegion, type Region, REGIONS } from '@/core/region';
 import { sideFrom, type Side } from '@/core/side';
 import { setAnalyticsOptOut } from '@/analytics/analytics';
 import { getFlags, setFlags } from '@/state/appFlags';
@@ -56,7 +56,7 @@ export async function restoreSettings(): Promise<void> {
   const mode = await getMeta(db, META.apiMode);
   if (mode) setApiMode(mode as ApiMode);
   const region = await getMeta(db, META.region);
-  if (region) setRegion(region as Region);
+  if (REGIONS.some((r) => r.value === region)) setRegion(region as Region);
   const lang = await getMeta(db, META.lang);
   if (lang) setLang(lang as Lang);
   setFlags({

@@ -51,6 +51,13 @@ export interface CarRecord extends Car {
   photoUri: string | null;
 }
 
+/** A report without its decoded car (cut short, or from a version that never shipped) is no report. */
+const reportFrom = (json: string | null): VehicleReport | null => {
+  const saved = safeJson<Partial<VehicleReport> | null>(json, null);
+  if (!saved?.decode) return null;
+  return { ...saved, recalls: Array.isArray(saved.recalls) ? saved.recalls : null } as VehicleReport;
+};
+
 const fromRow = (r: CarRow): CarRecord => ({
   id: r.id,
   createdAt: r.created_at,
@@ -81,7 +88,7 @@ const fromRow = (r: CarRow): CarRecord => ({
   soldPrice: r.sold_price,
   soldOn: r.sold_on,
   ready: safeList(r.ready_json),
-  report: safeJson<VehicleReport | null>(r.vehicle_report_json, null),
+  report: reportFrom(r.vehicle_report_json),
   verdict: r.verdict,
   verdictJson: r.verdict_json,
   photoUri: r.photo_uri,

@@ -89,6 +89,8 @@ describe('answersRepository', () => {
     await expect(setDecision(db, cut, 'tread_low', 'confirmed')).resolves.toBeUndefined();
     const [car] = await listCars(db);
     expect(car).toMatchObject({ id: carId, report: null, ready: [] });
+    await db.runAsync("UPDATE cars SET vehicle_report_json = '{}' WHERE id = ?", carId);
+    expect((await listCars(db))[0].report).toBeNull();
   });
 
   it('deletes answers and photo checks with the car', async () => {

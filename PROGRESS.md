@@ -878,8 +878,8 @@ note, take a photo of a tire (AI result is a **sample** until the backend is liv
 "Under the hood" shows a blue **Known for this model** box for model-database cars. Then **See the verdict**: headline,
 "Why", questions for the seller, negotiation script (Friendly / Firm, Copy).
 
-**H. Listing check** — on a car report, paste:
-`Vând urgent, plată în avans, livrare prin curier. Fără acte, km necunoscuți.` → Check the listing →
+**H. Ad check** — on a car report, paste:
+`Vând urgent, plată în avans, livrare prin curier. Fără acte, km necunoscuți.` → Check the ad →
 **Possible scam** with several warnings, in Romanian if the app is in Romanian. Also try English:
 `wire transfer only, car is in storage` → Possible scam.
 
@@ -899,8 +899,8 @@ Settings → **Delete all my data** → confirm → back to onboarding, garage e
 **M. VIN photo** — Check → **Take a photo of the VIN** → Take a photo (or Choose from photos) → the VIN screen opens
 pre-filled with an orange "Sample VIN" note (real reading needs the server) → Look it up.
 
-**N. Listing screenshots** — Settings → Developer → Simulate Premium on → car report → Listing check → **Read it from
-screenshots** → pick 1–3 screenshots → sample text appears for review → Check the listing.
+**N. Listing screenshots** — Settings → Developer → Simulate Premium on → car report → Ad check → **Read it from
+screenshots** → pick 1–3 screenshots → sample text appears for review → Check the ad.
 
 **O. Price far below** — Price check on a car asking much less than 3 similar listings (e.g. asking 6,500 vs listings
 9,800 / 10,400 / 9,200 with mileage) → orange **"Far below typical"** with a question to ask; the verdict and Compare
@@ -915,7 +915,7 @@ Car report: tap a tile (e.g. **Known problems**) → it scrolls to that section.
 lights up the part you're checking (papers, body, wheels, bonnet, cabin…). Verdict: the lamps sweep, then stop on
 the verdict.
 
-**T. Interface pass + final sweep** (PRs #7 + #8, updated 2026-12-23; covers test S below). Setup on the PC:
+**T. Interface pass + final sweep** (PRs #7 + #8, updated 2026-12-24; covers test S below). Setup on the PC:
 `git fetch`, `git checkout claude/nice-davinci-o4z8bu`, `git pull`, `npm install`, `npx expo start --clear`, then close
 Expo Go fully on the phone and scan the QR code.
 0. **New on 2026-12-22, for dealers, sellers and the curious:**
@@ -932,6 +932,9 @@ Expo Go fully on the phone and scan the QR code.
    g. Check → **Check an ad** → paste `Golf 6 2.0 TDI, 198.000 km, 4.900 euro, fără accidente din câte știu, trimiteți avans` → **Check the
       ad** → two warning signs, the price and mileage → **Add this car** → pick it: price and mileage are already filled in.
    h. Diagnose → type what you'd say, e.g. `masina nu porneste` or `scartaie la frane` → the right symptom is first.
+   i. **New on 2026-12-24:** in an inspection tap **Problem** twice, quickly → it stays chosen. Turn on airplane mode, take a photo of a check →
+      it says the AI hasn't looked at it yet; airplane mode off → **Check with AI now**.
+   j. A checked car → verdict → **Share card** → **Post 4:5** → everything is on the picture, down to "Used Car Check" at the bottom.
 1. **Garage:** "Your list" on Buying, "Your cars" on Selling (no capitals anywhere except the welcome screen). The car you last
    answered checks on is first. The yellow **Continue** button reopens it; its card shows the gauge without a second
    "Continue". With Premium off, **Compare cars** shows a lock.
@@ -943,11 +946,11 @@ Expo Go fully on the phone and scan the QR code.
    own car and a few you know well: right years, right engines, believable problems?
 4. **Car report** (sample Altima `1N4AL3AP4DC900001`, test S): the 4 lamps flash on at opening, then only the ones with
    something stay lit; tap a lamp → its section. VIN on one line. Chips **+ Asking price / + Mileage / + Seller**, then
-   Price, Parts, Listing, Verdict. Recalls say what is wrong (not "Nissan is recalling…").
+   Price, Parts, Ad, Verdict. Recalls say what is wrong (not "Nissan is recalling…").
 5. **Inspection + verdict:** tap **Looks OK** and **Next item** quickly 10 times: all 10 are kept (All checks). Answer one
    **Problem**. Verdict: traffic light on a dark panel with the gauge, "Why", a real question for the seller for each
    problem, **Negotiation script**, **Decided?** with 3 chips, Share card, "Back to the checklist" as a link. Then the
-   car → Listing → paste `Car is in storage, payment by wire transfer` → Check the listing → the verdict is **Possible
+   car → Ad → paste `Car is in storage, payment by wire transfer` → Check the ad → the verdict is **Possible
    scam** and there is no script. On another car, answer the check **VIN matches everywhere** with **Problem** → the
    verdict is **Walk away** with **How to say no**.
 6. **Diagnose:** a grid of 9 lamps; tap **Noises** → the list below changes. Warning lights shows the code-reader tip.
@@ -964,7 +967,7 @@ Expo Go fully on the phone and scan the QR code.
 1. Garage → a car → the **car report**: dark panel with 4 lamps that flash on for a moment when the page opens, then
    only the ones with something to show stay lit. Tap a lamp → the page scrolls to that section.
 2. Under the panel: **+ Asking price / + Mileage / + Seller** chips (tap one → the form), then 4 lamp buttons
-   (Price, Parts, Listing, Verdict). The yellow gauge in the panel fills as you answer checks; tapping it opens the
+   (Price, Parts, Ad, Verdict). The yellow gauge in the panel fills as you answer checks; tapping it opens the
    inspection.
 3. **Verdict** (after some checks): traffic light on a dark panel with the gauge; sections with small lamp heads.
 4. **Diagnose** → a code (e.g. P0301): causes show "Most likely / Possible" with a small 3-bar gauge.
