@@ -652,10 +652,9 @@ not real people. Helpers only look; every report is checked before a fix, and ev
 | 91-105 | People who break things | ✅ done, fixed |
 | 106-125 | Launch: hacker, AI bill, Apple, privacy, refund, slow server, free plan | ✅ done, fixed |
 | 126-145 | Car specialists (2 web sources per fact) | ✅ done, fixed; open points: `docs/mechanic-review-open-questions.md` |
-| 146-150 | Language | helper at work |
+| 146-150 | Language | ✅ done, fixed |
 
-If the chat stops: do the rows that aren't ✅ (the task list and the rules for the critics are in the owner's message: 150 critics in these
-groups, helpers at most 3 at a time, each with its own `CRITICS_DIR` copy of the build).
+All 150 are done. What they found and what changed:
 
 - **Server (found by running the real server code against the real NHTSA):** a hiccup at NHTSA was kept for a week for everybody (a 5-star
   Civic shown as "Not rated", F-150 complaints asked under the wrong names, 31 makes missing from a year). Now `incomplete` / `partial`
@@ -701,6 +700,12 @@ groups, helpers at most 3 at a time, each with its own `CRITICS_DIR` copy of the
   its texts have a fixed size now and `crawl.js` measures it. Settings' switches, recall details, off-screen checks and the garage's buttons
   read correctly; results are announced. Large text: answers, Diagnose tiles, welcome. One name per thing: "ad" (not "listing") for the ad being
   checked, "MOT" in the UK. "Page not found" has a way to the garage; "Open Settings" when the camera is off.
+- **Language:** Romanian safety texts that said the opposite ("don't drive" + "take the car to be checked"; the AI's confidence upside down);
+  "de" from 20 up (`{total:de}` in a translation); British papers and MOT (a V5C has no mileage), American words on the selling plan; the
+  longest warnings are half as long. No promises: safety praise is gone from the model pages, "usually free" for recalls (US law covers about 15
+  years), Premium says "up to 60 AI photos a day", our ad says "my own check, not a mechanic's". A fuel leak has no home check. Two plain scam
+  ads ("bank transfer in advance", "mașina se află în depozit") had no warning. **For the owner to decide:** the slogan "in 15 minutes" (the full
+  check has 56 points; the quick one fits).
 - **Slow server:** after 8 seconds the VIN lookup offers "Pick make and model instead" (it could spin for a minute).
 - **For the RevenueCat step:** after "Delete all my data" the pass belongs to the old anonymous account: say so there, and make "Restore
   purchases" bring it back. Also switch on Apple's server notifications in RevenueCat, or a refunded pass keeps working (README "Backend").
