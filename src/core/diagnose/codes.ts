@@ -8,15 +8,24 @@ import { FILLER, SYMPTOM_WORDS } from './symptomWords';
 export const CODE_PATTERN = /^[PCBU][0-3][0-9A-F]{3}$/;
 
 /** "PO42O", "P0I71": letters read off a screen instead of digits. With fewer than two real digits it's a word. */
-const misread = (code: string): string =>
-  /^[PCBU]?[0-3OIL][0-9A-FOIL]{3}$/.test(code) && code.replace(/\D/g, '').length >= 2
-    ? code[0].replace(/[OIL]/, digit) + code.slice(1).replace(/[OIL]/g, digit)
-    : code;
-const digit = (letter: string) => (letter === 'O' ? '0' : '1');
+function misread(code: string): string {
+  if (!/^[PCBU]?[0-3OIL][0-9A-FOIL]{3}$/.test(code)) return code;
+  const read = code.replace(/[OIL]/g, (letter) => (letter === 'O' ? '0' : '1'));
+  // ("PoAA6" has one digit, but is one of ours.)
+  return code.replace(/\D/g, '').length >= 2 || OBD_CODES.some((c) => c.code === read) ? read : code;
+}
 
-/** "p 0301" / "P0301 " → "P0301"; also accepts a missing leading letter for powertrain ("0301" → "P0301"). */
+/**
+ * "p 0301" / "P0301 " → "P0301"; also accepts a missing leading letter for powertrain ("0301" → "P0301") and what some
+ * readers add at the end ("P0420-00", the kind of failure).
+ */
 export function normalizeCode(input: string): string {
-  const s = misread(input.toUpperCase().replace(/[^A-Z0-9]/g, ''));
+  const s = misread(
+    input
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '')
+      .replace(/^([PCBU][0-3][0-9A-F]{3})[0-9A-F]{2}$/, '$1'),
+  );
   return /^[0-3][0-9A-F]{3}$/.test(s) ? `P${s}` : s;
 }
 
@@ -39,14 +48,22 @@ export function lookupCode(input: string, codes: readonly ObdCode[] = OBD_CODES)
   const known = codes.find((c) => c.code === code);
   if (known) return { kind: 'known', code: known };
   const system = SYSTEM_BY_LETTER[code[0]];
-  // Second character 1 (and 3 for B/C/U) means manufacturer-specific under SAE J2012.
-  const manufacturer = code[1] === '1' || (code[1] === '3' && code[0] !== 'P');
+  // Who gives the code its meaning under SAE J2012: the maker for P1, P30 to P33 and B/C/U with 1 or 2 (3 is reserved).
+  const manufacturer = /^(P1|P3[0-3]|[BCU][1-3])/.test(code);
   return manufacturer ? { kind: 'manufacturer', code, system } : { kind: 'unknown_generic', code, system };
 }
 
-/** Every full code in what was typed: "P0420, P0171", "error p 0301 after service". */
+/** Every full code in what was typed: "P0420, P0171", "p0300p0171", "error p 0301 after service", "codes 0300 0171". */
 export function codesIn(input: string): string[] {
-  const found = [...input.toUpperCase().matchAll(/\b([PCBU])[ -]?([0-3OIL][0-9A-FOIL]{3})\b/g)].map((m) => misread(m[1] + m[2]));
+  const text = input.toUpperCase().replace(/_/g, ' ');
+  const found = [
+    ...text.matchAll(/(?<![A-Z])([PCBU])[ -]?([0-3OIL][0-9A-FOIL]{3})(?:-?[0-9A-F]{2})?(?=$|[^A-Z0-9]|[PCBU][ -]?[0-3OIL])/g),
+  ].map((m) => misread(m[1] + m[2]));
+  // Without the letter only when nothing else was typed: "2015" is a year.
+  const words = text
+    .split(/[^A-Z0-9]+/)
+    .filter((w) => w && !/^(CODES?|COD(UL|URI|URILE)?|ERRORS?|EROARE|ERORI|FAULTS?|DTC|OBD2?|AND|SI|ȘI)$/.test(w));
+  if (words.length && words.every((w) => /^[PCBU]?[0-3][0-9A-F]{3}$/.test(w))) found.push(...words.map(normalizeCode));
   return [...new Set(found.filter((x) => CODE_PATTERN.test(x)))];
 }
 
@@ -56,7 +73,8 @@ export function searchCodes(query: string, codes: readonly ObdCode[] = OBD_CODES
   if (!q) return [];
   const several = codesIn(q);
   if (several.length) return several.flatMap((x) => codes.filter((c) => c.code === x));
-  const asCode = normalizeCode(q);
+  // "P420": the 0 left out.
+  const asCode = normalizeCode(q).replace(/^([PCBU])([4-9]\d\d)$/, '$10$2');
   if (/^[PCBU][0-9A-F]{0,4}$/.test(asCode)) {
     const byCode = codes.filter((c) => c.code.startsWith(asCode));
     if (byCode.length) return byCode.slice(0, limit);
@@ -64,7 +82,10 @@ export function searchCodes(query: string, codes: readonly ObdCode[] = OBD_CODES
   // Words match the English text and, in Romanian, the translation too; accents don't matter ("rateu" = "rateu").
   const words = fold(q).split(/\s+/).filter(Boolean).map(stem);
   const haystack = (c: ObdCode) => fold(`${c.title} ${c.system} ${tr(c.title)} ${tr(c.system)}`);
-  return codes.filter((c) => words.every((w) => haystack(c).includes(w))).slice(0, limit);
+  // From the start of a word: "fire" isn't about a misfire. (Longer pieces may sit inside: "boost" in "overboost".)
+  const has = (text: string, w: string) => (w.length < 5 ? new RegExp(`(^|[^a-z0-9])${w}`).test(text) : text.includes(w));
+  const plain = words.map((w) => w.replace(/[^a-z0-9]/g, '')).filter(Boolean);
+  return plain.length ? codes.filter((c) => plain.every((w) => has(haystack(c), w))).slice(0, limit) : [];
 }
 
 /** Without its ending: "catalizatorului", "catalizatorul" → catalizator; "sensors" → sensor. */

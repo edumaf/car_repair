@@ -12,7 +12,7 @@ import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { ErrorState } from '@/design/components/States';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
-import { CauseList, DIAGNOSE_DISCLAIMER, UrgencyBanner } from '@/features/diagnose/Diagnosis';
+import { CauseList, DIAGNOSE_DISCLAIMER, StopIf, UrgencyBanner } from '@/features/diagnose/Diagnosis';
 import { tr } from '@/core/i18n/i18n';
 
 export default function SymptomFlow() {
@@ -56,15 +56,13 @@ export default function SymptomFlow() {
       {outcome ? (
         <>
           <AppText variant="heading">{outcome.title}</AppText>
-          <UrgencyBanner urgency={outcomeUrgency(symptom.id, outcome.urgency)} />
+          <UrgencyBanner urgency={outcomeUrgency(symptom.id, outcome.urgency)} advice={outcome.advice} />
+          {outcome.stop_if ? <StopIf signs={outcome.stop_if} /> : null}
+          {/* In an emergency what to do comes before why it happened. */}
+          {outcome.see_mechanic && outcome.urgency === 'stop_now' ? <MechanicCard text={outcome.see_mechanic} title="What to do" /> : null}
           <CauseList causes={outcome.causes} />
-          {outcome.see_mechanic ? (
-            <Card>
-              <AppText variant="overline" tone="muted">
-                A mechanic should look at this
-              </AppText>
-              <MechanicNote text={outcome.see_mechanic} />
-            </Card>
+          {outcome.see_mechanic && outcome.urgency !== 'stop_now' ? (
+            <MechanicCard text={outcome.see_mechanic} title="A mechanic should look at this" />
           ) : outcome.see_mechanic_if.length ? (
             <Card>
               <AppText variant="overline" tone="muted">
@@ -104,6 +102,17 @@ export default function SymptomFlow() {
         </>
       ) : null}
     </ScrollView>
+  );
+}
+
+function MechanicCard({ text, title }: { text: string; title: string }) {
+  return (
+    <Card>
+      <AppText variant="overline" tone="muted">
+        {title}
+      </AppText>
+      <MechanicNote text={text} />
+    </Card>
   );
 }
 

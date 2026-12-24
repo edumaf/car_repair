@@ -114,9 +114,11 @@ export default function DiagnoseScreen() {
           ))}
           {!results.length && !symptomHits.length && !unknownCodes.length ? (
             <AppText variant="label" tone="muted">
-              {/\d{2}/.test(query)
-                ? 'No code matches. Type the code exactly as the reader shows it (e.g. P0420), or describe the problem below.'
-                : 'Nothing found. Try one simple word, like “noise”, “smell” or “brakes”, or pick a group below.'}
+              {/\b(spn|fmi)\b/i.test(query)
+                ? 'SPN and FMI numbers are codes of trucks and buses. We only cover cars: their codes look like P0301.'
+                : /\d{2}/.test(query)
+                  ? 'No code matches. Type the code exactly as the reader shows it (e.g. P0420), or describe the problem below.'
+                  : 'Nothing found. Try one simple word, like “noise”, “smell” or “brakes”, or pick a group below.'}
             </AppText>
           ) : null}
         </Card>

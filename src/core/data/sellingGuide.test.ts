@@ -18,6 +18,19 @@ describe('selling guide (data/selling_guide.json)', () => {
     expect(when.length).toBeGreaterThanOrEqual(6);
   });
 
+  it('takes the money before anything is signed', () => {
+    for (const r of ['ro', 'uk', 'us', 'eu', 'other'] as const)
+      expect(sellingSteps(r).find((s) => s.when === 'sale')!.title).toMatch(/^Money first/);
+  });
+
+  // Official texts read on 2026-12-24: Codul de procedură fiscală art. 159 (5^2), (6); GOV.UK "permanent export".
+  it('says that the buyer must owe nothing (Romania), and what to do with a log book that goes abroad (UK)', () => {
+    const detail = (r: 'ro' | 'uk', id: string) => sellingSteps(r).find((s) => s.id === id)!.detail;
+    expect(detail('ro', 'ro_buyer_debts')).toMatch(/void/);
+    expect(detail('ro', 'ro_sign')).toMatch(/in lei/);
+    expect(detail('uk', 'uk_abroad')).toMatch(/permanent export/);
+  });
+
   it('keeps each country’s own papers apart', () => {
     const ids = (r: 'ro' | 'uk' | 'us') => sellingSteps(r).map((s) => s.id);
     expect(ids('ro')).toContain('ro_contract');

@@ -26,6 +26,12 @@ export function StockPanel({ stock, oldestName }: { stock: Stock; oldestName: st
     },
   ];
   const notes = [
+    stock.soldThisYear > stock.soldThisMonth - stock.profitMissing
+      ? tr('Last 12 months: {cars}, {profit}', {
+          cars: plural(stock.soldThisYear, '1 car sold', '{n} cars sold', '{n} de mașini vândute'),
+          profit: signedMoney(stock.profitThisYear),
+        })
+      : null,
     stock.oldest?.days && oldestName && stock.count > 1
       ? tr('Longest in stock: {car}, {days}', {
           car: oldestName,

@@ -17,13 +17,19 @@ export const COST_KIND_LABEL: Record<CostKind, string> = {
 
 /** The first that fits: "ITP" is papers, "plăcuțe frână" parts. Prefixes of words, English and Romanian, without accents. */
 const COST_WORDS: readonly [CostKind, RegExp][] = [
-  ['papers', /\b(itp|mot\b|tax|inspection|inmatricul|radier|registr|rca|asigur|insur|acte|notar|viniet|numere|title|dmv|v5)/],
+  // Before the fuel itself: a fuel pump isn't transport. And before "taxa": an auction's fee isn't a paper.
+  ['parts', /\b(fuel|petrol|diesel|gas) (pump|filter|line|tank)|\b(pompa|filtru) (de )?(benzin|motorin|combustib)/],
+  ['other', /\b(auction|licitat|comision|commission)/],
+  [
+    'papers',
+    /\b(itp|mot\b|tva\b|vat\b|vama|vamal|customs|dut(y|ies)\b|tax|inspection|inmatricul|radier|registr|rca|asigur|insur|acte|notar|viniet|numere|title|dmv|v5)/,
+  ],
   ['transport', /\b(transport|platforma|tractar|tow|trailer|motorina|benzina|combustibil|fuel|petrol|gas\b|ferry|drum\b|delivery)/],
   ['cosmetic', /\b(spal|wash|detail|polish|clean|curat|cosmet|vopsi|paint|respray|dent|tapit|upholster|ozon)/],
   ['repair', /\b(repar|repair|manoper|labou?r|service|revizi|mecanic|mechanic|diagno)/],
   [
     'parts',
-    /\b(part|pies|parbriz|anvelop|cauciuc|tyre|tire|jant|wheel|rim|filt|bateri|batter|acumul|placut|pads?\b|disc|ulei|oil|belt|curea|distribut|kit|bec|bulb|bujii|plugs?\b|amortiz|shock|ambreiaj|clutch|volant|turbo|inject)/,
+    /\b(part|pies|parbriz|anvelop|cauciuc|tyre|tire|jant|wheel|rim|filt|bateri|batter|acumul|placut|pads?\b|disc|ulei|oil|belt|curea|distribut|radiator|gasket|garnitur|pump|pompa|kit|bec|bulb|bujii|plugs?\b|amortiz|shock|ambreiaj|clutch|volant|turbo|inject)/,
   ],
 ];
 /** What a cost was for, from the words of its note; null when they don't say. */
@@ -117,6 +123,9 @@ export interface Stock {
   unpriced: number;
   soldThisMonth: number;
   profitThisMonth: number;
+  /** The last 12 months, this one included: on the first of a month the work of the month before must not be gone. */
+  soldThisYear: number;
+  profitThisYear: number;
   /** Sold this month without both prices, so not in the profit. */
   profitMissing: number;
   /** The car that has been waiting the longest. */
@@ -128,7 +137,18 @@ export function stockOf(
   costs: Readonly<Record<string, readonly Pick<Cost, 'amount'>[]>>,
   today: string = todayOf(),
 ): Stock {
-  const out: Stock = { count: 0, money: 0, unpriced: 0, soldThisMonth: 0, profitThisMonth: 0, profitMissing: 0, oldest: null };
+  const out: Stock = {
+    count: 0,
+    money: 0,
+    unpriced: 0,
+    soldThisMonth: 0,
+    profitThisMonth: 0,
+    soldThisYear: 0,
+    profitThisYear: 0,
+    profitMissing: 0,
+    oldest: null,
+  };
+  const yearAgo = `${Number(today.slice(0, 4)) - 1}${today.slice(4, 7)}`;
   for (const car of cars) {
     const d = dealOf(car, costs[car.id] ?? [], today);
     if (d.stage === 'stock') {
@@ -136,7 +156,12 @@ export function stockOf(
       if (d.invested === null) out.unpriced++;
       else out.money += d.invested;
       if (d.days !== null && (!out.oldest || d.days > out.oldest.days)) out.oldest = { id: car.id, days: d.days };
-    } else if (d.stage === 'sold' && car.soldOn?.slice(0, 7) === today.slice(0, 7)) {
+    } else if (d.stage === 'sold' && car.soldOn && car.soldOn.slice(0, 7) > yearAgo) {
+      if (d.profit !== null) {
+        out.soldThisYear++;
+        out.profitThisYear += d.profit;
+      }
+      if (car.soldOn.slice(0, 7) !== today.slice(0, 7)) continue;
       out.soldThisMonth++;
       if (d.profit === null) out.profitMissing++;
       else out.profitThisMonth += d.profit;

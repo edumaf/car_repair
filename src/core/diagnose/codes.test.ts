@@ -12,6 +12,8 @@ describe('normalizeCode', () => {
     ['po420', 'P0420'],
     ['PO3O1', 'P0301'],
     ['pool', 'POOL'],
+    ['PoAA6', 'P0AA6'],
+    ['P0420-00', 'P0420'], // some readers add the kind of failure
   ])('%j → %s', (i, o) => expect(normalizeCode(i)).toBe(o));
 });
 
@@ -30,6 +32,12 @@ describe('lookupCode', () => {
     ['B1000', 'manufacturer'],
     ['C3100', 'manufacturer'],
     ['P0999', 'unknown_generic'],
+    // SAE J2012: B, C and U with a 2, and P30 to P33, belong to the maker too.
+    ['B2960', 'manufacturer'],
+    ['C2100', 'manufacturer'],
+    ['U2100', 'manufacturer'],
+    ['P3000', 'manufacturer'],
+    ['P3400', 'unknown_generic'],
     ['hello', 'invalid'],
     ['P03011', 'invalid'],
   ])('%s → %s', (input, kind) => expect(lookupCode(input).kind).toBe(kind));
@@ -64,6 +72,17 @@ it('reads several codes typed together (a reader often shows more than one)', ()
   expect(codesIn('car pulls, cold, call, bill')).toEqual([]);
   expect(searchCodes('P0420, P0171').map((c) => c.code)).toEqual(['P0420', 'P0171']);
   expect(searchCodes('error P0420').map((c) => c.code)).toEqual(['P0420']);
+  // As people really type them.
+  for (const both of ['p0300p0171', 'P0300_P0171', '0300 0171', 'P0300 0171', 'codes 0300 and 0171', 'P0300/P0171', 'P0300-00, P0171-00'])
+    expect(codesIn(both)).toEqual(['P0300', 'P0171']);
+  expect(searchCodes('P420').map((c) => c.code)).toEqual(['P0420']);
+  for (const no of ['golf 2015', 'since 2020', 'P0999999']) expect(codesIn(no)).toEqual([]);
+});
+
+it('a word is not found in the middle of another: "fire" isn’t about a misfire', () => {
+  expect(searchCodes('fire')).toEqual([]);
+  expect(searchCodes('misfire').length).toBeGreaterThan(0);
+  expect(searchCodes('boost').map((c) => c.code)).toContain('P0234');
 });
 
 it('shows both sides when it could be either', () => {
@@ -119,6 +138,31 @@ describe('searchSymptoms', () => {
     ['burning smell', 'smell'],
     ['smells like gas', 'smell'],
     ['overheating', 'temp_high'],
+    // Critics 61-75: words for emergencies that led nowhere, or to "OK for short trips".
+    ['car on fire', 'fire'],
+    ['smoke from dashboard', 'fire'],
+    ['smoke inside the car', 'fire'],
+    ['fum în habitaclu', 'fire'],
+    ['a luat foc', 'fire'],
+    ['martorul de motor clipește', 'check_engine_light'],
+    ['martorul de ulei motor', 'oil_light'],
+    ['am făcut pană', 'tpms_light'],
+    ['tire blowout', 'tpms_light'],
+    ['red brake light', 'other_light'],
+    ['exclamation mark in circle', 'other_light'],
+    ['brake lights not working', 'electrical'],
+    ['nu merg stopurile', 'electrical'],
+    ['accelerator stuck', 'accelerator'],
+    ['accelerația blocată', 'accelerator'],
+    ['put petrol in diesel', 'wrong_fuel'],
+    ['am pus benzină în motorină', 'wrong_fuel'],
+    ['turtle light', 'ev_charging'],
+    ['service hybrid system', 'loss_of_power'],
+    ['exhaust fumes in the car', 'smell'],
+    ['loose wheel', 'shake_driving'],
+    ['nu merge mașina din loc', 'gearbox_auto'],
+    ['clutch pedal stuck down', 'clutch'],
+    ['volanul nu se învârte', 'steering_feel'],
     ['running hot', 'temp_high'],
     ['loses power', 'loss_of_power'],
     ['no power', 'loss_of_power'],
@@ -151,7 +195,7 @@ describe('searchSymptoms', () => {
     // The 60 critics (2026-12-22)
     ['steam from the hood', 'temp_high'],
     ['steam under bonnet', 'temp_high'],
-    ['smoke from under the hood', 'temp_high'],
+    ['smoke from under the hood', 'fire'],
     ['epc light', 'other_light'],
     ['yellow coil', 'other_light'],
     ['adblue', 'other_light'],
@@ -169,7 +213,7 @@ describe('searchSymptoms', () => {
     ['ev range', 'ev_charging'],
     ['bluetooth not working', 'electrical'],
     ['iese abur de sub capota', 'temp_high'],
-    ['fum de sub capota', 'temp_high'],
+    ['fum de sub capota', 'fire'],
     ['turatia oscileaza', 'shakes_idle'],
     ['geamul nu urca', 'electrical'],
     ['toba sparta', 'noise_exhaust'],

@@ -94,9 +94,11 @@
        "repair_cost_id": "turbo"
       }
      ],
-     "see_mechanic_if": [
-      "The shaking gets worse",
+     "stop_if": [
       "The light starts flashing"
+     ],
+     "see_mechanic_if": [
+      "The shaking gets worse"
      ]
     },
     {
@@ -187,13 +189,13 @@
     },
     {
      "id": "oil_flicker",
-     "title": "Oil pressure is marginal at idle",
-     "urgency": "soon",
+     "title": "Oil pressure too low at idle",
+     "urgency": "stop_now",
      "causes": [
       {
        "text": "Low oil level or very thin/old oil",
        "likelihood": "common",
-       "diy_check": "Check the oil level and when it was last changed",
+       "diy_check": "Engine off, on level ground: wait 5 minutes, then check the dipstick. If it’s low, top it up",
        "repair_cost_id": "oil_change_overdue"
       },
       {
@@ -206,9 +208,8 @@
        "likelihood": "possible"
       }
      ],
-     "see_mechanic_if": [
-      "It also comes on while driving"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "If the oil level is fine or the light comes back, don’t drive: have it towed. Without oil pressure an engine can fail within minutes"
     },
     {
      "id": "oil_normal",
@@ -292,7 +293,7 @@
       {
        "text": "Failed fan relay, fuse or motor",
        "likelihood": "common",
-       "diy_check": "With a hot engine at idle the fan should run; check the fan fuse"
+       "diy_check": "With the engine off and cold, check the fan fuse. Keep your hands away from the fan: it can start by itself"
       },
       {
        "text": "Low coolant",
@@ -392,7 +393,7 @@
     {
      "id": "alternator",
      "title": "The battery is not charging",
-     "urgency": "soon",
+     "urgency": "stop_now",
      "causes": [
       {
        "text": "Failing alternator",
@@ -402,12 +403,11 @@
       {
        "text": "Loose or corroded battery cables",
        "likelihood": "common",
-       "diy_check": "Check the battery terminals are tight and clean"
+       "diy_check": "With the engine off, check that the battery terminals are tight and clean"
       }
      ],
-     "see_mechanic_if": [
-      "Lights dim or the car stalls"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "The car now runs on its battery alone: it can stop while you drive, and the steering can get heavy"
     },
     {
      "id": "batt_normal",
@@ -483,9 +483,8 @@
        "repair_cost_id": "battery_12v"
       }
      ],
-     "see_mechanic_if": [
-      "Normal brakes still work, but brake earlier on wet roads and get it checked soon"
-     ]
+     "see_mechanic_if": [],
+     "see_mechanic": "The normal brakes still work, but the wheels can lock: brake earlier on wet roads and have it checked soon"
     }
    ]
   },
@@ -552,9 +551,23 @@
   },
   {
    "id": "tpms_light",
-   "title": "Tire pressure light is on",
+   "title": "Tire pressure light or a flat tire",
    "category": "Warning lights",
    "questions": [
+    {
+     "id": "flat",
+     "text": "Does a tire look flat, or does the car pull to one side?",
+     "options": [
+      {
+       "label": "Yes",
+       "outcome": "tire_flat"
+      },
+      {
+       "label": "No",
+       "next": "flash"
+      }
+     ]
+    },
     {
      "id": "flash",
      "text": "Is the light steady, or does it flash for about a minute then stay on?",
@@ -571,6 +584,23 @@
     }
    ],
    "outcomes": [
+    {
+     "id": "tire_flat",
+     "title": "Flat tire: don’t drive on it",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "A puncture or a damaged tire",
+       "likelihood": "common"
+      },
+      {
+       "text": "Damaged wheel or valve",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Even a short drive on a flat tire can ruin the tire and the wheel, and the car is hard to control. Call roadside assistance or a tire shop"
+    },
     {
      "id": "tpms_low",
      "title": "A tire is probably low",
@@ -603,13 +633,17 @@
   },
   {
    "id": "other_light",
-   "title": "Another warning light (EPC, glow plug, service, AdBlue)",
+   "title": "Another warning light (brake, EPC, glow plug, service, AdBlue)",
    "category": "Warning lights",
    "questions": [
     {
      "id": "which",
      "text": "Which light is it?",
      "options": [
+      {
+       "label": "Red (!) or (P): the brake light",
+       "next": "brake"
+      },
       {
        "label": "EPC",
        "outcome": "light_epc"
@@ -645,6 +679,20 @@
      ]
     },
     {
+     "id": "brake",
+     "text": "Does it go out when the parking brake is fully released?",
+     "options": [
+      {
+       "label": "Yes, it goes out",
+       "outcome": "brake_on"
+      },
+      {
+       "label": "No, it stays on",
+       "outcome": "brake_fault"
+      }
+     ]
+    },
+    {
      "id": "coil",
      "text": "When is the coil on?",
      "options": [
@@ -660,6 +708,38 @@
     }
    ],
    "outcomes": [
+    {
+     "id": "brake_on",
+     "title": "The parking brake was still on",
+     "urgency": "monitor",
+     "causes": [
+      {
+       "text": "The parking brake wasn’t fully released",
+       "likelihood": "common"
+      }
+     ],
+     "see_mechanic_if": [
+      "It comes back while you drive"
+     ]
+    },
+    {
+     "id": "brake_fault",
+     "title": "Brake system warning",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Low brake fluid (worn pads or a leak)",
+       "likelihood": "common"
+      },
+      {
+       "text": "Brake hydraulic fault",
+       "likelihood": "possible",
+       "repair_cost_id": "brake_caliper"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Do not drive, braking can fail"
+    },
     {
      "id": "light_epc",
      "title": "Engine power control fault",
@@ -749,6 +829,7 @@
      "id": "light_dpf",
      "title": "The soot filter is filling up",
      "urgency": "soon",
+     "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop.",
      "causes": [
       {
        "text": "Too many short trips: the filter had no chance to clean itself",
@@ -960,7 +1041,6 @@
       {
        "text": "Worn engine/gearbox mounts",
        "likelihood": "common",
-       "diy_check": "With the engine running and the car in Park, ask someone to watch the engine rock when you blip the throttle",
        "repair_cost_id": "engine_mounts"
       },
       {
@@ -1011,6 +1091,10 @@
      "text": "When do you feel it?",
      "options": [
       {
+       "label": "It started suddenly, or a wheel feels loose",
+       "outcome": "wheel_loose"
+      },
+      {
        "label": "At a certain speed (e.g. 90-120 km/h)",
        "outcome": "vib_speed"
       },
@@ -1030,6 +1114,28 @@
     }
    ],
    "outcomes": [
+    {
+     "id": "wheel_loose",
+     "title": "A wheel may be coming loose",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Loose wheel nuts or bolts (often after a tire change)",
+       "likelihood": "common"
+      },
+      {
+       "text": "Damaged tire with a bulge",
+       "likelihood": "possible"
+      },
+      {
+       "text": "Worn wheel bearing or ball joint",
+       "likelihood": "possible",
+       "repair_cost_id": "wheel_bearing"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Stop somewhere safe and don’t drive on until the wheel nuts have been tightened with the right tool and the wheel checked"
+    },
     {
      "id": "vib_speed",
      "title": "Most likely wheel balance",
@@ -1201,6 +1307,10 @@
        "outcome": "cv_click"
       },
       {
+       "label": "A clunk or knock",
+       "outcome": "turn_clunk"
+      },
+      {
        "label": "Whine that changes with steering",
        "outcome": "ps_whine"
       },
@@ -1227,6 +1337,29 @@
      "see_mechanic_if": []
     },
     {
+     "id": "turn_clunk",
+     "title": "Worn joint or strut mount",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Worn strut top mount",
+       "likelihood": "common"
+      },
+      {
+       "text": "Worn ball joint or tie rod",
+       "likelihood": "common",
+       "repair_cost_id": "tie_rod_ends"
+      },
+      {
+       "text": "Worn outer CV joint (often a torn rubber boot first)",
+       "likelihood": "possible",
+       "repair_cost_id": "cv_axle"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Worn joints can come apart while driving"
+    },
+    {
      "id": "ps_whine",
      "title": "Power steering",
      "urgency": "soon",
@@ -1241,14 +1374,16 @@
        "repair_cost_id": "power_steering"
       }
      ],
-     "see_mechanic_if": [
-      "Steering gets heavy: steering is a job for a mechanic"
-     ]
+     "stop_if": [
+      "The steering gets heavy"
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Steering is a job for a mechanic"
     },
     {
      "id": "susp_creak",
      "title": "Worn suspension parts",
-     "urgency": "monitor",
+     "urgency": "soon",
      "causes": [
       {
        "text": "Worn strut top mounts or bushings",
@@ -1459,9 +1594,10 @@
        "likelihood": "possible"
       }
      ],
-     "see_mechanic_if": [
+     "stop_if": [
       "The battery light comes on or the steering gets heavy"
-     ]
+     ],
+     "see_mechanic_if": []
     },
     {
      "id": "tick",
@@ -1619,6 +1755,70 @@
    ]
   },
   {
+   "id": "fire",
+   "title": "Smoke or fire in the car or under the hood",
+   "category": "Smoke & smells",
+   "urgency_hint": "stop_now",
+   "questions": [
+    {
+     "id": "see",
+     "text": "What do you see?",
+     "options": [
+      {
+       "label": "Flames, or smoke inside the car",
+       "outcome": "fire_out"
+      },
+      {
+       "label": "Smoke from under the hood",
+       "outcome": "fire_out"
+      },
+      {
+       "label": "White steam from under the hood, and the engine is hot",
+       "outcome": "steam"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "fire_out",
+     "title": "Switch off, get everyone out and far away, then call the emergency number",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Overheated wiring or another electrical fault",
+       "likelihood": "common"
+      },
+      {
+       "text": "Fuel or oil leaking onto hot parts",
+       "likelihood": "common"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Stay at least 30 m (100 ft) away from the car and off the road. Don’t open the hood: air feeds a fire. Don’t go back for your things"
+    },
+    {
+     "id": "steam",
+     "title": "Probably overheating",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Burst hose or radiator leak",
+       "likelihood": "common",
+       "repair_cost_id": "coolant_leak_minor"
+      },
+      {
+       "text": "Water pump leak",
+       "likelihood": "possible",
+       "repair_cost_id": "water_pump"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Engine off, and wait until the steam stops. Never open a hot radiator cap: boiling coolant can burn you. If you smell burning or see flames, get away from the car"
+    }
+   ]
+  },
+  {
    "id": "smoke",
    "title": "Smoke from the exhaust",
    "category": "Smoke & smells",
@@ -1751,6 +1951,10 @@
        "outcome": "smell_fuel"
       },
       {
+       "label": "Exhaust fumes inside the car",
+       "outcome": "smell_exhaust"
+      },
+      {
        "label": "Sweet, like syrup",
        "outcome": "smell_coolant"
       },
@@ -1761,6 +1965,10 @@
       {
        "label": "Burning oil",
        "outcome": "smell_oil"
+      },
+      {
+       "label": "Burning rubber, brakes or clutch",
+       "outcome": "smell_friction"
       },
       {
        "label": "Rotten eggs",
@@ -1790,6 +1998,24 @@
      "see_mechanic": "Fuel leaks are a fire risk"
     },
     {
+     "id": "smell_exhaust",
+     "title": "Exhaust gas may be getting into the car",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "A leak in the exhaust",
+       "likelihood": "common",
+       "repair_cost_id": "exhaust_leak"
+      },
+      {
+       "text": "A bad trunk or door seal, or a hole in the body",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Open the windows, stop and switch off. Exhaust gas contains carbon monoxide: it has no smell of its own and can kill"
+    },
+    {
      "id": "smell_coolant",
      "title": "Coolant leak",
      "urgency": "soon",
@@ -1806,8 +2032,11 @@
        "repair_cost_id": "heater_core"
       }
      ],
+     "stop_if": [
+      "The temperature gauge rises"
+     ],
      "see_mechanic_if": [
-      "The level keeps dropping or the engine overheats"
+      "The level keeps dropping"
      ]
     },
     {
@@ -1843,6 +2072,29 @@
      "see_mechanic_if": []
     },
     {
+     "id": "smell_friction",
+     "title": "Something is rubbing or slipping, and very hot",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Overheated brakes (one that sticks, or a long way downhill)",
+       "likelihood": "common",
+       "repair_cost_id": "brake_caliper"
+      },
+      {
+       "text": "Slipping clutch",
+       "likelihood": "common",
+       "repair_cost_id": "clutch"
+      },
+      {
+       "text": "A belt that slips, or something touching the exhaust",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Stop, let everything cool down and don’t touch the wheels: they can burn you. If the brake pedal feels soft or one wheel is much hotter than the others, don’t drive on"
+    },
+    {
      "id": "smell_eggs",
      "title": "Catalytic converter working too hard",
      "urgency": "soon",
@@ -1856,6 +2108,11 @@
        "text": "Failing catalytic converter",
        "likelihood": "possible",
        "repair_cost_id": "catalytic_converter"
+      },
+      {
+       "text": "Overcharged battery (the smell is near the battery)",
+       "likelihood": "possible",
+       "repair_cost_id": "battery_12v"
       }
      ],
      "see_mechanic_if": []
@@ -1946,9 +2203,10 @@
        "repair_cost_id": "coolant_leak_minor"
       }
      ],
-     "see_mechanic_if": [
+     "stop_if": [
       "The temperature gauge rises"
-     ]
+     ],
+     "see_mechanic_if": []
     },
     {
      "id": "leak_oil",
@@ -1967,8 +2225,11 @@
        "repair_cost_id": "oil_leak_major"
       }
      ],
+     "stop_if": [
+      "The red oil light comes on"
+     ],
      "see_mechanic_if": [
-      "It drips a lot or the oil light comes on"
+      "It drips a lot"
      ]
     },
     {
@@ -2079,9 +2340,10 @@
        "repair_cost_id": "heater_core"
       }
      ],
-     "see_mechanic_if": [
+     "stop_if": [
       "The temperature gauge rises"
-     ]
+     ],
+     "see_mechanic_if": []
     },
     {
      "id": "wet_front",
@@ -2207,6 +2469,10 @@
        "next": "lights"
       },
       {
+       "label": "It turns over slowly",
+       "outcome": "battery_flat"
+      },
+      {
        "label": "The engine turns over but does not start",
        "next": "fuel"
       },
@@ -2218,14 +2484,14 @@
     },
     {
      "id": "lights",
-     "text": "Are the dashboard lights dim or flickering?",
+     "text": "What do the dashboard lights do?",
      "options": [
       {
-       "label": "Yes",
+       "label": "They’re dim, flicker, or don’t come on at all",
        "outcome": "battery_flat"
       },
       {
-       "label": "No, they are bright",
+       "label": "They’re as bright as usual",
        "outcome": "starter"
       }
      ]
@@ -2254,7 +2520,7 @@
       {
        "text": "Weak or flat battery",
        "likelihood": "common",
-       "diy_check": "Jump-start or charge it; have the battery and alternator tested",
+       "diy_check": "Charge it or jump-start it, but never a frozen, swollen or leaking battery: it can explode. Then have the battery and alternator tested",
        "repair_cost_id": "battery_12v"
       },
       {
@@ -2314,6 +2580,11 @@
        "text": "Diesel: glow plugs (in cold weather)",
        "likelihood": "possible",
        "repair_cost_id": "glow_plugs"
+      },
+      {
+       "text": "Broken timing belt: don’t keep trying, the engine can be damaged",
+       "likelihood": "rare",
+       "repair_cost_id": "timing_belt"
       }
      ],
      "see_mechanic_if": []
@@ -2358,6 +2629,72 @@
    ]
   },
   {
+   "id": "wrong_fuel",
+   "title": "Wrong fuel in the tank",
+   "category": "Starting",
+   "urgency_hint": "stop_now",
+   "questions": [
+    {
+     "id": "run",
+     "text": "Has the engine run since?",
+     "options": [
+      {
+       "label": "No",
+       "outcome": "wrong_not_run"
+      },
+      {
+       "label": "Yes",
+       "outcome": "wrong_run"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "wrong_not_run",
+     "title": "Don’t start it, and don’t switch the ignition on",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Petrol in a diesel: the most harmful mix",
+       "likelihood": "common"
+      },
+      {
+       "text": "Diesel in a petrol car",
+       "likelihood": "possible"
+      },
+      {
+       "text": "AdBlue in the diesel tank",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Call roadside assistance: the tank has to be emptied first"
+    },
+    {
+     "id": "wrong_run",
+     "title": "Stop and switch off",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Petrol in a diesel: the most harmful mix",
+       "likelihood": "common"
+      },
+      {
+       "text": "Diesel in a petrol car",
+       "likelihood": "possible"
+      },
+      {
+       "text": "AdBlue in the diesel tank",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Don’t start it again. The tank has to be emptied, and the fuel system checked"
+    }
+   ]
+  },
+  {
    "id": "loss_of_power",
    "title": "Loss of power / limp mode",
    "category": "Driving",
@@ -2376,7 +2713,7 @@
       },
       {
        "label": "Hybrid / electric",
-       "outcome": "power_hybrid"
+       "next": "hv"
       }
      ]
     },
@@ -2397,6 +2734,24 @@
        "outcome": "power_turbo"
       }
      ]
+    },
+    {
+     "id": "hv",
+     "text": "What does the dashboard show?",
+     "options": [
+      {
+       "label": "A warning about the hybrid or electric system",
+       "outcome": "power_hybrid"
+      },
+      {
+       "label": "A turtle, or a very low battery",
+       "outcome": "power_turtle"
+      },
+      {
+       "label": "No warning",
+       "outcome": "power_petrol"
+      }
+     ]
     }
    ],
    "outcomes": [
@@ -2404,11 +2759,11 @@
      "id": "power_dpf",
      "title": "Soot filter (DPF) is full",
      "urgency": "soon",
+     "advice": "With low power the filter may be too full to clean itself while driving: go to a workshop.",
      "causes": [
       {
        "text": "Too many short trips",
        "likelihood": "common",
-       "diy_check": "A 20-30 minute drive at steady motorway speed may clear it",
        "repair_cost_id": "dpf_clean"
       },
       {
@@ -2416,9 +2771,7 @@
        "likelihood": "possible"
       }
      ],
-     "see_mechanic_if": [
-      "The light stays on after a long drive"
-     ]
+     "see_mechanic_if": []
     },
     {
      "id": "power_turbo",
@@ -2477,7 +2830,7 @@
     {
      "id": "power_hybrid",
      "title": "Hybrid or battery system protecting itself",
-     "urgency": "soon",
+     "urgency": "stop_now",
      "causes": [
       {
        "text": "Hybrid battery or inverter fault",
@@ -2487,6 +2840,25 @@
      ],
      "see_mechanic_if": [],
      "see_mechanic": "High-voltage systems are never a do-it-yourself job"
+    },
+    {
+     "id": "power_turtle",
+     "title": "Reduced power to protect the battery",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "The battery is nearly empty",
+       "likelihood": "common",
+       "diy_check": "Charge as soon as you can, and drive slowly to the charger"
+      },
+      {
+       "text": "The battery is very cold or too hot",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "The light stays on after charging"
+     ]
     }
    ]
   },
@@ -2634,8 +3006,8 @@
     },
     {
      "id": "pull_always",
-     "title": "Tire pressure or alignment",
-     "urgency": "monitor",
+     "title": "Tire pressure, alignment or a sticking brake",
+     "urgency": "soon",
      "causes": [
       {
        "text": "Uneven tire pressure",
@@ -2651,7 +3023,77 @@
        "text": "Worn suspension parts",
        "likelihood": "possible",
        "repair_cost_id": "control_arm_bushings"
+      },
+      {
+       "text": "Sticking brake caliper",
+       "likelihood": "possible",
+       "repair_cost_id": "brake_caliper"
       }
+     ],
+     "stop_if": [
+      "It started suddenly: stop and look at the tires"
+     ],
+     "see_mechanic_if": []
+    }
+   ]
+  },
+  {
+   "id": "accelerator",
+   "title": "Gas pedal sticks or doesn’t respond",
+   "category": "Driving",
+   "questions": [
+    {
+     "id": "what",
+     "text": "What happens?",
+     "options": [
+      {
+       "label": "It sticks, or the car speeds up by itself",
+       "outcome": "accel_stuck"
+      },
+      {
+       "label": "Nothing happens, or the engine reacts late",
+       "outcome": "accel_dead"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "accel_stuck",
+     "title": "Brake hard, shift to neutral, stop, then switch off",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "A floor mat caught under the pedal",
+       "likelihood": "common",
+       "diy_check": "Only with the engine off: take out loose or stacked floor mats"
+      },
+      {
+       "text": "Sticking throttle body or pedal",
+       "likelihood": "possible",
+       "repair_cost_id": "throttle_body"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Don’t drive it again until it has been checked, even if the pedal comes free"
+    },
+    {
+     "id": "accel_dead",
+     "title": "Pedal sensor or throttle fault",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "Accelerator pedal sensor",
+       "likelihood": "common"
+      },
+      {
+       "text": "Throttle body fault (limp mode)",
+       "likelihood": "common",
+       "repair_cost_id": "throttle_body"
+      }
+     ],
+     "stop_if": [
+      "The pedal does nothing in traffic: hazard lights on, roll to a safe place"
      ],
      "see_mechanic_if": []
     }
@@ -2950,6 +3392,10 @@
       {
        "label": "Stuck in one gear (limp mode)",
        "outcome": "auto_limp"
+      },
+      {
+       "label": "It doesn’t move, or has no Reverse",
+       "outcome": "auto_dead"
       }
      ]
     }
@@ -3032,6 +3478,29 @@
      ],
      "see_mechanic_if": [],
      "see_mechanic": "The gearbox protects itself from more damage"
+    },
+    {
+     "id": "auto_dead",
+     "title": "The gearbox can’t pass on the power",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Low or burnt fluid",
+       "likelihood": "common",
+       "repair_cost_id": "transmission_service"
+      },
+      {
+       "text": "Worn clutches inside the gearbox",
+       "likelihood": "common",
+       "repair_cost_id": "transmission_repair"
+      },
+      {
+       "text": "Selector cable or lever fault",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Don’t force it with the gas pedal: have it towed"
     }
    ]
   },
@@ -3055,6 +3524,10 @@
       {
        "label": "Rattle at idle that stops when pressing the clutch",
        "outcome": "clutch_dmf"
+      },
+      {
+       "label": "The pedal stays down",
+       "outcome": "clutch_down"
       }
      ]
     }
@@ -3108,6 +3581,24 @@
       }
      ],
      "see_mechanic_if": []
+    },
+    {
+     "id": "clutch_down",
+     "title": "The clutch doesn’t release",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Leak in the clutch hydraulics",
+       "likelihood": "common",
+       "repair_cost_id": "clutch"
+      },
+      {
+       "text": "Broken clutch cable or pedal spring",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "The clutch often shares its fluid with the brakes, so have it checked before you drive"
     }
    ]
   },
@@ -3342,8 +3833,11 @@
        "repair_cost_id": "heater_core"
       }
      ],
+     "stop_if": [
+      "The temperature gauge rises"
+     ],
      "see_mechanic_if": [
-      "The level keeps dropping or the engine overheats"
+      "The level keeps dropping"
      ]
     },
     {
@@ -3406,7 +3900,11 @@
        "outcome": "elec_trunk"
       },
       {
-       "label": "Lights",
+       "label": "The brake lights",
+       "outcome": "elec_brake_lights"
+      },
+      {
+       "label": "Other lights",
        "outcome": "elec_lights"
       }
      ]
@@ -3496,6 +3994,28 @@
      "see_mechanic_if": []
     },
     {
+     "id": "elec_brake_lights",
+     "title": "Drivers behind can’t see you brake",
+     "urgency": "stop_now",
+     "causes": [
+      {
+       "text": "Brake-light switch at the pedal",
+       "likelihood": "common"
+      },
+      {
+       "text": "Blown fuse",
+       "likelihood": "possible",
+       "diy_check": "Check the fuse"
+      },
+      {
+       "text": "Blown bulbs",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [],
+     "see_mechanic": "Don’t drive, not even by day, until they work again"
+    },
+    {
      "id": "elec_lights",
      "title": "Bulb, fuse or connector",
      "urgency": "soon",
@@ -3516,7 +4036,7 @@
       }
      ],
      "see_mechanic_if": [
-      "Brake lights or headlights do not work: fix before driving at night"
+      "A headlight doesn’t work: fix it before you drive in the dark, rain or fog"
      ]
     }
    ]
@@ -3549,6 +4069,10 @@
       {
        "label": "A warning about the battery or the electric system",
        "outcome": "ev_warning"
+      },
+      {
+       "label": "A turtle light, or very little power",
+       "outcome": "ev_turtle"
       }
      ]
     }
@@ -3675,6 +4199,25 @@
      ],
      "see_mechanic_if": [],
      "see_mechanic": "High-voltage parts are only for trained mechanics: don’t open or touch anything with orange cables. If you see smoke, get out and call the fire department"
+    },
+    {
+     "id": "ev_turtle",
+     "title": "Reduced power to protect the battery",
+     "urgency": "soon",
+     "causes": [
+      {
+       "text": "The battery is nearly empty",
+       "likelihood": "common",
+       "diy_check": "Charge as soon as you can, and drive slowly to the charger"
+      },
+      {
+       "text": "The battery is very cold or too hot",
+       "likelihood": "possible"
+      }
+     ],
+     "see_mechanic_if": [
+      "The light stays on after charging"
+     ]
     }
    ]
   }

@@ -27,8 +27,19 @@ export interface FixItem {
 /** A repair up to this many dollars is "cheap to put right" (only sorts the list; prices show only in the US). */
 const EASY_UP_TO = 500;
 
-/** Found when the user bought it. "Sort this before anyone sees the car" would sound like changing the mileage. */
-const ONLY_TELL = new Set(['odometer_plausible', 'vin_match']);
+/**
+ * No repair puts these right, and "sort this before anyone sees the car" would sound like hiding it: a mileage or VIN that
+ * doesn't add up, a salvage title, a flood, a bent frame. Papers that are gone are only worth telling too.
+ */
+const ONLY_TELL = new Set([
+  'odometer_plausible',
+  'vin_match',
+  'title_status',
+  'flood_signs_exterior',
+  'carpet_water',
+  'frame_damage',
+  'service_records',
+]);
 
 const groupOf = (item: ChecklistItem, cost: RepairCost | null): FixGroup => {
   if (ONLY_TELL.has(item.id)) return 'tell';
@@ -73,16 +84,16 @@ export function sellPlan(car: AssessedCar, answers: Readonly<Record<string, Answ
   };
 }
 
-/** Selling steps ticked off, of the ones for this region. */
+/** Steps ticked off before the ad goes up, of the ones for this region (the others can't be done yet). */
 export function readySteps(ready: readonly string[], region: Region = getRegion()): { done: number; total: number } {
-  const steps = sellingSteps(region);
+  const steps = sellingSteps(region).filter((s) => s.when === 'before');
   return { done: steps.filter((s) => ready.includes(s.id)).length, total: steps.length };
 }
 
 /** What a passed check says in an ad. Only what the owner checked and found fine. */
 export const AD_GOOD_TEXT: Record<string, string> = {
   service_records: 'Service records',
-  timing_belt_due: 'Timing belt changed on time',
+  timing_belt_due: 'Nothing due at the timing belt or chain',
   keys_count: 'All the keys',
   open_recalls: 'Recalls done',
   ac_heat: 'A/C and heating work',
@@ -100,6 +111,26 @@ export const AD_GOOD_TEXT: Record<string, string> = {
 };
 const GOOD_SHOWN = 8;
 
+/** A problem in one of these and the praise would contradict it a few lines further down ("No warning lights" · "Airbag light problems"). */
+const NOT_WITH: Record<string, string[]> = {
+  tire_tread: ['tire_wear_pattern', 'tire_age_damage'],
+  brakes_drive: ['brake_rotors_visual', 'brake_fluid'],
+  start_idle: ['engine_power', 'engine_cold_start'],
+  transmission_shifts: ['trans_fluid', 'clutch_feel'],
+  carpet_water: ['headliner_leaks', 'interior_smell', 'flood_signs_exterior'],
+  body_rust: ['underbody_rust'],
+  dash_lights_startup: ['airbag_light', 'post_drive_lights', 'obd_scan', 'driver_assist'],
+};
+
+/**
+ * The engine as it can stand in an ad about one car. Our pages list a family ("325i/328i/330i", "2.0/2.2 TDCi", powers in
+ * brackets): the ad then only says the fuel, and the owner adds theirs.
+ */
+export function adEngine(name: string | null): string | null {
+  const one = name?.replace(/ \([^)]*\)$/, '') ?? null;
+  return one && !/\d[\w.]*\s*\/\s*[A-Z]?\d/i.test(one) ? one : null;
+}
+
 /**
  * The ad, written from facts: the car, the price, what was checked and is fine, and what isn't. `lines` are already in
  * the app's language and region.
@@ -112,10 +143,12 @@ export function adText(input: {
   price: string | null;
   plan: SellPlan;
   answers: Readonly<Record<string, Answer | undefined>>;
+  /** The owner's own notes, by check: what they wrote about a problem says more than its name. */
+  notes?: Readonly<Record<string, string>>;
 }): string {
   const { plan, answers } = input;
   const good = Object.keys(AD_GOOD_TEXT)
-    .filter((id) => answers[id] === 'ok')
+    .filter((id) => answers[id] === 'ok' && !NOT_WITH[id]?.some((x) => answers[x] === 'problem'))
     .slice(0, GOOD_SHOWN)
     .map((id) => tr(AD_GOOD_TEXT[id]));
   const list = (title: string, lines: string[]) => (lines.length ? [`${tr(title)}\n${lines.map((l) => `- ${l}`).join('\n')}`] : []);
@@ -132,7 +165,10 @@ export function adText(input: {
     ...list('What’s good:', good),
     ...list(
       'What you should know:',
-      plan.fixes.map((f) => capital(curlyQuotes(tr(f.item.problem)))),
+      plan.fixes.map((f) => {
+        const note = input.notes?.[f.item.id]?.replace(/\s+/g, ' ').trim();
+        return capital(curlyQuotes(tr(f.item.problem))) + (note ? `: ${note}` : '');
+      }),
     ),
     tr('You’re welcome to bring a mechanic to look at it.'),
   ].join('\n\n');

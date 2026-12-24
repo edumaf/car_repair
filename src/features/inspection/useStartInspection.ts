@@ -21,6 +21,8 @@ export type CheckMode = 'quick' | 'full';
 
 export interface CheckProgress {
   answers: Record<string, Answer>;
+  /** Notes written at the checks, by check. */
+  notes: Record<string, string>;
   full: { checked: number; total: number };
   quick: { checked: number; total: number };
   /** The quick check is still worth offering: not finished, and nothing outside it answered yet. */
@@ -40,6 +42,7 @@ export function useCheckProgress(car: CarRecord | null | undefined): CheckProgre
     const quick = progress(quickEntries(sections, car, known.topGroups), answers);
     return {
       answers,
+      notes: Object.fromEntries(Object.entries(saved.data).flatMap(([item, x]) => (x.note ? [[item, x.note]] : []))),
       full: { checked: full.checked, total: full.total },
       quick: { checked: quick.checked, total: quick.total },
       offerQuick: quick.touched < quick.total && full.touched === quick.touched,

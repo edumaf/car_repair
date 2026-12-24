@@ -78,7 +78,7 @@ function RegionPicker() {
       <LanguagePicker />
       <ChoiceChips label="Your region" choices={REGIONS} value={region} onChange={(r) => saveRegion(r)} />
       <AppText variant="caption" tone="muted">
-        Sets km or miles, which official history checks we link to, and whether US repair prices are shown.
+        Sets km or miles, the currency, which official history checks we link to, and whether US repair prices are shown. Prices you already wrote aren’t converted.
       </AppText>
     </Card>
   );

@@ -103,9 +103,15 @@ describe('the stock', () => {
       unpriced: 1,
       soldThisMonth: 2,
       profitThisMonth: 900,
+      soldThisYear: 2,
+      profitThisYear: 900 + 9000 - bought.paidPrice!,
       profitMissing: 1,
       oldest: { id: 'old', days: 82 },
     });
+  });
+  it('on January 1 the work of December is still there, and what is older than a year is not', () => {
+    const jan = stockOf([...cars, { ...bought, id: 'old-sale', soldPrice: 9000, soldOn: '2026-01-31' }], {}, '2027-01-01');
+    expect(jan).toMatchObject({ soldThisMonth: 0, profitThisMonth: 0, soldThisYear: 2 });
   });
   it('is empty without cars', () => expect(stockOf([], {}, NOW)).toMatchObject({ count: 0, money: 0, oldest: null }));
 });
@@ -151,5 +157,23 @@ describe('costKindOf', () => {
     ['motorină', 'transport'],
     ['cafea', null],
     ['', null],
+  ])('%s → %s', (note, kind) => expect(costKindOf(note)).toBe(kind));
+});
+
+describe('what a cost was for', () => {
+  it.each([
+    ['TVA', 'papers'],
+    ['import duty', 'papers'],
+    ['taxe vamă', 'papers'],
+    ['ITP', 'papers'],
+    ['auction fee', 'other'],
+    ['taxă licitație', 'other'],
+    ['fuel pump', 'parts'],
+    ['pompă de benzină', 'parts'],
+    ['filtru motorină', 'parts'],
+    ['radiator', 'parts'],
+    ['head gasket', 'parts'],
+    ['fuel to bring it home', 'transport'],
+    ['motorină drum', 'transport'],
   ])('%s → %s', (note, kind) => expect(costKindOf(note)).toBe(kind));
 });

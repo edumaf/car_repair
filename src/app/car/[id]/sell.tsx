@@ -14,7 +14,7 @@ import { priceWanted, stageOf } from '@/core/deal/deal';
 import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
 import { engineOfCar, modelOfCar } from '@/core/models/matchModels';
 import { formatNumber, money, showRepairCosts } from '@/core/region';
-import { adText, FIX_GROUPS, readySteps, sellPlan, type FixGroup, type FixItem } from '@/core/sell/sellPlan';
+import { adEngine, adText, FIX_GROUPS, readySteps, sellPlan, type FixGroup, type FixItem } from '@/core/sell/sellPlan';
 import { fuelLabel } from '@/core/vehicle/labels';
 import { carTitle } from '@/db/carsRepository';
 import { showAlert } from '@/design/alert';
@@ -151,8 +151,7 @@ export default function SellPlanScreen() {
 
   const model = modelOfCar(c);
   const engine = engineOfCar(c, model);
-  // Without the range of powers our pages list ("110-170 hp"): this car has one, and the owner can add it.
-  const engineName = engine ? trGen(engine.name).replace(/ \([^)]*\)$/, '') : c.engineDesc ? tr(trGen(c.engineDesc)) : null;
+  const engineName = engine ? adEngine(trGen(engine.name)) : c.engineDesc ? adEngine(tr(trGen(c.engineDesc))) : null;
   const fuel = tr(fuelLabel(c.powertrain, region));
   const price = priceWanted(c);
   const ad = adText({
@@ -162,6 +161,7 @@ export default function SellPlanScreen() {
     price: price === null ? null : money(price, region),
     plan,
     answers: progress.answers,
+    notes: progress.notes,
   });
 
   // Someone who writes down the money also writes the sale price; a private seller only needs the last steps.
@@ -207,7 +207,12 @@ export default function SellPlanScreen() {
             label="Not sold after all"
             kind="ghost"
             icon="arrow-undo-outline"
-            onPress={() => update.mutate({ soldPrice: null, soldOn: null })}
+            onPress={() =>
+              showAlert('Back in stock?', 'The sale price and day will be cleared.', [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Back in stock', onPress: () => update.mutate({ soldPrice: null, soldOn: null }) },
+              ])
+            }
           />
         </>
       ) : (

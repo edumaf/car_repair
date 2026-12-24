@@ -1329,6 +1329,11 @@
      "repair_cost_id": "thermostat"
     },
     {
+     "text": "Low coolant",
+     "likelihood": "possible",
+     "diy_check": "Check coolant level when cold"
+    },
+    {
      "text": "Faulty coolant temperature sensor",
      "likelihood": "possible"
     }
@@ -1907,7 +1912,6 @@
     {
      "text": "Leaking PCV valve / crankcase breather",
      "likelihood": "possible",
-     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
      "repair_cost_id": "pcv_valve"
     },
     {
@@ -1943,7 +1947,6 @@
     {
      "text": "Leaking PCV valve / crankcase breather",
      "likelihood": "possible",
-     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
      "repair_cost_id": "pcv_valve"
     },
     {
@@ -2008,7 +2011,6 @@
     {
      "text": "Leaking PCV valve / crankcase breather",
      "likelihood": "possible",
-     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
      "repair_cost_id": "pcv_valve"
     },
     {
@@ -2044,7 +2046,6 @@
     {
      "text": "Leaking PCV valve / crankcase breather",
      "likelihood": "possible",
-     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
      "repair_cost_id": "pcv_valve"
     },
     {
@@ -2329,7 +2330,7 @@
     {
      "text": "Cooling fan not working",
      "likelihood": "common",
-     "diy_check": "With the engine hot and idling, the radiator fan should switch on"
+     "diy_check": "With the engine off and cold, check the fan fuse. Keep your hands away from the fan: it can start by itself"
     },
     {
      "text": "Stuck thermostat",
@@ -2445,7 +2446,7 @@
     {
      "text": "Vacuum hose to the wastegate split",
      "likelihood": "possible",
-     "diy_check": "Check small vacuum hoses around the turbo",
+     "diy_check": "With the engine off and cold, check the small vacuum hoses around the turbo",
      "repair_cost_id": "vacuum_leak"
     }
    ],
@@ -4496,7 +4497,8 @@
      "likelihood": "rare",
      "repair_cost_id": "engine_replacement"
     }
-   ]
+   ],
+   "notes": "Check the oil level. If the red oil light comes on, stop the engine."
   },
   {
    "code": "P0522",
@@ -4514,7 +4516,8 @@
      "likelihood": "possible",
      "diy_check": "Check the oil level"
     }
-   ]
+   ],
+   "notes": "Check the oil level. If the red oil light comes on, stop the engine."
   },
   {
    "code": "P0523",
@@ -6689,8 +6692,8 @@
    "code": "P2111",
    "title": "Throttle actuator stuck open",
    "system": "Throttle",
-   "severity": "major",
-   "drive": "caution",
+   "severity": "critical",
+   "drive": "stop",
    "causes": [
     {
      "text": "Dirty or failing throttle body",
@@ -6698,7 +6701,7 @@
      "repair_cost_id": "throttle_body"
     }
    ],
-   "notes": "Often causes limp mode."
+   "notes": "The throttle may stay open, so the car may not slow down when you lift your foot. If that happens: brake hard, shift to neutral, stop and switch off."
   },
   {
    "code": "P2112",
@@ -6882,7 +6885,6 @@
     {
      "text": "Leaking PCV valve / crankcase breather",
      "likelihood": "possible",
-     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
      "repair_cost_id": "pcv_valve"
     },
     {
@@ -6933,7 +6935,6 @@
     {
      "text": "Leaking PCV valve / crankcase breather",
      "likelihood": "possible",
-     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
      "repair_cost_id": "pcv_valve"
     },
     {
@@ -6988,7 +6989,6 @@
     {
      "text": "Leaking PCV valve / crankcase breather",
      "likelihood": "possible",
-     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
      "repair_cost_id": "pcv_valve"
     },
     {
@@ -7425,7 +7425,8 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "Left too long, a forced regeneration or a new DPF may be needed."
+   "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
+   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
   },
   {
    "code": "P2452",
@@ -7441,7 +7442,7 @@
     {
      "text": "Split or blocked sensor hoses",
      "likelihood": "common",
-     "diy_check": "Check the two small hoses from the DPF to the sensor"
+     "diy_check": "With the engine off and cold, check the two small hoses from the DPF to the sensor"
     }
    ]
   },
@@ -7459,7 +7460,7 @@
     {
      "text": "Split or blocked sensor hoses",
      "likelihood": "common",
-     "diy_check": "Check the two small hoses from the DPF to the sensor"
+     "diy_check": "With the engine off and cold, check the two small hoses from the DPF to the sensor"
     }
    ]
   },
@@ -7477,7 +7478,7 @@
     {
      "text": "Split or blocked sensor hoses",
      "likelihood": "common",
-     "diy_check": "Check the two small hoses from the DPF to the sensor"
+     "diy_check": "With the engine off and cold, check the two small hoses from the DPF to the sensor"
     }
    ]
   },
@@ -7495,7 +7496,7 @@
     {
      "text": "Split or blocked sensor hoses",
      "likelihood": "common",
-     "diy_check": "Check the two small hoses from the DPF to the sensor"
+     "diy_check": "With the engine off and cold, check the two small hoses from the DPF to the sensor"
     }
    ]
   },
@@ -7522,7 +7523,8 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "Left too long, a forced regeneration or a new DPF may be needed."
+   "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
+   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
   },
   {
    "code": "P2459",
@@ -7547,7 +7549,8 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "Left too long, a forced regeneration or a new DPF may be needed."
+   "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
+   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
   },
   {
    "code": "P2463",
@@ -7572,7 +7575,8 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "Left too long, a forced regeneration or a new DPF may be needed."
+   "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
+   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
   },
   {
    "code": "P2562",
@@ -8094,6 +8098,93 @@
     }
    ],
    "notes": "Lights, locks or wipers may misbehave."
+  },
+  {
+   "code": "P0218",
+   "title": "Transmission fluid too hot",
+   "system": "Transmission",
+   "severity": "critical",
+   "drive": "stop",
+   "causes": [
+    {
+     "text": "Low transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Blocked transmission cooler",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Heavy towing or a long climb",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Pull over when it’s safe and let the gearbox cool down. Driving on with a gearbox this hot can destroy it."
+  },
+  {
+   "code": "P0A93",
+   "title": "Inverter cooling not working properly",
+   "system": "Hybrid",
+   "severity": "critical",
+   "drive": "stop",
+   "causes": [
+    {
+     "text": "Failed inverter coolant pump",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low coolant or air in the inverter’s own cooling circuit",
+     "likelihood": "common"
+    },
+    {
+     "text": "Radiator fan not working",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Well known on the Toyota Prius. The inverter can overheat, so avoid driving. High-voltage parts are only for a hybrid-trained mechanic."
+  },
+  {
+   "code": "P0638",
+   "title": "Throttle control range/performance (bank 1)",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Faulty throttle position sensor",
+     "likelihood": "common"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2A00",
+   "title": "Oxygen sensor range/performance (bank 1, sensor 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failing oxygen (air/fuel) sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Damaged sensor wiring or connector",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Exhaust leak before the oxygen sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    }
+   ]
   }
  ]
 }

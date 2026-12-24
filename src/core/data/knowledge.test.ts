@@ -35,6 +35,48 @@ describe('knowledge files', () => {
   });
 });
 
+describe('what a driver may do with a warning (critics 61-75)', () => {
+  const outcome = (symptom: string, id: string) => SYMPTOMS.find((s) => s.id === symptom)!.outcomes.find((o) => o.id === id)!;
+  const code = (c: string) => OBD_CODES.find((x) => x.code === c)!;
+
+  it('never says "fine for short trips" about these', () => {
+    for (const [s, o] of [
+      ['oil_light', 'oil_flicker'],
+      ['battery_light', 'alternator'],
+      ['fire', 'fire_out'],
+      ['tpms_light', 'tire_flat'],
+      ['electrical', 'elec_brake_lights'],
+      ['other_light', 'brake_fault'],
+      ['smell', 'smell_exhaust'],
+      ['smell', 'smell_friction'],
+      ['loss_of_power', 'power_hybrid'],
+      ['accelerator', 'accel_stuck'],
+      ['shake_driving', 'wheel_loose'],
+    ])
+      expect([s, o, outcome(s, o).urgency]).toEqual([s, o, 'stop_now']);
+    for (const c of ['P0217', 'P0218', 'P0A93', 'P0AA6', 'P2111']) expect([c, code(c).drive]).toEqual([c, 'stop']);
+  });
+
+  it('what means "stop at once" stands in the red list, not under "see a mechanic if"', () => {
+    const urgent = /flashing|temperature gauge rises|overheat|oil light|steering gets heavy/i;
+    const hidden = SYMPTOMS.flatMap((s) =>
+      s.outcomes.flatMap((o) => (o.urgency === 'stop_now' ? [] : o.see_mechanic_if.map((x) => `${s.id}: ${x}`))),
+    );
+    expect(hidden.filter((x) => urgent.test(x))).toEqual([]);
+  });
+
+  it('a clogged soot filter isn’t told both "short trips only" and "drive longer"', () => {
+    const says = (x: { causes: { diy_check?: string }[] }) => x.causes.some((c) => /\d+-\d+ minute/.test(c.diy_check ?? ''));
+    for (const c of OBD_CODES.filter(says)) expect([c.code, !!c.advice || c.drive === 'ok']).toEqual([c.code, true]);
+    for (const o of SYMPTOMS.flatMap((s) => s.outcomes).filter(says)) expect([o.id, !!o.advice]).toEqual([o.id, true]);
+  });
+
+  it('no home check at a hot or running engine', () => {
+    const checks = [...SYMPTOMS.flatMap((s) => s.outcomes), ...OBD_CODES].flatMap((x) => x.causes).map((c) => c.diy_check ?? '');
+    expect(checks.filter((x) => /cap at idle|hot and idling|hot engine|engine running|blip/i.test(x))).toEqual([]);
+  });
+});
+
 // CLAUDE.md §2.5: brakes, steering, airbags and high voltage always go to a mechanic. Looking at the brake lights is fine.
 it('gives no home checks for brakes, steering, airbags or high-voltage parts', () => {
   const NEVER = /\bbrak(?!e[ -]lights?\b)|steering|caliper|airbag|high[ -]voltage/i;

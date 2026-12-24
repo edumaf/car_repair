@@ -101,6 +101,8 @@ export const obdCodeSchema = z.object({
   severity: z.enum(SEVERITIES),
   /** ok = keep driving and get it checked; caution = short gentle trips only; stop = don't drive. */
   drive: z.enum(['ok', 'caution', 'stop']),
+  /** Said instead of the usual line under "Drive gently…", where that line would be wrong (a soot filter wants a longer drive). */
+  advice: text.optional(),
   causes: z.array(causeSchema).min(1),
   notes: z.string().optional(),
 });
@@ -127,7 +129,11 @@ export const symptomSchema = z.object({
         id,
         title: text,
         urgency: z.enum(['stop_now', 'soon', 'monitor']),
+        /** Said instead of the usual line of that urgency. */
+        advice: text.optional(),
         causes: z.array(causeSchema).min(1),
+        /** What turns "you can still drive" into "stop at once". Never hidden among the reasons to see a mechanic. */
+        stop_if: z.array(text).optional(),
         see_mechanic_if: z.array(text).default([]),
         /** Why a mechanic is needed whatever you find (used instead of "see a mechanic if…"). */
         see_mechanic: text.optional(),

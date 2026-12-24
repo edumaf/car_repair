@@ -640,6 +640,49 @@ and launch"):** the critics (played by Claude) went where round 10 didn't: the r
   every page, the live mode against the real server code (working, down, garbage answers, lost account). Purchases, the real AI
   and a real phone are **not** tested: they need the accounts.
 
+**Round 12 (2026-12-24, owner: "150 critics check my app before launch"):** the critics are played by Claude and helper agents,
+not real people. Helpers only look; every report is checked before a fix, and every fix has a test.
+
+| Critics | Who | State |
+|---|---|---|
+| 1-25 | Buyers | helper at work |
+| 26-60 | Private sellers and dealers | ✅ done, fixed |
+| 61-75 | Owners with a fault | ✅ done, fixed |
+| 76-90 | First impression and looks | helper at work |
+| 91-105 | People who break things | helper at work |
+| 106-125 | Launch: hacker, AI bill, Apple, privacy, refund, slow server, free plan | server and free plan ✅; Apple, privacy, refund texts still to do |
+| 126-145 | Car specialists (2 web sources per fact) | to do |
+| 146-150 | Language | to do |
+
+If the chat stops: do the rows that aren't ✅ (the task list and the rules for the critics are in the owner's message: 150 critics in these
+groups, helpers at most 3 at a time, each with its own `CRITICS_DIR` copy of the build).
+
+- **Server (found by running the real server code against the real NHTSA):** a hiccup at NHTSA was kept for a week for everybody (a 5-star
+  Civic shown as "Not rated", F-150 complaints asked under the wrong names, 31 makes missing from a year). Now `incomplete` / `partial`
+  mark what is missing, the page says so, and only full answers are kept. A made-up model name could leave "0 complaints" in another car's
+  place. The saved lookups are capped at 20,000.
+- **Premium:** someone who bought the 30-day pass and later the yearly plan lost Premium (RevenueCat keeps naming the pass, which "never
+  ends"): subscriptions are read from their own list now. RevenueCat refusing to answer switched the ceiling for free AI checks off;
+  `FREE_AI_CHECKS_PER_DAY=0` meant 1000, now it means none.
+- **Free plan:** opening the checklist and answering nothing no longer uses up the month's check; a car added by mistake gives it back when
+  it's deleted; a car checked with Premium can be finished after the pass ends (`src/db/freeChecks.ts`).
+- **Diagnose, safety:** smoke or fire in the car, a flickering oil light, a battery light while driving, a flat tire, dead brake lights, a
+  hybrid fault, a stuck gas pedal and a loose wheel said "usually OK for short trips" or found nothing: all say stop now. New symptoms: smoke
+  or fire, gas pedal, wrong fuel (37). "Stop at once if…" is a red list of its own (`stop_if`), what to do comes before the causes, and a full
+  soot filter has its own line (`advice`). Home checks at a hot or running engine are gone. 4 new codes (P0218, P0638, P0A93, P2A00: 380);
+  codes are read as people type them; B2, C2, U2 and P30-P33 belong to the maker.
+- **Money:** "The asking price fits" in green on a car the app calls a scam or "Walk away" (it looked at the saved verdict, not the current
+  one), and with no profit at all. "Not sold after all" asks first, and a price still being typed can't bring the sale back. Costs keep their
+  cents. The garage shows the last 12 months, so December isn't gone on January 1.
+- **The ad for a car you sell** no longer says "timing belt changed" for engines with a chain, contradicts itself, or names three engines. The
+  owner's own notes about a problem go along. Flood, frame and title problems are "Tell every buyer", never "sort before anyone sees it".
+- **Selling papers (official texts read 2026-12-24):** Romania: the buyer must have no unpaid local taxes either, or the sale is void (Codul de
+  procedură fiscală art. 159); the price is in lei. UK: what to do with the log book when the car goes abroad. Everywhere: money before papers;
+  US: fake cashier's checks.
+- **For the mechanic's list:** P0016-P0019 (keep driving or not: sources disagree), soot-filter advice, "broken timing belt: don't keep trying".
+  Not written, no official page found: taking a car sold abroad off the Romanian register.
+- **For the RevenueCat step:** switch on Apple's server notifications in RevenueCat, or a refunded pass keeps working (README "Backend").
+
 ## What exists today
 
 **"Night road" look (2026-11-17, owner asked for a more distinctive, attractive design)**

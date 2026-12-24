@@ -179,17 +179,23 @@ export default function CarReport() {
   };
 
   const confirmDelete = () =>
-    showAlert('Remove this car?', 'Its checks, notes and photos will be deleted from this phone.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Remove',
-        style: 'destructive',
-        onPress: async () => {
-          await remove.mutateAsync(c.id);
-          router.back();
+    showAlert(
+      'Remove this car?',
+      c.paidPrice !== null
+        ? 'Its checks, notes, photos and numbers will be deleted from this phone. What it earned is no longer counted in your profit.'
+        : 'Its checks, notes and photos will be deleted from this phone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Remove',
+          style: 'destructive',
+          onPress: async () => {
+            await remove.mutateAsync(c.id);
+            router.back();
+          },
         },
-      },
-    ]);
+      ],
+    );
 
   // Instrument cluster (design B): the model's known problems for this engine/year + NHTSA's recalls, complaints, rating.
   const model = modelOfCar(c);

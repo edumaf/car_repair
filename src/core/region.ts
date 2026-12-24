@@ -209,17 +209,23 @@ export const currencyShown = (r: Region = region): string => {
 };
 
 /** Small amounts keep their cents ("85,50"); on the price of a car they'd only be noise. */
-function amount(n: number, r: Region, locale: string | undefined): string {
+function amount(n: number, r: Region, locale: string | undefined, exact = false): string {
   const cents = Math.round(Math.abs(n) * 100);
-  if (cents >= 100_000 || cents % 100 === 0 || Math.abs(cents - Math.abs(n) * 100) > 1e-6) return formatNumber(n, r, locale);
+  if ((cents >= 100_000 && !exact) || cents % 100 === 0 || Math.abs(cents - Math.abs(n) * 100) > 1e-6) return formatNumber(n, r, locale);
   const group = groupOf(r, locale);
-  return `${n < 0 ? '-' : ''}${Math.floor(cents / 100)}${group === ',' || group === '’' ? '.' : ','}${String(cents % 100).padStart(2, '0')}`;
+  return `${n < 0 ? '-' : ''}${formatNumber(Math.floor(cents / 100), r, locale)}${group === ',' || group === '’' ? '.' : ','}${String(cents % 100).padStart(2, '0')}`;
 }
 
 /** "$15,900" / "£8,500" / "8.500 €" (Romania, Europe) / "8,500" (no symbol for "other"). */
 export function money(n: number, r: Region = region, locale: string | undefined = phoneLocale): string {
   const { prefix = '', suffix } = currencyAffix(r, locale);
   return `${prefix}${amount(n, r, locale)}${suffix ? `\u00a0${suffix}` : ''}`;
+}
+
+/** With its cents, however big: a list of costs has to add up to its total. */
+export function moneyExact(n: number, r: Region = region, locale: string | undefined = phoneLocale): string {
+  const { prefix = '', suffix } = currencyAffix(r, locale);
+  return `${prefix}${amount(Math.round(n * 100) / 100, r, locale, true)}${suffix ? `\u00a0${suffix}` : ''}`;
 }
 
 /** How many times bigger the numbers are in that country's money, roughly: only for the examples in empty fields. */

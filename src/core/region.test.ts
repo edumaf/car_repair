@@ -10,6 +10,7 @@ import {
   moneyRange,
   regionFromLocale,
   showRepairCosts,
+  moneyExact,
 } from './region';
 
 describe('region', () => {
@@ -104,4 +105,13 @@ it('gives examples people there would believe', () => {
   expect(exampleAmount(9500, 'eu', 'hu-HU')).toBe('3\u00a0800\u00a0000');
   expect(exampleAmount(9500, 'other', 'ja-JP')).toBe('1,400,000');
   expect(exampleAmount(9500, 'uk', 'hu-HU')).toBe('9,500');
+});
+
+it('a list of costs keeps its cents, so it adds up to its total', () => {
+  expect(moneyExact(1250.5, 'ro', 'ro-RO')).toBe('1.250,50\u00a0€');
+  expect(moneyExact(2599, 'ro', 'ro-RO')).toBe('2.599\u00a0€');
+  expect(moneyExact(1250.5, 'us', 'en-US')).toBe('$1,250.50');
+  expect(moneyExact(0.1 + 0.2, 'uk', 'en-GB')).toBe('£0.30');
+  // A car's price stays round.
+  expect(money(12345.67, 'us', 'en-US')).toBe('$12,346');
 });

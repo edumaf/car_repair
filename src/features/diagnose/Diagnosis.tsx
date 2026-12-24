@@ -71,9 +71,10 @@ const URGENCY: Record<
   },
 };
 
-export function UrgencyBanner({ urgency }: { urgency: Urgency }) {
+/** `advice`: what to do, where the usual line of this urgency doesn't fit (data: `advice`). */
+export function UrgencyBanner({ urgency, advice }: { urgency: Urgency; advice?: string }) {
   const t = useTheme();
-  const u = URGENCY[urgency];
+  const u = { ...URGENCY[urgency], ...(advice ? { text: advice } : {}) };
   const fg = t.text[u.color];
   return (
     <View
@@ -87,6 +88,26 @@ export function UrgencyBanner({ urgency }: { urgency: Urgency }) {
           {u.title}
         </AppText>
         <AppText variant="label">{u.text}</AppText>
+      </View>
+    </View>
+  );
+}
+
+/** What means "stop at once" although the car can still be driven now. */
+export function StopIf({ signs }: { signs: readonly string[] }) {
+  const t = useTheme();
+  return (
+    <View style={[styles.banner, { backgroundColor: t.tint.stop, borderColor: t.text.stop }]}>
+      <Ionicons name="hand-left-outline" size={24} color={t.text.stop} />
+      <View style={{ flex: 1, gap: 2 }}>
+        <AppText variant="bodyStrong" style={{ color: t.text.stop }}>
+          Stop at once if
+        </AppText>
+        {signs.map((x) => (
+          <AppText key={x} variant="label">
+            {x}
+          </AppText>
+        ))}
       </View>
     </View>
   );

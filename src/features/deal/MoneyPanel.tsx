@@ -21,7 +21,11 @@ export const boughtAgoText = (days: number) =>
 export const soldInText = (days: number) => (days ? plural(days, 'in 1 day', 'in {n} days', 'în {n} de zile') : tr('the same day'));
 
 /** The headline: a number, and what it means. */
-function headline(car: CarRecord, d: Deal): { top: string; value: string | null; text: string; tone: 'go' | 'stop' | 'plain' } {
+function headline(
+  car: CarRecord,
+  d: Deal,
+  walkAway: boolean,
+): { top: string; value: string | null; text: string; tone: 'go' | 'stop' | 'plain' } {
   if (d.stage === 'sold') {
     const top = tr('Sold');
     if (d.profit === null)
@@ -55,9 +59,16 @@ function headline(car: CarRecord, d: Deal): { top: string; value: string | null;
       tone: 'stop',
     };
   const over = car.askingPrice === null ? null : car.askingPrice - d.payAtMost;
-  // Never a green "the price fits" on a car the checks say to leave.
-  if (car.verdict === 'WALK_AWAY')
+  // Never a green "the price fits" on a car the checks or its ad say to leave.
+  if (walkAway)
     return { top, value: money(d.payAtMost), text: tr('is the most you can pay, but the verdict is “Walk away”.'), tone: 'stop' };
+  if (!car.goalProfit)
+    return {
+      top,
+      value: money(d.payAtMost),
+      text: tr('At this price you earn nothing. Write below the profit you want.'),
+      tone: over !== null && over > 0 ? 'stop' : 'plain',
+    };
   return {
     top,
     value: money(d.payAtMost),
@@ -71,9 +82,10 @@ function headline(car: CarRecord, d: Deal): { top: string; value: string | null;
   };
 }
 
-export function MoneyPanel({ car, deal: d }: { car: CarRecord; deal: Deal }) {
+/** `walkAway`: what the verdict is now, from the answers and the ad (the one saved with the car may be older). */
+export function MoneyPanel({ car, deal: d, walkAway }: { car: CarRecord; deal: Deal; walkAway: boolean }) {
   const t = useTheme();
-  const h = headline(car, d);
+  const h = headline(car, d, walkAway);
   const color = { go: NIGHT_GO, stop: NIGHT_STOP, plain: t.onNight }[h.tone];
   const result = d.profit ?? d.expected;
   // One bar for the selling price: what was paid, what was spent, what is left (nothing left when it's a loss).

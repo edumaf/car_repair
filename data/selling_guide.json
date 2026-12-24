@@ -5,21 +5,30 @@
     "sources": {
       "ro": [
         "ITL 054, model 2026 (Contract de înstrăinare-dobândire a unui mijloc de transport): https://taxelocale6.ro/impozite_taxe_primariesector6/sites/default/files/inline-files/ITL-054-CVC-2026.pdf",
-        "Codul fiscal art. 471: https://www.noulcodfiscal.ro/titlu-9/capitol-4/articol-471.html"
+        "Codul fiscal art. 471: https://www.noulcodfiscal.ro/titlu-9/capitol-4/articol-471.html",
+        "Codul de procedură fiscală art. 159 alin. (5), (5^2), (6): https://static.anaf.ro/static/10/Anaf/legislatie/Cod_Procedura_Fiscala_2023.htm (read 2026-12-24)"
       ],
       "uk": [
         "https://www.gov.uk/responsibilities-selling-vehicle",
-        "https://www.gov.uk/sold-bought-vehicle/y/no/sold-it/sold-it-privately-to-a-person-or-business"
+        "https://www.gov.uk/sold-bought-vehicle/y/no/sold-it/sold-it-privately-to-a-person-or-business",
+        "https://www.gov.uk/taking-vehicles-out-of-uk/permanently-exporting-a-vehicle (read 2026-12-24)"
       ],
       "us": [
         "https://wisconsindot.gov/Pages/dmv/vehicles/sll-jnk-vhcl/sellyourvehicle.aspx",
-        "https://www.dmv.ca.gov/portal/vehicle-registration/titles/title-transfers-and-changes/"
+        "https://www.dmv.ca.gov/portal/vehicle-registration/titles/title-transfers-and-changes/",
+        "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
       ]
     }
   },
   "links": {
-    "uk": { "label": "Selling a vehicle (GOV.UK)", "url": "https://www.gov.uk/responsibilities-selling-vehicle" },
-    "us": { "label": "Find your state’s DMV (USA.gov)", "url": "https://www.usa.gov/state-motor-vehicle-services" }
+    "uk": {
+      "label": "Selling a vehicle (GOV.UK)",
+      "url": "https://www.gov.uk/responsibilities-selling-vehicle"
+    },
+    "us": {
+      "label": "Find your state’s DMV (USA.gov)",
+      "url": "https://www.usa.gov/state-motor-vehicle-services"
+    }
   },
   "steps": [
     {
@@ -58,18 +67,39 @@
       "detail": "Get it from your local tax office or its website. You need one original and 4 copies."
     },
     {
+      "id": "money",
+      "regions": ["ro", "uk", "eu", "other"],
+      "when": "sale",
+      "title": "Money first, then the papers and the keys",
+      "detail": "Look in your own bank app. A screenshot of a transfer proves nothing."
+    },
+    {
+      "id": "us_money",
+      "regions": ["us"],
+      "when": "sale",
+      "title": "Money first, then the papers and the keys",
+      "detail": "Take cash, or go to the buyer’s bank together and see the cashier’s check being made. A fake check can show as paid and be taken back weeks later."
+    },
+    {
+      "id": "ro_buyer_debts",
+      "regions": ["ro"],
+      "when": "sale",
+      "title": "The buyer has no unpaid local taxes either",
+      "detail": "Their own local tax office confirms it on the same contract. Without it the sale is void by law."
+    },
+    {
       "id": "ro_sign",
       "regions": ["ro"],
       "when": "sale",
       "title": "Fill in the contract together",
-      "detail": "With the real price, the VIN and the CIV number. You both sign the original and every copy."
+      "detail": "With the real price in lei, the VIN and the CIV number. You both sign the original and every copy."
     },
     {
       "id": "ro_office",
       "regions": ["ro"],
       "when": "after",
       "title": "Take the contract to the local tax office",
-      "detail": "They register the sale, so you stop paying tax for the car."
+      "detail": "They register the sale. This year’s tax stays yours; from January 1 the buyer pays."
     },
     {
       "id": "ro_buyer",
@@ -119,6 +149,13 @@
       "when": "sale",
       "title": "Give the buyer the green “new keeper” slip",
       "detail": "It’s part of the log book. Write down the buyer’s full name and address: DVLA will ask you for them."
+    },
+    {
+      "id": "uk_abroad",
+      "regions": ["uk"],
+      "when": "sale",
+      "title": "Is the buyer taking it abroad for good?",
+      "detail": "Then don’t use DVLA’s online service. Fill in the “permanent export” part of the log book, post it to DVLA, and give the buyer all the rest: they need it to register the car there."
     },
     {
       "id": "uk_receipt",
@@ -245,13 +282,6 @@
       "when": "before",
       "title": "Clean car, good photos",
       "detail": "Take them in daylight from every side, plus the inside and the dashboard with the engine on."
-    },
-    {
-      "id": "money",
-      "regions": ["ro", "uk", "us", "eu", "other"],
-      "when": "sale",
-      "title": "Money first, then the keys",
-      "detail": "Look in your own bank app. A screenshot of a transfer proves nothing."
     }
   ],
   "buyer_questions": [

@@ -1,6 +1,7 @@
 // The money in a car (owner, 2026-12-22), for people who buy and sell: the most to pay before buying, what was paid
 // and spent, the price wanted, and the profit once it's sold. Only the user's own numbers; they never leave the phone.
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, useRef, useState } from 'react';
 import { Pressable, type ScrollView, StyleSheet, View } from 'react-native';
@@ -9,8 +10,11 @@ import { track } from '@/analytics/analytics';
 import { COST_KIND_LABEL, COST_KINDS, costKindOf, dealOf, priceWanted, type Cost, type CostKind } from '@/core/deal/deal';
 import { tr } from '@/core/i18n/i18n';
 import { parseNumber } from '@/core/parseNumber';
-import { currencyAffix, exampleAmount, money, type Region } from '@/core/region';
+import { currencyAffix, exampleAmount, moneyExact, type Region } from '@/core/region';
+import { assessCar } from '@/core/verdict/carVerdict';
+import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
 import { carTitle, type CarPatch } from '@/db/carsRepository';
+import { getDb } from '@/db/db';
 import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
@@ -28,6 +32,8 @@ import { MoneyField } from '@/features/deal/MoneyField';
 import { MoneyPanel } from '@/features/deal/MoneyPanel';
 import { useCar, useUpdateCar } from '@/hooks/useCars';
 import { useCosts } from '@/hooks/useCosts';
+import { inspectionKeys } from '@/hooks/useInspection';
+import { usePriceCheck } from '@/hooks/usePriceCheck';
 import { useRegion } from '@/hooks/useRegion';
 
 const example = (n: number, region: Region) => tr('e.g. {n}', { n: exampleAmount(n, region) });
@@ -76,7 +82,7 @@ function CostsCard({ costs, onAdd, onRemove }: { costs: Cost[]; onAdd: (c: Omit<
               ) : null}
             </View>
             <AppText variant="bodyStrong" raw style={styles.tabular}>
-              {money(c.amount, region)}
+              {moneyExact(c.amount, region)}
             </AppText>
             <Pressable
               accessibilityRole="button"
@@ -132,15 +138,27 @@ export default function MoneyScreen() {
   const car = useCar(id);
   const update = useUpdateCar(id);
   const { isPending, costs, add, remove } = useCosts(id);
+  const answers = useQuery({ queryKey: inspectionKeys.answers(id), queryFn: () => getAnswers(getDb(), id) });
+  const { comps } = usePriceCheck(id);
+  // The sale or the purchase was just undone: a price still being typed in a field that goes away must not bring it back.
+  const undone = useRef(false);
   const [form, setForm] = useState<'buy' | 'sell' | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
-  if (car.isPending || isPending) return <LoadingState label="Loading…" />;
+  if (car.isPending || isPending || answers.isPending || comps.isPending) return <LoadingState label="Loading…" />;
   if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
   const c = car.data;
   const deal = dealOf(c, costs);
   const looking = deal.stage === 'looking' || deal.stage === 'passed';
+  const walkAway = looking && assessCar(c, confirmedAnswers(answers.data ?? {}), comps.data ?? []).result.verdict === 'WALK_AWAY';
   const save = (patch: CarPatch) => update.mutate(patch);
+  const saveUnlessUndone = (patch: CarPatch) => {
+    if (!undone.current) save(patch);
+  };
+  const undo = (patch: CarPatch) => {
+    undone.current = true;
+    save(patch);
+  };
   /** The form is at the bottom; what it changed is the number at the top. */
   const done = () => {
     setForm(null);
@@ -154,7 +172,7 @@ export default function MoneyScreen() {
       <AppText variant="title" accessibilityRole="header">
         {carTitle(c)}
       </AppText>
-      <MoneyPanel car={c} deal={deal} />
+      <MoneyPanel car={c} deal={deal} walkAway={walkAway} />
 
       {looking ? (
         <>
@@ -180,7 +198,7 @@ export default function MoneyScreen() {
         <>
           <SectionHead icon="key-outline" color={t.lane} title="Bought" style={styles.head} />
           <Card style={{ gap: space.md }}>
-            <MoneyField key="paid" label="I paid" value={c.paidPrice} onSave={(paidPrice) => save({ paidPrice })} />
+            <MoneyField key="paid" label="I paid" value={c.paidPrice} onSave={(paidPrice) => saveUnlessUndone({ paidPrice })} />
             <DayField label="Bought on" value={c.paidOn} max={c.soldOn} onChange={(paidOn) => save({ paidOn })} />
             {deal.stage === 'stock' && c.purpose === 'buy' ? (
               <Button
@@ -190,7 +208,7 @@ export default function MoneyScreen() {
                 onPress={() =>
                   showAlert('Not bought after all?', 'The price you paid and the day will be cleared.', [
                     { text: 'Cancel', style: 'cancel' },
-                    { text: 'Not bought', onPress: () => save({ status: 'considering', paidPrice: null, paidOn: null }) },
+                    { text: 'Not bought', onPress: () => undo({ status: 'considering', paidPrice: null, paidOn: null }) },
                   ])
                 }
               />
@@ -203,7 +221,7 @@ export default function MoneyScreen() {
         icon="receipt-outline"
         color={t.lane}
         title={looking ? 'What you’d spend on it' : 'Spent on it'}
-        sub={costs.length > 1 ? tr('{total} in all', { total: money(deal.costs, region) }) : undefined}
+        sub={costs.length > 1 ? tr('{total} in all', { total: moneyExact(deal.costs, region) }) : undefined}
         style={styles.head}
       />
       <CostsCard
@@ -223,6 +241,7 @@ export default function MoneyScreen() {
             scroller={scroll}
             onCancel={() => setForm(null)}
             onSave={(paidPrice, paidOn) => {
+              undone.current = false;
               save({ paidPrice, paidOn, status: 'bought' });
               saved('bought');
               done();
@@ -236,7 +255,7 @@ export default function MoneyScreen() {
           <SectionHead icon="pricetag-outline" color={t.lane} title="Selling" style={styles.head} />
           {deal.stage === 'sold' ? (
             <Card style={{ gap: space.md }}>
-              <MoneyField key="sold" label="Sold for" value={c.soldPrice} onSave={(soldPrice) => save({ soldPrice })} />
+              <MoneyField key="sold" label="Sold for" value={c.soldPrice} onSave={(soldPrice) => saveUnlessUndone({ soldPrice })} />
               <DayField label="Sold on" value={c.soldOn} min={c.paidOn} onChange={(soldOn) => save({ soldOn })} />
               <Button
                 label="Not sold after all"
@@ -245,7 +264,7 @@ export default function MoneyScreen() {
                 onPress={() =>
                   showAlert('Back in stock?', 'The sale price and day will be cleared.', [
                     { text: 'Cancel', style: 'cancel' },
-                    { text: 'Back in stock', onPress: () => save({ soldPrice: null, soldOn: null }) },
+                    { text: 'Back in stock', onPress: () => undo({ soldPrice: null, soldOn: null }) },
                   ])
                 }
               />
@@ -269,6 +288,7 @@ export default function MoneyScreen() {
                   scroller={scroll}
                   onCancel={() => setForm(null)}
                   onSave={(soldPrice, soldOn) => {
+                    undone.current = false;
                     save({ soldPrice, soldOn });
                     saved('sold');
                     done();
@@ -282,7 +302,7 @@ export default function MoneyScreen() {
         </>
       )}
       <AppText variant="caption" tone="muted" align="center">
-        Your numbers stay on this phone.
+        Profit is before tax. Your numbers stay on this phone.
       </AppText>
     </FormScroll>
   );

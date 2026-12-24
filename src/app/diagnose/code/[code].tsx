@@ -31,7 +31,7 @@ export default function CodeScreen() {
             <AppText tone="muted">{r.code.system}</AppText>
             <SeverityTag severity={r.code.severity} />
           </View>
-          <UrgencyBanner urgency={r.code.drive} />
+          <UrgencyBanner urgency={r.code.drive} advice={r.code.advice} />
           {r.code.notes ? (
             <Card>
               <AppText variant="label">{r.code.notes}</AppText>
@@ -46,8 +46,8 @@ export default function CodeScreen() {
           </AppText>
           <AppText variant="title">Manufacturer-specific code</AppText>
           <AppText>
-            Codes with a 1 in the second place mean different things for each make. Look it up for your exact car (the owner’s forum or a
-            repair manual), or ask a mechanic with a scanner for your brand.
+            This code means different things for each make. Look it up for your exact car (the owner’s forum or a repair manual), or ask a
+            mechanic with a scanner for your brand.
           </AppText>
           <AppText variant="label" tone="muted">
             Area: {r.system}
@@ -67,7 +67,11 @@ export default function CodeScreen() {
       ) : (
         <Card>
           <AppText variant="title">That doesn’t look like a code</AppText>
-          <AppText>Error codes look like P0301: a letter (P, C, B or U) and four characters.</AppText>
+          <AppText>
+            {/^\s*(spn|fmi)/i.test(r.input)
+              ? 'SPN and FMI numbers are codes of trucks and buses. We only cover cars: their codes look like P0301.'
+              : 'Error codes look like P0301: a letter (P, C, B or U) and four characters.'}
+          </AppText>
         </Card>
       )}
       <AppText variant="caption" tone="muted">

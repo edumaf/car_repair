@@ -231,11 +231,26 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   await press(/^Buying it to resell\?/, 1000);
   expect(at()).toBe(`/car/${octavia}/money`);
   await fill(-2, '9500');
+  sees(/At this price you earn nothing/); // never "the price fits" before the profit is known
   await fill(-1, '1000');
   await press('Add a cost');
   await type(-2, '300');
   await pressTwice('Add');
   expect(await count('costs')).toBe(1);
+  sees(/The asking price fits/);
+  // The ad turns out to be a scam: the money page knows it too, without opening the verdict first. And back.
+  const listing = async (text: string) => {
+    await go(`/car/${octavia}`);
+    await press('Listing');
+    if (shown.queryByRole('button', { name: 'Edit the listing text' })) await press('Edit the listing text');
+    await type(-1, text);
+    await press('Check the listing', 1000);
+    await go(`/car/${octavia}/money`);
+  };
+  await listing('Skoda Octavia, 8000. Car is in storage, payment by wire transfer.');
+  expect(shown.queryByText(/The asking price fits/)).toBeNull();
+  sees(/the verdict is “Walk away”/);
+  await listing('Skoda Octavia 2015, one owner, service book, 8000, can be seen in town any day.');
   sees(/The asking price fits/);
   await press('I bought it');
   await type(-1, '7500');
@@ -275,6 +290,18 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   await type(-1, '9300');
   await press('Save');
   sees(/\+.*1,500/);
+  // The buyer brings it back while a new price is still being typed: that price must not sell it again.
+  await type(-1, '9100');
+  await press('Not sold after all');
+  alerts.at(-1)!.press('Back in stock');
+  await settle(1000);
+  expect(await mockSql.getAllAsync('SELECT sold_price, sold_on FROM cars WHERE id = ?', octavia)).toEqual([
+    { sold_price: null, sold_on: null },
+  ]);
+  await press('I sold it');
+  await type(-1, '9300');
+  await press('Save');
+  sees(/\+.*1,500/);
   await go('/');
   sees(/\+.*1,500/);
   // The cars they're looking at are on the other half.
@@ -306,11 +333,15 @@ it('plans the sale of your own car', async () => {
   await pick('Problem', 60);
   await press('Plan', 1000).catch(() => press('See the plan', 1000));
   expect(at()).toBe(`/car/${mine}/sell`);
-  sees('Get a price: fix it, or say it in the ad'); // the first check on your own car: the service papers
+  sees('Tell every buyer, in writing'); // the first check on your own car: the service papers
   sees(/2010 Volkswagen Golf[\s\S]*5,500[\s\S]*What you should know/);
   await act(async () => void fireEvent.press(shown.getAllByRole('checkbox')[0]));
   await settle();
   await press('I sold it', 1000);
+  sees('Still to do');
+  // A slip on "Not sold after all" asks first: the day and the price would be gone.
+  await press('Not sold after all');
+  expect(alerts.at(-1)!.title).toBe('Back in stock?');
   sees('Still to do');
   await go('/');
   sees('Sold');
