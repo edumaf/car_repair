@@ -89,7 +89,7 @@ describe('the ad', () => {
   it('says what is good and what isn’t, from the answers', () => {
     const text = ad({ ac_heat: 'ok', tire_tread: 'problem', keys_count: 'not_sure' });
     expect(text).toContain('2011 Volkswagen Golf\n2.0 TDI\nMileage: 190,000 km\nPrice: €6,500');
-    expect(text).toContain('What’s good:\n- A/C and heating work');
+    expect(text).toContain('What’s good (my own check, not a mechanic’s):\n- A/C and heating work');
     expect(text).toMatch(/What you should know:\n- [A-Z]/);
     expect(text).not.toContain('All the keys');
   });
@@ -102,7 +102,7 @@ describe('the ad', () => {
   });
 
   it('says nothing about a belt being changed: many engines have a chain', () => {
-    expect(ad({ timing_belt_due: 'ok' })).toContain('Nothing due at the timing belt or chain');
+    expect(ad({ timing_belt_due: 'ok' })).toContain('Timing belt or chain: nothing overdue that I know of');
   });
 
   it('takes the owner’s own words about a problem along ("engine seized")', () => {

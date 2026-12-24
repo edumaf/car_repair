@@ -6,10 +6,10 @@ import roData from '../../../data/i18n/ro.json';
 
 const all = [...new Set([...Object.keys(roUi), ...Object.keys(roData)])];
 const AMERICAN =
-  /\b(tires?|windshields?|hood|trunk|fenders?|turn signals?|rocker panels?|flashlight|colou?r(?<!colour)s?|gray|curb|mold|aluminum|muffler|gasoline|rotors|Lincoln|penny|lien)\b/i;
+  /\b(tires?|windshields?|hood|trunk|fenders?|turn signals?|rocker panels?|flashlight|colou?r(?<!colour)s?|gray|curb|mold|aluminum|muffler|gasoline|rotors|Lincoln|penny|lien|gas pedal|press the gas|backup camera|headliner|sway bar|oil pan|tie[- ]rods?|wire (?:money|transfers?)|\$20)\b/i;
 
 const BRITISH =
-  /\b(tyres?|bonnet|windscreen|petrol|gearbox(es)?|motorway|handbrake|number plate|grey|litres?|saloon|estate|aluminium|propshaft|handbook|sills|judder|spanner|torch|boot (lid|floor)|(big|huge) boot|registration document)\b/i;
+  /\b(tyres?|bonnet|windscreen|petrol|gearbox(es)?|motorway|handbrake|number plate|grey|litres?|saloon|estate|aluminium|propshaft|handbook|sills|judder|spanner|torch|labour|behaviour|vapour|refuelling|\w+(?:all|van|bil|gn)is(?:ed|er|ing)|ageing|wheel nuts|bushes|misty|flat battery|going flat|full lock|put right|petrols|(?<!clutch )discs?|MPV|°C|boot (lid|floor)|(big|huge) boot|registration document)\b/i;
 
 describe('English in every region', () => {
   it('has no British words left in any text shown in the US', () => {
@@ -17,7 +17,7 @@ describe('English in every region', () => {
   });
 
   it('speaks in miles in the US and the UK, in kilometres elsewhere', () => {
-    const units = all.filter((x) => !x.startsWith('Sets km or miles'));
+    const units = all.filter((x) => true);
     expect(units.flatMap((x) => [englishFor(x, 'us'), englishFor(x, 'uk')]).filter((x) => /\bkm\b/.test(x))).toEqual([]);
     expect(units.map((x) => englishFor(x, 'eu')).filter((x) => /\b(miles?|mi|mph)\b/.test(x))).toEqual([]);
   });
@@ -48,8 +48,8 @@ describe('English in every region', () => {
       'us',
       'Look behind the front wheels for a torn rubber boot and grease spray',
     ],
-    ['Ask for DSG oil changes every ~60,000 km / 40,000 mi', 'us', 'Ask for DSG oil changes every ~40,000 miles'],
-    ['Ask for DSG oil changes every ~60,000 km / 40,000 mi', 'ro', 'Ask for DSG oil changes every ~60,000 km'],
+    ['Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi', 'us', 'Ask for proof of DSG oil changes every ~40,000 miles'],
+    ['Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi', 'ro', 'Ask for proof of DSG oil changes every ~60,000 km'],
     ['Brake firmly from ~30 mph on an empty road.', 'eu', 'Brake firmly from ~50 km/h on an empty road.'],
     ['Good tire tread', 'us', 'Good tire tread'],
   ] as [string, Region, string][])('"%s" in %s → "%s"', (text, region, said) => expect(englishFor(text, region)).toBe(said));

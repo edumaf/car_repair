@@ -90,7 +90,7 @@ describe('negotiationScript', () => {
     for (const i of CHECKLIST_ITEMS) {
       expect(i.problem).toMatch(/^(?:[a-z]|VIN |12V |EV )/); // no capital inside a sentence
       expect(i.problem).not.toMatch(/\bno problem|normal|\bOK\b|plausible/);
-      expect(politeNo([i.problem])).toContain(`showed ${curlyQuotes(i.problem)}, so`);
+      expect(politeNo([i.problem])).toContain(`showed ${curlyQuotes(tr(i.problem))}, so`);
     }
     expect(politeNo([])).toBe('Thanks for your time, but this isn’t the right car for me.');
   });

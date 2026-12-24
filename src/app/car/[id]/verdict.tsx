@@ -176,9 +176,9 @@ export default function VerdictScreen() {
           </AppText>
           <AppText variant="label" tone="muted">
             {result.problemItems.length
-              ? 'That’s already enough to ask for a lower price. Before you pay, do the full check too: it looks at things the quick one skips.'
+              ? 'Enough to ask for a lower price. Before you pay, do the full check.'
               : quickUnsure
-                ? 'That’s fine, but it means they aren’t checked. Look at them again with someone who knows cars, or have a mechanic check them before you pay.'
+                ? 'These aren’t checked yet. Look again with someone who knows cars, or have a mechanic check them before you pay.'
                 : 'A good first sign, not a verdict. Before you pay, do the full check too: it looks at things the quick one skips.'}
           </AppText>
         </Card>

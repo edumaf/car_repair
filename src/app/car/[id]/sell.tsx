@@ -253,8 +253,8 @@ export default function SellPlanScreen() {
                 <AppText variant="label">
                   {plural(
                     plan.recalls,
-                    '1 safety recall for this model. A dealer can tell you if yours was fixed, and does it for free.',
-                    '{n} safety recalls for this model. A dealer can tell you if yours were fixed, and does it for free.',
+                    '1 safety recall for this model. A dealer can tell you if yours was fixed, and usually does it for free.',
+                    '{n} safety recalls for this model. A dealer can tell you if yours were fixed, and usually does it for free.',
                     '{n} de rechemări pentru acest model. O reprezentanță îți spune dacă la a ta s-au făcut și le face gratuit.',
                   )}
                 </AppText>

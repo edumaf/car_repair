@@ -8,6 +8,8 @@ import { listingOverall, matchListingFlags } from './matchListingFlags';
 const ids = (text: string) => matchListingFlags(text).map((m) => m.flag.id);
 
 const HONEST = [
+  'Vând Golf 7, preț 9.500 euro, se acceptă plata prin transfer bancar la semnarea actelor, mașina se vede în Cluj',
+  'Golf for sale. Payment by bank transfer or cash on collection.',
   'Cash only. No checks, wire transfer or Zelle.',
   'Cash only, no checks, no wire transfer, no gift cards.',
   "I don't accept Western Union or gift cards.",
@@ -159,4 +161,12 @@ describe('ads in a language the app has no words for', () => {
 
 it('an honest cash seller isn’t a scam', () => {
   expect(listingOverall(matchListingFlags('Cash only. No checks, wire transfer or Zelle.'))).toBe('looks_normal');
+});
+
+it('money first and a car nobody can see is a scam, also without the word "wire" (critic 150)', () => {
+  for (const ad of [
+    'Vand Golf 7, plata prin transfer bancar in avans, masina se afla in depozit',
+    'VW Golf 7 for sale, payment by bank transfer in advance',
+  ])
+    expect(listingOverall(matchListingFlags(ad))).toBe('possible_scam');
 });

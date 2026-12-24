@@ -712,7 +712,7 @@ export default function PickModel() {
         {header('Tell us about the car', 'Not in our list')}
         <AppText variant="label" tone="muted">
           {forParts
-            ? 'We’ll show the parts for this kind of car. Your VIN gets you the exact part at any parts shop.'
+            ? 'We’ll show the parts for this kind of car. With your VIN, a parts shop can look up the exact part.'
             : 'You’ll still get the full inspection and verdict. We just won’t have model-specific problems for it yet.'}
         </AppText>
         <TextField

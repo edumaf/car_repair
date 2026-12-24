@@ -45,10 +45,7 @@ export default function CodeScreen() {
             {r.code}
           </AppText>
           <AppText variant="title">Manufacturer-specific code</AppText>
-          <AppText>
-            This code means different things for each make. Look it up for your exact car (the owner’s forum or a repair manual), or ask a
-            mechanic with a scanner for your brand.
-          </AppText>
+          <AppText>This code depends on the make. Look it up for your exact car, or ask a mechanic with a scanner for your brand.</AppText>
           <AppText variant="label" tone="muted">
             Area: {r.system}
           </AppText>

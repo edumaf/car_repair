@@ -43,7 +43,7 @@ const PLANS = [
 
 // Short enough for one line each, so the whole paywall fits on one screen without scrolling (owner, 2026-12-20).
 const BENEFITS = [
-  { icon: 'clipboard-outline', text: 'Unlimited inspections and AI photo checks' },
+  { icon: 'clipboard-outline', text: 'Unlimited inspections, up to 60 AI photos a day' },
   { icon: 'pricetag-outline', text: 'Price check and side-by-side compare' },
   { icon: 'images-outline', text: 'Screenshots of ads checked for warning signs' },
   { icon: 'share-outline', text: 'Share cards without the “Free check” mark' },

@@ -356,8 +356,8 @@ export default function CarReport() {
                     sub={
                       europe.recalls.length
                         ? mine
-                          ? 'Official EU alerts for this model and year. A dealer can tell you if yours were fixed, and does it for free.'
-                          : 'Official EU alerts for this model and year. Ask for proof they were fixed: recall repairs are free at dealers.'
+                          ? 'Official EU alerts for this model and year. A dealer can tell you if yours were fixed, and usually does it for free.'
+                          : 'Official EU alerts for this model and year. Ask for proof they were fixed: recall repairs are usually free at dealers.'
                         : undefined
                     }
                   />
@@ -409,8 +409,8 @@ export default function CarReport() {
                   report.recalls?.length
                     ? tr(
                         mine
-                          ? '{n} for this model year. A dealer can tell you if yours were fixed, and does it for free.'
-                          : '{n} for this model year. Ask for proof each was fixed: recall repairs are free at dealers.',
+                          ? '{n} for this model year. A dealer can tell you if yours were fixed, and usually does it for free.'
+                          : '{n} for this model year. Ask for proof each was fixed: recall repairs are usually free at dealers.',
                         { n: report.recalls.length },
                       )
                     : undefined

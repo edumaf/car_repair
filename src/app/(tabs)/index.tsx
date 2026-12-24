@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getModel } from '@/core/data/knowledge';
 import { recallCountOf } from '@/core/europe/europe';
-import { formatNumber, money, signedMoney } from '@/core/region';
+import { formatNumber, money, showRepairCosts, signedMoney } from '@/core/region';
 import { dealOf, stageOf, stockOf, type Deal, type Stage } from '@/core/deal/deal';
 import { inQuickCheck, quickEntries } from '@/core/checklist/quickCheck';
 import { bodyKind } from '@/core/vehicle/bodyKind';
@@ -32,7 +32,7 @@ import { Tag } from '@/design/components/Tag';
 import { minTouch, radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { carKeys, useCars } from '@/hooks/useCars';
 import { usePremium } from '@/hooks/usePremium';
-import { infoLine, plural, tr, trGen } from '@/core/i18n/i18n';
+import { infoLine, plural, tk, tr, trGen } from '@/core/i18n/i18n';
 import { sideOf, type Side } from '@/core/side';
 import { track } from '@/analytics/analytics';
 import { openCarStep } from '@/features/car/openCar';
@@ -42,6 +42,7 @@ import { StockPanel } from '@/features/deal/StockPanel';
 import { openLookUp } from '@/features/model/openLookUp';
 import { useAllCosts } from '@/hooks/useCosts';
 import { useFlags } from '@/hooks/useFlags';
+import { useRegion } from '@/hooks/useRegion';
 import { photoFileUri } from '@/media/photos';
 import { gaugeSegments } from '@/core/report/lamps';
 import { router } from '@/navigation';
@@ -293,6 +294,7 @@ export default function GarageScreen() {
   const all = cars.data ?? [];
 
   const premium = usePremium();
+  const region = useRegion();
   const { side, quickFirst } = useFlags();
   const list = all.filter((c) => sideOf(c) === side);
   const costs = useAllCosts();
@@ -523,7 +525,7 @@ export default function GarageScreen() {
           <View style={{ flex: 1, gap: 2 }}>
             <AppText variant="heading">{x.title}</AppText>
             <AppText variant="label" tone="muted">
-              {x.text}
+              {x === STEPS[2] && !showRepairCosts(region) ? VERDICT_WITHOUT_PRICES : x.text}
             </AppText>
           </View>
         </View>
@@ -535,8 +537,10 @@ export default function GarageScreen() {
 const STEPS = [
   { title: 'Add the car', text: 'Scan the VIN or pick the make and model.' },
   { title: 'Walk around it', text: 'A 15-minute guided check, problem areas first.' },
-  { title: 'Get a clear verdict', text: 'Likely repairs, questions for the seller and an offer.' },
-] as const;
+  { title: 'Get a clear verdict', text: tk('Likely repairs, questions for the seller and an offer.') },
+];
+/** Repair prices, and the offer made from them, exist only for the US. */
+const VERDICT_WITHOUT_PRICES = tk('What you found, questions for the seller and what to say.');
 
 const SELL_STEPS = [
   { title: 'Add your car', text: 'Scan the VIN or pick the make and model.' },

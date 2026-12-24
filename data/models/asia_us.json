@@ -105,7 +105,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -286,7 +286,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -732,7 +732,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -1156,7 +1156,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "electrical",
      "years": [
@@ -2143,7 +2143,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -2232,7 +2232,7 @@
       "Flaking frame, holes"
      ],
      "what_to_check": [
-      "Inspect the frame with a flashlight; tap it with a screwdriver handle"
+      "Look at the frame from the side with a flashlight, don’t go under it. Have a mechanic check it on a lift"
      ],
      "complaint_group": "structure",
      "repair_cost_id": "frame_damage",
@@ -2286,7 +2286,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -2505,7 +2505,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -2627,7 +2627,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -2896,7 +2896,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -3043,7 +3043,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -3199,7 +3199,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -3343,7 +3343,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -3596,7 +3596,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -4366,7 +4366,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -4503,7 +4503,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "electrical",
      "years": [
@@ -4743,7 +4743,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "structure",
      "years": [
@@ -4932,7 +4932,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "hybrid_ev",
      "years": [
@@ -5260,7 +5260,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -5602,7 +5602,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -6363,7 +6363,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "brakes",
      "years": [
@@ -6586,7 +6586,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "brakes",
      "years": [
@@ -7034,7 +7034,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "brakes",
      "years": [
@@ -7829,7 +7829,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -8137,7 +8137,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -8255,7 +8255,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -8537,7 +8537,7 @@
      ],
      "what_to_check": [
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "brakes",
      "years": [
@@ -8789,7 +8789,7 @@
      "what_to_check": [
       "Use the parking brake every time",
       "Ask for proof that the recall was done",
-      "Ask a dealer to check the VIN for open recalls: the repair is free"
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
      "complaint_group": "transmission",
      "years": [
@@ -9016,7 +9016,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -9468,7 +9468,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -9530,7 +9530,7 @@
       "Uneven gaps, damp carpet"
      ],
      "what_to_check": [
-      "Check gaps and the boot floor for water"
+      "Check the panel gaps, and the boot floor for water"
      ],
      "complaint_group": "structure",
      "repair_cost_id": "paint_panel"
@@ -9693,7 +9693,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -9806,7 +9806,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10120,7 +10120,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10161,7 +10161,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10198,7 +10198,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
@@ -10337,7 +10337,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10369,7 +10369,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10537,7 +10537,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10574,7 +10574,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10611,7 +10611,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10653,7 +10653,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -10695,7 +10695,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11112,7 +11112,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11147,7 +11147,7 @@
     }
    ],
    "strengths": [
-    "Good safety reputation, comfortable",
+    "Comfortable",
     "Spacious and capable"
    ],
    "problems": [
@@ -11243,7 +11243,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12180,7 +12180,7 @@
     }
    ],
    "strengths": [
-    "Good safety reputation, comfortable",
+    "Comfortable",
     "Capable 4x4"
    ],
    "problems": [
@@ -12346,7 +12346,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12483,7 +12483,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12526,7 +12526,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
@@ -12588,7 +12588,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12629,7 +12629,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12698,7 +12698,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12729,7 +12729,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12909,7 +12909,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
@@ -13021,7 +13021,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -13186,7 +13186,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",

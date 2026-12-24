@@ -125,7 +125,7 @@ export function ModelCard({
           <AppText variant="label">
             {pageMayFit
               ? 'Choose the exact model to see its common problems and what to check.'
-              : 'We don’t have known problems for this model yet. The inspection still covers what matters on any car.'}
+              : 'We don’t have known problems for this model yet. The inspection still covers the main points on any car.'}
           </AppText>
           {onChooseModel ? (
             <Button
@@ -155,7 +155,7 @@ export function ModelCard({
             <AppText variant="bodyStrong">Too new for known problems</AppText>
             <AppText variant="label" tone="muted">
               {tr(
-                'This generation came out in {year}. Problems show up after a few years on the road, so we don’t list any yet. The inspection still covers what matters on any car.',
+                'New in {year}: problems show up after a few years, so we don’t list any yet. The inspection still covers the main points.',
                 { year: model.years[0] },
               )}
             </AppText>
@@ -254,7 +254,7 @@ export function ModelCard({
 
       {strengths.length ? (
         <View style={styles.section}>
-          <SectionHead icon="checkmark" color={t.go} title="Strengths" />
+          <SectionHead icon="checkmark" color={t.go} title="Strengths" sub="About the model, not this car" />
           <Card>
             {strengths.map((x, i) => (
               <View key={i} style={styles.tip}>

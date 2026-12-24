@@ -404,7 +404,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -622,7 +622,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -641,7 +641,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -779,7 +779,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -938,7 +938,6 @@
    "strengths": [
     "Very refined and practical",
     "Modern engines are generally sound",
-    "Good safety ratings",
     "Strong resale value"
    ],
    "problems": [
@@ -961,7 +960,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -986,7 +985,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -1232,7 +1231,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -1470,7 +1469,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -1543,7 +1542,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -1630,7 +1629,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -2051,7 +2050,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2121,7 +2120,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -2293,7 +2292,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -2312,7 +2311,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2388,7 +2387,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -2488,7 +2487,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2511,7 +2510,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -2726,7 +2725,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2950,7 +2949,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -3022,7 +3021,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -3094,7 +3093,7 @@
    ],
    "strengths": [
     "Spacious and refined",
-    "Good safety equipment"
+    "Modern safety equipment"
    ],
    "problems": [
     {
@@ -3113,7 +3112,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -3134,7 +3133,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -3435,7 +3434,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -3460,7 +3459,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -3631,7 +3630,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -3704,7 +3703,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -4058,7 +4057,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -4204,7 +4203,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -4620,7 +4619,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -4720,7 +4719,7 @@
     }
    ],
    "strengths": [
-    "Modern safety and engines",
+    "Modern engines",
     "Very versatile"
    ],
    "problems": [
@@ -5253,7 +5252,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5272,7 +5271,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -5446,7 +5445,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5465,7 +5464,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -5578,7 +5577,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -5685,7 +5684,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5871,7 +5870,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5941,7 +5940,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -6017,7 +6016,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6068,7 +6067,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -6242,7 +6241,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -6265,7 +6264,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6340,7 +6339,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -6443,7 +6442,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -6466,7 +6465,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6556,7 +6555,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -6677,7 +6676,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6730,7 +6729,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -6909,7 +6908,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6928,7 +6927,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7001,7 +7000,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -7075,7 +7074,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7096,7 +7095,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -7241,7 +7240,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -7543,7 +7542,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -7562,7 +7561,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7640,7 +7639,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -7756,7 +7755,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -7775,7 +7774,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7873,7 +7872,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -8073,7 +8072,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -8128,7 +8127,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -8208,7 +8207,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -8303,7 +8302,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -8322,7 +8321,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -8397,7 +8396,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -8507,7 +8506,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -8580,7 +8579,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -8843,7 +8842,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -8862,7 +8861,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -8940,7 +8939,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -9041,7 +9040,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -9064,7 +9063,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -9341,7 +9340,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -9933,7 +9932,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -10373,7 +10372,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -10449,7 +10448,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -10619,7 +10618,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -10729,7 +10728,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -10829,7 +10828,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -11083,7 +11082,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11239,7 +11238,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11407,7 +11406,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11453,7 +11452,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11500,7 +11499,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11644,7 +11643,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -11750,7 +11749,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -11791,7 +11790,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
@@ -12039,7 +12038,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -12154,7 +12153,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -12235,7 +12234,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12282,7 +12281,7 @@
    "problems": [],
    "buying_tips": [
     "Ask for the service history and the warranty papers: it may still be under the factory warranty",
-    "Ask a dealer to check the VIN for open recalls: the repair is free"
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
    ],
    "too_new": true,
    "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
@@ -12403,7 +12402,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -12520,7 +12519,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -12638,7 +12637,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -12837,7 +12836,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -13199,7 +13198,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",
@@ -13645,7 +13644,7 @@
       "None: it only shows in a crash"
      ],
      "what_to_check": [
-      "Ask a dealer to check the VIN for open air bag recalls: the repair is free",
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
       "Ask for the invoice of the recall repair"
      ],
      "complaint_group": "airbags",

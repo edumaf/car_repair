@@ -45,11 +45,7 @@ export default function PartsHome() {
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.content}>
       <PartsHero car={car} onChangeCar={pickCar} />
       {asksGearbox(car.powertrain) ? (
-        <GearboxChips
-          value={gearbox ?? defaultGearbox(car.powertrain)}
-          onChange={setGearbox}
-          allowUnsure={car.powertrain !== 'hybrid'}
-        />
+        <GearboxChips value={gearbox ?? defaultGearbox(car.powertrain)} onChange={setGearbox} allowUnsure={car.powertrain !== 'hybrid'} />
       ) : null}
       <View style={styles.sectionHead}>
         <AppText variant="title">Pick a part</AppText>
@@ -72,8 +68,7 @@ export default function PartsHome() {
         <View style={styles.trustRow}>
           <Ionicons name="barcode-outline" size={20} color={t.brand} />
           <AppText variant="label" style={{ flex: 1 }}>
-            Whether a part fits your car is never guessed by the app or AI. Give the parts shop or your mechanic your VIN
-            to get the exact part number.
+            We never guess if a part fits. Give the shop your VIN to get the exact part number.
           </AppText>
         </View>
         <View style={styles.trustRow}>

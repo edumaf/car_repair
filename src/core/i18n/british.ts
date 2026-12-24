@@ -9,7 +9,55 @@ const PAPER = (region: Region) => (region === 'uk' ? 'V5C logbook' : 'registrati
 
 /** Whole texts that mean something only in the US. */
 export const WHOLE: Record<string, string | Partial<Record<Region | 'else', string>>> = {
-  // The yearly inspection has a name in the UK.
+  // The yearly inspection has a name in the UK, and its papers don't say the mileage.
+  "What's the exact mileage, and does it match the title and the service records?": {
+    uk: "What's the exact mileage, and does it match the MOT history and the service records?",
+    else: "What's the exact mileage, and does it match the papers and the service records?",
+  },
+  'Compare odometer with records, inspection stickers and listing.': {
+    uk: 'Compare the mileage with the service records, the MOT history and the ad.',
+    else: 'Compare the mileage with the service records, the inspection papers and the ad.',
+  },
+  'Without a valid inspection you may not be allowed to drive it home, and it may need repairs to pass.': {
+    uk: 'Without a valid MOT you can’t drive it on the road, except to a booked MOT test, and it may need repairs to pass.',
+    else: 'Without a valid inspection you may not be allowed to drive it home, and it may need repairs to pass.',
+  },
+  'Why has the inspection run out, and what does the car need to pass it?': {
+    uk: 'Why has the MOT run out, and what does the car need to pass it?',
+    else: 'Why has the inspection run out, and what does the car need to pass it?',
+  },
+  'Is all emissions equipment installed and passing inspection?': {
+    uk: 'Is all emissions equipment still fitted, and did it pass the last MOT?',
+    else: 'Is all emissions equipment still fitted, and did it pass the last inspection?',
+  },
+  'Not urgent to drive, but it will fail an emissions inspection. A catalytic converter is expensive: check the cheap causes first.': {
+    uk: 'Not urgent to drive, but it will fail the MOT emissions test. A catalytic converter is expensive: check the cheap causes first.',
+    else: 'Not urgent to drive, but it will fail an emissions inspection. A catalytic converter is expensive: check the cheap causes first.',
+  },
+  'OBD2 scan (optional, ~$20 reader)': 'OBD2 scan (optional, with a cheap reader)',
+  'Can I see the title? Is it clean and in your name?': {
+    uk: 'Can I see the V5C logbook? Is it in your name, and was the car ever written off?',
+    else: 'Can I see the registration document? Is it in your name, and was the car ever written off?',
+  },
+  'It’s on the driver’s door-jamb sticker and at the base of the windshield (driver side). It’s also on the title and in the ad.': {
+    uk: 'It’s on the driver’s door-jamb sticker and at the base of the windscreen (driver side). It’s also in the V5C logbook and in the ad.',
+    else: 'It’s on the driver’s door-jamb sticker and at the base of the windscreen (driver side). It’s also in the registration document and in the ad.',
+  },
+  'Pay at a bank or with a traceable method when the papers are signed. Never wire money in advance.': {
+    uk: 'Pay by bank transfer when you sign, never before you’ve seen the car.',
+    else: 'Pay by bank transfer or at a bank when the papers are signed. Never send money in advance.',
+  },
+  'Asking for a deposit, wire transfer or gift cards before you’ve seen the car.':
+    'Asking for a deposit, a bank transfer up front or gift cards before you’ve seen the car.',
+  'Requests for wire transfers, gift cards or crypto, especially before you see the car, are classic scam patterns.':
+    'Requests for a bank transfer up front, gift cards or crypto, especially before you see the car, are classic scam patterns.',
+  'Plug in (Level 2 or the included cable) and confirm it starts charging.':
+    'Plug in (a wallbox or the cable supplied) and confirm it starts charging.',
+  'Look for a water line or mud inside headlights, taillights and the trunk spare-tire well.':
+    'Look for a water line or mud inside the headlights, the tail lights and the spare-wheel well in the boot.',
+  'Silt or mud in spare-tire well': 'Silt or mud in the spare-wheel well',
+  'Sway bar (stabilizer) links, pair': 'Anti-roll bar links, pair',
+  'Worn sway bar (stabilizer) links': 'Worn anti-roll bar links',
   'Yearly test': { uk: 'MOT', else: 'Yearly test' },
   'At the yearly inspection': { uk: 'At the MOT', else: 'At the yearly inspection' },
   'How often this model fails the yearly inspection the first time': {
@@ -76,7 +124,7 @@ export const WHOLE: Record<string, string | Partial<Record<Region | 'else', stri
   'problems with the title': 'problems with the papers',
   'Removed emissions equipment is illegal on public roads in the US and can fail inspection.':
     'Removed emissions equipment is illegal on public roads and can fail the yearly inspection.',
-  "Unlicensed dealers posing as private sellers ('curbstoners') often sell cars with hidden problems.":
+  "Some dealers pose as private sellers ('curbstoners'): ask whose name is on the title.":
     'Dealers posing as private sellers often sell cars with hidden problems.',
   'Title words spotted:': 'Words spotted in the papers:',
   'The ad has a serious warning sign (title, legal or structural).': 'The ad has a serious warning sign (papers, legal or structural).',
@@ -109,6 +157,18 @@ const WORDS: readonly (readonly [string, string])[] = [
   ['windshield', 'windscreen'],
   ['hood', 'bonnet'],
   ['trunk', 'boot'],
+  ['gas pedal', 'accelerator pedal'],
+  ['press the gas', 'press the accelerator'],
+  ['backup camera', 'reversing camera'],
+  ['rearview camera', 'reversing camera'],
+  ['headliner', 'headlining'],
+  ['oil pan', 'sump'],
+  ['tie rod ends', 'track rod ends'],
+  ['tie-rod ends', 'track rod ends'],
+  ['tie rods', 'track rods'],
+  ['tie rod', 'track rod'],
+  ['at dealers', 'at main dealers'],
+  ['a dealer of the make', 'a main dealer'],
   ['fenders', 'wings'],
   ['fender', 'wing'],
   ['turn signals', 'indicators'],
@@ -149,6 +209,11 @@ export const WHOLE_US: Record<string, string> = {
   'Fuel / petrol / diesel': 'Gas / diesel',
   // "Reliable gas" alone would be about the fuel.
   'Reliable petrol': 'Reliable gas engine',
+  'The 1.6 petrol is the simplest choice': 'The 1.6 gas engine is the simplest choice',
+  'The 325i/330i (N52) is the most durable petrol': 'The 325i/330i (N52) is the most durable gas engine',
+  'The manual 1.6/2.0 petrol avoids the PowerShift gearbox': 'The 1.6/2.0 gas engine with a manual avoids the PowerShift transmission',
+  'Clicking when turning at full lock': 'Clicking when the wheel is turned all the way',
+  'Warped or worn brake discs (rotors)': 'Warped or worn brake rotors',
   'Reliable petrol, roomy': 'Reliable gas engine, roomy',
   'Reliable petrol, good to drive': 'Reliable gas engine, good to drive',
   'Reliable petrol and hybrid': 'Reliable gas and hybrid engines',
@@ -157,7 +222,43 @@ export const WHOLE_US: Record<string, string> = {
 };
 /** The words of the car pages, for the US. */
 const US_WORDS: readonly (readonly [string, string])[] = [
+  ['petrols', 'gas engines'],
   ['petrol', 'gas'],
+  ['labour', 'labor'],
+  ['behaviour', 'behavior'],
+  ['vapour', 'vapor'],
+  ['refuelling', 'refueling'],
+  ['crystallised', 'crystallized'],
+  ['galvanised', 'galvanized'],
+  ['immobiliser', 'immobilizer'],
+  ['recognising', 'recognizing'],
+  ['ageing', 'aging'],
+  ['licences', 'licenses'],
+  ['wheel nuts', 'lug nuts'],
+  ['bushes', 'bushings'],
+  ['misty windows', 'foggy windows'],
+  ['flat battery', 'dead battery'],
+  ['keeps going flat', 'keeps dying'],
+  ['at full lock', 'with the wheel turned all the way'],
+  ['cheap to put right', 'cheap to fix'],
+  ['problem to sort', 'problem to fix'],
+  ['problems to sort', 'problems to fix'],
+  ['what to sort', 'what to fix'],
+  ['papers to sort', 'papers to finish'],
+  ['put the ad up', 'post the ad'],
+  ['sort, then sell', 'fix, then sell'],
+  ['which garage', 'which shop'],
+  ['the garage that looked after it', 'the shop that looked after it'],
+  ['go to a garage', 'go to a shop'],
+  ['have a garage', 'have a shop'],
+  ['garage job', 'shop job'],
+  ['metal on disc', 'metal on rotor'],
+  ['pad-and-disc', 'pad-and-rotor'],
+  ['brake discs', 'brake rotors'],
+  ['pads and discs', 'pads and rotors'],
+  ['discs', 'rotors'],
+  ['mpv', 'minivan'],
+  ['7 °C', '45 °F'],
   ['gearbox oil', 'transmission fluid'],
   ['gearboxes', 'transmissions'],
   ['gearbox', 'transmission'],

@@ -73,7 +73,9 @@ function EuRecallItem({ recall }: { recall: EuRecall }) {
             {romanian ? recall.ro : recall.en}
           </AppText>
           <AppText variant="caption" tone="faint">
-            {romanian ? 'Official EU text, translated automatically by the European Commission.' : 'Official EU text.'}
+            {romanian
+              ? 'Official EU text, translated automatically by the European Commission; we corrected some car terms.'
+              : 'Official EU text.'}
           </AppText>
           {recall.url ? <LinkRow label="Open the official alert" url={recall.url} /> : null}
         </>

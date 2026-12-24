@@ -48,7 +48,11 @@ export function onLangChange(listener: (l: Lang) => void): () => void {
 
 export type Vars = Record<string, string | number>;
 
-const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s);
+/** Romanian counts with "de" from 20 up: "10 verificări", "56 de verificări". `{total:de}` in a translation adds it. */
+const withDe = (value: string): string =>
+  /^\d+$/.test(value) && (+value === 0 || +value % 100 === 0 || +value % 100 >= 20) ? `${value} de` : value;
+const fill = (s: string, vars?: Vars) =>
+  vars ? s.replace(/\{(\w+)(:de)?\}/g, (m, k: string, de?: string) => (k in vars ? (de ? withDe : String)(String(vars[k])) : m)) : s;
 
 /** Translates English source text to the current language. Surrounding whitespace is kept (JSX fragments). */
 export function tr(source: string, vars?: Vars, to: Lang = lang): string {

@@ -32,7 +32,7 @@
       "icon": "construct-outline",
       "minutes": 3,
       "sections": [
-        { "text": ["A pre-purchase inspection (PPI) is a check by an independent mechanic before you buy. It usually takes about an hour and costs far less than one surprise repair."] },
+        { "text": ["A pre-purchase inspection (PPI) is a check by an independent mechanic before you buy. It usually takes about an hour and usually costs far less than a big repair."] },
         { "heading": "What they do", "bullets": ["Lift the car to look at the underbody, frame, leaks and rust.", "Read stored and pending fault codes with a professional scanner.", "Check brakes, suspension, steering, fluids and the engine’s condition.", "Test drive with an expert ear."] },
         { "heading": "How to arrange it", "bullets": ["Pick a mechanic the seller doesn’t know.", "Ask the seller if you can take the car there, or if the mechanic can come to the car.", "A seller who refuses any inspection is a warning sign."] },
         { "text": ["This app’s check helps you decide whether a car is worth a PPI. It doesn’t replace one."] }
@@ -70,7 +70,7 @@
       "minutes": 3,
       "sections": [
         { "text": ["Only drive where it’s safe and legal, with the seller’s permission. If a red warning light comes on, stop and don’t buy without a mechanic’s check."] },
-        { "heading": "A good 20-minute route", "bullets": ["Cold start: arrive before the engine is warmed up and listen for rattles or smoke.", "Slow streets: low-speed turns at full lock left and right, listen for clicks.", "A rough or bumpy road: listen for knocks from the suspension.", "A faster road: smooth acceleration through all gears, no vibrations at cruising speed.", "A safe empty spot: firm (not emergency) braking in a straight line; the car shouldn’t pull.", "Parking: reverse and park, check the steering and any cameras."] },
+        { "heading": "A good 20-minute route", "bullets": ["Cold start: arrive before the engine is warmed up, listen for rattles and look for smoke.", "Slow streets: low-speed turns at full lock left and right, listen for clicks.", "A rough or bumpy road: listen for knocks from the suspension.", "A faster road: smooth acceleration through all gears, no vibrations at cruising speed.", "A safe empty spot: firm (not emergency) braking in a straight line; the car shouldn’t pull.", "Parking: reverse and park, check the steering and any cameras."] },
         { "heading": "Afterwards", "bullets": ["Leave the engine running for a few minutes and look underneath for new drips.", "Check that no warning lights came on during the drive."] }
       ]
     },
@@ -80,9 +80,9 @@
       "icon": "hardware-chip-outline",
       "minutes": 3,
       "sections": [
-        { "text": ["Almost every car has a diagnostic socket: from about 1996 in the US; in Europe from about 2001 (petrol) or 2004 (diesel). A cheap reader shows fault codes you can look up in the Diagnose tab."] },
+        { "text": ["Cars from about 1996 (US), 2001 (petrol, Europe) or 2004 (diesel, Europe) have a diagnostic socket. A cheap reader shows codes for the Diagnose tab."] },
         { "heading": "How to use it", "bullets": ["Find the socket under the dashboard, usually near the driver’s knees.", "Plug the reader in and switch the ignition on (engine off or running, as the reader says).", "Read stored and pending codes, then type them in the Diagnose tab."] },
-        { "heading": "When buying a car", "bullets": ["Check the readiness monitors: several “not ready” monitors can mean the codes were cleared recently to hide a fault.", "Ask the seller before plugging in anything.", "Never clear codes on someone else’s car."] }
+        { "heading": "When buying a car", "bullets": ["Check the readiness monitors: several “not ready” monitors can mean the codes were cleared recently. Ask why.", "Ask the seller before plugging in anything.", "Never clear codes on someone else’s car."] }
       ]
     },
     {

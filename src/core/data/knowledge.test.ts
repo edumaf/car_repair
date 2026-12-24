@@ -140,3 +140,11 @@ describe('validateKnowledge catches broken data', () => {
     expect(validateKnowledge(k, refs).join('\n')).toMatch(expected);
   });
 });
+
+it('safety words come only from official crash tests, and a fuel leak has no home check (critic 150)', () => {
+  const strengths = MODELS.flatMap((m) => m.strengths);
+  expect(strengths.filter((x) => /safety (rating|reputation|for the money)|\bsafe\b/i.test(x))).toEqual([]);
+  const leak = SYMPTOMS.flatMap((s) => s.outcomes).find((o) => o.id === 'smell_fuel')!;
+  expect(leak.causes.filter((c) => c.diy_check)).toEqual([]);
+  expect(leak.see_mechanic).toMatch(/don’t start the engine/i);
+});

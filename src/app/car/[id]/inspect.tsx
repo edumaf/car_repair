@@ -138,8 +138,8 @@ function SectionChips({
 }
 
 const CONFIDENCE_LABEL = {
-  high: 'The AI is quite sure.',
-  medium: 'The AI is fairly sure.',
+  high: 'The AI sees it clearly. Still check it yourself.',
+  medium: 'The AI thinks it sees it. Look closely.',
   low: 'The AI isn’t sure: look closely.',
 } as const;
 
@@ -507,8 +507,8 @@ function ItemCard({
       {item.section === 'test_drive' ? (
         <AppText variant="label" tone="muted">
           {inspection.car.data && isMine(inspection.car.data)
-            ? 'Only drive where it’s safe and legal. If a red warning light comes on, stop and have a mechanic look at it.'
-            : 'Only drive where it’s safe and legal, with the seller’s OK. If a red warning light comes on, stop and don’t buy without a mechanic’s check.'}
+            ? 'Drive only where it’s safe and legal. Red warning light? Stop and have a mechanic look at it.'
+            : 'Drive only where it’s safe and legal. Red warning light? Stop, and don’t buy without a mechanic’s check.'}
         </AppText>
       ) : null}
 

@@ -8,14 +8,14 @@
   "flags": [
     {
       "id": "wire_or_gift_cards",
-      "match": ["wire transfer", "western union", "moneygram", "gift card", "gift cards", "crypto only", "bitcoin only", "zelle only before", "pay before viewing", "plata in avans", "platesti in avans", "transfer bancar international", "card cadou", "doar crypto", "plata in bitcoin", "deposit before viewing", "avans inainte de vizionare", "avans inainte sa vedeti", "vorkasse", "vorauszahlung", "anzahlung per überweisung", "überweisung vorab", "vorab überweisen", "zahlung vorab", "wire transfers", "money order only", "paysafecard", "no viewing until deposit", "no viewing before deposit", "no in-person viewing until deposit", "jumatate acum", "bani in avans", "platesti jumatate inainte", "bezahlung im voraus", "zelle first", "venmo first"],
+      "match": ["transfer bancar in avans", "transfer in avans", "plata in avans prin transfer", "bank transfer in advance", "transfer in advance", "bank transfer up front", "bank transfer upfront", "pay by bank transfer before", "wire transfer", "western union", "moneygram", "gift card", "gift cards", "crypto only", "bitcoin only", "zelle only before", "pay before viewing", "plata in avans", "platesti in avans", "transfer bancar international", "card cadou", "doar crypto", "plata in bitcoin", "deposit before viewing", "avans inainte de vizionare", "avans inainte sa vedeti", "vorkasse", "vorauszahlung", "anzahlung per überweisung", "überweisung vorab", "vorab überweisen", "zahlung vorab", "wire transfers", "money order only", "paysafecard", "no viewing until deposit", "no viewing before deposit", "no in-person viewing until deposit", "jumatate acum", "bani in avans", "platesti jumatate inainte", "bezahlung im voraus", "zelle first", "venmo first"],
       "severity": "scam",
       "explanation": "Requests for wire transfers, gift cards or crypto, especially before you see the car, are classic scam patterns.",
       "ask_seller": "Can I see the car in person and pay at a bank when we sign the title?"
     },
     {
       "id": "escrow_shipping",
-      "match": ["ebay motors protection", "escrow service", "car is in storage", "car in storage", "i'm deployed", "military deployment", "moving overseas", "livrare prin curier", "trimit prin curier", "sunt plecat in strainatate", "masina este in strainatate", "masina e in strainatate", "masina este in depozit", "masina e in depozit", "masina este la vama", "masina e la vama", "livrare prin olx", "treuhandservice", "treuhanddienst", "treuhandkonto", "fahrzeug steht im ausland", "auto steht im ausland", "wagen steht im ausland", "befinde mich im ausland", "lieferung nach zahlung", "spedition nach zahlung", "escrow payment", "escrow account", "through escrow", "via escrow", "using escrow", "mail escrow", "getting deployed", "being deployed", "got deployed", "handled by ebay", "through ebay motors", "ebay will hold", "days to inspect", "payment through ebay", "ebay will handle", "delivered by shipping company", "day inspection period", "day inspection", "i am overseas", "i'm overseas", "i am out of the country", "i'm out of the country", "sunt in afara tarii", "ich bin im ausland", "bin im ausland", "beruflich im ausland", "derzeit im ausland", "zurzeit im ausland", "durch eine spedition geliefert", "zahlung uber treuhand"],
+      "match": ["masina se afla in depozit", "se afla in depozit", "ebay motors protection", "escrow service", "car is in storage", "car in storage", "i'm deployed", "military deployment", "moving overseas", "livrare prin curier", "trimit prin curier", "sunt plecat in strainatate", "masina este in strainatate", "masina e in strainatate", "masina este in depozit", "masina e in depozit", "masina este la vama", "masina e la vama", "livrare prin olx", "treuhandservice", "treuhanddienst", "treuhandkonto", "fahrzeug steht im ausland", "auto steht im ausland", "wagen steht im ausland", "befinde mich im ausland", "lieferung nach zahlung", "spedition nach zahlung", "escrow payment", "escrow account", "through escrow", "via escrow", "using escrow", "mail escrow", "getting deployed", "being deployed", "got deployed", "handled by ebay", "through ebay motors", "ebay will hold", "days to inspect", "payment through ebay", "ebay will handle", "delivered by shipping company", "day inspection period", "day inspection", "i am overseas", "i'm overseas", "i am out of the country", "i'm out of the country", "sunt in afara tarii", "ich bin im ausland", "bin im ausland", "beruflich im ausland", "derzeit im ausland", "zurzeit im ausland", "durch eine spedition geliefert", "zahlung uber treuhand"],
       "severity": "scam",
       "explanation": "Far-away sellers offering shipping through a 'protection' or escrow service they choose is a common fake-listing pattern.",
       "ask_seller": "Where can I see the car this week?"
@@ -84,7 +84,7 @@
       "match": ["no test drive", "no test drives", "serious buyers only no test", "cash only no test drive", "no lowballers no test drive", "fara proba", "nu fac proba", "nu se face proba", "fara test drive", "nu ofer proba", "keine probefahrt", "probefahrt nicht möglich", "ohne probefahrt", "no joy rides", "no joyrides", "test drive only with"],
       "unless": ["test drive only with licensed", "test drive only with a licensed", "test drive only with insurance", "test drive only with proof", "test drive only with appointment", "test drive only with valid"],
       "severity": "major",
-      "explanation": "Refusing a test drive often hides transmission, engine or steering problems.",
+      "explanation": "Without a test drive you can't notice transmission, engine or steering problems.",
       "ask_seller": "I'd need a short test drive. Can we do that with you in the car?"
     },
     {
@@ -141,7 +141,7 @@
       "id": "curbstoner",
       "match": ["selling for a friend", "selling for my cousin", "selling for my uncle", "not in my name", "dealer special", "multiple cars available", "vand pentru un prieten", "o vand pentru un prieten", "nu e pe numele meu", "nu este pe numele meu", "acte pe alt nume", "mai am si alte masini", "verkaufe für einen freund", "verkaufe für einen bekannten", "nicht auf mich zugelassen", "selling on behalf of", "selling for my dad", "selling for my mum", "selling for a mate", "selling for my brother", "selling for my mother", "selling for my father", "selling for my sister", "selling for a relative"],
       "severity": "major",
-      "explanation": "Unlicensed dealers posing as private sellers ('curbstoners') often sell cars with hidden problems.",
+      "explanation": "Some dealers pose as private sellers ('curbstoners'): ask whose name is on the title.",
       "ask_seller": "Is the title in your name? Can I see your ID next to it?"
     },
     {
@@ -227,7 +227,7 @@
       "id": "price_far_below_similar",
       "when": "price_far_below_similar",
       "severity": "major",
-      "explanation": "The asking price is far below the similar listings you added. Very low prices are a common sign of a scam or of a problem the ad doesn't mention.",
+      "explanation": "Far below the similar listings you added. That can mean a scam or a problem the ad doesn't mention.",
       "ask_seller": "Why is the price so much lower than similar cars? Can I see the title and the service records?"
     },
     {

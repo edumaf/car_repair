@@ -10,7 +10,7 @@ describe('i18n', () => {
   });
 
   it('translations keep the same {placeholders}', () => {
-    const ph = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(',');
+    const ph = (s: string) => (s.replace(/:de\}/g, '}').match(/\{\w+\}/g) ?? []).sort().join(',');
     const bad = Object.entries(ro as Record<string, string>).filter(([k, v]) => ph(k) !== ph(v));
     expect(bad).toEqual([]);
   });
@@ -27,6 +27,10 @@ describe('i18n', () => {
 
   it('Romanian plurals use "de" from 20', () => {
     setLang('ro');
+    expect(tr('Not started · {total} checks', { total: 56 })).toBe('Neînceput · 56 de verificări');
+    expect(tr('Not started · {total} checks', { total: 10 })).toBe('Neînceput · 10 verificări');
+    expect(tr('Show all {n} recalls', { n: 112 })).toBe('Arată toate cele 112 rechemări');
+    expect(tr('{checked} / {total} checks', { checked: 10, total: 100 })).toBe('10 / 100 de verificări');
     expect(plural(1, '{n} recall', '{n} recalls', '{n} de rechemări')).toBe('1 rechemare');
     expect(plural(3, '{n} recall', '{n} recalls', '{n} de rechemări')).toBe('3 rechemări');
     expect(plural(25, '{n} recall', '{n} recalls', '{n} de rechemări')).toBe('25 de rechemări');

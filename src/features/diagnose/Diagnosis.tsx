@@ -158,7 +158,7 @@ export function CauseList({ causes, title = 'Likely causes' }: { causes: readonl
                   <Ionicons name="build-outline" size={15} color={t.muted} style={{ marginTop: 2 }} />
                   <AppText variant="label" style={{ flex: 1 }}>
                     <AppText variant="label" style={{ fontFamily: fonts.sansBold }}>
-                      Try yourself:
+                      What you can check:
                     </AppText>{' '}
                     {c.diy_check}
                   </AppText>
@@ -178,7 +178,7 @@ export function CauseList({ causes, title = 'Likely causes' }: { causes: readonl
 }
 
 export const DIAGNOSE_DISCLAIMER =
-  'Likely causes from general automotive knowledge, not a diagnosis of your car. Only check things you’re comfortable with, with the engine off and cool. Brakes, steering, airbags, fuel leaks and hybrid/EV high-voltage parts are always a job for a mechanic.';
+  'Likely causes, not a diagnosis. Check only with the engine off and cool. Brakes, steering, airbags, fuel leaks and high voltage: always a mechanic.';
 
 const styles = StyleSheet.create({
   diy: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },

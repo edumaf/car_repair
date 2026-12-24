@@ -234,14 +234,11 @@ WORDS = {
     "Very reliable": tr("Good reliability reputation", "Are reputația de mașină fiabilă"),
     "Excellent reliability": "Good reliability reputation",
     "Very reliable, light and cheap": tr("Good reliability reputation, light and cheap", "Reputație de mașină fiabilă, ușoară și ieftină"),
-    "Very safe, comfortable": tr("Good safety reputation, comfortable", "Reputație bună la siguranță, confortabilă"),
-    "Very safe 7-seater": tr("7-seater with a good safety reputation", "7 locuri, reputație bună la siguranță"),
-    "Safe, comfortable": "Good safety reputation, comfortable",
     "Tall, practical, safe": tr("Tall and practical", "Înaltă și practică"),
     "Excellent AWD, safe": tr("Excellent all-wheel drive", "Tracțiune integrală excelentă"),
     "AWD, safe": tr("All-wheel drive", "Tracțiune integrală"),
     "One of the safest older used buys if not rusty": tr("Simple and well liked at this age: rust decides", "Simplă și apreciată la vârsta ei: rugina decide"),
-    "Manual 1.6/2.0 petrol is the safest": tr("The manual 1.6/2.0 petrol avoids the PowerShift gearbox", "Benzina 1.6/2.0 cu cutie manuală evită cutia PowerShift"),
+    "Manual 1.6/2.0 petrol is the safest": tr("The manual 1.6/2.0 petrol avoids the PowerShift gearbox", "Cu 1.6/2.0 pe benzină și cutie manuală scapi de cutia PowerShift"),
     "The 1.2 TSI from 2014+ (belt-driven) is a safer choice than early chain engines":
         tr("The 1.2 TSI from 2014 on has a belt: fewer known faults than the early chain engines", "1.2 TSI din 2014 încoace are curea: mai puține defecte cunoscute decât primele motoare cu lanț"),
     "The 1.9 TDI and later 2.0 TDI CR (2008+) are the safer diesels":
@@ -253,16 +250,45 @@ WOBBLE = [
     tr("Ask the owner if the steering ever shook hard after a bump", "Întreabă proprietarul dacă volanul a tremurat vreodată puternic după o denivelare"),
     tr("Have a mechanic check the steering and front suspension for play before you drive it fast", "Pune un mecanic să verifice jocul la direcție și la suspensia din față înainte să mergi repede cu ea"),
 ]
+# Safety ratings may come only from official crash tests (the Sandero 3 had "Modern safety for the money"; Euro NCAP gave the
+# Sandero Stepway 2 of 5 stars in 2021).
+WORDS |= {
+    "Good safety reputation, comfortable": "Comfortable",
+    "Very safe, comfortable": "Comfortable",
+    "Safe, comfortable": "Comfortable",
+    "Very safe 7-seater": tr("Seats seven", "Are 7 locuri"),
+    "7-seater with a good safety reputation": "Seats seven",
+    "Modern safety and engines": tr("Modern engines", "Motoare moderne"),
+    "Good safety equipment": "Modern safety equipment",
+    "Modern safety for the money": None,
+    "Good safety ratings": None,
+}
+# The other wordings of critics 146-150: "Ask for oil changes" sounded like asking the seller to do them.
+TEXTS = {
+    "Ask for oil changes every 10,000-15,000 km": "Ask for proof of oil changes every 10,000-15,000 km",
+    "Ask for DSG oil changes every ~60,000 km / 40,000 mi": "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
+    "Ask for chain kit replacement": "Ask for proof that the chain kit was replaced",
+    "Ask for chain kit": "Ask for proof that the chain kit was replaced",
+    "Ask for mechatronic/clutch replacement or software updates": "Ask for proof of a mechatronic or clutch replacement, or of software updates",
+    "Check gaps and the boot floor for water": "Check the panel gaps, and the boot floor for water",
+    "Inspect the frame with a flashlight; tap it with a screwdriver handle": "Look at the frame from the side with a flashlight, don’t go under it. Have a mechanic check it on a lift",
+    "Ask a dealer to check the VIN for open recalls: the repair is free": "Ask a dealer to check the VIN for open recalls: the repair is usually free",
+    "Ask a dealer to check the VIN for open air bag recalls: the repair is free": "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+}
 for m in P.values():
     for key in ("strengths", "buying_tips"):
-        m[key] = list(dict.fromkeys(WORDS.get(x, x) for x in m[key]))
+        said = [TEXTS.get(y, y) for y in (WORDS.get(x, x) for x in m[key]) if y]
+        # "Comfortable" next to "Roomy and comfortable" says nothing new.
+        m[key] = list(dict.fromkeys(x for x in said if x != "Comfortable" or not any("omfortable" in y for y in said if y != x)))
+    for p in m["problems"]:
+        p["what_to_check"] = list(dict.fromkeys(TEXTS.get(x, x) for x in p["what_to_check"]))
     for p in m["problems"]:
         if any("test drive at 70-100 km/h" in x for x in p["what_to_check"]):
             p["what_to_check"] = WOBBLE
 
 # ---- 10. Well-known faults and recalls that were missing. A recall is free, so it has no price.
 PROOF = "Ask for proof that the recall was done"
-DEALER = "Ask a dealer to check the VIN for open recalls: the repair is free"
+DEALER = "Ask a dealer to check the VIN for open recalls: the repair is usually free"
 
 
 def recall(pid, fid, title, romanian, group, symptoms, engines=("all",), years=None, cars=None, severity="critical", check=()):
@@ -377,7 +403,7 @@ for f, d in files.items():
         out.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
 # Texts nothing uses any more.
 used = json.dumps([files, *(json.load(open(f, encoding="utf8")) for f in glob.glob("data/*.json") if "catalog" not in f)], ensure_ascii=False)
-for old in [*WORDS, "Rotary gear shifter / shift-to-park recall", "Check clutch bite and load area", "Check clutch bite and the load area", "Worn clutch, tired suspension",
+for old in [*WORDS, *TEXTS, "Rotary gear shifter / shift-to-park recall", "Check clutch bite and load area", "Check clutch bite and the load area", "Worn clutch, tired suspension",
             "Check steering parts for play; test drive at 70-100 km/h", "AdBlue (DEF) system faults", "Ignition coil and lock barrel faults"]:
     if json.dumps(old, ensure_ascii=False) not in used:
         ro.pop(old, None)

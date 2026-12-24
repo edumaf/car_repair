@@ -93,7 +93,7 @@ export function readySteps(ready: readonly string[], region: Region = getRegion(
 /** What a passed check says in an ad. Only what the owner checked and found fine. */
 export const AD_GOOD_TEXT: Record<string, string> = {
   service_records: 'Service records',
-  timing_belt_due: 'Nothing due at the timing belt or chain',
+  timing_belt_due: 'Timing belt or chain: nothing overdue that I know of',
   keys_count: 'All the keys',
   open_recalls: 'Recalls done',
   ac_heat: 'A/C and heating work',
@@ -162,7 +162,7 @@ export function adText(input: {
     ]
       .filter(Boolean)
       .join('\n'),
-    ...list('What’s good:', good),
+    ...list('What’s good (my own check, not a mechanic’s):', good),
     ...list(
       'What you should know:',
       plan.fixes.map((f) => {

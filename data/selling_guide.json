@@ -155,7 +155,7 @@
       "regions": ["uk"],
       "when": "sale",
       "title": "Is the buyer taking it abroad for good?",
-      "detail": "Then don’t use DVLA’s online service. Fill in the “permanent export” part of the log book, post it to DVLA, and give the buyer all the rest: they need it to register the car there."
+      "detail": "Don’t use DVLA’s online service. Post the filled-in “permanent export” part to DVLA and give the buyer the rest: they need it to register the car."
     },
     {
       "id": "uk_receipt",

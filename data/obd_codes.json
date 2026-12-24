@@ -1953,7 +1953,7 @@
      "repair_cost_id": "exhaust_leak"
     }
    ],
-   "notes": "Fix it soon: running lean for long can damage the engine and catalytic converter."
+   "notes": "Have it fixed soon: running lean for long can damage the engine and catalytic converter."
   },
   {
    "code": "P0172",
@@ -5163,7 +5163,7 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "The car may not start in Park or show the wrong gear."
+   "notes": "The car may not start in Park, or it may show the wrong gear."
   },
   {
    "code": "P0706",
@@ -5181,7 +5181,7 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "The car may not start in Park or show the wrong gear."
+   "notes": "The car may not start in Park, or it may show the wrong gear."
   },
   {
    "code": "P0710",
@@ -6758,7 +6758,7 @@
      "repair_cost_id": "throttle_body"
     }
    ],
-   "notes": "The throttle may stay open, so the car may not slow down when you lift your foot. If that happens: brake hard, shift to neutral, stop and switch off."
+   "notes": "The car may not slow down when you lift your foot. If that happens: brake hard, shift to neutral, stop, switch off."
   },
   {
    "code": "P2112",
@@ -7483,7 +7483,7 @@
     }
    ],
    "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
-   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
+   "advice": "Light steady and the car pulls normally: one longer drive at a steady speed can help. Light flashing, check-engine light on too, or a weak engine: go to a garage."
   },
   {
    "code": "P2452",
@@ -7581,7 +7581,7 @@
     }
    ],
    "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
-   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
+   "advice": "Light steady and the car pulls normally: one longer drive at a steady speed can help. Light flashing, check-engine light on too, or a weak engine: go to a garage."
   },
   {
    "code": "P2459",
@@ -7607,7 +7607,7 @@
     }
    ],
    "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
-   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
+   "advice": "Light steady and the car pulls normally: one longer drive at a steady speed can help. Light flashing, check-engine light on too, or a weak engine: go to a garage."
   },
   {
    "code": "P2463",
@@ -7633,7 +7633,7 @@
     }
    ],
    "notes": "Left too long, a forced regeneration or a new DPF may be needed.",
-   "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop."
+   "advice": "Light steady and the car pulls normally: one longer drive at a steady speed can help. Light flashing, check-engine light on too, or a weak engine: go to a garage."
   },
   {
    "code": "P2562",

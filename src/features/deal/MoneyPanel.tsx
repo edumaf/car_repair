@@ -55,7 +55,7 @@ function headline(
     return {
       top,
       value: null,
-      text: tr('Nothing is left to pay for the car: the costs and the profit you want add up to all you can sell it for.'),
+      text: tr('At this sale price and profit, there’s no money left to buy the car.'),
       tone: 'stop',
     };
   const over = car.askingPrice === null ? null : car.askingPrice - d.payAtMost;

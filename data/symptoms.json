@@ -599,7 +599,7 @@
       }
      ],
      "see_mechanic_if": [],
-     "see_mechanic": "Even a short drive on a flat tire can ruin the tire and the wheel, and the car is hard to control. Call roadside assistance or a tire shop"
+     "see_mechanic": "Even a short drive ruins the wheel, and the car is hard to control. Call roadside assistance or a tire shop"
     },
     {
      "id": "tpms_low",
@@ -829,7 +829,7 @@
      "id": "light_dpf",
      "title": "The soot filter is filling up",
      "urgency": "soon",
-     "advice": "While the light is steady and the car pulls normally, one longer drive at a steady speed can help. If the light flashes, the check-engine light is on too or the car is weak: go to a workshop.",
+     "advice": "Light steady and the car pulls normally: one longer drive at a steady speed can help. Light flashing, check-engine light on too, or a weak engine: go to a garage.",
      "causes": [
       {
        "text": "Too many short trips: the filter had no chance to clean itself",
@@ -1211,11 +1211,11 @@
       {
        "text": "Loose wheel nuts",
        "likelihood": "possible",
-       "diy_check": "Check the wheel nuts are tight"
+       "diy_check": "Don’t drive on: have the wheel nuts tightened with the right tool and the wheel checked"
       }
      ],
      "see_mechanic_if": [
-      "You cannot find the cause: do not keep driving"
+      "Don’t drive on until it has been checked"
      ]
     }
    ]
@@ -1989,17 +1989,15 @@
      "causes": [
       {
        "text": "Leaking fuel line or injector seal",
-       "likelihood": "common",
-       "diy_check": "Look under the car for drips; do not smoke or run the engine if the smell is strong"
+       "likelihood": "common"
       },
       {
        "text": "Fuel cap loose or worn",
-       "likelihood": "common",
-       "diy_check": "Tighten the cap until it clicks"
+       "likelihood": "common"
       }
      ],
      "see_mechanic_if": [],
-     "see_mechanic": "Fuel leaks are a fire risk"
+     "see_mechanic": "Don’t smoke and don’t start the engine: a fuel leak can catch fire. Have it checked where it stands."
     },
     {
      "id": "smell_exhaust",
@@ -2096,7 +2094,7 @@
       }
      ],
      "see_mechanic_if": [],
-     "see_mechanic": "Stop, let everything cool down and don’t touch the wheels: they can burn you. If the brake pedal feels soft or one wheel is much hotter than the others, don’t drive on"
+     "see_mechanic": "Stop and let it cool. Don’t touch the wheels: they can burn you. Soft brake pedal, or one wheel much hotter? Don’t drive on"
     },
     {
      "id": "smell_eggs",
@@ -2763,7 +2761,7 @@
      "id": "power_dpf",
      "title": "Soot filter (DPF) is full",
      "urgency": "soon",
-     "advice": "With low power the filter may be too full to clean itself while driving: go to a workshop.",
+     "advice": "With low power the filter may be too full to clean itself while driving: go to a garage.",
      "causes": [
       {
        "text": "Too many short trips",

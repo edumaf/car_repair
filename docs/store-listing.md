@@ -18,7 +18,7 @@ Don't buy a lemon. Scan the VIN, see recalls and known problem areas, then walk 
 
 ## Description (4000)
 
-Buying a used car? Check it like a pro before you hand over the money.
+Buying a used car? Check it before you hand over the money.
 
 Used Car Check is an honest second pair of eyes. We don't sell cars, loans or warranties, so we have no reason to
 push you into a deal.
@@ -41,7 +41,7 @@ A GUIDED 15-MINUTE INSPECTION
 
 A CLEAR VERDICT
 • Looks good so far · Negotiate · Get a mechanic to check it first · Walk away
-• Likely repair costs as a range, the exact questions to ask the seller, and a friendly or firm negotiation script
+• Likely repair costs as a range (US), the exact questions to ask the seller, and a friendly or firm negotiation script
 
 SPOT SCAMS AND BAD PRICES
 • Paste the listing, or add screenshots, to catch common warning signs like wire-transfer requests or title problems
@@ -120,7 +120,7 @@ Real UI with a caption bar on top. Order:
 3. **"A 15-minute guided inspection"** — inspection screen with a "Known problem area" item
 4. **"AI points out what it sees. You decide."** — a tire photo with an AI suggestion chip
 5. **"A clear verdict, likely repairs and what to say"** — verdict screen with the traffic light and the script
-6. **"Catch scams before you go"** — listing check showing "Possible scam" with the warning signs
+6. **"Spot scam warning signs before you go"** — listing check showing "Possible scam" with the warning signs
 7. **"Know your profit on every car"** — the money page of a car in stock (dealers)
 
 ## What's new (1.0)

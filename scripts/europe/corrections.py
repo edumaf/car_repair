@@ -78,17 +78,56 @@ YEARS = {
 # The headline of the wrong part.
 PART = {'10001970': 'hv_battery', '10012913': 'hv_battery', '10106165': 'hv_battery', '226470': 'airbag_passenger', '181911': 'wiring'}
 
-# The official Romanian text is a machine translation: an airbag that "is deployed" became one that "is installed", and a glow
-# plug a "glowing socket". Only the words the English text proves wrong.
-DEPLOYED = [(r'\b(instalat|desfășurat)(ă|e|)\b', r'declanșat\2'), (r'\bse (?:desfășoară|instalează)\b', 'se declanșează')]
-WORDS_RO = {'359014': [('releului de priză strălucitoare', 'releului bujiilor incandescente')], '369144': [('Unitatea de comandă portabilă', 'Comanda manuală')]}
+# The official Romanian text is a machine translation of the English one: an airbag that "is deployed" became one that "is
+# installed", a wishbone a "bone", a brake booster a "detonator", a car that may roll away one that may turn over (critic 146).
+# (what the English says, the wrong Romanian, the right one). Only where the English text proves it.
+RULES_RO = [
+    (r'deploy', r'\b(instalat|desfășurat)(ă|e|)\b', r'declanșat\2'), (r'deploy', r'\bse (?:desfășoară|instalează)\b', 'se declanșează'),
+    (r'deploy', r'\binstalare(a|)\b', r'declanșare\1'), (r'deploy', r'\binstalării\b', 'declanșării'), (r'deploy', r'\bdesfășurare(a|)\b', r'declanșare\1'),
+    (r'deploy', r'\bdesfășurării\b', 'declanșării'), (r'deploy', r'\bdesfășoare\b', 'declanșeze'), (r'deploy', r'\bdesfășura\b', 'declanșa'),
+    (r'(?:air ?bag|restraint|pre-?tensioner).*(?:(?:may|might|could) not|can fail to|may fail to)|(?:(?:may|might|could) not|can fail to|may fail to).*(?:air ?bag|restraint|pre-?tensioner)', r'\bnu (?:se )?(?:poate|pot) (?:fi )?(?:declanșat[ăe]?|declanșa|activat[ăe]?|activa)\b', 's-ar putea să nu se declanșeze'),
+    (r'booster', r'\b(pe|la|din|în|cu) detonatorul de frână', r'\1 servofrână'), (r'booster', r'detonatorul de frână', 'servofrâna'),
+    (r'wishbone', r'\b(?:osului|de os)\b', 'brațului de suspensie'),
+    (r'timing belt|camshaft drive belt', r'\bcentura (de (?:cronometrare|sincronizare|temporizare|timp)|de antrenare a arborelui cu came)\b', 'cureaua de distribuție'),
+    (r'timing belt', r'\bcenturii de (?:cronometrare|sincronizare|temporizare)\b', 'curelei de distribuție'),
+    (r'timing belt', r'\bCentura de temporizare\b', 'Cureaua de distribuție'), (r'tensioner|belt tension', r'\b(în|a) centur(?:ă|ii)\b', lambda m: 'în curea' if m[1] == 'în' else 'a curelei'),
+    (r'harness', r'\bhamul\b', 'cablajul'), (r'harness', r'\bhamului\b', 'cablajului'), (r'harness', r'\bhamurilor\b', 'cablajelor'), (r'harness', r'\bham\b', 'cablaj'),
+    (r'(?:ground|earth)(?:ing)? (?:connection|cable|strap|wire|point|connector|contact|line|lead|fault)|defective ground', r'\b(la|de) sol\b', r'\1 masă'),
+]
+# Whole texts that left the danger out or can't be understood.
+TEXTS_RO = {
+    '225851': 'Servofrâna nu lucrează cum trebuie: pedala se apasă mai greu, iar distanța de frânare poate fi mai lungă.',
+    '213599': 'La unele mașini diesel, furtunurile de combustibil de sub capotă sunt așezate greșit și se pot roade.',
+    '213769': 'La unele mașini diesel, furtunurile de combustibil de sub capotă sunt așezate greșit și se pot roade.',
+    '306159': 'Motorul se poate supraîncălzi. Baia de ulei se poate sparge, iar uleiul curge pe drum.',
+    '245809': 'Cutia automată poate retrograda singură din cauza unui semnal greșit de la senzorul de turație. Roțile se pot bloca sau pot aluneca până când mașina încetinește.',
+    '10007042': 'Este posibil ca maneta de schimbare (cutia de viteze) să fi fost asamblată incorect și să nu blocheze bine treptele. Mașina poate pleca singură din loc, crescând riscul unui accident.',
+    '10005797': 'Geometria greșită a punții spate uzează repede și neuniform anvelopele din spate. O anvelopă uzată până la inserție poate pierde brusc aerul.',
+    '10003369': 'Unitatea de comandă a luminilor din stânga spate se poate defecta din cauza vibrațiilor. Lampa de marșarier din stânga ar putea rămâne aprinsă tot timpul.',
+    'x051109': 'La unele mașini, bucșele de reglaj ale saboților de frână din spate se pot rupe când se trage frâna de mână, fiindcă au peretele prea subțire.',
+    '10003156': 'Din cauza unei erori de fabricație, este posibil ca inelul de siguranță al fuliei de la sistemul de direcție să nu fie fixat complet.',
+    '135029': 'Cureaua de accesorii e dintr-un material nepotrivit, iar fulia se poate uza oblic. Cureaua se poate deteriora și poate ieși de pe fulie.',
+    '386603': 'Cureaua arborelui cu came s-ar putea să nu fie destul de rezistentă. Se poate rupe sau se pot slăbi șuruburile variatorului, iar uleiul poate curge pe drum, un risc pentru mașinile din spate.',
+}
+WORDS_RO = {
+    '359014': [('releului de priză strălucitoare', 'releului bujiilor incandescente')], '369144': [('Unitatea de comandă portabilă', 'Comanda manuală')],
+    '383404': [('se poate răsturna', 'poate pleca singur din loc')], '10002992': [('poate porni și răsturna accidental', 'poate porni din greșeală și pleca singur din loc')],
+    '375160': [('airbagurile laterale pentru pasageri', 'airbagul pasagerului')], '375444': [('airbagurile laterale pentru pasageri', 'airbagul pasagerului')],
+    '284478': [('În cazul detașării', 'La declanșare')], '10002339': [('următorul trafic', 'mașinile din spate')],
+    '360990': [('la osul axului față', 'la brațul de suspensie din față')], 'x067409': [('fixează centura', 'fixează capacul curelei')],
+}
+
+def keep_case(found, right):
+    return right[0].upper() + right[1:] if found[0].isupper() else right
 
 def romanian(recall_id, recall):
     text = recall.get('ro')
     if not text: return
-    if re.search(r'deploy', recall['en'], re.I) and not re.search(r'install|fitted|mounted|spoiler', recall['en'], re.I):
-        for wrong, right in DEPLOYED: text = re.sub(wrong, right, text)
+    text = TEXTS_RO.get(recall_id, text)
     for wrong, right in WORDS_RO.get(recall_id, []): text = text.replace(wrong, right)
+    for said, wrong, right in RULES_RO:
+        if not re.search(said, recall['en'], re.I) or (said == 'deploy' and re.search(r'install|fitted|mounted|spoiler', recall['en'], re.I)): continue
+        text = re.sub(wrong, lambda m: keep_case(m[0], right(m) if callable(right) else m.expand(right)), text, flags=re.I)
     recall['ro'] = text
 
 def fix(recalls, cars):

@@ -27,8 +27,7 @@ the checks you did. **Always get a pre-purchase inspection by an independent mec
 
 ## 3. Safety
 
-Only do the checks you can do safely. Never open a hot radiator cap, never get under a car that isn't safely
-supported on level ground, and only test drive where it is safe and legal, with the seller's agreement. If a red
+Only do the checks you can do safely. Never open a hot radiator cap, never get under the car, and only test drive where it is safe and legal, with the seller's agreement. If a red
 warning light comes on, stop and get the car checked.
 
 ## 4. Listings and sellers
