@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { vehicleClient } from '@/core/api/clients';
 import { ApiError, type VehicleLookup } from '@/core/api/types';
-import { engineFromDecode, findModelsByName } from '@/core/models/matchModels';
+import { engineFromDecode, modelOfUsCar } from '@/core/models/matchModels';
 import type { Powertrain } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
@@ -105,8 +105,7 @@ export default function ConfirmCar() {
 
   // Link to our model database when exactly one generation fits; the engine when the fuel and the engine size
   // NHTSA decoded from the VIN point to exactly one engine.
-  const matches = findModelsByName(d.make, d.model, d.year);
-  const matched = matches.length === 1 ? matches[0] : null;
+  const matched = modelOfUsCar({ ...d, powertrain });
   const engine = matched ? engineFromDecode(matched, powertrain, d.engineDesc) : null;
 
   const save = async () => {

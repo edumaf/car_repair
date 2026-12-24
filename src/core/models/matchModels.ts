@@ -452,6 +452,36 @@ export function findModelsByName(
 }
 
 /**
+ * The page of a car NHTSA decoded (a US car), or null when two generations fit and nothing tells which: then the owner picks.
+ * Out go the ones never sold there (Ford's other Fusion), the ones whose name only starts like it (a Prius isn't a Prius v), and
+ * the ones that never had the engine in the VIN.
+ */
+export function modelOfUsCar(car: {
+  make: string | null;
+  model: string | null;
+  year: number | null;
+  powertrain: Powertrain | null;
+  engineDesc: string | null;
+}): CarModel | null {
+  const { make, model, year } = car;
+  let found = findModelsByName(make, model, year);
+  const narrow = (keep: (m: CarModel) => boolean) => {
+    const left = found.length > 1 ? found.filter(keep) : [];
+    if (left.length) found = left;
+  };
+  narrow((m) => m.markets.some((x) => x === 'us' || x === 'global'));
+  narrow((m) => carsOnPage(m).some((c) => c.model.toLowerCase() === model!.toLowerCase()));
+  const liters = Number(car.engineDesc?.match(/(\d+(?:\.\d+)?)\s*L\b/i)?.[1]);
+  if (liters)
+    narrow((m) =>
+      enginesForPowertrain(m, car.powertrain).some((e) =>
+        (e.name.match(/\d\.\d+/g) ?? []).some((x) => Math.abs(Number(x) - liters) < 0.06),
+      ),
+    );
+  return found.length === 1 ? found[0] : null;
+}
+
+/**
  * "silverado1500" is a Silverado, "es350" an ES, "claclass" a CLA; but "gleclass" is not a "gl" and "glk" isn't either:
  * a short page name only matches when what follows isn't more letters (or is just "class").
  */

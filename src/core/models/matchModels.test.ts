@@ -19,6 +19,7 @@ import {
   otherModelsForMake,
   carsOnPage,
   modelOfCar,
+  modelOfUsCar,
   adviceFor,
 } from './matchModels';
 import { searchAllMakes, searchCars, searchGroups, searchHelp, searchMakes, shorten, typedCar } from './searchCars';
@@ -655,4 +656,50 @@ it('a car whose name says its body has only that one', () => {
   expect(one('BMW', '2 Series Gran Coupe')).toEqual(['sedan']);
   expect(one('Mini', 'Cooper Convertible')).toEqual(['convertible']);
   expect(one('Volkswagen', 'Golf').length).toBeGreaterThan(0);
+});
+
+describe('critics 1-25: cars that were not found, or found as another one', () => {
+  const first = (q: string) => {
+    const { entry, make } = searchCars(q, 30, false, 2026).cars[0] ?? {};
+    return entry ? `${make} ${entry.kind === 'page' ? `${entry.model.model} ${entry.model.generation}` : entry.name.name}` : null;
+  };
+  it.each([
+    ['f150 xlt', /^Ford F-150/], // was "a license plate"
+    ['zoe r110', /^Renault Zoe/],
+    ['odyssey ex-l', /^Honda Odyssey/],
+    ['cr-v ex-l 2015', /^Honda CR-V 4th gen/],
+    ['bmw e30', /^BMW 3 Series E30/],
+    ['bmw 3 series 1988', /^BMW 3 Series E30/],
+    ['w124 300e', /^Mercedes-Benz E-Class W124/],
+    ['mercedes 300 e 1989', /^Mercedes-Benz E-Class W124/],
+    ['mercedes c300e 2020', /^Mercedes-Benz C-Class W205/],
+    ['lc200', /^Toyota Land Cruiser J200/],
+    ['land cruiser 150', /^Toyota Land Cruiser J150/],
+    ['bmw320d', /^BMW 3 Series/],
+    ['passatb6', /^Volkswagen Passat B6/],
+    ['ls 460', /^Lexus LS/],
+  ])('%s', (q, car) => expect(first(q)).toMatch(car));
+
+  it.each(['ab12 cde', 'cj 12 abc', 'b 123 abc', 'M-AB 1234'])('%s is still a number plate', (q) =>
+    expect(searchCars(q, 30, false, 2026).help).toBe('plate'),
+  );
+
+  it('a pasted ad is searched by its first words, and never fills in "My car isn’t listed"', () => {
+    const ad = `Volkswagen Golf 7 ${'very good car, bring your own mechanic, serious buyers only please. '.repeat(60)}`;
+    expect(first(ad)).toMatch(/^Volkswagen Golf/);
+    expect(typedCar(ad)).toEqual({ make: '', model: '', year: '' });
+  });
+
+  const us = (make: string, model: string, year: number, engineDesc: string, powertrain: 'gas' | 'hybrid' = 'gas') => {
+    const m = modelOfUsCar({ make, model, year, engineDesc, powertrain });
+    return m && `${m.model} ${m.generation}`;
+  };
+  it('a US car that fits two pages: by name, by market, by engine, or not at all', () => {
+    expect(us('TOYOTA', 'Prius', 2013, '1.8L', 'hybrid')).toMatch(/^Prius .*30/); // not the Prius v
+    expect(us('TOYOTA', 'Prius v', 2015, '1.8L', 'hybrid')).toMatch(/Prius v/);
+    expect(us('FORD', 'Fusion', 2008, '2.3L')).toBe('Fusion 1st gen (US)'); // Europe had another car of that name
+    expect(us('HONDA', 'CR-V', 2017, '1.5L')).toBe('CR-V 5th gen');
+    // Both generations had this engine that year: better ask than guess.
+    expect(us('HONDA', 'CR-V', 2017, '2.4L')).toBeNull();
+  });
 });

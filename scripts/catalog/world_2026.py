@@ -613,6 +613,7 @@ Series I / II / III | u p | 1950-1985 | 1.6:g, 2.0:g, 2.25:g, 2.6 six:g, 3.5 V8:
     'BMW': '''
 2002 / 1602 | s c | 1966-1977 | 1.6:g, 1.8:g, 2.0:g, 2.0 turbo:g
 3 Series E21 | s | 1975-1983 | 1.6:g, 1.8:g, 2.0:g, 2.3 six:g
+3 Series E30 | s c r e | 1982-1994 | 1.6:g, 1.8:g, 2.0 six:g, 2.3:g, 2.3 six:g, 2.5 six:g, 2.7 six:g, 2.4 diesel:d
 5 Series E12 | s | 1972-1981 | 1.8:g, 2.0:g, 2.5 six:g, 2.8 six:g, 3.0 six:g
 5 Series E28 | s | 1981-1988 | 1.8:g, 2.0 six:g, 2.5 six:g, 2.7 six:g, 2.8 six:g, 3.4 six:g, 2.4 diesel:d
 6 Series E24 | c | 1976-1989 | 2.8 six:g, 3.0 six:g, 3.2 six:g, 3.4 six:g, 3.5 six:g

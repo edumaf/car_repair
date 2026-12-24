@@ -193,7 +193,8 @@
    {"name": "5 Series E12", "body": ["sedan"], "years": [1972, 1981], "engines": [["1.8", "gas"], ["2.0", "gas"], ["2.5 six", "gas"], ["2.8 six", "gas"], ["3.0 six", "gas"]]},
    {"name": "5 Series E28", "body": ["sedan"], "years": [1981, 1988], "engines": [["1.8", "gas"], ["2.0 six", "gas"], ["2.5 six", "gas"], ["2.7 six", "gas"], ["2.8 six", "gas"], ["3.4 six", "gas"], ["2.4 diesel", "diesel"]]},
    {"name": "6 Series E24", "body": ["coupe"], "years": [1976, 1989], "engines": [["2.8 six", "gas"], ["3.0 six", "gas"], ["3.2 six", "gas"], ["3.4 six", "gas"], ["3.5 six", "gas"]]},
-   {"name": "7 Series E23", "body": ["sedan"], "years": [1977, 1986], "engines": [["2.5 six", "gas"], ["2.8 six", "gas"], ["3.0 six", "gas"], ["3.2 six", "gas"], ["3.4 turbo six", "gas"]]}
+   {"name": "7 Series E23", "body": ["sedan"], "years": [1977, 1986], "engines": [["2.5 six", "gas"], ["2.8 six", "gas"], ["3.0 six", "gas"], ["3.2 six", "gas"], ["3.4 turbo six", "gas"]]},
+   {"name": "3 Series E30", "body": ["sedan", "coupe", "convertible", "estate"], "years": [1982, 1994], "engines": [["1.6", "gas"], ["1.8", "gas"], ["2.0 six", "gas"], ["2.3", "gas"], ["2.3 six", "gas"], ["2.5 six", "gas"], ["2.7 six", "gas"], ["2.4 diesel", "diesel"]]}
   ]},
   {"make": "Bugatti", "models": [
    {"name": "Veyron", "body": ["coupe", "convertible"], "years": [2005, 2015], "engines": [["8.0 W16", "gas"]]},

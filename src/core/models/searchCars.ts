@@ -29,6 +29,7 @@ const MAKE_SHORT: Record<string, string> = {
   merc: 'mercedes',
   mb: 'mercedes',
   bmv: 'bmw',
+  bwm: 'bmw',
   beemer: 'bmw',
   bimmer: 'bmw',
   vaz: 'lada',
@@ -49,6 +50,16 @@ const NICKNAMES: readonly [RegExp, string][] = [
   [/\bastonmartin\b/g, 'aston martin'],
   [/\bgelandewagen\b/g, 'g class'],
   [/\bml\b(?! ?\d)/g, 'm class'],
+  // The make and the badge typed as one word: "bmw320d", "audia4".
+  [/^(bmw|bwm|audi|vw|opel|kia|fiat|seat|skoda|volvo|honda|toyota|renault|peugeot|citroen)(?=\d|[a-z]\d)/g, '$1 '],
+  // What owners call their Land Cruiser.
+  [/\b(?:toyota )?lc ?(70|80|90|100|120|150|200|250|300)\b/g, 'toyota land cruiser j$1'],
+  [/\bland cruiser (?:prado )?(80|90|100|120|150|200|250|300)\b/g, 'land cruiser j$1'],
+  [/\bzoe r ?\d{2,3}\b/g, 'zoe'],
+  [/\b(ls|gs|is|rx|gx|lx|es|nx|ct|rc) (\d{3}h?)\b/g, '$1$2'],
+  // "300e", "250 td" of those years: the W124. (Today's 300 e is a hybrid.)
+  [/\b(?:2[0-9]0|300|320|400|500) ?(?:e|d|te|td|ce)\b(?=.*\b(?:198[4-9]|199[0-5])\b)/g, 'w124'],
+  [/\bw124 (?:2[0-9]0|300|320|400|500) ?(?:e|d|te|td|ce)\b/g, 'w124'],
   // The same car under the name of another country.
   [/\b(?:fiat )?egea\b/g, 'fiat tipo'],
   [/\b(?:toyota )?aristo\b/g, 'lexus gs'],
@@ -118,7 +129,7 @@ const DETAIL_WORDS = new Set(
     'rs gti gtd gtc fr si st ss gt opc amg jcw line sline rline nline xline mline m sport style ambition ambiente ' +
     'elegance elegant laurin comfort comfortline highline trendline titanium trend ghia zetec sel se le lx ex sx ' +
     'limited platinum premium luxury business executive cosmo enjoy edition editie full options ' +
-    'laureate prestige avantgarde classic exclusive dynamic dynamique privilege expression initiale bose ' +
+    'xl xlt stx lariat raptor ltz lt slt laramie sr5 trd exl touring laureate prestige avantgarde classic exclusive dynamic dynamique privilege expression initiale bose ' +
     'combi kombi break variant estate avant touring caravan wagon sw sedan berlina limuzina limousine hatchback hatch ' +
     'coupe cabrio cabriolet convertible saloon van duba suv pickup truck usi locuri doors door seats ' +
     'quattro 4x4 4wd awd 2wd fwd rwd 4motion xdrive sdrive 4matic allgrip haldex ' +
@@ -169,6 +180,7 @@ function wordsOf(query: string): string[] {
       .replace(/(\d\.\d) d\b/g, '$1 diesel')
       .replace(/\b(\d{3}) ([dei])\b/g, '$1$2')
       .replace(/\b([a-z])[-\s]?line\b/g, '$1line')
+      .replace(/\bex[-\s]l\b/g, 'exl')
       .replace(/\bplug[-\s]in\b/g, 'plugin')
       .replace(/\bs[-\s]tronic\b/g, 'stronic')
       .replace(/\bd-4d\b/g, 'd4d')
@@ -406,8 +418,10 @@ function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode,
       continue;
     }
     // "golf4", "astra2", "passatb6"
-    const glued = /^([a-z]{3,})(\d|[a-z]?\d{1,3})$/.exec(w);
-    if (glued && free.some((f) => f.x === glued[1]) && free.some((f) => f.x === glued[2] || f.x.startsWith(glued[2]))) {
+    const glued = [/^([a-z]{3,})(\d{1,3})$/, /^([a-z]{3,})([a-z]\d{1,3})$/]
+      .map((re) => re.exec(w))
+      .find((g) => g && free.some((f) => f.x === g[1]) && free.some((f) => f.x.startsWith(g[2])));
+    if (glued) {
       take(glued[1], (x) => x === glued[1]);
       take(glued[2], (x) => x.startsWith(glued[2]));
       continue;
@@ -618,6 +632,8 @@ export function searchHelp(query: string): SearchHelp | null {
   return wordsOf(query).every(saysNothing) ? 'words' : null;
 }
 
+const MAX_SEARCH = 80;
+
 export interface CarSearch {
   makes: string[];
   cars: { make: string; entry: Entry }[];
@@ -657,7 +673,9 @@ function searchVersion(query: string, limit: number, uk: boolean, thisYear: numb
  * What the "which make?" box finds. What was typed exactly comes alone: "supra" is the Toyota, not also the make Cupra;
  * guesses (typing slips, words let go) only when nothing fits, and never for a motorbike or a number plate.
  */
-export function searchCars(query: string, limit = 30, uk = false, thisYear: number = new Date().getFullYear()): CarSearch {
+export function searchCars(typed: string, limit = 30, uk = false, thisYear: number = new Date().getFullYear()): CarSearch {
+  // Somebody pastes a whole ad: the car is in its first words, and a thousand words would freeze the phone.
+  const query = typed.length > MAX_SEARCH ? typed.slice(0, MAX_SEARCH).replace(/\S*$/, '') : typed;
   if (!query.trim()) return { makes: listAllMakes(), cars: [], help: null };
   const version = searchVersion(query, limit, uk, thisYear);
   if (version.length) return { makes: [], cars: version, help: null };
@@ -684,6 +702,7 @@ export function searchCars(query: string, limit = 30, uk = false, thisYear: numb
 /** "My car isn't listed", after a search: the make, model and year as far as they can be told from what was typed. */
 export function typedCar(query: string): { make: string; model: string; year: string } {
   const none = { make: '', model: '', year: '' };
+  if (query.length > MAX_SEARCH) return none; // an ad, not a name
   const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
   if (searchHelp(query)) return none;
   const year = /\b(19[5-9]\d|20[0-3]\d)\b/.exec(query)?.[1] ?? '';

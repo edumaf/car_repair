@@ -12,7 +12,15 @@ import { vehicleClient } from '@/core/api/clients';
 import { europeOfCar } from '@/core/europe/europe';
 import { tr, trGen } from '@/core/i18n/i18n';
 import { manualReport } from '@/core/models/manualReport';
-import { engineOfCar, findModelsByName, isCatalogModel, modelByEntryKey, modelOfCar, problemsFor } from '@/core/models/matchModels';
+import {
+  engineOfCar,
+  findModelsByName,
+  modelOfUsCar,
+  isCatalogModel,
+  modelByEntryKey,
+  modelOfCar,
+  problemsFor,
+} from '@/core/models/matchModels';
 import { formatDate } from '@/core/region';
 import { reportLamps, type LampId } from '@/core/report/lamps';
 import type { Powertrain } from '@/core/types';
@@ -68,9 +76,9 @@ export default function LookScreen() {
     }
     if (!nhtsa.data) return null;
     const d = nhtsa.data.decode;
-    const matches = findModelsByName(d.make, d.model, d.year);
     const report = owners.complaints ? withComplaints(nhtsa.data, owners.complaints) : nhtsa.data;
-    return carOf(report, matches.length === 1 ? matches[0].id : null, p.powertrain ?? d.powertrain);
+    const powertrain = p.powertrain ?? d.powertrain;
+    return carOf(report, modelOfUsCar({ ...d, powertrain })?.id ?? null, powertrain);
   }, [p.make, p.entry, p.powertrain, nhtsa.data, owners.complaints]);
 
   if (official && nhtsa.isPending) return <LoadingState label="Looking up the car with NHTSA…" />;
