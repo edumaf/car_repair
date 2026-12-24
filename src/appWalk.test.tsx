@@ -139,6 +139,7 @@ it('goes from the welcome to a verdict', async () => {
   // Into the inspection before the first paywall is due: it waits for the report, never on top of a check.
   await press('Full check', 2000);
   expect(at()).toMatch(/inspect$/);
+  await pick('Looks OK'); // one answer: now this car has had the free check of the month
   await act(async () => router.back());
   await settle(2000);
   expect(at()).toBe('/paywall');

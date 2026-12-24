@@ -5,6 +5,7 @@ import { useRef } from 'react';
 import { type CarPatch, createCar, deleteCar, getCar, listCars, type NewCar, updateCar } from '@/db/carsRepository';
 import { photosOfCar } from '@/db/answersRepository';
 import { getDb, saveSide } from '@/db/db';
+import { releaseFreeCheck } from '@/db/freeChecks';
 import { deletePhotoFile } from '@/media/photos';
 import { sideOf } from '@/core/side';
 import { getListingDraft, setListingDraft } from '@/state/listingDraft';
@@ -78,6 +79,7 @@ export function useDeleteCar() {
     mutationFn: async (id: string) => {
       const own = (await getCar(getDb(), id))?.photoUri;
       const photos = [...(await photosOfCar(getDb(), id)), ...(own ? [own] : [])];
+      await releaseFreeCheck(getDb(), id);
       await deleteCar(getDb(), id);
       photos.forEach(deletePhotoFile);
     },

@@ -6,13 +6,12 @@ import { useMemo } from 'react';
 import { track } from '@/analytics/analytics';
 import { flattenChecklist, progress } from '@/core/checklist/buildChecklist';
 import { quickEntries } from '@/core/checklist/quickCheck';
-import { freeCheck, monthOf, type FreeChecks } from '@/core/limits';
 import type { Answer } from '@/core/types';
 import { checklistForCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
 import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
-import { META, getMeta, setMeta } from '@/db/appMeta';
 import { carTitle, getCar, type CarRecord } from '@/db/carsRepository';
 import { getDb, saveFlag } from '@/db/db';
+import { startFreeCheck } from '@/db/freeChecks';
 import { inspectionKeys } from '@/hooks/useInspection';
 import { usePremium } from '@/hooks/usePremium';
 import { router } from '@/navigation';
@@ -54,17 +53,13 @@ export function useStartInspection(car: CarRecord | null | undefined) {
     if (!car) return;
     if (!premium) {
       // Free: one car a month (core/limits.ts).
-      const saved = await getMeta(getDb(), META.freeChecks);
-      const used = saved ? (JSON.parse(saved) as FreeChecks) : null;
-      const now = new Date();
-      const { free, takes } = freeCheck(used, car.id, now);
-      if (!free) {
+      const check = await startFreeCheck(getDb(), car.id, new Date());
+      if (!check.free) {
         // Say which car had this month's, so the paywall isn't a surprise.
-        const last = await getCar(getDb(), used!.cars[used!.cars.length - 1]);
+        const last = await getCar(getDb(), check.last);
         router.push({ pathname: '/paywall', params: { placement: 'second_inspection', freeCar: last ? carTitle(last) : '' } });
         return;
       }
-      if (takes) await setMeta(getDb(), META.freeChecks, JSON.stringify({ month: monthOf(now), cars: [...(used?.cars ?? []), car.id] }));
     }
     if (checked === 0) {
       track(mode === 'quick' ? 'quick_check_started' : 'inspection_started', {});
