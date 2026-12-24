@@ -2,7 +2,7 @@ import { assertEquals } from 'jsr:@std/assert@1';
 
 import { supabaseKey } from '../_shared/keys.ts';
 import { makeRevenueCatCheck, passExpiresAt, premiumFromSubscriber } from '../_shared/premium.ts';
-import { FREE_PER_MONTH, makeQuota, PREMIUM_PER_DAY, type Check, type QuotaStore } from '../_shared/quota.ts';
+import { FREE_AI_CHECKS_PER_DAY, FREE_PER_MONTH, freeCeiling, makeQuota, PREMIUM_PER_DAY, type Check, type QuotaStore } from '../_shared/quota.ts';
 import { handleQuota } from './handler.ts';
 
 const auth = () => Promise.resolve('user-1');
@@ -60,6 +60,32 @@ Deno.test('premium: pass entitlement ends after 30 days; annual uses RevenueCat 
   assertEquals(premiumFromSubscriber(undefined, 'premium', pass, NOW).active, false);
 });
 
+Deno.test('premium: a yearly plan bought after a pass counts, although RevenueCat’s entitlement still names the pass', () => {
+  const pass = 'car_hunt_pass_30d';
+  const at = (days: number) => new Date(NOW + days * DAY).toISOString();
+  const both = (annual: Record<string, unknown>) => ({
+    entitlements: { premium: { product_identifier: pass, expires_date: null } },
+    non_subscriptions: { [pass]: [{ purchase_date: at(-60) }] },
+    subscriptions: { pro_annual: annual },
+  });
+  const active = (annual: Record<string, unknown>) => premiumFromSubscriber(both(annual), 'premium', pass, NOW).active;
+  assertEquals(active({ expires_date: at(335), refunded_at: null }), true);
+  assertEquals(active({ expires_date: at(-1), grace_period_expires_date: at(5), refunded_at: null }), true); // card declined: Apple's extra days
+  assertEquals(active({ expires_date: at(-1), refunded_at: null }), false);
+  assertEquals(active({ expires_date: at(335), refunded_at: at(-2) }), false);
+});
+
+Deno.test('premium: a refunded pass ends (RevenueCat takes it off the list)', () => {
+  const refunded = { entitlements: {}, non_subscriptions: {}, subscriptions: {} };
+  assertEquals(premiumFromSubscriber(refunded, 'premium', 'car_hunt_pass_30d', NOW), { active: false, passExpiresAt: null });
+});
+
+Deno.test('the ceiling for free checks: 0 switches them off, nonsense keeps the default', () => {
+  assertEquals(freeCeiling('0'), 0);
+  assertEquals(freeCeiling(' 250 '), 250);
+  for (const bad of [undefined, '', 'lots', '-1', '1e9', '1.5']) assertEquals(freeCeiling(bad), FREE_AI_CHECKS_PER_DAY);
+});
+
 Deno.test('RevenueCat lookup: no key → not premium; HTTP error → null (fail open)', async () => {
   assertEquals(await makeRevenueCatCheck({ secretKey: undefined, entitlement: 'premium' })('u'), { active: false, passExpiresAt: null });
   const failing = makeRevenueCatCheck({
@@ -95,6 +121,20 @@ Deno.test('premium check outage: gates stay open but status does not claim Premi
   const quota = makeQuota({ store: memoryStore(), isPremium: () => Promise.resolve(null), log: quiet });
   assertEquals((await quota.beginListingCheck('user-1', '2026-12-10')).allowed, true);
   assertEquals((await quota.status('user-1', '2026-12-10')).premium, false);
+});
+
+Deno.test('premium check outage: counted under the ceiling of the free checks, and closed when the database is down too', async () => {
+  const unsure: boolean[] = [];
+  const as = (info: { active: boolean; passExpiresAt: null } | null, store: Partial<QuotaStore>) =>
+    makeQuota({ store: { ...memoryStore(), ...store }, isPremium: () => Promise.resolve(info), log: quiet });
+  const watch = {
+    consume: (_u: string, _d: string, _c: Check, _p: boolean, maybe?: boolean) => (unsure.push(!!maybe), Promise.resolve('busy' as const)),
+  };
+  assertEquals(await as(null, watch).beginPhotoCheck('u', '2026-12-10'), { allowed: false, reason: 'busy' });
+  await as({ active: true, passExpiresAt: null }, watch).beginPhotoCheck('u', '2026-12-10');
+  assertEquals(unsure, [true, false]);
+  const down = { consume: () => Promise.reject(new Error('down')) };
+  assertEquals(await as(null, down).beginListingCheck('u', '2026-12-10'), { allowed: false, reason: 'busy' });
 });
 
 Deno.test('all free users together at the ceiling, or the database down: free waits, Premium goes on', async () => {

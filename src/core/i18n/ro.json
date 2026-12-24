@@ -350,6 +350,8 @@
   "Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA). Not affiliated with NHTSA or any manufacturer.": "Date despre rechemări, reclamații și evaluări: U.S. National Highway Traffic Safety Administration (NHTSA). Nu suntem afiliați cu NHTSA sau cu vreun producător.",
   "Recall: {component}": "Rechemare: {component}",
   "Recalls": "Rechemări",
+  "NHTSA didn’t answer everything this time, so there may be more. Pull down to try again.": "De data asta NHTSA nu a răspuns la tot, deci pot fi mai multe. Trage în jos ca să încerci din nou.",
+  "The crash rating couldn’t be loaded right now. Pull down to try again.": "Nota de la testul de impact nu a putut fi încărcată acum. Trage în jos ca să încerci din nou.",
   "Recalls couldn’t be loaded right now. Pull down to try again.": "Rechemările nu au putut fi încărcate acum. Trage în jos ca să încerci din nou.",
   "Recalls unavailable right now": "Rechemările nu sunt disponibile acum",
   "Remove": "Elimină",

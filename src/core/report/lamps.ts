@@ -136,6 +136,7 @@ export function reportLamps({
   let crash: Lamp;
   const stars = us?.safety?.overall ?? null;
   if (!us) crash = usOnly('crash');
+  else if (!stars && us.incomplete?.includes('safety')) crash = { id: 'crash', state: 'off', badge: null, note: 'Couldn’t load' };
   else if (!stars) crash = { id: 'crash', state: 'dim', badge: null, note: 'Not rated' };
   else crash = starsLamp(stars, 'out of 5');
 

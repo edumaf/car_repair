@@ -69,6 +69,43 @@ Deno.test('a report with a part missing is not kept for a week', async () => {
   assertEquals(cache.store.size, 0);
 });
 
+Deno.test('nothing with a part missing is kept: crash rating, names of the car, half a list', async () => {
+  const cache = memoryCache();
+  const ask = async (body: unknown, fails: RegExp) => {
+    const http = (url: string) => {
+      if (fails.test(url)) return Promise.reject(new Error('hiccup'));
+      if (/DecodeVinValues/.test(url)) return Promise.resolve(decode);
+      if (/330I/.test(url)) return Promise.resolve({ results: [{ odiNumber: 1, components: 'ENGINE', summary: 'x' }] });
+      return Promise.resolve({ results: [{ make: 'HONDA', model: 'CIVIC' }] });
+    };
+    return (await handleVehicle(post(body), { authenticate: auth(), http, cache, now: () => 2000, log: quiet })).json();
+  };
+  const rating = await ask({ vin: '2HGFC2F78JH900001' }, /SafetyRatings/);
+  assertEquals([rating.safety, rating.incomplete], [null, ['safety']]);
+  const names = await ask({ vin: '2HGFC2F78JH900001' }, /products\/vehicle\/models.*issueType=c/);
+  assertEquals([names.incomplete, names.complaintsAsk], [['names'], undefined]); // asked under the wrong name it would say "0 complaints"
+  assertEquals(await ask({ action: 'makes', year: 2018 }, /issueType=c/), { makes: ['HONDA'] });
+  assertEquals(await ask({ action: 'models', year: 2018, make: 'HONDA' }, /issueType=r/), { models: ['CIVIC'] });
+  const half = await ask({ action: 'complaints', year: 2018, make: 'BMW', names: ['330I', '3 SERIES'] }, /3%20SERIES/);
+  assertEquals([half.complaints.total, half.complaints.partial], [1, true]);
+  assertEquals(cache.store.size, 0);
+});
+
+Deno.test('a made-up name can’t leave its "nothing found" where another car’s answer belongs', async () => {
+  const cache = memoryCache();
+  const http = (url: string) =>
+    Promise.resolve({ results: /model=PRIUS(%20C)?&/.test(url) ? [{ odiNumber: url.length, components: 'ENGINE', summary: 'x' }] : [] });
+  const total = async (make: string, names: string[]) => {
+    const body = { action: 'complaints', year: 2016, make, names };
+    return (await (await handleVehicle(post(body), { authenticate: auth(), http, cache, now: () => 2000, log: quiet })).json()).complaints.total;
+  };
+  assertEquals(await total('TOYOTA', ['PRIUS|PRIUS C']), 0);
+  assertEquals(await total('TOYOTA', ['PRIUS', 'PRIUS C']), 2);
+  assertEquals(await total('TOYOTA', ['PRİUS', 'PRıUS C']), 0);
+  assertEquals(await total(' Toyota ', ['prius ', 'Prius C']), 2); // the same question: its answer is there already
+  assertEquals(cache.store.size, 3);
+});
+
 Deno.test('expired cache entries are refreshed', async () => {
   const { http, calls } = fakeHttp([[/DecodeVinValues/, decode]]);
   const cache = memoryCache();

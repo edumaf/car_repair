@@ -59,7 +59,7 @@ function withSerial(prefix: string): string {
 async function pickVin(spec: FixtureSpec): Promise<string> {
   if (spec.prefix) return withSerial(spec.prefix);
   const counts = new Map<string, number>();
-  for (const c of await fetchComplaintRows(http, spec.year, spec.make, [spec.model])) {
+  for (const c of (await fetchComplaintRows(http, spec.year, spec.make, [spec.model])).rows) {
     if (typeof c.vin === 'string' && c.vin.length === 11) counts.set(c.vin, (counts.get(c.vin) ?? 0) + 1);
   }
   const candidates = [...counts.entries()]

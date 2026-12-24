@@ -59,8 +59,9 @@ function RecallItem({ recall }: { recall: Recall }) {
 
 const RECALLS_SHOWN = 3;
 
-export function RecallsCard({ recalls }: { recalls: Recall[] | null }) {
+export function RecallsCard({ report }: { report: VehicleReport }) {
   const [all, setAll] = useState(false);
+  const { recalls } = report;
   return (
     <Card>
       {recalls === null ? (
@@ -90,6 +91,11 @@ export function RecallsCard({ recalls }: { recalls: Recall[] | null }) {
           )}
         </>
       )}
+      {recalls && report.incomplete?.includes('names') ? (
+        <AppText variant="caption" tone="muted">
+          NHTSA didn’t answer everything this time, so there may be more. Pull down to try again.
+        </AppText>
+      ) : null}
     </Card>
   );
 }
@@ -171,6 +177,8 @@ export function SafetyCard({ report }: { report: VehicleReport }) {
             {s.overall}/5 overall
           </AppText>
         </View>
+      ) : report.incomplete?.includes('safety') ? (
+        <AppText tone="muted">The crash rating couldn’t be loaded right now. Pull down to try again.</AppText>
       ) : (
         <AppText tone="muted">Not rated by NHTSA for this model year.</AppText>
       )}

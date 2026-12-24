@@ -1,7 +1,7 @@
 // Deno-only wiring for the free limits: Postgres counters through the service role + RevenueCat.
 // Secrets (Supabase → Edge Functions → Secrets):
 //   (the database key comes from Supabase automatically, see keys.ts)
-//   FREE_AI_CHECKS_PER_DAY      default 1000: ceiling for all free users together, against a runaway bill
+//   FREE_AI_CHECKS_PER_DAY      default 1000: ceiling for all free users together, against a runaway bill. 0 switches them off
 //   REVENUECAT_SECRET_KEY       RevenueCat → Project settings → API keys → secret key (v1). Until set, nobody is Premium.
 //   REVENUECAT_ENTITLEMENT      default "premium"
 //   PASS_PRODUCT_ID             default "car_hunt_pass_30d" (the non-renewing 30-day pass, see premium.ts)
@@ -11,7 +11,7 @@ import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.1
 
 import { supabaseKey } from './keys.ts';
 import { makeRevenueCatCheck } from './premium.ts';
-import { FREE_AI_CHECKS_PER_DAY, FREE_PER_MONTH, makeQuota, PREMIUM_PER_DAY, type Counted, type Quota, type QuotaStore } from './quota.ts';
+import { freeCeiling, FREE_PER_MONTH, makeQuota, PREMIUM_PER_DAY, type Counted, type Quota, type QuotaStore } from './quota.ts';
 
 export function serviceClient(): SupabaseClient | null {
   const url = Deno.env.get('SUPABASE_URL');
@@ -26,7 +26,7 @@ function supabaseStore(db: SupabaseClient, freeTotal: number): QuotaStore {
     return data as T;
   };
   return {
-    consume: (userId, day, check, premium) =>
+    consume: (userId, day, check, premium, unsure = false) =>
       rpc<Counted>('consume_check', {
         p_user: userId,
         p_day: day,
@@ -34,7 +34,7 @@ function supabaseStore(db: SupabaseClient, freeTotal: number): QuotaStore {
         p_premium: premium,
         p_daily_limit: PREMIUM_PER_DAY[check],
         p_month_limit: FREE_PER_MONTH[check],
-        p_free_total: freeTotal,
+        p_free_total: premium && !unsure ? null : freeTotal,
       }),
     refund: async (userId, day, check, premium) => {
       await rpc('refund_check', { p_user: userId, p_day: day, p_field: check, p_premium: premium });
@@ -74,7 +74,7 @@ export function makeQuotaFromEnv(log: (fields: Record<string, unknown>) => void)
       .filter(Boolean),
   );
   return makeQuota({
-    store: supabaseStore(db, Number(env('FREE_AI_CHECKS_PER_DAY')) || FREE_AI_CHECKS_PER_DAY),
+    store: supabaseStore(db, freeCeiling(env('FREE_AI_CHECKS_PER_DAY'))),
     isPremium: makeRevenueCatCheck({
       secretKey: env('REVENUECAT_SECRET_KEY'),
       entitlement: env('REVENUECAT_ENTITLEMENT') ?? 'premium',

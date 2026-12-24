@@ -58,7 +58,7 @@ language plpgsql security definer set search_path = public
 as $$
 declare n int;
 begin
-  insert into ai_totals as t (day, free_checks) values ((now() at time zone 'utc')::date, 1)
+  insert into ai_totals as t (day, free_checks) select (now() at time zone 'utc')::date, 1 where p_free_total > 0
   on conflict (day) do update set free_checks = t.free_checks + 1
     where t.free_checks < p_free_total
   returning t.free_checks into n;
@@ -66,7 +66,7 @@ begin
 end $$;
 
 -- One AI check: 'photo_checks', 'vin_reads' or 'listing_checks' (Premium only).
--- Premium: up to p_daily_limit a day (fair use). Free: up to p_month_limit a month, and p_free_total a day for all together.
+-- Premium: up to p_daily_limit a day (fair use); with p_free_total also under the ceiling (RevenueCat didn't say who paid). Free: up to p_month_limit a month, and p_free_total a day for all together.
 -- Returns 'ok' (counted), 'limit' (this user is at the limit) or 'busy' (all free users together are).
 create or replace function public.consume_check(
   p_user uuid, p_day date, p_field text, p_premium boolean, p_daily_limit int, p_month_limit int, p_free_total int
@@ -82,6 +82,11 @@ begin
     raise exception 'unknown check %', p_field;
   end if;
   if p_premium then
+    if p_free_total is not null then
+      execute format('select %I from usage where user_id = $1 and day = $2', p_field) into n using p_user, p_day;
+      if n >= p_daily_limit then return 'limit'; end if;
+      if not count_free_check(p_free_total) then return 'busy'; end if;
+    end if;
     execute format(
       'insert into usage as u (user_id, day, %1$I) values ($1, $2, 1)
        on conflict (user_id, day) do update set %1$I = u.%1$I + 1 where u.%1$I < $3
@@ -139,12 +144,16 @@ as $$
   delete from free_usage where user_id = p_user;
 $$;
 
--- Car lookups are kept 7 days (privacy policy). Called whenever a new one is saved.
+-- Car lookups are kept 7 days (privacy policy), and no more than 20,000 of them, so nobody can fill up the database.
+-- Called whenever a new one is saved.
 create or replace function public.prune_vehicle_cache()
 returns void
 language sql security definer set search_path = public
 as $$
-  delete from vehicle_cache where fetched_at < now() - interval '7 days';
+  delete from vehicle_cache where fetched_at < greatest(
+    now() - interval '7 days',
+    (select fetched_at from vehicle_cache order by fetched_at desc offset 20000 limit 1)
+  );
 $$;
 
 -- App users can't call the helpers; only the service role (Edge Functions) can.

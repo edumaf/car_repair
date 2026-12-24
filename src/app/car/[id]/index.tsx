@@ -409,7 +409,7 @@ export default function CarReport() {
                     : undefined
                 }
               />
-              <RecallsCard recalls={report.recalls} />
+              <RecallsCard report={report} />
             </View>
             <View onLayout={mark.complaints} style={styles.section}>
               <SectionHead

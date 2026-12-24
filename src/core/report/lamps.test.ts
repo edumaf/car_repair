@@ -75,6 +75,11 @@ describe('reportLamps', () => {
     expect(crash(3).state).toBe('lit');
     expect(crash(2).state).toBe('alert');
     expect(crash(null)).toMatchObject({ state: 'dim', note: 'Not rated' });
+    const failed = { ...base, safety: null, incomplete: ['safety' as const] };
+    expect(byId(reportLamps({ report: failed, knownProblems: 0, modelPageMayFit: false })).crash).toMatchObject({
+      state: 'off',
+      note: 'Couldn’t load',
+    });
   });
 
   it('a US car picked by name: the official lamps ask for the VIN', () => {

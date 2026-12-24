@@ -98,7 +98,7 @@ interface Row {
 
 async function evalModel(make: string, model: string, year: number, complaintName = model): Promise<Row> {
   const car = `${year} ${make} ${model}`;
-  const [recalls, complaints] = await Promise.all([
+  const [recalls, { rows: complaints }] = await Promise.all([
     fetchRecalls(http, year, make, [model]),
     fetchComplaintRows(http, year, make, [complaintName]),
   ]);

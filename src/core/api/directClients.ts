@@ -24,6 +24,6 @@ export const directVehicleClient: VehicleClient = {
   getReport: (lookup) =>
     getVehicleReport(getHttp(), 'vin' in lookup ? { vin: lookup.vin } : { ...lookup, powertrain: lookup.powertrainHint }).catch(mapError),
   getComplaints: (ask) => getComplaints(makeHttpGet(fetch, COMPLAINTS_TIMEOUT_MS), ask, COMPLAINT_KEYWORD_GROUPS).catch(mapError),
-  listMakes: (year) => listMakes(getHttp(), year).catch(mapError),
-  listModels: (year, make) => listModels(getHttp(), year, make).catch(mapError),
+  listMakes: async (year) => (await listMakes(getHttp(), year).catch(mapError)).names,
+  listModels: async (year, make) => (await listModels(getHttp(), year, make).catch(mapError)).names,
 };

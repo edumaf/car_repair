@@ -175,8 +175,16 @@ describe('lists', () => {
       [/models.*issueType=r/, { results: [{ model: 'CIVIC' }, { model: 'CR-V' }] }],
       [/models.*issueType=c/, { results: [{ model: 'CIVIC' }, { model: 'CRV' }] }],
     ]);
-    expect(await listMakes(http, 2018)).toEqual(['FORD', 'HONDA', 'TESLA']);
-    expect(await listModels(http, 2018, 'HONDA')).toEqual(['CIVIC', 'CRV']);
+    expect(await listMakes(http, 2018)).toEqual({ names: ['FORD', 'HONDA', 'TESLA'], partial: false });
+    expect(await listModels(http, 2018, 'HONDA')).toEqual({ names: ['CIVIC', 'CRV'], partial: false });
+  });
+
+  it('says so when only one of the two lists came', async () => {
+    const { http } = fakeHttp([
+      [/makes.*issueType=r/, { results: [{ make: 'HONDA' }] }],
+      [/makes.*issueType=c/, new NhtsaError('timeout', 'slow')],
+    ]);
+    expect(await listMakes(http, 2018)).toEqual({ names: ['HONDA'], partial: true });
   });
 
   it('throws when both lists fail', async () => {

@@ -37,25 +37,28 @@ export type VehicleDeps = {
 
 const POWERTRAINS = ['gas', 'diesel', 'hybrid', 'ev'] as const;
 const year = z.number().int().min(1950).max(2100);
+const text = (max: number) => z.string().trim().min(1).max(max);
 const bodySchema = z.union([
   z.object({ action: z.literal('makes'), year }),
-  z.object({ action: z.literal('models'), year, make: z.string().min(1).max(60) }),
+  z.object({ action: z.literal('models'), year, make: text(60) }),
   z.object({
     action: z.literal('complaints'),
     year,
-    make: z.string().min(1).max(60),
-    names: z.array(z.string().min(1).max(80)).min(1).max(MAX_NAMES),
+    make: text(60),
+    names: z.array(text(80)).min(1).max(MAX_NAMES),
   }),
   z.object({ vin: z.string().regex(/^[A-HJ-NPR-Z0-9]{17}$/) }),
-  z.object({ year, make: z.string().min(1).max(60), model: z.string().min(1).max(80), powertrain_hint: z.enum(POWERTRAINS).optional() }),
+  z.object({ year, make: text(60), model: text(80), powertrain_hint: z.enum(POWERTRAINS).optional() }),
 ]);
 
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 }
 
-const norm = (s: string) => s.trim().toUpperCase();
-const complaintsKey = (a: ComplaintsAsk) => `complaints:${a.year}:${norm(a.make)}:${a.names.map(norm).sort().join('|')}`;
+// Two questions share a key only when NHTSA reads them as the same. Anyone may ask, and the answer is kept for everybody: a
+// name made up to look like another car's ("PRIUS|PRIUS C", "mını") must not leave its "nothing found" there.
+const norm = (s: string) => s.replace(/[a-z]+/g, (x) => x.toUpperCase());
+const complaintsKey = (a: ComplaintsAsk) => `complaints:${a.year}:${JSON.stringify([norm(a.make), ...a.names.map(norm).sort()])}`;
 
 export async function handleVehicle(req: Request, deps: VehicleDeps): Promise<Response> {
   const started = Date.now();
@@ -110,38 +113,32 @@ export async function handleVehicle(req: Request, deps: VehicleDeps): Promise<Re
 
   try {
     let payload: unknown;
-    if ('action' in b) {
-      payload =
-        b.action === 'complaints'
-          ? {
-              complaints: await getComplaints(
-                deps.http ?? makeHttpGet(fetch, COMPLAINTS_TIMEOUT_MS),
-                b,
-                complaintGroups as Record<string, string[]>,
-              ),
-            }
-          : b.action === 'makes'
-            ? { makes: await listMakes(http, b.year) }
-            : { models: await listModels(http, b.year, b.make) };
-    } else {
+    /** A part is missing (NHTSA hiccup): this person gets what there is, the next one asks again. */
+    let partial: boolean;
+    if (!('action' in b)) {
       const report = await getVehicleReport(
         http,
         'vin' in b ? { vin: b.vin } : { year: b.year, make: b.make, model: b.model, powertrain: b.powertrain_hint },
         now,
       );
       payload = report;
-      // Don't keep a report with a part missing (NHTSA hiccup) for a week: try again next time.
-      if (report.recalls === null) {
-        log({ key_kind: key.split(':')[0], cache: 'skip_partial', latency_ms: Date.now() - started });
-        return json(200, await complete(report));
-      }
-      await cache.put(key, report).catch((e) => log({ cache: 'put_failed', detail: String(e).slice(0, 120) }));
-      log({ key_kind: key.split(':')[0], cache: 'miss', latency_ms: Date.now() - started });
-      return json(200, await complete(report));
+      partial = report.recalls === null || !!report.incomplete;
+    } else if (b.action === 'complaints') {
+      const complaints = await getComplaints(
+        deps.http ?? makeHttpGet(fetch, COMPLAINTS_TIMEOUT_MS),
+        b,
+        complaintGroups as Record<string, string[]>,
+      );
+      payload = { complaints };
+      partial = !!complaints.partial;
+    } else {
+      const list = await (b.action === 'makes' ? listMakes(http, b.year) : listModels(http, b.year, b.make));
+      payload = { [b.action]: list.names };
+      partial = list.partial;
     }
-    await cache.put(key, payload).catch((e) => log({ cache: 'put_failed', detail: String(e).slice(0, 120) }));
-    log({ key_kind: key.split(':')[0], cache: 'miss', latency_ms: Date.now() - started });
-    return json(200, payload);
+    if (!partial) await cache.put(key, payload).catch((e) => log({ cache: 'put_failed', detail: String(e).slice(0, 120) }));
+    log({ key_kind: key.split(':')[0], cache: partial ? 'skip_partial' : 'miss', latency_ms: Date.now() - started });
+    return json(200, 'action' in b ? payload : await complete(payload as VehicleReport));
   } catch (e) {
     if (e instanceof NhtsaError && e.code === 'not_found') return json(404, { error: 'not_found', message: e.message });
     const timeout = e instanceof NhtsaError && e.code === 'timeout';

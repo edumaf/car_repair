@@ -22,7 +22,7 @@ console.log('migration ok, twice');
 const U = (n) => `00000000-0000-0000-0000-00000000000${n}`;
 const one = async (q, p) => Object.values((await db.query(q, p)).rows[0])[0];
 await db.exec('set role service_role');
-const use = (u, day, f, prem = false, tot = 1000) =>
+const use = (u, day, f, prem = false, tot = prem ? null : 1000) =>
   one('select consume_check($1,$2,$3,$4,$5,10,$6)', [U(u), day, f, prem, f === 'listing_checks' ? 30 : 60, tot]);
 const times = async (n, ...a) => {
   const r = [];
@@ -40,6 +40,20 @@ console.log(
   await times(32, 2, '2026-12-24', 'listing_checks', true),
 );
 console.log('all together at 10:', await use(3, '2026-12-24', 'photo_checks', false, 10));
+console.log(
+  'ceiling reached, Premium:',
+  await use(3, '2026-12-24', 'photo_checks', true),
+  '| maybe Premium (RevenueCat silent):',
+  await use(3, '2026-12-24', 'photo_checks', true, 10),
+);
+await db.exec('delete from ai_totals');
+console.log('ceiling 0, first of the day:', await use(3, '2026-12-24', 'photo_checks', false, 0));
+await db.exec(
+  `insert into vehicle_cache select 'k'||g, '{}', now() - g * interval '1 second' from generate_series(1,20050) g;
+   insert into vehicle_cache values ('old', '{}', now() - interval '8 days')`,
+);
+await db.query('select prune_vehicle_cache()');
+console.log('20,051 lookups kept:', await one('select count(*)::int from vehicle_cache'), '| newest there:', await one("select count(*)::int from vehicle_cache where key='k1'"));
 const st = async (u, d) => JSON.stringify((await db.query('select * from usage_status($1,$2)', [U(u), d])).rows[0]);
 await times(3, 4, '2026-12-24', 'photo_checks');
 for (let i = 0; i < 2; i++) await db.query("select refund_check($1,'2026-12-24','photo_checks',false)", [U(4)]);

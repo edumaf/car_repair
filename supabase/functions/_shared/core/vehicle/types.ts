@@ -52,6 +52,8 @@ export interface ComplaintSummary {
   groups: ComplaintGroupStat[];
   /** Complaints whose components matched none of our groups. */
   ungrouped: number;
+  /** NHTSA didn't answer for one of the car's names: there may be more. */
+  partial?: true;
 }
 
 /** Everything needed to ask NHTSA for the owner complaints of a car: the names it files them under. */
@@ -75,6 +77,11 @@ export interface VehicleReport {
   /** Set while the complaints still have to be asked for: they take NHTSA up to half a minute. */
   complaintsAsk?: ComplaintsAsk;
   safety: SafetyRating | null;
+  /**
+   * What NHTSA didn't answer this time. "names": its list of names for this car, so there may be more recalls. "safety":
+   * the crash rating (null alone means "not rated").
+   */
+  incomplete?: ('names' | 'safety')[];
   /**
    * Where recall/complaint data could come from: "nhtsa" (US-market car) or "none" (other markets: no official
    * source yet, so those sections show "not available for this car's market" instead of "couldn't load").

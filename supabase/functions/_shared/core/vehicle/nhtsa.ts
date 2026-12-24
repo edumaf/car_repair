@@ -108,35 +108,32 @@ export function altModelNames(model: string | null, trim: string | null): string
   return out;
 }
 
-/** Model names NHTSA uses for a make/year, deduped, as NHTSA writes them. (Without "max" it sends the first 10 only.) */
-export async function listModels(http: HttpGet, year: number, make: string): Promise<string[]> {
-  const [r, c] = await Promise.allSettled(
-    ['r', 'c'].map((t) => http(`${API}/products/vehicle/models?modelYear=${year}&make=${q(make)}&issueType=${t}&max=1000`)),
-  );
+/** `partial`: NHTSA answered for the recalls or for the complaints only, so names may be missing. */
+export type NameList = { names: string[]; partial: boolean };
+
+/** Names from NHTSA's two lists (cars with recalls, cars with complaints), deduped, as NHTSA writes them. */
+async function namesFrom(http: HttpGet, field: 'make' | 'model', url: (issueType: 'r' | 'c') => string): Promise<NameList> {
+  const lists = await Promise.allSettled((['r', 'c'] as const).map((t) => http(url(t))));
+  const failed = lists.filter((l) => l.status === 'rejected');
+  if (failed.length === lists.length) throw failed[0].reason;
   const names = new Map<string, string>();
-  for (const res of [r, c]) {
-    if (res.status !== 'fulfilled') continue;
-    for (const row of res.value?.results ?? []) {
-      if (typeof row?.model === 'string' && row.model.trim()) names.set(normName(row.model), row.model.trim());
+  for (const l of lists) {
+    if (l.status !== 'fulfilled') continue;
+    for (const row of l.value?.results ?? []) {
+      const name = typeof row?.[field] === 'string' ? row[field].trim() : '';
+      if (name) names.set(normName(name), name);
     }
   }
-  if (names.size === 0 && r.status === 'rejected' && c.status === 'rejected') throw r.reason;
-  return [...names.values()].sort((a, b) => a.localeCompare(b));
+  return { names: [...names.values()].sort((a, b) => a.localeCompare(b)), partial: failed.length > 0 };
 }
 
+/** Model names NHTSA uses for a make/year. (Without "max" it sends the first 10 only.) */
+export const listModels = (http: HttpGet, year: number, make: string): Promise<NameList> =>
+  namesFrom(http, 'model', (t) => `${API}/products/vehicle/models?modelYear=${year}&make=${q(make)}&issueType=${t}&max=1000`);
+
 /** Makes NHTSA has recall or complaint records for in a model year. */
-export async function listMakes(http: HttpGet, year: number): Promise<string[]> {
-  const [r, c] = await Promise.allSettled(['r', 'c'].map((t) => http(`${API}/products/vehicle/makes?modelYear=${year}&issueType=${t}`)));
-  const names = new Map<string, string>();
-  for (const res of [r, c]) {
-    if (res.status !== 'fulfilled') continue;
-    for (const row of res.value?.results ?? []) {
-      if (typeof row?.make === 'string' && row.make.trim()) names.set(normName(row.make), row.make.trim());
-    }
-  }
-  if (names.size === 0 && r.status === 'rejected' && c.status === 'rejected') throw r.reason;
-  return [...names.values()].sort((a, b) => a.localeCompare(b));
-}
+export const listMakes = (http: HttpGet, year: number): Promise<NameList> =>
+  namesFrom(http, 'make', (t) => `${API}/products/vehicle/makes?modelYear=${year}&issueType=${t}`);
 
 // ---------- NHTSA's names for one car ----------
 
@@ -245,7 +242,13 @@ export async function fetchRecalls(http: HttpGet, year: number, make: string, na
   return normalizeRecalls(rows.flat()); // de-duplicates by campaign
 }
 
-export async function fetchComplaintRows(http: HttpGet, year: number, make: string, names: readonly string[]): Promise<any[]> {
+/** `partial`: one of the names wasn't answered, so there may be more. */
+export async function fetchComplaintRows(
+  http: HttpGet,
+  year: number,
+  make: string,
+  names: readonly string[],
+): Promise<{ rows: any[]; partial: boolean }> {
   const answers = await Promise.allSettled(
     names.map(async (m) => {
       const body = await http(`${API}/complaints/complaintsByVehicle?make=${q(make)}&model=${q(m)}&modelYear=${year}`);
@@ -257,13 +260,14 @@ export async function fetchComplaintRows(http: HttpGet, year: number, make: stri
   if (failed && !rows.length) throw failed.reason; // "none on file" only when every name was answered
   // The same complaint comes back under each of the names we asked for: count it once.
   const seen = new Set<string>();
-  return rows.filter((r) => {
+  const once = rows.filter((r) => {
     const id = r?.odiNumber != null ? String(r.odiNumber) : null;
     if (id === null) return true;
     if (seen.has(id)) return false;
     seen.add(id);
     return true;
   });
+  return { rows: once, partial: !!failed };
 }
 
 /** The owner complaints of a report, asked on their own because NHTSA is so slow with them (`report.complaintsAsk`). */
@@ -272,7 +276,8 @@ export async function getComplaints(
   ask: ComplaintsAsk,
   keywordGroups: Readonly<Record<string, readonly string[]>>,
 ): Promise<ComplaintSummary> {
-  return summarizeComplaints(await fetchComplaintRows(http, ask.year, ask.make, ask.names), keywordGroups);
+  const { rows, partial } = await fetchComplaintRows(http, ask.year, ask.make, ask.names);
+  return { ...summarizeComplaints(rows, keywordGroups), ...(partial ? { partial } : {}) };
 }
 
 /** The first name that was tested; between the cabs of one pickup, the lowest rating (its description says which cab). */
@@ -297,8 +302,9 @@ export type ReportLookup = { vin: string } | { year: number; make: string; model
 
 /**
  * Builds a VehicleReport. Decode failures throw (nothing to show); recalls and ratings load in parallel and become null
- * individually if they fail (partial results are fine, CLAUDE.md §7.1). The owner complaints come later: `complaintsAsk`
- * says what to ask for (getComplaints).
+ * individually if they fail (partial results are fine, CLAUDE.md §7.1; `incomplete` says which). The owner complaints
+ * come later: `complaintsAsk` says what to ask for (getComplaints). Without NHTSA's list of names that would find none for
+ * cars it files under others ("F-150 SUPER CREW"), so then they count as "couldn't be loaded".
  */
 export async function getVehicleReport(http: HttpGet, lookup: ReportLookup, now: () => number = Date.now): Promise<VehicleReport> {
   const decode: VehicleDecode =
@@ -325,18 +331,20 @@ export async function getVehicleReport(http: HttpGet, lookup: ReportLookup, now:
   // VIN lookups: also the names NHTSA files this car under (Mercedes "C300", Lexus "ES 350"); a year/make/model
   // pick already uses NHTSA's own name.
   const alternates = 'vin' in lookup ? altModelNames(decode.model, decode.trim) : [];
-  const list = await listModels(http, year, make).catch(() => [] as string[]);
-  const names = namesToAsk(make, model, alternates, list);
+  const list = await listModels(http, year, make).catch((): NameList => ({ names: [], partial: true }));
+  const names = namesToAsk(make, model, alternates, list.names);
   const [recalls, safety] = await Promise.allSettled([
     fetchRecalls(http, year, make, names.recalls),
     fetchSafety(http, year, make, names.complaints),
   ]);
+  const incomplete = [...(list.partial ? ['names' as const] : []), ...(safety.status === 'rejected' ? ['safety' as const] : [])];
   return {
     decode,
     recalls: recalls.status === 'fulfilled' ? recalls.value : null,
     complaints: null,
-    complaintsAsk: { year, make, names: names.complaints },
+    ...(list.partial ? {} : { complaintsAsk: { year, make, names: names.complaints } }),
     safety: safety.status === 'fulfilled' ? safety.value : null,
+    ...(incomplete.length ? { incomplete } : {}),
     coverage: 'nhtsa',
     fetchedAt: now(),
   };
@@ -349,5 +357,5 @@ export async function getFullReport(
   keywordGroups: Readonly<Record<string, readonly string[]>>,
 ): Promise<VehicleReport> {
   const { complaintsAsk, ...report } = await getVehicleReport(http, lookup);
-  return { ...report, complaints: await getComplaints(http, complaintsAsk!, keywordGroups).catch(() => null) };
+  return { ...report, complaints: complaintsAsk ? await getComplaints(http, complaintsAsk, keywordGroups).catch(() => null) : null };
 }

@@ -5,8 +5,10 @@
 // Premium: fair-use ceilings (60 photo checks / day, 30 listing screenshots / day) stop scripts or shared accounts
 // from running up AI costs. Vehicle reports are free and unlimited (cached, no AI).
 //
-// A paying user must never be blocked by an outage: if RevenueCat or the database can't be reached, Premium requests are
-// allowed and the problem is logged. Free AI checks wait instead ('busy'): uncounted, they'd have no limit at all.
+// A paying user must never be blocked by an outage: if the database can't be reached, Premium requests are allowed and the
+// problem is logged. Free AI checks wait instead ('busy'): uncounted, they'd have no limit at all.
+// If RevenueCat doesn't say who has paid, everybody gets Premium's limits, but under the ceiling of the free checks: asking
+// it too often makes it refuse (HTTP 429), and that must not switch the ceiling off.
 
 export type Check = 'photo_checks' | 'vin_reads' | 'listing_checks';
 export const FREE_PER_MONTH: Record<Check, number> = { photo_checks: 10, vin_reads: 10, listing_checks: 0 };
@@ -14,12 +16,18 @@ export const PREMIUM_PER_DAY: Record<Check, number> = { photo_checks: 60, vin_re
 /** All free users together: a ceiling for the bill if someone makes accounts by the thousand (secret FREE_AI_CHECKS_PER_DAY). */
 export const FREE_AI_CHECKS_PER_DAY = 1000;
 
+/** The secret as a number. 0 switches the free AI checks off; anything that isn't a number leaves the default. */
+export function freeCeiling(secret: string | undefined): number {
+  const s = secret?.trim();
+  return s && /^\d+$/.test(s) ? Number(s) : FREE_AI_CHECKS_PER_DAY;
+}
+
 /** 'ok': counted. 'limit': this user is at the limit. 'busy': all free users together are. */
 export type Counted = 'ok' | 'limit' | 'busy';
 
 export type QuotaStore = {
-  /** `day`: the user's calendar day; the free counters are kept for its month. */
-  consume(userId: string, day: string, check: Check, premium: boolean): Promise<Counted>;
+  /** `day`: the user's calendar day; the free counters are kept for its month. `unsure`: maybe Premium, RevenueCat didn't say. */
+  consume(userId: string, day: string, check: Check, premium: boolean, unsure?: boolean): Promise<Counted>;
   refund(userId: string, day: string, check: Check, premium: boolean): Promise<void>;
   /** `freePhotoChecks`: used this month. */
   status(userId: string, day: string): Promise<{ photoChecksToday: number; freePhotoChecks: number; listingChecksToday: number }>;
@@ -89,13 +97,12 @@ export function makeQuota(opts: {
   log: (fields: Record<string, unknown>) => void;
 }): Quota {
   const { store, log } = opts;
-  const info = async (userId: string): Promise<PremiumInfo & { unknown?: true }> => {
+  const info = async (userId: string): Promise<PremiumInfo & { unknown?: boolean }> => {
     if (opts.testUserIds?.has(userId)) return { active: true, passExpiresAt: null };
     const p = await opts.isPremium(userId);
     if (p === null) log({ quota: 'premium_check_failed' });
     return p ?? { active: true, passExpiresAt: null, unknown: true };
   };
-  const premium = async (userId: string): Promise<boolean> => (await info(userId)).active;
   const failed = (op: string, e: unknown) => log({ quota: 'store_failed', op, detail: String(e).slice(0, 200) });
   const whenDown = (op: string, e: unknown, isPremium: boolean): Gate => {
     failed(op, e);
@@ -107,29 +114,29 @@ export function makeQuota(opts: {
     userId: string,
     day: string,
     check: Check,
-    isPremium: boolean,
+    { active: isPremium, unknown: unsure = false }: PremiumInfo & { unknown?: boolean },
     atLimit: 'paywall' | 'monthly_limit',
   ): Promise<Gate> => {
     try {
-      const counted = await store.consume(userId, day, check, isPremium);
+      const counted = await store.consume(userId, day, check, isPremium, unsure);
       if (counted === 'ok')
         return { allowed: true, refund: () => store.refund(userId, day, check, isPremium).catch((e) => failed(`refund_${check}`, e)) };
       return { allowed: false, reason: counted === 'busy' ? 'busy' : isPremium ? 'daily_limit' : atLimit };
     } catch (e) {
-      return whenDown(`consume_${check}`, e, isPremium);
+      return whenDown(`consume_${check}`, e, isPremium && !unsure);
     }
   };
 
   return {
-    beginPhotoCheck: async (userId, day) => begin(userId, day, 'photo_checks', await premium(userId), 'paywall'),
+    beginPhotoCheck: async (userId, day) => begin(userId, day, 'photo_checks', await info(userId), 'paywall'),
 
     async beginListingCheck(userId, day) {
-      if (!(await premium(userId))) return { allowed: false, reason: 'paywall' };
-      return begin(userId, day, 'listing_checks', true, 'paywall');
+      const p = await info(userId);
+      return p.active ? begin(userId, day, 'listing_checks', p, 'paywall') : { allowed: false, reason: 'paywall' };
     },
 
     // Typing or scanning the VIN is always free, so the end of the free photos isn't a paywall.
-    beginVinRead: async (userId, day) => begin(userId, day, 'vin_reads', await premium(userId), 'monthly_limit'),
+    beginVinRead: async (userId, day) => begin(userId, day, 'vin_reads', await info(userId), 'monthly_limit'),
 
     async status(userId, day) {
       const p = await info(userId);

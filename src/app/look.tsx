@@ -4,7 +4,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { track } from '@/analytics/analytics';
@@ -77,13 +77,25 @@ export default function LookScreen() {
   if (official && nhtsa.isError)
     return <ErrorState title="Couldn’t look up the car" message={errorText(nhtsa.error)} onRetry={() => nhtsa.refetch()} />;
   if (!car) return <ErrorState title="Model not found" message="Go back and pick it from the list." />;
-  return <Look found={car} params={p} owners={owners} />;
+  // Pulling the page down asks NHTSA again (a US model only: the rest is on the phone).
+  const again = official ? { busy: nhtsa.isRefetching, run: () => void nhtsa.refetch() } : null;
+  return <Look found={car} params={p} owners={owners} again={again} />;
 }
 
 type Anchor = 'model' | 'recalls' | 'complaints' | 'inspection' | 'safety';
 const ANCHORS: Anchor[] = ['model', 'recalls', 'complaints', 'inspection', 'safety'];
 
-function Look({ found, params, owners }: { found: LookCar; params: Params; owners: ReturnType<typeof useComplaints> }) {
+function Look({
+  found,
+  params,
+  owners,
+  again,
+}: {
+  found: LookCar;
+  params: Params;
+  owners: ReturnType<typeof useComplaints>;
+  again: { busy: boolean; run: () => void } | null;
+}) {
   const t = useTheme();
   const region = useRegion();
   const [pick, setPick] = useState<{ engineId: string | null; powertrain: Powertrain }>({ engineId: null, powertrain: found.powertrain });
@@ -146,7 +158,10 @@ function Look({ found, params, owners }: { found: LookCar; params: Params; owner
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <ScrollView ref={scroll} contentContainerStyle={styles.content}>
+      <ScrollView
+        ref={scroll}
+        contentContainerStyle={styles.content}
+        refreshControl={again ? <RefreshControl refreshing={again.busy} onRefresh={again.run} tintColor={t.brand} /> : undefined}>
         <ReportCluster
           title={carTitle(car)}
           spec={[page?.generation ? trGen(page.generation) : null, us ? null : years, us ? tr(fuelLabel(car.powertrain, region)) : null]}
@@ -177,7 +192,7 @@ function Look({ found, params, owners }: { found: LookCar; params: Params; owner
                 title="Safety recalls"
                 sub={car.report.recalls?.length ? tr('{n} for this model year', { n: car.report.recalls.length }) : undefined}
               />
-              <RecallsCard recalls={car.report.recalls} />
+              <RecallsCard report={car.report} />
             </View>
             <View onLayout={mark.complaints} style={styles.section}>
               <SectionHead
@@ -186,7 +201,7 @@ function Look({ found, params, owners }: { found: LookCar; params: Params; owner
                 title="Owner complaints"
                 sub="Problem areas owners reported to NHTSA. Tap a bar to read what they wrote."
               />
-              <ProblemAreasCard report={car.report} loading={owners.loading} onRetry={owners.retry} />
+              <ProblemAreasCard report={car.report} loading={owners.loading} onRetry={owners.retry ?? again?.run} />
             </View>
             <View onLayout={mark.safety} style={styles.section}>
               <SectionHead icon="star-outline" color={lamps[3].state === 'good' ? t.go : t.faint} title="Crash test" />
