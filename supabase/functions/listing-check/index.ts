@@ -6,4 +6,4 @@ import { handleListingCheck } from './handler.ts';
 const provider = makeProvider();
 const quota = makeQuotaFromEnv((f) => console.log(JSON.stringify({ fn: 'listing-check', ...f })));
 
-Deno.serve((req) => handleListingCheck(req, { provider, authenticate, quota }));
+Deno.serve((req) => handleListingCheck(req, { provider: quota ? provider : null, authenticate, quota: quota ?? undefined }));

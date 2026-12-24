@@ -2,7 +2,7 @@
 // and when looking up a model.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { getLang, quoted, tr } from '@/core/i18n/i18n';
 import { formatNumber } from '@/core/region';
@@ -94,14 +94,33 @@ export function RecallsCard({ recalls }: { recalls: Recall[] | null }) {
   );
 }
 
-export function ProblemAreasCard({ report }: { report: VehicleReport }) {
+export function ProblemAreasCard({
+  report,
+  loading,
+  onRetry,
+}: {
+  report: VehicleReport;
+  loading?: boolean;
+  onRetry?: (() => void) | null;
+}) {
+  const t = useTheme();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const c = report.complaints;
   const top: ComplaintGroupStat[] = c?.groups.slice(0, 5) ?? [];
   return (
     <Card>
-      {c === null ? (
-        <AppText tone="muted">Complaints couldn’t be loaded right now. Pull down to try again.</AppText>
+      {c === null && loading ? (
+        <View style={styles.loading} accessible accessibilityRole="progressbar" accessibilityLabel={tr('Loading what owners reported…')}>
+          <ActivityIndicator color={t.brand} />
+          <AppText tone="muted" style={{ flex: 1 }}>
+            Loading what owners reported… For a popular car this can take half a minute.
+          </AppText>
+        </View>
+      ) : c === null ? (
+        <>
+          <AppText tone="muted">Complaints couldn’t be loaded right now.</AppText>
+          {onRetry ? <Button label="Try again" kind="secondary" icon="refresh" onPress={onRetry} /> : null}
+        </>
       ) : c.total === 0 ? (
         <AppText>NHTSA has no owner complaints on file for this model year.</AppText>
       ) : (
@@ -162,6 +181,7 @@ export function SafetyCard({ report }: { report: VehicleReport }) {
 const styles = StyleSheet.create({
   recall: { gap: space.sm },
   recallHead: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  loading: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   quote: { fontStyle: 'italic', paddingLeft: space.md },
   stars: { flexDirection: 'row', alignItems: 'center', gap: 2 },
 });

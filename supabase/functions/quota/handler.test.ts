@@ -1,5 +1,6 @@
 import { assertEquals } from 'jsr:@std/assert@1';
 
+import { supabaseKey } from '../_shared/keys.ts';
 import { makeRevenueCatCheck, passExpiresAt, premiumFromSubscriber } from '../_shared/premium.ts';
 import { FREE_PHOTO_CHECKS_TOTAL, makeQuota, type QuotaStore } from '../_shared/quota.ts';
 import { handleQuota } from './handler.ts';
@@ -17,17 +18,17 @@ function memoryStore(): QuotaStore & { free: number; today: number; deleted: str
     today: 0,
     deleted: [] as string[],
     consumePhotoCheck(_u: string, _d: string, premium: boolean) {
-      if (premium ? s.today >= 60 : s.free >= FREE_PHOTO_CHECKS_TOTAL) return Promise.resolve(false);
+      if (premium ? s.today >= 60 : s.free >= FREE_PHOTO_CHECKS_TOTAL) return Promise.resolve('limit' as const);
       s.today += 1;
       if (!premium) s.free += 1;
-      return Promise.resolve(true);
+      return Promise.resolve('ok' as const);
     },
     refundPhotoCheck(_u: string, _d: string, premium: boolean) {
       s.today -= 1;
       if (!premium) s.free -= 1;
       return Promise.resolve();
     },
-    consumeDaily: () => Promise.resolve(true),
+    consumeDaily: () => Promise.resolve('ok' as const),
     status: () => Promise.resolve({ photoChecksToday: s.today, freePhotoChecks: s.free, listingChecksToday: 0 }),
     deleteUser: (u: string) => (s.deleted.push(u), Promise.resolve()),
   };
@@ -94,6 +95,36 @@ Deno.test('premium check outage: gates stay open but status does not claim Premi
   const quota = makeQuota({ store: memoryStore(), isPremium: () => Promise.resolve(null), log: quiet });
   assertEquals((await quota.beginListingCheck('user-1', '2026-12-10')).allowed, true);
   assertEquals((await quota.status('user-1', '2026-12-10')).premium, false);
+});
+
+Deno.test('all free users together at the ceiling, or the database down: free waits, Premium goes on', async () => {
+  const as = (premium: boolean, store: Partial<QuotaStore>) =>
+    makeQuota({
+      store: { ...memoryStore(), ...store },
+      isPremium: () => Promise.resolve({ active: premium, passExpiresAt: null }),
+      log: quiet,
+    });
+  const full = { consumePhotoCheck: () => Promise.resolve('busy' as const), consumeDaily: () => Promise.resolve('busy' as const) };
+  assertEquals(await as(false, full).beginPhotoCheck('u', '2026-12-10'), { allowed: false, reason: 'busy' });
+  assertEquals(await as(false, full).beginVinRead('u', '2026-12-10'), { allowed: false, reason: 'busy' });
+  const down = { consumePhotoCheck: () => Promise.reject(new Error('42501')), consumeDaily: () => Promise.reject(new Error('42501')) };
+  assertEquals(await as(false, down).beginPhotoCheck('u', '2026-12-10'), { allowed: false, reason: 'busy' });
+  assertEquals((await as(true, down).beginPhotoCheck('u', '2026-12-10')).allowed, true);
+  assertEquals((await as(true, down).beginListingCheck('u', '2026-12-10')).allowed, true);
+});
+
+Deno.test('finds the project keys under the old and the new names', () => {
+  const env = (vars: Record<string, string>) => (k: string) => vars[k];
+  assertEquals(supabaseKey('secret', env({ SUPABASE_SERVICE_ROLE_KEY: 'old', SUPABASE_SECRET_KEYS: '{"default":"new"}' })), 'old');
+  assertEquals(supabaseKey('secret', env({ SUPABASE_SECRET_KEYS: '{"default":"sb_secret_1"}' })), 'sb_secret_1');
+  assertEquals(supabaseKey('public', env({ SUPABASE_PUBLISHABLE_KEYS: '{"web":"sb_publishable_1"}' })), 'sb_publishable_1');
+  assertEquals(supabaseKey('secret', env({})), null);
+  assertEquals(supabaseKey('secret', env({ SUPABASE_SECRET_KEYS: 'not json' })), null);
+});
+
+Deno.test('without the database: says so, and never claims the data was deleted', async () => {
+  for (const action of ['status', 'delete_data'])
+    assertEquals((await handleQuota(post({ action }), { authenticate: auth, quota: null, log: quiet })).status, 500);
 });
 
 Deno.test('delete_data deletes the user; bad requests rejected', async () => {

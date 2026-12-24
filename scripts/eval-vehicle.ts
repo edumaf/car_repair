@@ -4,14 +4,14 @@
 //   npm run eval:vehicle            → prints a table and writes docs/eval-vehicle.md
 //
 // For each model: take a real 11-character VIN prefix from NHTSA complaint records, add a made-up serial (check
-// digit recomputed), run the app's full lookup (getVehicleReport, same code as the backend) and compare with the
+// digit recomputed), run the app's full lookup (getFullReport, same code as the backend) and compare with the
 // counts NHTSA returns for its own model name. A VIN lookup that finds fewer recalls than the name lookup means the
 // decoded model name doesn't match NHTSA's records.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { COMPLAINT_KEYWORD_GROUPS } from '../src/core/data/seed';
-import { fetchComplaintRows, fetchRecalls, getVehicleReport, makeHttpGet } from '../src/core/vehicle/nhtsa';
+import { fetchComplaintRows, fetchRecalls, getFullReport, makeHttpGet } from '../src/core/vehicle/nhtsa';
 import { computeCheckDigit } from '../src/core/vin/vin';
 
 /**
@@ -98,7 +98,10 @@ interface Row {
 
 async function evalModel(make: string, model: string, year: number, complaintName = model): Promise<Row> {
   const car = `${year} ${make} ${model}`;
-  const [recalls, complaints] = await Promise.all([fetchRecalls(http, year, make, model), fetchComplaintRows(http, year, make, complaintName)]);
+  const [recalls, complaints] = await Promise.all([
+    fetchRecalls(http, year, make, [model]),
+    fetchComplaintRows(http, year, make, [complaintName]),
+  ]);
   const counts = new Map<string, number>();
   for (const c of complaints) if (typeof c.vin === 'string' && c.vin.length === 11) counts.set(c.vin, (counts.get(c.vin) ?? 0) + 1);
   const prefix = KNOWN_PREFIX[`${make} ${model} ${year}`] ?? [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
@@ -106,7 +109,7 @@ async function evalModel(make: string, model: string, year: number, complaintNam
   if (!prefix) return { ...base, vin: '—', decoded: '—', recallsByVin: null, complaintsByVin: null, rating: '—', verdict: 'NO VIN PREFIX' };
   const vin = withSerial(prefix);
   try {
-    const r = await getVehicleReport(http, { vin }, COMPLAINT_KEYWORD_GROUPS);
+    const r = await getFullReport(http, { vin }, COMPLAINT_KEYWORD_GROUPS);
     const d = r.decode;
     const recallsByVin = r.recalls?.length ?? null;
     const complaintsByVin = r.complaints?.total ?? null;

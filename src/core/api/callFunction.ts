@@ -28,6 +28,8 @@ export function errorFor(name: string, status: number, body: { error?: string } 
       ? new ApiError('not_found', 'No record found for this car.')
       : new ApiError('not_configured', `The ${name} service isn’t available yet.`);
   }
+  // Too many free AI checks today, all users together: the same as a limit for this phone.
+  if (status === 503 && body?.error === 'busy') return new ApiError('daily_limit', 'AI checks are very busy right now. Try again later.');
   if (status === 504) return new ApiError('timeout', 'The check took too long. Try again.');
   if (status >= 500) {
     if (body?.error === 'server_not_configured') return new ApiError('not_configured', 'AI checks aren’t switched on yet.');

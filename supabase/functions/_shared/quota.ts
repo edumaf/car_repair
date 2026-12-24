@@ -5,18 +5,23 @@
 // Premium: fair-use ceilings (60 photo checks / day, 30 listing screenshots / day) stop scripts or shared accounts
 // from running up AI costs. Vehicle reports are free and unlimited (cached, no AI).
 //
-// Availability first: if the database or RevenueCat can't be reached, requests are allowed and the problem is
-// logged. A paying user must never be blocked by an outage.
+// A paying user must never be blocked by an outage: if RevenueCat or the database can't be reached, Premium requests are
+// allowed and the problem is logged. Free AI checks wait instead ('busy'): uncounted, they'd have no limit at all.
 
 export const FREE_PHOTO_CHECKS_TOTAL = 10;
 export const PREMIUM_PHOTO_CHECKS_PER_DAY = 60;
 export const PREMIUM_LISTING_CHECKS_PER_DAY = 30;
 export const VIN_READS_PER_DAY = 10;
+/** All free users together: a ceiling for the bill if someone makes accounts by the thousand (secret FREE_AI_CHECKS_PER_DAY). */
+export const FREE_AI_CHECKS_PER_DAY = 1000;
+
+/** 'ok': counted. 'limit': this user is at the limit. 'busy': all free users together are. */
+export type Counted = 'ok' | 'limit' | 'busy';
 
 export type QuotaStore = {
-  consumePhotoCheck(userId: string, day: string, premium: boolean): Promise<boolean>;
+  consumePhotoCheck(userId: string, day: string, premium: boolean): Promise<Counted>;
   refundPhotoCheck(userId: string, day: string, premium: boolean): Promise<void>;
-  consumeDaily(userId: string, day: string, field: 'listing_checks' | 'vin_reads', limit: number | null): Promise<boolean>;
+  consumeDaily(userId: string, day: string, field: 'listing_checks' | 'vin_reads', limit: number, premium: boolean): Promise<Counted>;
   status(userId: string, day: string): Promise<{ photoChecksToday: number; freePhotoChecks: number; listingChecksToday: number }>;
   /** Deletes every server row for the user and the anonymous account itself. */
   deleteUser(userId: string): Promise<void>;
@@ -26,7 +31,7 @@ export type PremiumInfo = { active: boolean; /** End of the user's 30-day pass(e
 /** The user's Premium state, or null when it couldn't be checked (treated as Premium so payers are never blocked). */
 export type PremiumCheck = (userId: string) => Promise<PremiumInfo | null>;
 
-export type Gate = { allowed: false; reason: 'paywall' | 'daily_limit' } | { allowed: true; refund: () => Promise<void> };
+export type Gate = { allowed: false; reason: 'paywall' | 'daily_limit' | 'busy' } | { allowed: true; refund: () => Promise<void> };
 
 export type QuotaStatus = {
   premium: boolean;
@@ -48,7 +53,7 @@ export type Quota = {
 const noop = () => Promise.resolve();
 const allowed = (): Gate => ({ allowed: true, refund: noop });
 
-/** Used when the database isn't configured (and in handler tests): everything allowed, nothing counted. */
+/** For handler tests: everything allowed, nothing counted. */
 export const allowAllQuota: Quota = {
   beginPhotoCheck: () => Promise.resolve(allowed()),
   beginListingCheck: () => Promise.resolve(allowed()),
@@ -89,43 +94,45 @@ export function makeQuota(opts: {
     return p ?? { active: true, passExpiresAt: null, unknown: true };
   };
   const premium = async (userId: string): Promise<boolean> => (await info(userId)).active;
-  const failOpen = (op: string, e: unknown): Gate => {
-    log({ quota: 'store_failed', op, detail: String(e).slice(0, 200) });
-    return allowed();
+  const failed = (op: string, e: unknown) => log({ quota: 'store_failed', op, detail: String(e).slice(0, 200) });
+  const whenDown = (op: string, e: unknown, isPremium: boolean): Gate => {
+    failed(op, e);
+    return isPremium ? allowed() : { allowed: false, reason: 'busy' };
   };
 
   return {
     async beginPhotoCheck(userId, day) {
       const isPremium = await premium(userId);
       try {
-        const ok = await store.consumePhotoCheck(userId, day, isPremium);
-        if (!ok) return { allowed: false, reason: isPremium ? 'daily_limit' : 'paywall' };
+        const counted = await store.consumePhotoCheck(userId, day, isPremium);
+        if (counted !== 'ok') return { allowed: false, reason: counted === 'busy' ? 'busy' : isPremium ? 'daily_limit' : 'paywall' };
         return {
           allowed: true,
-          refund: () => store.refundPhotoCheck(userId, day, isPremium).catch((e) => void failOpen('refund_photo', e)),
+          refund: () => store.refundPhotoCheck(userId, day, isPremium).catch((e) => failed('refund_photo', e)),
         };
       } catch (e) {
-        return failOpen('consume_photo', e);
+        return whenDown('consume_photo', e, isPremium);
       }
     },
 
     async beginListingCheck(userId, day) {
       if (!(await premium(userId))) return { allowed: false, reason: 'paywall' };
       try {
-        const ok = await store.consumeDaily(userId, day, 'listing_checks', PREMIUM_LISTING_CHECKS_PER_DAY);
-        return ok ? allowed() : { allowed: false, reason: 'daily_limit' };
+        const counted = await store.consumeDaily(userId, day, 'listing_checks', PREMIUM_LISTING_CHECKS_PER_DAY, true);
+        return counted === 'ok' ? allowed() : { allowed: false, reason: 'daily_limit' };
       } catch (e) {
-        return failOpen('consume_listing', e);
+        return whenDown('consume_listing', e, true);
       }
     },
 
     async beginVinRead(userId, day) {
       const isPremium = await premium(userId);
       try {
-        const ok = await store.consumeDaily(userId, day, 'vin_reads', isPremium ? PREMIUM_PHOTO_CHECKS_PER_DAY : VIN_READS_PER_DAY);
-        return ok ? allowed() : { allowed: false, reason: 'daily_limit' };
+        const limit = isPremium ? PREMIUM_PHOTO_CHECKS_PER_DAY : VIN_READS_PER_DAY;
+        const counted = await store.consumeDaily(userId, day, 'vin_reads', limit, isPremium);
+        return counted === 'ok' ? allowed() : { allowed: false, reason: counted === 'busy' ? 'busy' : 'daily_limit' };
       } catch (e) {
-        return failOpen('consume_vin', e);
+        return whenDown('consume_vin', e, isPremium);
       }
     },
 
@@ -135,7 +142,7 @@ export function makeQuota(opts: {
       try {
         s = await store.status(userId, day);
       } catch (e) {
-        failOpen('status', e);
+        failed('status', e);
       }
       return {
         // An unknown state is reported as not Premium: the app keeps its own (RevenueCat SDK) view.

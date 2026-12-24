@@ -1,7 +1,7 @@
 // /listing-check request handling (CLAUDE.md §7.3), separated from Deno.serve so it can be unit-tested with fakes.
 // POST { mode: "listing", images: [1–3 base64 JPEG] } → 200 { extracted_text, fields }       (Premium)
 // POST { mode: "vin_ocr", images: [1 base64 JPEG] }    → 200 { vin: string | null }          (free, daily cap)
-//   402 { error: "quota", paywall: true } | 429 { error: "daily_limit" } | 502/504
+//   402 { error: "quota", paywall: true } | 429 { error: "daily_limit" } | 503 { error: "busy" } | 502/504
 import {
   cleanVin,
   LISTING_JSON_SCHEMA,
@@ -62,6 +62,7 @@ export async function handleListingCheck(req: Request, deps: ListingDeps): Promi
   const gate = r.mode === 'listing' ? await quota.beginListingCheck(userId, day) : await quota.beginVinRead(userId, day);
   if (!gate.allowed) {
     log({ mode: r.mode, error: gate.reason });
+    if (gate.reason === 'busy') return json(503, { error: 'busy' });
     return gate.reason === 'paywall' ? json(402, { error: 'quota', paywall: true }) : json(429, { error: 'daily_limit' });
   }
 

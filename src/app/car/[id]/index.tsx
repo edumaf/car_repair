@@ -47,6 +47,7 @@ import { isMine, resellsCars, stageOf } from '@/core/deal/deal';
 import { MoneyRow } from '@/features/deal/MoneyRow';
 import { CheckStart } from '@/features/inspection/CheckStart';
 import { useCheckProgress, useStartInspection } from '@/features/inspection/useStartInspection';
+import { useComplaints, withComplaints } from '@/hooks/useComplaints';
 import { useFlags } from '@/hooks/useFlags';
 
 /** Official history checks for the region (the UK's MOT); for a US car picked by name, how to see its official data. */
@@ -124,11 +125,18 @@ export default function CarReport() {
     if (y !== undefined) scroll.current?.scrollTo({ y: Math.max(0, y - space.md), animated: true });
   };
   const loaded = !!car.data;
+  // The owner complaints arrive after the rest of the report, and are then kept with the car.
+  const owners = useComplaints(car.data?.report);
+  const saveReport = update.mutate;
+  useEffect(() => {
+    if (owners.complaints && car.data?.report?.complaintsAsk) saveReport({ report: withComplaints(car.data.report, owners.complaints) });
+  }, [owners.complaints, car.data?.report, saveReport]);
 
   // §14: once per opening of the report (counts only, no VIN).
-  const reportFacts = car.data
-    ? `${recallsBucket(car.data.report?.recalls?.length)}|${(car.data.report?.complaints?.total ?? 0) > 0}|${car.data.report?.coverage ?? 'nhtsa'}`
-    : null;
+  const reportFacts =
+    car.data && !owners.loading
+      ? `${recallsBucket(car.data.report?.recalls?.length)}|${(car.data.report?.complaints?.total ?? 0) > 0}|${car.data.report?.coverage ?? 'nhtsa'}`
+      : null;
   useEffect(() => {
     if (!reportFacts) return;
     const [recalls_count, hasComplaints, coverage] = reportFacts.split('|');
@@ -194,6 +202,7 @@ export default function CarReport() {
     europe,
     knownProblems: known ? known.length : null,
     tooNew: !!model?.too_new,
+    complaintsLoading: owners.loading,
     modelPageMayFit: !model && findModelsByName(c.make, c.model, c.year).length > 0,
     decimal: region === 'ro' || region === 'eu' ? ',' : '.',
   });
@@ -408,7 +417,7 @@ export default function CarReport() {
                 title="Owner complaints"
                 sub="Problem areas owners reported to NHTSA. Tap a bar to read what they wrote."
               />
-              <ProblemAreasCard report={report} />
+              <ProblemAreasCard report={report} loading={owners.loading} onRetry={owners.retry ?? refresh} />
             </View>
             <View onLayout={mark.model}>{modelCard}</View>
             <View onLayout={mark.safety} style={styles.section}>

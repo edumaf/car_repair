@@ -39,10 +39,12 @@ export function track<E extends AnalyticsEvent>(event: E, props: AnalyticsEvents
 /** Settings → "Share anonymous usage stats". Saved in app_meta by the caller. */
 export function setAnalyticsOptOut(out: boolean): void {
   optedOut = out;
-  if (out && client) {
-    client.optOut().catch(() => {});
-    client = null;
-  }
+  // PostHog remembers an opt-out by itself, so switching the stats back on has to undo it too.
+  if (out) client?.optOut().catch(() => {});
+  else
+    getClient()
+      ?.optIn()
+      .catch(() => {});
 }
 
 export const analyticsAvailable = (): boolean => Boolean(KEY);

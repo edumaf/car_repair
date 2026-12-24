@@ -65,7 +65,7 @@ Deno.test('a report with a part missing is not kept for a week', async () => {
   };
   const res = await handleVehicle(post({ vin: '2HGFC2F78JH900001' }), { authenticate: auth(), http, cache, now: () => 2000, log: quiet });
   const body = await res.json();
-  assertEquals([body.recalls, body.complaints !== null], [null, true]);
+  assertEquals(body.recalls, null);
   assertEquals(cache.store.size, 0);
 });
 
@@ -98,4 +98,24 @@ Deno.test('unknown VIN → 404; NHTSA down → 502; lists work', async () => {
     log: quiet,
   });
   assertEquals(down.status, 502);
+});
+
+Deno.test('complaints are asked on their own, kept, and go out with the next report of that model', async () => {
+  const { http, calls } = fakeHttp([
+    [/DecodeVinValues/, decode],
+    [/complaintsByVehicle/, { results: [{ odiNumber: 1, components: 'STEERING', summary: 'Heavy.' }] }],
+  ]);
+  const deps = { authenticate: auth(), http, cache: memoryCache(), now: () => 2000, log: quiet };
+  const first = await (await handleVehicle(post({ vin: '2HGFC2F78JH900001' }), deps)).json();
+  assertEquals([first.complaints, first.complaintsAsk.names], [null, ['Civic']]);
+  const asked = await (await handleVehicle(post({ action: 'complaints', ...first.complaintsAsk }), deps)).json();
+  assertEquals(asked.complaints.total, 1);
+  const n = calls.length;
+  // The same car again, and another Civic of that year: nothing left to wait for.
+  const again = await (await handleVehicle(post({ vin: '2HGFC2F78JH900001' }), deps)).json();
+  assertEquals([again.complaints.total, again.complaintsAsk], [1, undefined]);
+  assertEquals(calls.length, n);
+  const other = await (await handleVehicle(post({ vin: '2HGFC2F78JH900002' }), deps)).json();
+  assertEquals([other.complaints.total, other.complaintsAsk], [1, undefined]);
+  assertEquals((await handleVehicle(post({ action: 'complaints', year: 2018, make: 'Honda', names: [] }), deps)).status, 400);
 });

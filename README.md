@@ -91,7 +91,8 @@ Deploy once the Supabase project exists (Supabase CLI, from this folder):
 3. Dashboard → Authentication → Sign In / Providers → turn on **Anonymous sign-ins**
 4. Secrets (Dashboard → Edge Functions → Secrets, never in the app or in git):
    `ANTHROPIC_API_KEY` (or `GEMINI_API_KEY` + `VISION_PROVIDER=gemini`), later `REVENUECAT_SECRET_KEY`;
-   optional `PREMIUM_TEST_USER_IDS` (comma-separated user ids treated as Premium on test phones)
+   optional `PREMIUM_TEST_USER_IDS` (comma-separated user ids treated as Premium on test phones) and `FREE_AI_CHECKS_PER_DAY`
+   (default 1000: all free users together, so a flood of new accounts can't run up the AI bill)
 5. `supabase functions deploy vehicle photo-check listing-check quota`
 6. In `.env.local`: `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` (both public), restart Expo.
 

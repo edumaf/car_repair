@@ -7,6 +7,7 @@ import { aiIsSample } from '@/core/api/mode';
 import { tr } from '@/core/i18n/i18n';
 
 import { errorText, showAlert } from '@/design/alert';
+import { askAi } from '@/features/ai/askAi';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { CarArt } from '@/design/components/CarArt';
@@ -65,7 +66,8 @@ export default function CheckScreen() {
       setReading(false);
     }
   };
-  const askSource = () => {
+  const askSource = async () => {
+    if (!(await askAi())) return;
     // The browser preview has no camera and no multi-button alerts: go straight to the photo library there.
     if (Platform.OS === 'web') return void readVinPhoto('library');
     showAlert('Photo of the VIN', 'Door-jamb sticker or the plate at the base of the windshield.', [

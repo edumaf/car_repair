@@ -16,6 +16,8 @@ type Flags = {
   adding: Side;
   /** The last inspection was started as the quick check: that one comes first next time. */
   quickFirst: boolean;
+  /** May pictures go to the AI company? Null until asked (features/ai/askAi.ts). */
+  aiAllowed: boolean | null;
 };
 
 const flags: Flags = {
@@ -26,6 +28,7 @@ const flags: Flags = {
   side: 'buy',
   adding: 'buy',
   quickFirst: false,
+  aiAllowed: null,
 };
 const listeners = new Set<(f: Flags) => void>();
 

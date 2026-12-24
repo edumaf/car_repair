@@ -1,6 +1,20 @@
 import { COMPLAINT_KEYWORD_GROUPS } from '../data/seed';
 import { displayModel } from './normalize';
-import { NhtsaError, altModelNames, getVehicleReport, listMakes, listModels, makeHttpGet, modelVariants, type HttpGet } from './nhtsa';
+import {
+  NhtsaError,
+  altModelNames,
+  fetchSafety,
+  getComplaints,
+  getFullReport,
+  getVehicleReport,
+  listMakes,
+  listModels,
+  makeHttpGet,
+  modelVariants,
+  nameFamily,
+  namesToAsk,
+  type HttpGet,
+} from './nhtsa';
 
 /** A fake NHTSA: maps URL substrings to responses; records every URL asked for. */
 function fakeHttp(routes: [RegExp, unknown | (() => unknown)][]) {
@@ -98,10 +112,14 @@ describe('getVehicleReport', () => {
       [/SafetyRatings\/modelyear/, { Results: [{ VehicleId: 12345 }] }],
       [/SafetyRatings\/VehicleId\/12345/, { Results: [{ OverallRating: '5', VehicleDescription: '2018 Honda Civic 4 DR FWD' }] }],
     ]);
-    const r = await getVehicleReport(http, { vin: '2HGFC2F78JH900001' }, COMPLAINT_KEYWORD_GROUPS, () => 42);
+    const r = await getVehicleReport(http, { vin: '2HGFC2F78JH900001' }, () => 42);
     expect(r.decode).toMatchObject({ year: 2018, make: 'Honda', model: 'Civic', powertrain: 'gas', vin: '2HGFC2F78JH900001' });
     expect(r.recalls?.map((x) => x.campaign)).toEqual(['20V314000']);
-    expect(r.complaints?.groups).toEqual([{ group: 'steering', count: 1, samples: ['Steering felt heavy.'] }]);
+    // The complaints are asked for on their own: they take NHTSA half a minute.
+    expect(calls.some((u) => u.includes('complaintsByVehicle'))).toBe(false);
+    expect(r).toMatchObject({ complaints: null, complaintsAsk: { year: 2018, make: 'Honda', names: ['Civic'] } });
+    const c = await getComplaints(http, r.complaintsAsk!, COMPLAINT_KEYWORD_GROUPS);
+    expect(c.groups).toEqual([{ group: 'steering', count: 1, samples: ['Steering felt heavy.'] }]);
     expect(r.safety?.overall).toBe(5);
     expect(r.fetchedAt).toBe(42);
     expect(calls.some((u) => u.includes('make=Honda'))).toBe(true);
@@ -109,14 +127,14 @@ describe('getVehicleReport', () => {
 
   it('throws not_found when the VIN does not decode', async () => {
     const { http } = fakeHttp([[/DecodeVinValues/, { Results: [{ ModelYear: '', Make: '', Model: '', ErrorCode: '11' }] }]]);
-    await expect(getVehicleReport(http, { vin: 'XXXXXXXXXXXXXXXXX' }, COMPLAINT_KEYWORD_GROUPS)).rejects.toBeInstanceOf(NhtsaError);
+    await expect(getVehicleReport(http, { vin: 'XXXXXXXXXXXXXXXXX' })).rejects.toBeInstanceOf(NhtsaError);
   });
 
   it('tries model-name variants when the first name returns nothing', async () => {
     const { http, calls } = fakeHttp([
       [/recallsByVehicle.*model=F-150/, { results: [{ NHTSACampaignNumber: '18V894000', Component: 'X' }] }],
     ]);
-    const r = await getVehicleReport(http, { year: 2015, make: 'FORD', model: 'F150' }, COMPLAINT_KEYWORD_GROUPS);
+    const r = await getFullReport(http, { year: 2015, make: 'FORD', model: 'F150' }, COMPLAINT_KEYWORD_GROUPS);
     expect(r.recalls?.map((x) => x.campaign)).toEqual(['18V894000']);
     expect(calls.filter((u) => u.includes('recallsByVehicle')).map((u) => decodeURIComponent(u.split('model=')[1].split('&')[0]))).toEqual([
       'F150',
@@ -131,7 +149,7 @@ describe('getVehicleReport', () => {
       [/products\/vehicle\/models/, { results: [{ model: 'CIVIC SI' }, { model: 'ACCORD' }] }],
       [/recallsByVehicle.*model=CIVIC%20SI/, { results: [{ NHTSACampaignNumber: '19V001000', Component: 'X' }] }],
     ]);
-    const r = await getVehicleReport(http, { year: 2018, make: 'HONDA', model: 'CIVIC' }, COMPLAINT_KEYWORD_GROUPS);
+    const r = await getVehicleReport(http, { year: 2018, make: 'HONDA', model: 'CIVIC' });
     expect(r.recalls?.map((x) => x.campaign)).toEqual(['19V001000']);
     expect(r.decode.model).toBe('Civic');
   });
@@ -142,7 +160,7 @@ describe('getVehicleReport', () => {
       [/complaintsByVehicle/, new NhtsaError('timeout', 'slow')],
       [/products\/vehicle\/models/, new NhtsaError('timeout', 'slow')],
     ]);
-    const r = await getVehicleReport(http, { vin: '2HGFC2F78JH900001' }, COMPLAINT_KEYWORD_GROUPS);
+    const r = await getFullReport(http, { vin: '2HGFC2F78JH900001' }, COMPLAINT_KEYWORD_GROUPS);
     expect(r.complaints).toBeNull();
     expect(r.recalls).toEqual([]);
     expect(r.safety).toBeNull();
@@ -185,7 +203,13 @@ describe('getVehicleReport with names NHTSA files differently', () => {
   const benzDecode = {
     Results: [{ ModelYear: '2016', Make: 'MERCEDES-BENZ', Model: 'C-Class', Trim: 'C300-4M', FuelTypePrimary: 'Gasoline', ErrorCode: '0' }],
   };
-  const recall = (campaign: string) => ({ NHTSACampaignNumber: campaign, Component: 'AIR BAGS', Summary: 's', Consequence: 'c', Remedy: 'r' });
+  const recall = (campaign: string) => ({
+    NHTSACampaignNumber: campaign,
+    Component: 'AIR BAGS',
+    Summary: 's',
+    Consequence: 'c',
+    Remedy: 'r',
+  });
   const complaint = (odi: number) => ({ odiNumber: odi, components: 'ELECTRICAL SYSTEM', summary: 'x', crash: false, fire: false });
 
   it('finds Mercedes recalls filed under the model code from the trim, and merges without double counting', async () => {
@@ -196,16 +220,87 @@ describe('getVehicleReport with names NHTSA files differently', () => {
       [/complaintsByVehicle.*model=C-Class&/, { count: 2, results: [complaint(1), complaint(2)] }],
       [/complaintsByVehicle.*model=C300&/, { count: 1, results: [complaint(2)] }],
     ]);
-    const r = await getVehicleReport(http, { vin: '55SWF4KB7GU900001' }, COMPLAINT_KEYWORD_GROUPS);
+    const r = await getFullReport(http, { vin: '55SWF4KB7GU900001' }, COMPLAINT_KEYWORD_GROUPS);
     expect(r.decode.model).toBe('C-Class');
     expect(r.recalls?.map((x) => x.campaign).sort()).toEqual(['16V001000', '17V002000']);
     expect(r.complaints?.total).toBe(2);
     expect(calls.some((u) => /recallsByVehicle.*model=C300&/.test(u))).toBe(true);
   });
 
-  it('a year/make/model pick uses only NHTSA’s own name', async () => {
-    const { http, calls } = fakeHttp([[/recallsByVehicle/, { count: 1, results: [recall('16V001000')] }]]);
-    await getVehicleReport(http, { year: 2016, make: 'MERCEDES-BENZ', model: 'C300' }, COMPLAINT_KEYWORD_GROUPS);
-    expect(calls.filter((u) => /recallsByVehicle/.test(u)).every((u) => /model=C300&/.test(u))).toBe(true);
+  it('a year/make/model pick uses NHTSA’s own names', async () => {
+    const { http, calls } = fakeHttp([
+      [/products\/vehicle\/models/, { results: [{ model: 'C300' }, { model: 'C-CLASS' }] }],
+      [/recallsByVehicle/, { count: 1, results: [recall('16V001000')] }],
+    ]);
+    await getVehicleReport(http, { year: 2016, make: 'MERCEDES-BENZ', model: 'C300' });
+    expect(calls.filter((u) => /recallsByVehicle/.test(u)).map((u) => /model=([^&]+)/.exec(u)![1])).toEqual(['C300', 'C-CLASS']);
   });
+});
+
+// The lists are NHTSA's own (2026-12-24). An F-150 of 2015 showed no complaints at all: NHTSA has 1,425, by cab.
+describe('nameFamily: how NHTSA files one car', () => {
+  const fam = (make: string, model: string, list: string[]) => nameFamily(make, model, list);
+  it('knows a car by its cab, engine, size or series', () => {
+    const cabs = ['F-150 REGULAR CAB', 'F-150 SUPER CREW', 'F-150 SUPERCAB'];
+    expect(fam('Ford', 'F-150', [...cabs, 'F-250 SD'])).toEqual({ exact: [], same: cabs, near: [] });
+    expect(fam('Toyota', 'Tacoma', ['TACOMA ACCESS CAB', 'TACOMA CREW CAB']).same).toHaveLength(2);
+    expect(fam('Volvo', 'XC90', ['XC90 T5', 'XC90 T8 RECHARGE', 'XC60 T5'])).toEqual({
+      exact: [],
+      same: ['XC90 T5'],
+      near: ['XC90 T8 RECHARGE'],
+    });
+    expect(fam('Tesla', 'Model S', ['MODEL S 75D', 'MODEL S P100D', 'MODEL X 75D']).same).toEqual(['MODEL S 75D', 'MODEL S P100D']);
+    expect(fam('BMW', '330i', ['3 SERIES', '3 SERIES GT', '5 SERIES', 'M3']).exact).toEqual(['3 SERIES']);
+    expect(fam('Audi', 'A4', ['AUDI A4', 'AUDI A4 ALLROAD', 'AUDI A5']).exact).toEqual(['AUDI A4']);
+    expect(fam('Mini', 'Countryman', ['COOPER COUNTRYMAN', 'COOPER S COUNTRYMAN ALL4', 'JCW COUPE'])).toMatchObject({
+      exact: ['COOPER COUNTRYMAN'],
+      same: ['COOPER S COUNTRYMAN ALL4'],
+    });
+  });
+  it.each([
+    ['Land Rover', 'Range Rover', ['RANGE ROVER EVOQUE (5 DOOR)', 'RANGE ROVER SPORT', 'RANGE ROVER VELAR']],
+    ['Mazda', 'CX-3', ['CX-30']],
+    ['Buick', 'Encore', ['ENCORE GX']],
+    ['Fiat', '500L', ['500']],
+    ['Ford', 'Transit', ['TRANSIT CONNECT VAN']],
+    ['Ford', 'F-150', ['F-150 (Super Crew) Lightning BEV']],
+    ['Ram', '1500', ['1500 CLASSIC CREW CAB']],
+    ['Audi', 'TT', ['TTRS']],
+  ])('%s %s is not %j', (make, model, list) => expect(fam(make, model, list)).toEqual({ exact: [], same: [], near: [] }));
+
+  const ask = (make: string, model: string, list: string[], alternates: string[] = []) => namesToAsk(make, model, alternates, list);
+  it('asks for the recalls under every name of the car, and for the slow complaints under one or two', () => {
+    const cabs = ['F-150 REGULAR CAB', 'F-150 SUPER CREW', 'F-150 SUPERCAB'];
+    expect(ask('Ford', 'F-150', ['F-150', ...cabs])).toEqual({
+      recalls: ['F-150', ...cabs],
+      complaints: ['F-150', 'F-150 REGULAR CAB', 'F-150 SUPERCAB'],
+    });
+    expect(ask('Ford', 'F-250', ['F-250 CREW CAB']).recalls).toEqual(['F-250', 'F-250 SD', 'F-250 CREW CAB']);
+    // Its recalls are under "330I", its complaints under "3 SERIES"; one GMC recall says just "SIERRA".
+    expect(ask('BMW', '330i', ['3 SERIES', 'M3']).recalls).toEqual(['330i', '3 SERIES']);
+    expect(ask('Audi', 'A4', ['AUDI A4']).recalls).toEqual(['A4', 'AUDI A4']);
+    expect(ask('GMC', 'Sierra 1500', ['SIERRA 1500']).recalls).toEqual(['SIERRA 1500', 'Sierra']);
+    expect(ask('Mercedes-Benz', 'C300', ['C300', 'C-CLASS']).complaints).toEqual(['C300', 'C-CLASS']);
+    // A hybrid's complaints only when there is nothing nearer.
+    expect(ask('Honda', 'Civic', ['CIVIC', 'CIVIC SI']).complaints).toEqual(['CIVIC']);
+    expect(ask('Toyota', 'Sienna', ['SIENNA HYBRID']).recalls).toEqual(['Sienna', 'SIENNA HYBRID']);
+  });
+});
+
+it('takes the lowest crash rating when the cabs of a pickup differ, and the car’s own when it has one', async () => {
+  const rated = (id: number, stars: string, text: string) => [
+    [new RegExp(`VehicleId/${id}`), { Results: [{ OverallRating: stars, VehicleDescription: text }] }] as [RegExp, unknown],
+  ];
+  const { http } = fakeHttp([
+    ...rated(1, '5', '2018 Ford F-150 Super Crew'),
+    ...rated(2, '4', '2018 Ford F-150 Supercab'),
+    [/model\/F-150%20SUPER%20CREW/, { Results: [{ VehicleId: 1 }] }],
+    [/model\/F-150%20SUPERCAB/, { Results: [{ VehicleId: 2 }] }],
+  ]);
+  expect(await fetchSafety(http, 2018, 'FORD', ['F-150', 'F-150 SUPER CREW', 'F-150 SUPERCAB'])).toEqual({
+    overall: 4,
+    vehicleDescription: '2018 Ford F-150 Supercab',
+  });
+  expect((await fetchSafety(http, 2018, 'FORD', ['F-150 SUPER CREW', 'F-150 SUPERCAB']))?.overall).toBe(5);
+  expect(await fetchSafety(http, 2018, 'FORD', ['F-150'])).toBeNull();
 });

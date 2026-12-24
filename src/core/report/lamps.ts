@@ -34,6 +34,8 @@ export interface LampInput {
   europe?: EuropeData | null;
   /** The car's generation is too new for known problems (model page with too_new). */
   tooNew?: boolean;
+  /** The owner complaints are still on their way (useComplaints). */
+  complaintsLoading?: boolean;
 }
 
 /** 2315 → "2.3k", 12000 → "12k", 950 → "950". */
@@ -83,7 +85,15 @@ function europeLamps(europe: EuropeData, modelPageMayFit: boolean): Lamp[] {
   ];
 }
 
-export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = '.', tooNew = false, europe = null }: LampInput): Lamp[] {
+export function reportLamps({
+  report,
+  knownProblems,
+  modelPageMayFit,
+  decimal = '.',
+  tooNew = false,
+  europe = null,
+  complaintsLoading = false,
+}: LampInput): Lamp[] {
   // The report, only when its recall/complaint/rating data can exist (US-market car).
   const us = report && report.coverage !== 'none' ? report : null;
   const usOnly = (id: LampId): Lamp => ({
@@ -118,7 +128,8 @@ export function reportLamps({ report, knownProblems, modelPageMayFit, decimal = 
 
   let complaints: Lamp;
   if (!us) complaints = usOnly('complaints');
-  else if (us.complaints === null) complaints = { id: 'complaints', state: 'off', badge: null, note: 'Couldn’t load' };
+  else if (us.complaints === null)
+    complaints = { id: 'complaints', state: 'off', badge: null, note: complaintsLoading ? 'Loading…' : 'Couldn’t load' };
   else if (us.complaints.total === 0) complaints = { id: 'complaints', state: 'dim', badge: '0', note: 'None on file' };
   else complaints = { id: 'complaints', state: 'lit', badge: compactCount(us.complaints.total, decimal), note: null };
 

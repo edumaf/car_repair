@@ -3,11 +3,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { paywallHeadline, type PaywallPlacement } from '@/core/limits';
+import { PRIVACY_URL, TERMS_URL } from '@/core/legal';
 import { saveFlag } from '@/db/db';
 import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
@@ -198,6 +199,24 @@ export default function Paywall() {
                   Restore purchases
                 </AppText>
               </Pressable>
+              {PRIVACY_URL && TERMS_URL ? (
+                <View style={styles.legal}>
+                  {[
+                    ['Terms of use', TERMS_URL],
+                    ['Privacy policy', PRIVACY_URL],
+                  ].map(([label, url]) => (
+                    <Pressable
+                      key={label}
+                      accessibilityRole="link"
+                      onPress={() => Linking.openURL(url).catch(() => undefined)}
+                      hitSlop={10}>
+                      <AppText variant="caption" tone="muted" style={{ textDecorationLine: 'underline' }}>
+                        {label}
+                      </AppText>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
               {__DEV__ ? (
                 <AppText variant="caption" tone="faint" align="center">
                   Prices are examples until the store products exist.
@@ -244,5 +263,6 @@ const styles = StyleSheet.create({
   buy: { gap: space.lg },
   buyCompact: { gap: space.sm },
   bottom: { gap: space.sm },
+  legal: { flexDirection: 'row', justifyContent: 'center', gap: space.xl, paddingBottom: space.sm },
   restore: { alignSelf: 'center', minHeight: minTouch, justifyContent: 'center', paddingHorizontal: space.lg },
 });

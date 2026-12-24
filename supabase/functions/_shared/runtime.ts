@@ -7,6 +7,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.118.0';
 
 import { createClaudeProvider } from './claude.ts';
 import { createGeminiProvider } from './gemini.ts';
+import { supabaseKey } from './keys.ts';
 import type { VisionProvider } from './vision.ts';
 
 export const MODEL_TIMEOUT_MS = 20_000;
@@ -40,9 +41,8 @@ export function makeProvider(): VisionProvider | null {
 export async function authenticate(req: Request): Promise<string | null> {
   const token = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
   if (!token) return null;
-  // Any project API key works for verifying a user token; fall back to the key the app sent
-  // (publishable keys) if the legacy anon key isn't in the function's environment.
-  const apiKey = Deno.env.get('SUPABASE_ANON_KEY') || req.headers.get('apikey');
+  // Any project API key works for verifying a user token, also the one the app sent.
+  const apiKey = supabaseKey('public') || req.headers.get('apikey');
   if (!apiKey) return null;
   const supabase = createClient(Deno.env.get('SUPABASE_URL')!, apiKey, {
     auth: { persistSession: false, autoRefreshToken: false },

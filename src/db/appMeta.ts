@@ -21,6 +21,8 @@ export const META = {
   side: 'side',
   /** '1' = the last inspection was started as the quick check. */
   quickFirst: 'quick_first',
+  /** '1' / '0' = pictures may / may not go to the AI company; missing until asked. */
+  aiAllowed: 'ai_allowed',
 } as const;
 
 export async function getMeta(db: SqlDb, key: string): Promise<string | null> {

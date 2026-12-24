@@ -1,11 +1,12 @@
 import Constants from 'expo-constants';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { Switch } from 'react-native';
+import { Linking, Switch } from 'react-native';
 
 import { quotaClient } from '@/core/api/clients';
 import { availableModes, getApiMode, onApiModeChange, type ApiMode } from '@/core/api/mode';
 import { signOutLocal } from '@/core/api/supabase';
+import { PRIVACY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/core/legal';
 import { CHECKLIST_ITEMS, DATA_VERSION, LISTING_FLAGS, REPAIR_COSTS } from '@/core/data/seed';
 import { SELF_CHECK_DISCLAIMER } from '@/core/verdict/strings';
 import { showAlert } from '@/design/alert';
@@ -25,6 +26,7 @@ import { usePremium } from '@/hooks/usePremium';
 import { deleteAllPhotos } from '@/media/photos';
 import { useRegion } from '@/hooks/useRegion';
 import { resetAnalytics, track } from '@/analytics/analytics';
+import { AI_COMPANY } from '@/features/ai/askAi';
 import { useFlags } from '@/hooks/useFlags';
 import { router } from '@/navigation';
 
@@ -145,8 +147,21 @@ function DataCard() {
   return (
     <Card>
       <AppText variant="label" tone="muted">
-        Cars, checks, notes and photos are stored only on this phone. Photos sent for an AI check aren’t kept on our server.
+        Cars, checks, notes and photos are stored only on this phone.
       </AppText>
+      <Row
+        icon="sparkles-outline"
+        title="AI photo checks"
+        subtitle={tr('The pictures you check go to {company}, whose AI reads them. We don’t keep them.', { company: AI_COMPANY })}
+        right={
+          <Switch
+            value={flags.aiAllowed === true}
+            onValueChange={(on) => saveFlag('aiAllowed', on)}
+            trackColor={{ true: t.brand }}
+            accessibilityLabel={tr('AI photo checks')}
+          />
+        }
+      />
       <Row
         icon="stats-chart-outline"
         title="Share anonymous usage stats"
@@ -163,6 +178,18 @@ function DataCard() {
       <Button label="Delete all my data" kind="ghost" icon="trash-outline" onPress={confirm} />
     </Card>
   );
+}
+
+/** The pages Apple asks for; a row appears once its page exists. */
+function LegalRows() {
+  const rows = [
+    { icon: 'lock-closed-outline', title: 'Privacy policy', url: PRIVACY_URL },
+    { icon: 'document-text-outline', title: 'Terms of use', url: TERMS_URL },
+    { icon: 'mail-outline', title: 'Contact us', url: SUPPORT_EMAIL && `mailto:${SUPPORT_EMAIL}` },
+  ] as const;
+  return rows
+    .filter((r) => r.url)
+    .map((r) => <Row key={r.title} icon={r.icon} title={r.title} onPress={() => Linking.openURL(r.url).catch(() => undefined)} />);
 }
 
 /** A group label above a card, like the iPhone's own Settings (no capitals inside the cards). */
@@ -214,6 +241,7 @@ export default function SettingsScreen() {
           Outside the US: recall alerts from the European Commission’s Safety Gate, © European Union. Yearly inspection results contain
           public sector information (DVSA, UK) licensed under the Open Government Licence v3.0.
         </AppText>
+        <LegalRows />
       </Card>
 
       {__DEV__ ? (

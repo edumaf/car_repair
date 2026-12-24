@@ -1,6 +1,6 @@
 import type { PhotoCheckRequest, PhotoCheckResult } from '../photoCheck/types';
 import type { Powertrain } from '../types';
-import type { VehicleReport } from '../vehicle/types';
+import type { ComplaintsAsk, ComplaintSummary, VehicleReport } from '../vehicle/types';
 
 export type ApiErrorCode =
   | 'network'
@@ -48,7 +48,9 @@ export interface QuotaStatus {
 }
 
 export interface VehicleClient {
+  /** Without the owner complaints when they take long: then `complaintsAsk` says what to ask getComplaints. */
   getReport(lookup: VehicleLookup): Promise<VehicleReport>;
+  getComplaints(ask: ComplaintsAsk): Promise<ComplaintSummary>;
   /** Makes with NHTSA records for a model year, as NHTSA writes them (e.g. "HONDA"). */
   listMakes(year: number): Promise<string[]>;
   /** Model names for a make/year, as NHTSA writes them (e.g. "CR-V"). */

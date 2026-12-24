@@ -54,6 +54,13 @@ export interface ComplaintSummary {
   ungrouped: number;
 }
 
+/** Everything needed to ask NHTSA for the owner complaints of a car: the names it files them under. */
+export interface ComplaintsAsk {
+  year: number;
+  make: string;
+  names: string[];
+}
+
 export interface SafetyRating {
   /** NHTSA overall 5-star rating, or null when "Not Rated". */
   overall: number | null;
@@ -65,6 +72,8 @@ export interface VehicleReport {
   /** null = this section couldn't be loaded (partial results are fine, CLAUDE.md §7.1). */
   recalls: Recall[] | null;
   complaints: ComplaintSummary | null;
+  /** Set while the complaints still have to be asked for: they take NHTSA up to half a minute. */
+  complaintsAsk?: ComplaintsAsk;
   safety: SafetyRating | null;
   /**
    * Where recall/complaint data could come from: "nhtsa" (US-market car) or "none" (other markets: no official

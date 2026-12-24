@@ -12,6 +12,7 @@ import type { ListingOverall } from '@/core/listing/matchListingFlags';
 import { cantCheck } from '@/core/listing/onlyLink';
 import { currencyShown } from '@/core/region';
 import { errorText, showAlert } from '@/design/alert';
+import { askAi } from '@/features/ai/askAi';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { TextField } from '@/design/components/TextField';
@@ -59,6 +60,7 @@ export function ListingBox({
       router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } });
       return;
     }
+    if (!(await askAi())) return;
     let uris: string[] = [];
     try {
       uris = await pickScreenshots(3);

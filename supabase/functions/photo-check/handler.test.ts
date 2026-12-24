@@ -37,7 +37,7 @@ function provider(outputs: (string | Error)[]): VisionProvider & { calls: Vision
   };
 }
 
-function countingQuota(allowed = true, reason: 'paywall' | 'daily_limit' = 'paywall'): Quota & { refunds: number } {
+function countingQuota(allowed = true, reason: 'paywall' | 'daily_limit' | 'busy' = 'paywall'): Quota & { refunds: number } {
   const q = {
     ...allowAllQuota,
     refunds: 0,

@@ -1,10 +1,22 @@
 // /vehicle (CLAUDE.md §7.1): NHTSA decode, recalls, complaints and ratings, normalized and cached 7 days.
 // POST { vin } | { year, make, model, powertrain_hint? } | { action: "makes", year } | { action: "models", year, make }
+//      | { action: "complaints", year, make, names }  (slow at NHTSA, so a report says what to ask: complaintsAsk)
 // No AI and no quota: vehicle reports are free (§9). Signed-in (anonymous) users only, to keep out scrapers.
 import { z } from 'zod';
 
 import complaintGroups from '../_shared/core/complaintGroups.json' with { type: 'json' };
-import { getVehicleReport, listMakes, listModels, makeHttpGet, NhtsaError, type HttpGet } from '../_shared/core/vehicle/nhtsa.ts';
+import {
+  COMPLAINTS_TIMEOUT_MS,
+  getComplaints,
+  getVehicleReport,
+  listMakes,
+  listModels,
+  makeHttpGet,
+  MAX_NAMES,
+  NhtsaError,
+  type HttpGet,
+} from '../_shared/core/vehicle/nhtsa.ts';
+import type { ComplaintsAsk, VehicleReport } from '../_shared/core/vehicle/types.ts';
 
 export const CACHE_TTL_MS = 7 * 24 * 3600_000;
 
@@ -28,6 +40,12 @@ const year = z.number().int().min(1950).max(2100);
 const bodySchema = z.union([
   z.object({ action: z.literal('makes'), year }),
   z.object({ action: z.literal('models'), year, make: z.string().min(1).max(60) }),
+  z.object({
+    action: z.literal('complaints'),
+    year,
+    make: z.string().min(1).max(60),
+    names: z.array(z.string().min(1).max(80)).min(1).max(MAX_NAMES),
+  }),
   z.object({ vin: z.string().regex(/^[A-HJ-NPR-Z0-9]{17}$/) }),
   z.object({ year, make: z.string().min(1).max(60), model: z.string().min(1).max(80), powertrain_hint: z.enum(POWERTRAINS).optional() }),
 ]);
@@ -37,6 +55,7 @@ function json(status: number, body: unknown): Response {
 }
 
 const norm = (s: string) => s.trim().toUpperCase();
+const complaintsKey = (a: ComplaintsAsk) => `complaints:${a.year}:${norm(a.make)}:${a.names.map(norm).sort().join('|')}`;
 
 export async function handleVehicle(req: Request, deps: VehicleDeps): Promise<Response> {
   const started = Date.now();
@@ -60,40 +79,65 @@ export async function handleVehicle(req: Request, deps: VehicleDeps): Promise<Re
 
   const key =
     'action' in b
-      ? b.action === 'makes'
-        ? `makes:${b.year}`
-        : `models:${b.year}:${norm(b.make)}`
+      ? b.action === 'complaints'
+        ? complaintsKey(b)
+        : b.action === 'makes'
+          ? `makes:${b.year}`
+          : `models:${b.year}:${norm(b.make)}`
       : 'vin' in b
         ? `vin:${b.vin}`
         : `ymm:${b.year}:${norm(b.make)}:${norm(b.model)}:${b.powertrain_hint ?? ''}`;
 
   // Cache errors never block: NHTSA is the source of truth, the cache only saves time.
-  const cached = await cache.get(key).catch((e) => {
-    log({ cache: 'get_failed', detail: String(e).slice(0, 120) });
-    return null;
-  });
-  if (cached && now() - cached.fetchedAt < CACHE_TTL_MS) {
+  const saved = async (k: string): Promise<unknown> => {
+    const row = await cache.get(k).catch((e) => {
+      log({ cache: 'get_failed', detail: String(e).slice(0, 120) });
+      return null;
+    });
+    return row && now() - row.fetchedAt < CACHE_TTL_MS ? row.payload : null;
+  };
+  /** Someone asked for this model's complaints before: they go out with the report. */
+  const complete = async (report: VehicleReport): Promise<VehicleReport> => {
+    const known =
+      report.complaintsAsk && ((await saved(complaintsKey(report.complaintsAsk))) as { complaints: VehicleReport['complaints'] } | null);
+    return known ? { ...report, complaints: known.complaints, complaintsAsk: undefined } : report;
+  };
+  const cached = await saved(key);
+  if (cached) {
     log({ key_kind: key.split(':')[0], cache: 'hit', latency_ms: Date.now() - started });
-    return json(200, cached.payload);
+    return json(200, 'action' in b ? cached : await complete(cached as VehicleReport));
   }
 
   try {
     let payload: unknown;
     if ('action' in b) {
-      payload = b.action === 'makes' ? { makes: await listMakes(http, b.year) } : { models: await listModels(http, b.year, b.make) };
+      payload =
+        b.action === 'complaints'
+          ? {
+              complaints: await getComplaints(
+                deps.http ?? makeHttpGet(fetch, COMPLAINTS_TIMEOUT_MS),
+                b,
+                complaintGroups as Record<string, string[]>,
+              ),
+            }
+          : b.action === 'makes'
+            ? { makes: await listMakes(http, b.year) }
+            : { models: await listModels(http, b.year, b.make) };
     } else {
       const report = await getVehicleReport(
         http,
         'vin' in b ? { vin: b.vin } : { year: b.year, make: b.make, model: b.model, powertrain: b.powertrain_hint },
-        complaintGroups as Record<string, string[]>,
         now,
       );
       payload = report;
       // Don't keep a report with a part missing (NHTSA hiccup) for a week: try again next time.
-      if (report.recalls === null || report.complaints === null) {
+      if (report.recalls === null) {
         log({ key_kind: key.split(':')[0], cache: 'skip_partial', latency_ms: Date.now() - started });
-        return json(200, payload);
+        return json(200, await complete(report));
       }
+      await cache.put(key, report).catch((e) => log({ cache: 'put_failed', detail: String(e).slice(0, 120) }));
+      log({ key_kind: key.split(':')[0], cache: 'miss', latency_ms: Date.now() - started });
+      return json(200, await complete(report));
     }
     await cache.put(key, payload).catch((e) => log({ cache: 'put_failed', detail: String(e).slice(0, 120) }));
     log({ key_kind: key.split(':')[0], cache: 'miss', latency_ms: Date.now() - started });

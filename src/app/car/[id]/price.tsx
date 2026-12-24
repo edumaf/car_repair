@@ -15,6 +15,7 @@ import { currencyAffix, exampleAmount, formatNumber, money, moneyRange, type Reg
 import type { PricePosition } from '@/core/types';
 import { carTitle } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
+import { askAi } from '@/features/ai/askAi';
 import { AppText } from '@/design/components/AppText';
 import { InfoLine } from '@/design/components/InfoLine';
 import { FormScroll } from '@/design/components/FormScroll';
@@ -88,6 +89,7 @@ export default function PriceCheckScreen() {
 
   // A screenshot of a similar ad → our server reads price / mileage / year → the user checks them and adds it.
   const readScreenshot = async () => {
+    if (!(await askAi())) return;
     let uris: string[] = [];
     try {
       uris = await pickScreenshots(1);

@@ -31,6 +31,7 @@ import { CrashCard, EuRecallsCard, YearlyTestCard } from '@/features/car/EuropeC
 import { ReportCluster } from '@/features/car/ReportCluster';
 import { ProblemAreasCard, RecallsCard, SafetyCard } from '@/features/car/UsReportCards';
 import { ModelCard, type ModelCardCar } from '@/features/model/ModelCard';
+import { useComplaints, withComplaints } from '@/hooks/useComplaints';
 import { useRegion } from '@/hooks/useRegion';
 import { setFlags } from '@/state/appFlags';
 import { router } from '@/navigation';
@@ -57,6 +58,7 @@ export default function LookScreen() {
     enabled: !!official,
     staleTime: 3_600_000,
   });
+  const owners = useComplaints(nhtsa.data);
   const car = useMemo(() => {
     if (p.entry) {
       const model = modelByEntryKey(p.make ?? '', p.entry);
@@ -67,20 +69,21 @@ export default function LookScreen() {
     if (!nhtsa.data) return null;
     const d = nhtsa.data.decode;
     const matches = findModelsByName(d.make, d.model, d.year);
-    return carOf(nhtsa.data, matches.length === 1 ? matches[0].id : null, p.powertrain ?? d.powertrain);
-  }, [p.make, p.entry, p.powertrain, nhtsa.data]);
+    const report = owners.complaints ? withComplaints(nhtsa.data, owners.complaints) : nhtsa.data;
+    return carOf(report, matches.length === 1 ? matches[0].id : null, p.powertrain ?? d.powertrain);
+  }, [p.make, p.entry, p.powertrain, nhtsa.data, owners.complaints]);
 
   if (official && nhtsa.isPending) return <LoadingState label="Looking up the car with NHTSA…" />;
   if (official && nhtsa.isError)
-    return <ErrorState title="Couldn’t reach NHTSA" message={errorText(nhtsa.error)} onRetry={() => nhtsa.refetch()} />;
+    return <ErrorState title="Couldn’t look up the car" message={errorText(nhtsa.error)} onRetry={() => nhtsa.refetch()} />;
   if (!car) return <ErrorState title="Model not found" message="Go back and pick it from the list." />;
-  return <Look found={car} params={p} />;
+  return <Look found={car} params={p} owners={owners} />;
 }
 
 type Anchor = 'model' | 'recalls' | 'complaints' | 'inspection' | 'safety';
 const ANCHORS: Anchor[] = ['model', 'recalls', 'complaints', 'inspection', 'safety'];
 
-function Look({ found, params }: { found: LookCar; params: Params }) {
+function Look({ found, params, owners }: { found: LookCar; params: Params; owners: ReturnType<typeof useComplaints> }) {
   const t = useTheme();
   const region = useRegion();
   const [pick, setPick] = useState<{ engineId: string | null; powertrain: Powertrain }>({ engineId: null, powertrain: found.powertrain });
@@ -117,6 +120,7 @@ function Look({ found, params }: { found: LookCar; params: Params }) {
     europe,
     knownProblems: known ? known.length : null,
     tooNew: !!page?.too_new,
+    complaintsLoading: owners.loading,
     modelPageMayFit: !page && findModelsByName(car.make, car.model, car.year).length > 0,
     decimal: region === 'ro' || region === 'eu' ? ',' : '.',
   });
@@ -182,7 +186,7 @@ function Look({ found, params }: { found: LookCar; params: Params }) {
                 title="Owner complaints"
                 sub="Problem areas owners reported to NHTSA. Tap a bar to read what they wrote."
               />
-              <ProblemAreasCard report={car.report} />
+              <ProblemAreasCard report={car.report} loading={owners.loading} onRetry={owners.retry} />
             </View>
             <View onLayout={mark.safety} style={styles.section}>
               <SectionHead icon="star-outline" color={lamps[3].state === 'good' ? t.go : t.faint} title="Crash test" />

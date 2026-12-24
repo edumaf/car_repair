@@ -84,7 +84,9 @@ Terms of use: <owner's URL> · Privacy policy: <owner's URL>
 ## Categories and age rating
 
 - Primary: **Utilities** · Secondary: **Lifestyle** (alternative primary: Reference)
-- Age rating questionnaire: everything "None" → **4+**. "Unrestricted web access": No (we only open fixed links).
+- Age rating questionnaire: everything "None" or "No" → **4+**. "Unrestricted web access": No (we only open fixed links). The
+  newer questions too: in-app controls No, messaging or chat No, user-generated content No, advertising No, social media No,
+  shared location No, health or wellness topics No, contests or gambling No.
 
 ## App Privacy ("nutrition label") — answers to give in App Store Connect
 
@@ -103,7 +105,8 @@ Data deletion: Settings → Delete all my data (local + server).
 No account or login is needed. To try it: open the app, tap **Check** → **Type the VIN** →
 `1N4AL3AP4DC900001` (a 2013 Nissan Altima) → Look it up → Save. The report shows NHTSA recalls and complaints.
 Tap **Start the inspection** to see the guided checklist; answer a few items and open **See the verdict**.
-AI photo checks need a photo of a real car part (tire, dashboard). Purchases: the 30-day pass is a non-renewing
+AI photo checks need a photo of a real car part (tire, dashboard). Before the first picture is sent, the app names the AI
+company (Anthropic) and asks for permission (guideline 5.1.2(i)); the answer can be changed in Settings. Purchases: the 30-day pass is a non-renewing
 in-app purchase; the yearly plan is an auto-renewable subscription. Restore is on the paywall and in Settings.
 The app does not give mechanical, legal or financial advice: every verdict says to get a professional
 pre-purchase inspection.

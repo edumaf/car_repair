@@ -19,6 +19,7 @@ import { ErrorState, LoadingState } from '@/design/components/States';
 import { space, useTheme } from '@/design/tokens';
 import { CarDetailsForm, newDetails, useDetailsValues } from '@/features/add/CarDetailsForm';
 import { useCars, useCreateCar } from '@/hooks/useCars';
+import { useComplaints, withComplaints } from '@/hooks/useComplaints';
 import { plural } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { track } from '@/analytics/analytics';
@@ -47,6 +48,8 @@ export default function ConfirmCar() {
     enabled: !!lookup,
     staleTime: 3_600_000,
   });
+  // Asked for already here, while they fill in the price: the car's page goes on with the same request.
+  const owners = useComplaints(report.data);
   const cars = useCars();
   const create = useCreateCar();
   const [details, setDetails] = useState(newDetails);
@@ -66,7 +69,7 @@ export default function ConfirmCar() {
     return (
       <View style={{ flex: 1, backgroundColor: t.bg }}>
         <ErrorState
-          title={notFound ? 'We couldn’t find this car' : 'Couldn’t reach NHTSA'}
+          title={notFound ? 'We couldn’t find this car' : 'Couldn’t look up the car'}
           message={e.message}
           onRetry={notFound ? undefined : () => report.refetch()}
         />
@@ -89,7 +92,7 @@ export default function ConfirmCar() {
     );
   }
 
-  const r = report.data;
+  const r = owners.complaints ? withComplaints(report.data, owners.complaints) : report.data;
   const d = r.decode;
   const existing = d.vin ? cars.data?.find((c) => c.vin === d.vin) : undefined;
   const powertrain = p.vin ? d.powertrain : (p.powertrain ?? d.powertrain);
@@ -147,7 +150,9 @@ export default function ConfirmCar() {
           {r.recalls === null ? 'Recalls unavailable right now' : plural(r.recalls.length, '{n} recall', '{n} recalls', '{n} de rechemări')}{' '}
           ·{' '}
           {r.complaints === null
-            ? 'complaints unavailable'
+            ? owners.loading
+              ? 'owner complaints are loading…'
+              : 'complaints unavailable'
             : plural(r.complaints.total, '{n} owner complaint', '{n} owner complaints', '{n} de reclamații de la proprietari')}
         </AppText>
         <AppText variant="caption" tone="muted">

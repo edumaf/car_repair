@@ -1261,5 +1261,21 @@
   "Check the ad": "Verifică anunțul",
   "Scams, hidden damage, missing papers: paste the ad and see its warning signs.": "Țepe, avarii ascunse, acte lipsă: lipește anunțul și vezi semnele de avertizare.",
   "Before you call the seller": "Înainte să-l suni pe vânzător",
-  "That’s too short to check. Paste the whole ad: its description, the price and the mileage.": "E prea puțin ca să verificăm. Lipește tot anunțul: descrierea, prețul și kilometrajul."
+  "That’s too short to check. Paste the whole ad: its description, the price and the mileage.": "E prea puțin ca să verificăm. Lipește tot anunțul: descrierea, prețul și kilometrajul.",
+  "Cars, checks, notes and photos are stored only on this phone.": "Mașinile, verificările, notițele și pozele stau doar pe acest telefon.",
+  "AI photo checks": "Verificare AI a pozelor",
+  "The pictures you check go to {company}, whose AI reads them. We don’t keep them.": "Pozele verificate ajung la {company}, a cărei inteligență artificială le citește. Noi nu le păstrăm.",
+  "Privacy policy": "Politica de confidențialitate",
+  "Terms of use": "Termeni de utilizare",
+  "Contact us": "Scrie-ne",
+  "Turn on AI photo checks": "Pornește verificarea AI a pozelor",
+  "AI checks are very busy right now. Try again later.": "Verificările AI sunt foarte solicitate acum. Încearcă mai târziu.",
+  "Let AI look at your pictures?": "Lași AI-ul să se uite la pozele tale?",
+  "Allow": "Permite",
+  "The app sends the picture through our server to {company}, whose AI reads it. The location is removed first and we don’t keep the picture. You can change this in Settings.": "Aplicația trimite poza prin serverul nostru la {company}, a cărei inteligență artificială o citește. Locația e ștearsă înainte, iar noi nu păstrăm poza. Poți schimba asta din Setări.",
+  "Loading what owners reported…": "Se încarcă ce au raportat proprietarii…",
+  "Loading what owners reported… For a popular car this can take half a minute.": "Se încarcă ce au raportat proprietarii… La o mașină populară poate dura jumătate de minut.",
+  "Complaints couldn’t be loaded right now.": "Reclamațiile nu au putut fi încărcate acum.",
+  "owner complaints are loading…": "reclamațiile proprietarilor se încarcă…",
+  "Couldn’t look up the car": "Nu am putut căuta mașina"
 }

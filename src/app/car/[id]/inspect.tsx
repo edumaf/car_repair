@@ -32,6 +32,8 @@ import { confirmedAnswers, type AnswerRecord, type PhotoCheckRecord } from '@/db
 import { AnswerBar } from '@/design/components/AnswerBar';
 import type { CarRecord } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
+import { askAi } from '@/features/ai/askAi';
+import { useFlags } from '@/hooks/useFlags';
 import { AppText } from '@/design/components/AppText';
 import { SECTION_ZONE, WalkaroundMap } from '@/design/components/WalkaroundMap';
 import { Button } from '@/design/components/Button';
@@ -361,14 +363,19 @@ function ItemCard({
       },
     );
 
+  // Said no to sending pictures to the AI: photos are only kept with the check.
+  const { aiAllowed } = useFlags();
+  const aiCheck = aiAllowed === false ? null : item.photo_check;
+
   const addPhoto = async (source: PhotoSource) => {
     try {
+      const photoCheck = aiCheck && (await askAi()) ? aiCheck : null;
       const uri = await capturePhoto(source, item.id);
       if (!uri) return;
       // Free tier: 10 AI photo checks per free inspection; the photo is always saved.
       const allowAi = canRunPhotoCheck(premium, inspection.photoChecks.data?.length ?? 0);
-      runPhoto(uri, allowAi ? item.photo_check : null);
-      if (item.photo_check && !allowAi) router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
+      runPhoto(uri, allowAi ? photoCheck : null);
+      if (photoCheck && !allowAi) router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
     } catch (e) {
       showAlert(
         e instanceof PhotoPermissionError ? 'Permission needed' : 'Couldn’t add the photo',
@@ -477,12 +484,12 @@ function ItemCard({
       <View style={styles.photoButtons}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={tr(item.photo_check ? 'Take photo · AI check' : 'Take photo')}
+          accessibilityLabel={tr(aiCheck ? 'Take photo · AI check' : 'Take photo')}
           onPress={() => addPhoto('camera')}
           style={[styles.photoBtn, { borderColor: t.borderStrong }]}>
           <Ionicons name="camera-outline" size={18} color={t.brand} />
           <AppText variant="label" tone="brand">
-            {item.photo_check ? 'Take photo · AI check' : 'Take photo'}
+            {aiCheck ? 'Take photo · AI check' : 'Take photo'}
           </AppText>
         </Pressable>
         <Pressable
@@ -493,9 +500,17 @@ function ItemCard({
           <Ionicons name="images-outline" size={18} color={t.brand} />
         </Pressable>
       </View>
+      {item.photo_check && !aiCheck ? (
+        <Pressable accessibilityRole="button" onPress={askAi} style={styles.addNote}>
+          <Ionicons name="sparkles-outline" size={18} color={t.brand} />
+          <AppText variant="label" tone="brand">
+            Turn on AI photo checks
+          </AppText>
+        </Pressable>
+      ) : null}
       {busy ? (
         <AppText variant="caption" tone="muted">
-          {item.photo_check ? 'Checking the photo…' : 'Saving…'}
+          {inspection.photo.variables?.photoType ? 'Checking the photo…' : 'Saving…'}
         </AppText>
       ) : null}
       {failed ? (
