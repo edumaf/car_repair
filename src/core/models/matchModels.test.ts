@@ -539,6 +539,15 @@ describe('every generation since 1992 (owner, 2026-12-21)', () => {
   });
 });
 
+it('finds a car by a generation number we don’t use, and by its later name', () => {
+  const names = (q: string) =>
+    searchCars(q, 30, false, 2026).cars.map(({ entry }) => (entry.kind === 'page' ? entry.model.model : entry.name.name));
+  expect(names('yaris 2')[0]).toBe('Yaris');
+  expect(names('yaris 2')).not.toContain('Carisma');
+  expect(names('demio 2012')).toEqual(['Mazda2']);
+  expect(names('demio')).toEqual(['Demio']);
+});
+
 // The specialists (2026-12-24): common engines that couldn't be picked, only "Not sure".
 it.each([
   ['golf 4 1.4', 'Golf Mk4'],

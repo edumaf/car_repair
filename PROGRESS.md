@@ -23,17 +23,17 @@
 > - Crystal Check (edumaf/crystal_app) has priority if Apple asks for fixes.
 > ```
 
-Last updated: **2026-12-23** (final sweep, 9 rounds: every screen polished, cars from 1992 to 2026; PR
+Last updated: **2026-12-24** (final sweep, 11 rounds: every screen polished, cars from 1992 to 2026; PR
 edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-12-21: interface pass
 (dashboard car report, PR #7). 2026-12-20: phone test finished, PRs #2 → #6 merged. 2026-12-08: parts, every car pickable.
 
 ## ▶ NEXT CHAT: START HERE
 
-**State (2026-12-23):**
+**State (2026-12-24):**
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 10, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **1,104 Jest tests**, 24 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 11, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **1,137 Jest tests**, 28 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
   (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
   check EN + RO, light + dark, iPhone SE + Pro Max.
@@ -610,6 +610,34 @@ the fixed app. Fixed from what they found:
   string. Listing check now matches Romanian OLX/Autovit phrases with or without diacritics.
 - App icon + splash (white car with a green check on blue).
 
+**Round 11 (2026-12-24, owner: "one more round with 100 critics for absolutely everything, then we test, set up the accounts
+and launch"):** the critics (played by Claude) went where round 10 didn't: the real server code, launch rules, facts.
+- **NHTSA (US cars), found by running the real server code:**
+  - Complaints of a popular car take NHTSA 12 to 25 s, every time, and we gave up after 10 s: most popular cars showed
+    "Couldn't load". They now load on their own (`complaintsAsk` → `getComplaints`, `hooks/useComplaints.ts`); the rest of the
+    report shows in 2 to 5 s. They are saved with the car, and kept 7 days on the server.
+  - NHTSA files pickups by cab ("F-150 SUPER CREW"), some BMWs as "3 SERIES", Audis as "AUDI A4", heavy Fords as "F-250 SD":
+    a 2015 F-150 showed **0 complaints instead of 1,425**. `nameFamily` / `namesToAsk` in `core/vehicle/nhtsa.ts` ask under every
+    name of the car, never another model's (Evoque isn't Range Rover). 41/41 cars OK (`npm run eval:vehicle`).
+  - Its model lists send only 10 names unless asked for more (`max=1000`): Honda 2018 had no CR-V.
+- **Server:** new Supabase projects give nobody rights on new tables, not even the service role: the migration grants them now
+  (tested on a real Postgres set up like a new project; app users blocked everywhere). Old lookups are really deleted after
+  7 days. New ceiling `FREE_AI_CHECKS_PER_DAY` (1000, all free users together) against a runaway AI bill. Without its database
+  the AI stays off, and "delete my data" never claims success. Works with Supabase's new key names (`_shared/keys.ts`).
+- **App Store rules:** the app names the AI company and asks before the first picture is sent (guideline 5.1.2(i),
+  `features/ai/askAi.ts`; Settings → AI photo checks). Usage stats are off in the EU / UK until switched on. Privacy, terms and
+  support links appear once their pages exist. **`npm run release-check`** lists what is missing for the store build, and a
+  production build on Expo stops while something is.
+- **Cars:** 173 engines added to 86 popular pages that only offered a few (Golf 4 1.4, Passat B5 1.6, A4 B6 2.4, E500...): the
+  oldest pages had holes, the newer ones didn't. AI-drafted like the rest: **mechanic review**. "octavia 1" finds the 1st gen.
+- **Codes:** 195 → 376 (other bank, sensor, cylinder or signal of the same families), in Romanian too.
+- **Small:** welcome headline ran off a 320 pt screen in Romanian; an unknown link opened Expo's own page (now the garage);
+  a price of 0 is no price; "a noise in reverse" offers the gearbox first; checks keep their order if complaints arrive
+  during an inspection; the car search is 3.5 times faster (same results on 928 searches), and finds "demio 2012".
+- **Checked:** 114 walks, the 34 fault flows in EN + RO on a 320 pt screen, 8 rounds of random tapping, screen-reader names on
+  every page, the live mode against the real server code (working, down, garbage answers, lost account). Purchases, the real AI
+  and a real phone are **not** tested: they need the accounts.
+
 ## What exists today
 
 **"Night road" look (2026-11-17, owner asked for a more distinctive, attractive design)**
@@ -890,7 +918,8 @@ Expo Go fully on the phone and scan the QR code.
 **With the owner, in this order, one step at a time:**
 1. **Phone test T** (PROGRESS above) → merge PR #7, then PR #8 (base changed to `main`).
 2. **Supabase:** owner creates the project (supabase.com, region EU) → README "Backend": `supabase login`, `link`,
-   `db push`, Anonymous sign-ins on, secret `ANTHROPIC_API_KEY` (owner pastes it in the dashboard, never in chat),
+   `db push` (creates tables, rights and counters), Anonymous sign-ins on, secret `ANTHROPIC_API_KEY` (owner pastes it in the
+   dashboard, never in chat), a monthly spending limit on the AI account,
    `functions deploy`, `.env.local` with URL + anon key → app switches to Live → check a real VIN photo, a photo check,
    listing screenshots.
 3. **App name + bundle ID** (needed by App Store Connect and RevenueCat).
@@ -898,7 +927,9 @@ Expo Go fully on the phone and scan the QR code.
    trial yes/no) → reuse Crystal Check's RevenueCat module (attach `edumaf/crystal_app` read-only) → real purchases,
    restore, pass-expiry reminder; `REVENUECAT_SECRET_KEY` as a Supabase secret.
 5. **Expo account** → `eas login` → install `expo-dev-client` → development build on the iPhone → sandbox purchase.
-6. Privacy/terms pages + support email → paywall links; share card with the app name; App Store screenshots.
+6. Privacy/terms pages + support email → `EXPO_PUBLIC_PRIVACY_URL`, `_TERMS_URL`, `_SUPPORT_EMAIL`; share card with the app
+   name; App Store screenshots.
+7. `npm run release-check` until everything has a ✓ → production build → TestFlight → submit.
 
 Later: mechanic review (`docs/mechanic-review-newer-cars.md` first), PostHog key (optional), problems for the 145
 `not_listed` pages once a mechanic can confirm them, and pages for the 78 models without one, by demand.

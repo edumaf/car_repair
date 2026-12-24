@@ -185,6 +185,10 @@ interface Searchable {
   /** Words of the model name, then of the generation ("3", "series" · "e90", "e91"). */
   name: string[];
   generation: string[];
+  /** Everything a typed word can stand for: name and generation, "Mk6" as "6" too. */
+  own: string[];
+  /** Its generations are counted: "2nd gen". */
+  numbered: boolean;
   engines: {
     fuel: Engine['fuel'];
     sizes: Set<number>;
@@ -233,7 +237,10 @@ function searchableOf(e: Entry): Searchable {
       words.push(...(b ? BMW_BADGES.filter((n) => n >= Number(a) && n <= Number(b)).map((n) => `${n}${y}`) : x ? [`${a}${x}`] : []));
     return { fuel, sizes: new Set(sizesIn(s)), words: new Set(words), badges: badgesIn(s) };
   });
-  const out = { key: modelKey(name), name: split(name), generation, engines };
+  const words = split(name);
+  const own = [...words, ...words.flatMap(mkNumber), ...generation];
+  const numbered = generation.some((x) => /^\d+(?:st|nd|rd|th)$/.test(x));
+  const out = { key: modelKey(name), name: words, generation, own, numbered, engines };
   known.set(e, out);
   return out;
 }
@@ -318,6 +325,18 @@ interface Hit {
   page: boolean;
 }
 
+/** A word that can point to a car without being the start of its name: "w209", "golf4", "320d". */
+const isCode = (w: string) => /^[acsw]\d{3}$/.test(w) || /^[a-z]{3,}[a-z]?\d{1,3}$/.test(w) || (BADGE.test(w) && /[a-z]/.test(w));
+
+/**
+ * A quick look before the full one: without any word of its name a car can't fit, and that's nearly all of them at
+ * each letter typed. (Not when the make is known: then an engine or a year is enough.)
+ */
+const canFit = (car: Searchable, words: readonly string[], codes: boolean, joined: string, mode: Mode): boolean =>
+  codes ||
+  car.key.startsWith(joined) ||
+  words.some((w) => w === car.key || car.own.some((x) => x.startsWith(w) || (mode === 'typos' && nearly(w, x))));
+
 /** How well a car fits the words, or null when it doesn't. `makeTyped`: the make is known, so an engine alone is enough. */
 function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode, thisYear: number): Hit | null {
   const known = searchableOf(e);
@@ -373,7 +392,6 @@ function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode,
     rest.push(w);
   }
   const last = words[words.length - 1];
-  const numbered = car.generation.some((x) => /^\d+(?:st|nd|rd|th)$/.test(x));
   for (const w of rest.sort((a, b) => b.length - a.length)) {
     if (/^(19|20)\d\d$/.test(w)) {
       if (Number(w) < from || Number(w) > (to ?? thisYear)) return null;
@@ -382,7 +400,7 @@ function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode,
     }
     // One letter is the start of a word only while it's being typed ("golf v…").
     // "octavia 1" is the 1st generation, not the start of the second one's code ("1Z").
-    const starts = (x: string) => x.startsWith(w) && !(/^\d$/.test(w) && numbered && /^\d[a-z]$/.test(x));
+    const starts = (x: string) => x.startsWith(w) && !(/^\d$/.test(w) && car.numbered && /^\d[a-z]$/.test(x));
     if (!/^\d\.\d$/.test(w) && (w.length > 1 || w === last || /\d/.test(w)) && take(w, starts)) {
       whole = false;
       continue;
@@ -427,6 +445,24 @@ function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode,
   return { unknown, found: named.length + engine, named: named.length, rank, page };
 }
 
+function fits<T extends { entry: Entry }>(
+  cars: readonly T[],
+  words: readonly string[],
+  makeTyped: boolean,
+  mode: Mode,
+  thisYear: number,
+): { c: T; hit: Hit }[] {
+  const codes = makeTyped || words.some(isCode);
+  const joined = words.join('').replace(/\./g, '');
+  const out: { c: T; hit: Hit }[] = [];
+  for (const c of cars) {
+    if (!canFit(searchableOf(c.entry), words, codes, joined, mode)) continue;
+    const hit = fit(c.entry, words, makeTyped, mode, thisYear);
+    if (hit) out.push({ c, hit });
+  }
+  return out;
+}
+
 /** The best way of reading the words that finds something: exactly, then with typing slips, then without the unknown ones. */
 function best<T extends { entry: Entry }>(
   cars: readonly T[],
@@ -436,10 +472,7 @@ function best<T extends { entry: Entry }>(
   modes: readonly Mode[] = ['strict', 'typos', 'loose'],
 ): T[] {
   for (const mode of modes) {
-    const hits = cars.flatMap((c) => {
-      const hit = fit(c.entry, words, makeTyped, mode, thisYear);
-      return hit ? [{ c, hit }] : [];
-    });
+    const hits = fits(cars, words, makeTyped, mode, thisYear);
     if (!hits.length) continue;
     const least = Math.min(...hits.map((x) => x.hit.unknown));
     return hits
@@ -533,10 +566,7 @@ export function searchAllMakes(
   for (const { m, rest } of typed) if (rest.length === most) push(best(m.cars, rest, true, thisYear, modes));
   const everywhere = all.flatMap((m) => m.cars);
   if (!out.length || most > 0) {
-    const strict = everywhere.flatMap((c) => {
-      const hit = fit(c.entry, words, false, 'strict', thisYear);
-      return hit ? [{ c, hit }] : [];
-    });
+    const strict = fits(everywhere, words, false, 'strict', thisYear);
     if (strict.length || !out.length)
       push(strict.length ? strict.sort(byFit).map((x) => x.c) : typed.length ? [] : best(everywhere, words, false, thisYear, modes));
   }
@@ -639,6 +669,15 @@ export function searchCars(query: string, limit = 30, uk = false, thisYear: numb
   if (makes.length || cars.length) return { makes, cars, help: null };
   const help = searchHelp(query);
   if (help) return { makes: [], cars: [], help };
+  // "yaris 2": the number of a generation we know by another name. Better every Yaris than a Carisma.
+  // "demio 2012": from 2002 on Europe calls the Demio a Mazda2.
+  const simpler = [query.replace(/(\S{3,}) \d$/, '$1'), plain(query).replace(/\b(?:mazda )?demio\b/, 'mazda2')].filter(
+    (q) => q.trim() !== query.trim(),
+  );
+  for (const q of simpler) {
+    const near = searchAllMakes(q, limit, uk, thisYear, ['strict']);
+    if (near.length) return { makes: [], cars: near, help: null };
+  }
   return { makes: searchMakes(query), cars: searchAllMakes(query, limit, uk, thisYear), help: null };
 }
 
