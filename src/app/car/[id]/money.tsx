@@ -8,6 +8,7 @@ import { Pressable, type ScrollView, StyleSheet, View } from 'react-native';
 
 import { track } from '@/analytics/analytics';
 import { COST_KIND_LABEL, COST_KINDS, costKindOf, dealOf, priceWanted, type Cost, type CostKind } from '@/core/deal/deal';
+import { CarMissing } from '@/features/car/CarMissing';
 import { tr } from '@/core/i18n/i18n';
 import { parseNumber } from '@/core/parseNumber';
 import { currencyAffix, exampleAmount, moneyExact, type Region } from '@/core/region';
@@ -24,7 +25,7 @@ import { DayField } from '@/design/components/DayField';
 import { FormScroll } from '@/design/components/FormScroll';
 import { Divider } from '@/design/components/Row';
 import { SectionHead } from '@/design/components/SectionHead';
-import { ErrorState, LoadingState } from '@/design/components/States';
+import { LoadingState } from '@/design/components/States';
 import { TextField } from '@/design/components/TextField';
 import { minTouch, space, useTheme } from '@/design/tokens';
 import { DealForm } from '@/features/deal/DealForm';
@@ -143,10 +144,12 @@ export default function MoneyScreen() {
   // The sale or the purchase was just undone: a price still being typed in a field that goes away must not bring it back.
   const undone = useRef(false);
   const [form, setForm] = useState<'buy' | 'sell' | null>(null);
+  /** The price wanted as it's being typed: "I sold it" with the keyboard still open starts from that one. */
+  const [typedWish, setTypedWish] = useState<number | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
   if (car.isPending || isPending || answers.isPending || comps.isPending) return <LoadingState label="Loading…" />;
-  if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
+  if (!car.data) return <CarMissing query={car} />;
   const c = car.data;
   const deal = dealOf(c, costs);
   const looking = deal.stage === 'looking' || deal.stage === 'passed';
@@ -276,6 +279,7 @@ export default function MoneyScreen() {
                   key="target"
                   label="I want to sell it for"
                   value={priceWanted(c)}
+                  onType={setTypedWish}
                   onSave={(price) => save(c.purpose === 'sell' ? { askingPrice: price } : { targetPrice: price })}
                   placeholder={example(region === 'us' ? 16900 : 9500, region)}
                 />
@@ -283,7 +287,7 @@ export default function MoneyScreen() {
               {form === 'sell' ? (
                 <DealForm
                   kind="sell"
-                  start={priceWanted(c)}
+                  start={typedWish ?? priceWanted(c)}
                   notBefore={c.paidOn}
                   scroller={scroll}
                   onCancel={() => setForm(null)}

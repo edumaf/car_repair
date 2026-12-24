@@ -2,6 +2,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { toGarage } from '@/features/car/CarMissing';
 import { getGuide, guideSections } from '@/core/data/learn';
 import { AppText } from '@/design/components/AppText';
 import { ErrorState } from '@/design/components/States';
@@ -13,7 +14,7 @@ export default function GuideScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const region = useRegion();
   const g = getGuide(id ?? '');
-  if (!g) return <ErrorState title="Guide not found" message="Go back to Learn." />;
+  if (!g) return <ErrorState title="Guide not found" message="Go back to Learn." action={toGarage} />;
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.content}>
       <AppText variant="overline" tone="muted">

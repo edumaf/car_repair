@@ -9,6 +9,13 @@ const PAPER = (region: Region) => (region === 'uk' ? 'V5C logbook' : 'registrati
 
 /** Whole texts that mean something only in the US. */
 export const WHOLE: Record<string, string | Partial<Record<Region | 'else', string>>> = {
+  // The yearly inspection has a name in the UK.
+  'Yearly test': { uk: 'MOT', else: 'Yearly test' },
+  'At the yearly inspection': { uk: 'At the MOT', else: 'At the yearly inspection' },
+  'How often this model fails the yearly inspection the first time': {
+    uk: 'How often this model fails the MOT the first time',
+    else: 'How often this model fails the yearly inspection the first time',
+  },
   'Look for brands like Salvage, Rebuilt, Flood, Lemon, Junk.': {
     uk: 'Look for Cat S, Cat N, written off or salvage.',
     else: 'Look for words like total loss, salvage or rebuilt.',
@@ -72,10 +79,9 @@ export const WHOLE: Record<string, string | Partial<Record<Region | 'else', stri
   "Unlicensed dealers posing as private sellers ('curbstoners') often sell cars with hidden problems.":
     'Dealers posing as private sellers often sell cars with hidden problems.',
   'Title words spotted:': 'Words spotted in the papers:',
-  'The listing has a serious warning sign (title, legal or structural).':
-    'The listing has a serious warning sign (papers, legal or structural).',
-  'The listing has {n} serious warning signs (title, legal or structural).':
-    'The listing has {n} serious warning signs (papers, legal or structural).',
+  'The ad has a serious warning sign (title, legal or structural).': 'The ad has a serious warning sign (papers, legal or structural).',
+  'The ad has {n} serious warning signs (title, legal or structural).':
+    'The ad has {n} serious warning signs (papers, legal or structural).',
   "The contract or title may name someone other than the person you pay. If something is wrong later, it's hard to hold anyone responsible.":
     "The contract or the papers may name someone other than the person you pay. If something is wrong later, it's hard to hold anyone responsible.",
   'This app is for cars, vans and pickups. It doesn’t cover motorcycles, heavy trucks, tractors or trailers. For a camper, pick the van it’s built on.':

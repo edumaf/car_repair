@@ -2,11 +2,12 @@
 import { freeCheck, monthOf, type FreeChecks } from '@/core/limits';
 
 import { getMeta, META, setMeta } from './appMeta';
+import { safeJson } from './safeJson';
 import type { SqlDb } from './sqlDb';
 
 async function read(db: SqlDb): Promise<FreeChecks | null> {
-  const saved = await getMeta(db, META.freeChecks);
-  return saved ? (JSON.parse(saved) as FreeChecks) : null;
+  const saved = safeJson<Partial<FreeChecks> | null>(await getMeta(db, META.freeChecks), null);
+  return saved && typeof saved.month === 'string' && Array.isArray(saved.cars) ? { month: saved.month, cars: saved.cars } : null;
 }
 
 /** An answer, a note or a photo: this car's check was really used. */
@@ -37,8 +38,7 @@ export async function startFreeCheck(db: SqlDb, carId: string, now: Date): Promi
 /** Before a car is deleted: one added by mistake, with nothing answered, gives its free check back. */
 export async function releaseFreeCheck(db: SqlDb, carId: string): Promise<void> {
   const used = await read(db);
-  if (used?.cars.at(-1) === carId && !(await touched(db, carId)))
-    await setMeta(db, META.freeChecks, JSON.stringify(without(used, carId)));
+  if (used?.cars.at(-1) === carId && !(await touched(db, carId))) await setMeta(db, META.freeChecks, JSON.stringify(without(used, carId)));
 }
 
 const without = (used: FreeChecks, carId: string): FreeChecks => ({ month: '', cars: used.cars.filter((c) => c !== carId) });

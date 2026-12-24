@@ -4,6 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { toGarage } from '@/features/car/CarMissing';
 import { recallCountOf } from '@/core/europe/europe';
 import { priceFarBelowSimilar } from '@/core/listing/fieldFlags';
 import type { PriceCheckResult } from '@/core/price/priceCheck';
@@ -63,13 +64,14 @@ async function loadColumn(id: string): Promise<Column | null> {
   };
 }
 
+const NOTHING = '—';
 const PRICE_LABEL = { below: 'Below typical', within: 'Typical', above: 'Above typical', unknown: '—' } as const;
 
 export default function CompareScreen() {
   const t = useTheme();
   const region = useRegion();
   const { ids } = useLocalSearchParams<{ ids?: string }>();
-  const idList = (ids ?? '').split(',').filter(Boolean).slice(0, 3);
+  const idList = [...new Set((ids ?? '').split(',').filter(Boolean))].slice(0, 3);
   useEffect(() => track('compare_opened', { cars: idList.length }), [idList.length]);
   const q = useQuery({
     queryKey: ['cars', 'compare', ...idList],
@@ -78,11 +80,21 @@ export default function CompareScreen() {
 
   if (q.isPending) return <LoadingState label="Comparing…" />;
   const cols = q.data ?? [];
-  if (cols.length < 2) return <ErrorState title="Pick two cars to compare" message="Go to your garage and choose 2 or 3 cars." />;
+  if (cols.length < 2)
+    return <ErrorState title="Pick two cars to compare" message="Go to your garage and choose 2 or 3 cars." action={toGarage} />;
 
-  const rows: { label: string; render: (c: Column) => React.ReactNode }[] = [
+  /** `say`: what VoiceOver reads for a value, after the car's name. */
+  const rows: { label: string; say: (c: Column) => string; render?: (c: Column) => React.ReactNode }[] = [
     {
       label: 'Verdict',
+      say: (c) =>
+        tr(
+          c.verdict === null
+            ? 'Not inspected'
+            : c.verdict === 'WALK_AWAY' && c.possibleScam
+              ? POSSIBLE_SCAM_HEADLINE
+              : VERDICT_HEADLINE[c.verdict],
+        ),
       render: (c) => {
         const v = c.verdict;
         return v ? (
@@ -98,53 +110,43 @@ export default function CompareScreen() {
       ? [
           {
             label: 'Likely repairs',
-            render: (c: Column) => (
-              <AppText variant="label">{c.repairEstimate ? moneyRange(c.repairEstimate.low, c.repairEstimate.high, 'us') : '—'}</AppText>
-            ),
+            say: (c: Column) => (c.repairEstimate ? moneyRange(c.repairEstimate.low, c.repairEstimate.high, 'us') : NOTHING),
           },
         ]
       : []),
     {
       label: 'Asking price',
-      render: (c) => <AppText variant="bodyStrong">{c.car.askingPrice != null ? money(c.car.askingPrice, region) : '—'}</AppText>,
+      say: (c) => (c.car.askingPrice != null ? money(c.car.askingPrice, region) : NOTHING),
+      render: (c) => (
+        <AppText variant="bodyStrong" raw>
+          {c.car.askingPrice != null ? money(c.car.askingPrice, region) : NOTHING}
+        </AppText>
+      ),
     },
     {
       label: 'Price vs similar',
+      say: (c) => tr(c.farBelow ? 'Far below typical' : PRICE_LABEL[c.price.position]),
       render: (c) => (
         <AppText variant="label" tone={c.farBelow ? 'warn' : 'ink'}>
           {c.farBelow ? 'Far below typical' : PRICE_LABEL[c.price.position]}
         </AppText>
       ),
     },
-    {
-      label: 'Mileage',
-      render: (c) => (
-        <AppText variant="label">{c.car.mileage != null ? `${formatNumber(c.car.mileage)} ${c.car.mileageUnit}` : '—'}</AppText>
-      ),
-    },
-    { label: 'Year', render: (c) => <AppText variant="label">{c.car.year ?? '—'}</AppText> },
-    { label: 'Engine', render: (c) => <AppText variant="label">{c.car.engineDesc ? trGen(c.car.engineDesc) : '—'}</AppText> },
-    {
-      label: 'Recalls',
-      render: (c) => <AppText variant="label">{String(recallCountOf(c.car) ?? '—')}</AppText>,
-    },
+    { label: 'Mileage', say: (c) => (c.car.mileage != null ? `${formatNumber(c.car.mileage)} ${c.car.mileageUnit}` : NOTHING) },
+    { label: 'Year', say: (c) => String(c.car.year ?? NOTHING) },
+    { label: 'Engine', say: (c) => (c.car.engineDesc ? trGen(c.car.engineDesc) : NOTHING) },
+    { label: 'Recalls', say: (c) => String(recallCountOf(c.car) ?? NOTHING) },
     {
       label: 'Known problem areas',
+      say: (c) => c.problemAreas.join(', ') || NOTHING,
       // Three narrow columns: large text would break "Transmission" in the middle.
       render: (c) => (
-        <AppText variant="label" maxFontSizeMultiplier={cols.length > 2 ? 1.15 : undefined}>
-          {c.problemAreas.join(', ') || '—'}
+        <AppText variant="label" maxFontSizeMultiplier={cols.length > 2 ? 1.15 : undefined} raw>
+          {c.problemAreas.join(', ') || NOTHING}
         </AppText>
       ),
     },
-    {
-      label: 'Known problems',
-      render: (c) => (
-        <AppText variant="label">
-          {c.knownProblems === 'too_new' ? 'Too new' : c.knownProblems == null ? '—' : String(c.knownProblems)}
-        </AppText>
-      ),
-    },
+    { label: 'Known problems', say: (c) => (c.knownProblems === 'too_new' ? tr('Too new') : String(c.knownProblems ?? NOTHING)) },
   ];
 
   return (
@@ -183,8 +185,16 @@ export default function CompareScreen() {
             </AppText>
             <View style={styles.values}>
               {cols.map((c) => (
-                <View key={c.car.id} style={styles.cell}>
-                  {r.render(c)}
+                <View
+                  key={c.car.id}
+                  style={styles.cell}
+                  accessible
+                  accessibilityLabel={`${carTitle(c.car)}: ${r.say(c) === NOTHING ? tr('not known') : r.say(c)}`}>
+                  {r.render?.(c) ?? (
+                    <AppText variant="label" raw>
+                      {r.say(c)}
+                    </AppText>
+                  )}
                 </View>
               ))}
             </View>

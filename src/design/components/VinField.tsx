@@ -2,13 +2,14 @@
 // width, so the typed text, the colored text under it and the 17 marks below all line up, and the cursor shows where
 // you are when correcting a character in the middle.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { checkVin, groupVin, vinProblemMessage, VIN_LENGTH } from '@/core/vin/vin';
 
 import { radius, space, useTheme } from '../tokens';
 import { fonts } from '../typography';
+import { announce } from '../announce';
 import { AppText } from './AppText';
 import { tr } from '@/core/i18n/i18n';
 
@@ -50,6 +51,9 @@ export function VinField({
           : check.problem === 'unread_characters'
             ? 'warn'
             : 'error';
+  // The message stands under the field, where VoiceOver doesn't look by itself.
+  const spoken = state === 'ok' ? 'Looks like a valid VIN.' : state === 'warn' || state === 'error' ? message : null;
+  useEffect(() => announce(spoken), [spoken]);
   const accent = { empty: t.borderStrong, typing: t.brand, ok: t.go, warn: t.caution, error: t.stop }[state];
   const slots = Math.max(VIN_LENGTH, check.vin.length);
   // As large as fits: all 17 characters stay on one line on the smallest iPhone.
@@ -59,7 +63,7 @@ export function VinField({
 
   return (
     <View style={styles.wrap}>
-      <View style={[styles.box, { backgroundColor: t.surface, borderColor: state === 'empty' ? t.border : accent }]}>
+      <View style={[styles.box, { backgroundColor: t.surface, borderColor: state === 'empty' ? t.fieldBorder : accent }]}>
         <View style={styles.field} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
           {/* The colored text you see: maker, model and serial number (3-6-8) in turn darker and lighter. */}
           <Text style={[text, styles.shown]} allowFontScaling={false} numberOfLines={1} accessible={false} aria-hidden>

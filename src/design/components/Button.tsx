@@ -8,7 +8,7 @@ import { AppText } from './AppText';
 import { tr } from '@/core/i18n/i18n';
 
 /** `road` (road-paint yellow) and `roadGhost` (white text) are only for dark night panels. */
-type Kind = 'primary' | 'secondary' | 'ghost' | 'road' | 'roadGhost';
+type Kind = 'primary' | 'secondary' | 'ghost' | 'danger' | 'road' | 'roadGhost';
 
 /** A second tap this soon is the same tap: "Save" twice must not save two cars. */
 export const DOUBLE_TAP_MS = 350;
@@ -29,8 +29,17 @@ export function Button({ label, onPress, kind = 'primary', icon, loading, disabl
   const t = useTheme();
   const tapped = useRef({ label: '', at: 0 });
   const inactive = disabled || loading;
-  const bg = { primary: t.fill.brand, secondary: t.surface, ghost: 'transparent', road: t.lane, roadGhost: 'transparent' }[kind];
-  const fg = { primary: t.onBrand, secondary: t.text.brand, ghost: t.text.brand, road: t.night, roadGhost: t.onNight }[kind];
+  const bg = {
+    primary: t.fill.brand,
+    secondary: t.surface,
+    ghost: 'transparent',
+    danger: 'transparent',
+    road: t.lane,
+    roadGhost: 'transparent',
+  }[kind];
+  const fg = { primary: t.onBrand, secondary: t.text.brand, ghost: t.text.brand, danger: t.text.stop, road: t.night, roadGhost: t.onNight }[
+    kind
+  ];
   return (
     <Pressable
       accessibilityRole="button"

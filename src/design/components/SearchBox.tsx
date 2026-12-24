@@ -19,7 +19,7 @@ export function SearchBox({
 }) {
   const t = useTheme();
   return (
-    <View style={[styles.box, { backgroundColor: t.surface, borderColor: t.border }]}>
+    <View style={[styles.box, { backgroundColor: t.surface, borderColor: t.fieldBorder }]}>
       <Ionicons name="search" size={18} color={t.muted} />
       <TextInput
         returnKeyType="search"

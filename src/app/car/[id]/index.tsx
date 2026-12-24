@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } 
 import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CarMissing } from '@/features/car/CarMissing';
 import { vehicleClient } from '@/core/api/clients';
 import { type VehicleLookup } from '@/core/api/types';
 import { formatDate, historyLinks } from '@/core/region';
@@ -19,7 +20,7 @@ import { Card } from '@/design/components/Card';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
 import { ProblemAreasCard, RecallsCard, SafetyCard } from '@/features/car/UsReportCards';
 import { Divider, Row } from '@/design/components/Row';
-import { ErrorState, LoadingState } from '@/design/components/States';
+import { LoadingState } from '@/design/components/States';
 import { space, useTheme } from '@/design/tokens';
 import { saveFlag } from '@/db/db';
 import { ListingCard } from '@/features/listing/ListingCard';
@@ -158,7 +159,7 @@ export default function CarReport() {
   );
 
   if (car.isPending) return <LoadingState label="Opening…" />;
-  if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
+  if (!car.data) return <CarMissing query={car} />;
   const c = car.data;
   const report = c.report;
 
@@ -270,7 +271,7 @@ export default function CarReport() {
       <SectionHead
         icon="newspaper-outline"
         color={t.lane}
-        title="Listing check"
+        title="Ad check"
         sub="Common warning signs in the ad: scams, missing papers, hidden damage."
       />
       <ListingCard
@@ -329,7 +330,7 @@ export default function CarReport() {
             <ToolLamp label="Plan" icon="list-outline" hint="What to sort, papers and your ad" onPress={openPlan} />
           ) : (
             <>
-              <ToolLamp label="Listing" icon="newspaper-outline" hint="Checks the ad for warning signs" onPress={() => jump('listing')} />
+              <ToolLamp label="Ad" icon="newspaper-outline" hint="Checks the ad for warning signs" onPress={() => jump('listing')} />
               <ToolLamp
                 label="Verdict"
                 icon="speedometer-outline"

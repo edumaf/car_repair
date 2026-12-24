@@ -4,6 +4,7 @@ import { makeModel } from '@/core/models/carName';
 import type { VehicleReport } from '@/core/vehicle/types';
 
 import { newId } from './ids';
+import { safeJson, safeList } from './safeJson';
 import type { SqlDb } from './sqlDb';
 
 interface CarRow {
@@ -79,8 +80,8 @@ const fromRow = (r: CarRow): CarRecord => ({
   goalProfit: r.goal_profit,
   soldPrice: r.sold_price,
   soldOn: r.sold_on,
-  ready: JSON.parse(r.ready_json) as string[],
-  report: r.vehicle_report_json ? (JSON.parse(r.vehicle_report_json) as VehicleReport) : null,
+  ready: safeList(r.ready_json),
+  report: safeJson<VehicleReport | null>(r.vehicle_report_json, null),
   verdict: r.verdict,
   verdictJson: r.verdict_json,
   photoUri: r.photo_uri,

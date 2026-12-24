@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { openPhoneSettings } from '@/media/photoErrors';
 import { vinFromBarcode } from '@/core/vin/vin';
 import { AppText } from '@/design/components/AppText';
 import { VinScanDemo } from '@/design/components/VinScanDemo';
@@ -67,9 +68,12 @@ export default function ScanVin() {
           {permission.canAskAgain ? (
             <Button label="Allow camera" icon="camera" onPress={requestPermission} />
           ) : (
-            <AppText variant="label" tone="muted" align="center">
-              Camera access is off. Turn it on in the iPhone Settings app → Used Car Check (or Expo Go) → Camera.
-            </AppText>
+            <>
+              <AppText variant="label" tone="muted" align="center">
+                Camera access is off. Turn it on in Settings, then come back here.
+              </AppText>
+              <Button label="Open Settings" icon="settings-outline" onPress={openPhoneSettings} />
+            </>
           )}
           <Button label="Type the VIN instead" kind="ghost" onPress={() => router.replace('/add/vin')} />
         </View>

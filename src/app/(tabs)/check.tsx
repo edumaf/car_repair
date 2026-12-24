@@ -6,7 +6,7 @@ import { listingClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { tr } from '@/core/i18n/i18n';
 
-import { errorText, showAlert } from '@/design/alert';
+import { showAlert } from '@/design/alert';
 import { askAi } from '@/features/ai/askAi';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
@@ -16,7 +16,8 @@ import { NightPanel } from '@/design/components/NightPanel';
 import { Divider, Row } from '@/design/components/Row';
 import { Screen } from '@/design/components/Screen';
 import { radius, space, useTheme } from '@/design/tokens';
-import { PhotoPermissionError, captureTempPhoto, deleteTempImages, type PhotoSource } from '@/media/photos';
+import { tellPhotoFailed } from '@/media/photoErrors';
+import { captureTempPhoto, deleteTempImages, type PhotoSource } from '@/media/photos';
 import { SideSwitch } from '@/features/garage/SideSwitch';
 import { openLookUp } from '@/features/model/openLookUp';
 import { useFlags } from '@/hooks/useFlags';
@@ -58,9 +59,7 @@ export default function CheckScreen() {
       if (vin) router.push({ pathname: '/add/vin', params: { vin, from: aiIsSample() ? 'sample' : 'photo' } });
       else showAlert('Couldn’t read the VIN', 'Try again a bit closer, without glare, or type it.');
     } catch (e) {
-      if (e instanceof PhotoPermissionError)
-        showAlert('Permission needed', tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }));
-      else showAlert('Couldn’t read the VIN', errorText(e));
+      tellPhotoFailed(e, 'Couldn’t read the VIN');
     } finally {
       if (uri) deleteTempImages([uri]);
       setReading(false);

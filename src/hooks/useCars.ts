@@ -8,6 +8,7 @@ import { getDb, saveSide } from '@/db/db';
 import { releaseFreeCheck } from '@/db/freeChecks';
 import { deletePhotoFile } from '@/media/photos';
 import { sideOf } from '@/core/side';
+import { OWN_ERROR } from './notSaved';
 import { getListingDraft, setListingDraft } from '@/state/listingDraft';
 
 export const carKeys = {
@@ -34,6 +35,7 @@ export function useCreateCar() {
   const qc = useQueryClient();
   const saved = useRef(false);
   const { mutateAsync, isPending } = useMutation({
+    meta: OWN_ERROR,
     // An ad checked just before adding the car goes with it.
     mutationFn: (input: NewCar) => createCar(getDb(), { listingText: getListingDraft()?.text ?? null, ...input }),
     onSuccess: async (_, input) => {

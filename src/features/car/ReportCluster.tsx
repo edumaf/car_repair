@@ -321,7 +321,13 @@ export function ToolLamp({
           </View>
         ) : null}
       </View>
-      <AppText variant="label" tone={disabled ? 'faint' : 'ink'} numberOfLines={1}>
+      <AppText
+        variant="label"
+        tone={disabled ? 'faint' : 'ink'}
+        maxFontSizeMultiplier={1.3}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}>
         {label}
       </AppText>
     </Pressable>

@@ -1,6 +1,7 @@
-/** Listing check on a car's page (CLAUDE.md §6.6): instant, on-device matching against our red-flag list. */
+/** Ad check on a car's page (CLAUDE.md §6.6): instant, on-device matching against our red-flag list. */
 import { useState } from 'react';
 
+import { announce } from '@/design/announce';
 import { tr } from '@/core/i18n/i18n';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
@@ -12,7 +13,7 @@ import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 
 import { factsOf, ListingBox, trackListing, type ListingFill, type ReadFrom } from './ListingBox';
-import { fillText, ListingSigns } from './ListingSigns';
+import { fillText, listingResult, ListingSigns } from './ListingSigns';
 
 export function ListingCard({
   car,
@@ -52,7 +53,9 @@ export function ListingCard({
       setReadFrom(null);
       return;
     }
-    trackListing(listingOverall(listingFlagsForCar({ ...car, listingText: saved }, priceResult)), readFrom);
+    const matches = listingFlagsForCar({ ...car, listingText: saved }, priceResult);
+    trackListing(listingOverall(matches), readFrom);
+    announce(listingResult(matches, saved));
     setEditing(false);
     setFilled(fill(factsOf(saved)));
   };
@@ -66,7 +69,7 @@ export function ListingCard({
           note={filled ? tr('Filled in from the ad: {facts}', { facts: fillText(filled) }) : null}
         />
         <Button
-          label="Edit the listing text"
+          label="Edit the ad’s text"
           kind="ghost"
           onPress={() => {
             setFilled(null);
@@ -89,7 +92,7 @@ export function ListingCard({
         }}
         onTyping={onTyping}>
         <Button
-          label={removing ? 'Remove the listing text' : 'Check the listing'}
+          label={removing ? 'Remove the ad’s text' : 'Check the ad'}
           icon={removing ? 'trash-outline' : 'search'}
           kind="secondary"
           disabled={!!cantCheck(text) || (!text.trim() && !removing)}

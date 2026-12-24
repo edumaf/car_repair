@@ -582,8 +582,8 @@ export default function PickModel() {
       )}
       <AppText variant="label" tone="muted">
         {isCatalogModel(model)
-          ? 'It’s on the registration document, the listing, or the back of the car.'
-          : 'It’s on the registration document, the listing, or the back of the car. Not sure? Pick “Not sure”: you’ll see the problems for all engines.'}
+          ? 'It’s on the registration document, in the ad, or on the back of the car.'
+          : 'It’s on the registration document, in the ad, or on the back of the car. Not sure? Pick “Not sure”: you’ll see the problems for all engines.'}
       </AppText>
       <View>
         {model.engines.map((e, i) => (
@@ -715,9 +715,16 @@ export default function PickModel() {
             ? 'We’ll show the parts for this kind of car. Your VIN gets you the exact part at any parts shop.'
             : 'You’ll still get the full inspection and verdict. We just won’t have model-specific problems for it yet.'}
         </AppText>
-        <TextField label="Make" value={manual.make} onChangeText={(v) => setManual({ ...manual, make: v })} placeholder={tr('e.g. Lada')} />
+        <TextField
+          label="Make"
+          maxLength={40}
+          value={manual.make}
+          onChangeText={(v) => setManual({ ...manual, make: v })}
+          placeholder={tr('e.g. Lada')}
+        />
         <TextField
           label="Model"
+          maxLength={40}
           value={manual.model}
           onChangeText={(v) => setManual({ ...manual, model: v })}
           placeholder={tr('e.g. Niva')}

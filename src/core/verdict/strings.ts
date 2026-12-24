@@ -24,12 +24,12 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** "Why" lines, one per rule that fired (CLAUDE.md §8.2). Built when shown, in the current language. */
 export const REASON = {
   scamFlag: (n: number) =>
-    n === 1 ? tr('The listing has a classic scam warning sign.') : tr('The listing has {n} classic scam warning signs.', { n }),
+    n === 1 ? tr('The ad has a classic scam warning sign.') : tr('The ad has {n} classic scam warning signs.', { n }),
   criticalProblem: (problem: string) => tr('{problem}: a serious problem.', { problem: capital(tr(problem)) }),
   criticalFlag: (n: number) =>
     n === 1
-      ? tr('The listing has a serious warning sign (title, legal or structural).')
-      : tr('The listing has {n} serious warning signs (title, legal or structural).', { n }),
+      ? tr('The ad has a serious warning sign (title, legal or structural).')
+      : tr('The ad has {n} serious warning signs (title, legal or structural).', { n }),
   lowCoverage: (pct: number) =>
     pct === 0
       ? tr('No checks done yet. Do a few for a verdict.')
@@ -62,8 +62,8 @@ export const REASON = {
     }).replace('….', '…'),
   majorFlag: (n: number) =>
     n === 1
-      ? tr('The listing has a warning sign that needs proof from the seller.')
-      : tr('The listing has {n} warning signs that need proof from the seller.', { n }),
+      ? tr('The ad has a warning sign that needs proof from the seller.')
+      : tr('The ad has {n} warning signs that need proof from the seller.', { n }),
   minorProblem: (problem: string) => tr('{problem}: a small problem.', { problem: capital(tr(problem)) }),
   get priceAbove() {
     return tr('The asking price is above similar cars you compared.');

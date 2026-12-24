@@ -181,9 +181,9 @@ it('goes from the welcome to a verdict', async () => {
 
   // A scam ad turns it into "Possible scam": nothing to negotiate or answer.
   await go(`/car/${altima}`);
-  await press('Listing');
+  await press('Ad');
   await type(-1, 'Nissan Altima, $7,900. Car is in storage, payment by wire transfer.');
-  await press('Check the listing', 1000);
+  await press('Check the ad', 1000);
   await go(`/car/${altima}/verdict`);
   sees('Possible scam');
   expect(shown.queryByText('Negotiation script')).toBeNull();
@@ -241,10 +241,10 @@ it('follows a dealer’s car from the offer to the profit', async () => {
   // The ad turns out to be a scam: the money page knows it too, without opening the verdict first. And back.
   const listing = async (text: string) => {
     await go(`/car/${octavia}`);
-    await press('Listing');
-    if (shown.queryByRole('button', { name: 'Edit the listing text' })) await press('Edit the listing text');
+    await press('Ad');
+    if (shown.queryByRole('button', { name: 'Edit the ad’s text' })) await press('Edit the ad’s text');
     await type(-1, text);
-    await press('Check the listing', 1000);
+    await press('Check the ad', 1000);
     await go(`/car/${octavia}/money`);
   };
   await listing('Skoda Octavia, 8000. Car is in storage, payment by wire transfer.');
@@ -326,7 +326,7 @@ it('plans the sale of your own car', async () => {
   await fill(0, '5500');
   await press('Save and see the report', 2500);
   mine = await savedCar();
-  expect(shown.queryByText('Listing check')).toBeNull(); // no buyer's advice about your own car
+  expect(shown.queryByText('Ad check')).toBeNull(); // no buyer's advice about your own car
 
   await press('Get it ready to sell', 1000);
   await press('Quick check', 1000);
@@ -345,7 +345,7 @@ it('plans the sale of your own car', async () => {
   sees('Still to do');
   await go('/');
   sees('Sold');
-  find('button', 'After the sale');
+  find('button', /After the sale$/);
 }, 60_000);
 
 it('checks an ad on its own, then takes it along when the car is added', async () => {

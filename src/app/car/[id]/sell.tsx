@@ -7,6 +7,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { type ScrollView, StyleSheet, View } from 'react-native';
 
+import { CarMissing } from '@/features/car/CarMissing';
 import { track } from '@/analytics/analytics';
 import { buyerQuestions, SELLING_GUIDE } from '@/core/data/sellingGuide';
 import { formatDay, today } from '@/core/deal/day';
@@ -26,7 +27,7 @@ import { FormScroll } from '@/design/components/FormScroll';
 import { NightPanel } from '@/design/components/NightPanel';
 import { Divider } from '@/design/components/Row';
 import { SectionHead } from '@/design/components/SectionHead';
-import { ErrorState, LoadingState } from '@/design/components/States';
+import { LoadingState } from '@/design/components/States';
 import { SeverityTag } from '@/design/components/Tag';
 import { radius, space, useTheme } from '@/design/tokens';
 import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
@@ -138,7 +139,7 @@ export default function SellPlanScreen() {
   }, [opened]);
 
   if (car.isPending || (car.data && !plan)) return <LoadingState label="Loading…" />;
-  if (!car.data || !plan || !progress) return <ErrorState title="Car not found" message="It may have been removed." />;
+  if (!car.data || !plan || !progress) return <CarMissing query={car} />;
   const c = car.data;
   const sold = stageOf(c) === 'sold';
   const ready = ticked ?? c.ready;

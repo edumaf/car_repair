@@ -29,7 +29,7 @@ export default function TypeVin() {
     <FormScroll contentContainerStyle={styles.content}>
       <AppText variant="title">Type the VIN</AppText>
       <AppText tone="muted">
-        It’s on the driver’s door-jamb sticker and at the base of the windshield (driver side). It’s also on the title and the listing.
+        It’s on the driver’s door-jamb sticker and at the base of the windshield (driver side). It’s also on the title and in the ad.
       </AppText>
       {params.from ? (
         <AppText variant="label" tone={params.from === 'sample' ? 'caution' : 'brand'}>

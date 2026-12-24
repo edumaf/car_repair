@@ -1,7 +1,7 @@
 // Diagnose (CLAUDE.md §20.2): look up an error code, or describe what the car is doing.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Fragment, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { SYMPTOMS } from '@/core/data/knowledge';
 import { CODE_PATTERN, codesIn, normalizeCode, searchCodes, searchSymptoms } from '@/core/diagnose/codes';
@@ -47,6 +47,7 @@ const CATEGORY_ICON: Record<
 
 export default function DiagnoseScreen() {
   const t = useTheme();
+  const { fontScale } = useWindowDimensions();
   const [query, setQuery] = useState('');
   const results = useMemo(() => searchCodes(query), [query]);
   const symptomHits = useMemo(() => searchSymptoms(query), [query]);
@@ -129,7 +130,6 @@ export default function DiagnoseScreen() {
       <View style={styles.grid} accessibilityRole="tablist">
         {categories.map((cat) => {
           const on = cat === openCat;
-          const urgent = SYMPTOMS.some((s) => s.category === cat && s.urgency_hint === 'stop_now');
           return (
             <Pressable
               key={cat}
@@ -139,13 +139,18 @@ export default function DiagnoseScreen() {
               onPress={() => setOpenCat(cat)}
               style={({ pressed }) => [
                 styles.tile,
+                fontScale > 1.1 && styles.tileWide, // larger text would break "Transmission" in the middle
                 { backgroundColor: on ? t.tint.brand : t.surface, borderColor: on ? t.brand : t.border, opacity: pressed ? 0.8 : 1 },
               ]}>
               <View style={[styles.tileLamp, { backgroundColor: t.night, borderColor: t.nightRaised }]}>
                 <Ionicons name={CATEGORY_ICON[cat] ?? 'help-circle-outline'} size={19} color={t.lane} />
-                {urgent ? <View style={[styles.urgentDot, { backgroundColor: t.stop, borderColor: t.night }]} /> : null}
               </View>
-              <AppText variant="label" align="center" numberOfLines={2} style={on ? { color: t.text.brand } : undefined}>
+              <AppText
+                variant="label"
+                align="center"
+                numberOfLines={2}
+                maxFontSizeMultiplier={1.4}
+                style={on ? { color: t.text.brand } : undefined}>
                 {cat}
               </AppText>
             </Pressable>
@@ -225,6 +230,6 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
   },
   tileLamp: { width: 38, height: 38, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  urgentDot: { position: 'absolute', top: -3, right: -3, width: 11, height: 11, borderRadius: 6, borderWidth: 2 },
+  tileWide: { width: '47%' },
   symptom: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 44 },
 });

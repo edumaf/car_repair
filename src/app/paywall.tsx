@@ -45,7 +45,7 @@ const PLANS = [
 const BENEFITS = [
   { icon: 'clipboard-outline', text: 'Unlimited inspections and AI photo checks' },
   { icon: 'pricetag-outline', text: 'Price check and side-by-side compare' },
-  { icon: 'images-outline', text: 'Listing screenshots checked for red flags' },
+  { icon: 'images-outline', text: 'Screenshots of ads checked for warning signs' },
   { icon: 'share-outline', text: 'Share cards without the “Free check” mark' },
 ] as const;
 

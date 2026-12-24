@@ -26,7 +26,7 @@ export function Tag({ label, color, icon }: { label: string; color: SignalColor;
   );
 }
 
-const SEVERITY_LABEL: Record<Severity, string> = { info: 'Info', minor: 'Minor', major: 'Major', critical: 'Serious' };
+export const SEVERITY_LABEL: Record<Severity, string> = { info: 'Info', minor: 'Minor', major: 'Major', critical: 'Serious' };
 const SEVERITY_ICON: Record<Severity, IconName> = {
   info: 'information-circle',
   minor: 'remove-circle',

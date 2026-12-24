@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { toGarage } from '@/features/car/CarMissing';
 import { track } from '@/analytics/analytics';
 import { vehicleClient } from '@/core/api/clients';
 import { europeOfCar } from '@/core/europe/europe';
@@ -84,7 +85,7 @@ export default function LookScreen() {
   if (official && nhtsa.isPending) return <LoadingState label="Looking up the car with NHTSA…" />;
   if (official && nhtsa.isError)
     return <ErrorState title="Couldn’t look up the car" message={errorText(nhtsa.error)} onRetry={() => nhtsa.refetch()} />;
-  if (!car) return <ErrorState title="Model not found" message="Go back and pick it from the list." />;
+  if (!car) return <ErrorState title="Model not found" message="Go back and pick it from the list." action={toGarage} />;
   // Pulling the page down asks NHTSA again (a US model only: the rest is on the phone).
   const again = official ? { busy: nhtsa.isRefetching, run: () => void nhtsa.refetch() } : null;
   return <Look found={car} params={p} owners={owners} again={again} />;

@@ -4,6 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { toGarage } from '@/features/car/CarMissing';
 import { vehicleClient } from '@/core/api/clients';
 import { ApiError, type VehicleLookup } from '@/core/api/types';
 import { engineFromDecode, modelOfUsCar } from '@/core/models/matchModels';
@@ -61,7 +62,7 @@ export default function ConfirmCar() {
     if (notFound && p.vin) router.replace({ pathname: '/add/model', params: { vin: p.vin } });
   }, [notFound, p.vin]);
 
-  if (!lookup) return <ErrorState title="Nothing to look up" message="Go back and enter a VIN or pick a car." />;
+  if (!lookup) return <ErrorState title="Nothing to look up" message="Go back and enter a VIN or pick a car." action={toGarage} />;
   if (report.isPending) return <LoadingState label="Looking up the car with NHTSA…" />;
   if (report.isError) {
     const e = report.error;

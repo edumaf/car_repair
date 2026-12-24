@@ -4,6 +4,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View, type ScrollView } from 'react-native';
 
+import { announce } from '@/design/announce';
 import { tr } from '@/core/i18n/i18n';
 import { listingFlagsForCar } from '@/core/listing/fieldFlags';
 import { listingOverall } from '@/core/listing/matchListingFlags';
@@ -15,7 +16,7 @@ import { Card } from '@/design/components/Card';
 import { FormScroll } from '@/design/components/FormScroll';
 import { space } from '@/design/tokens';
 import { factsOf, ListingBox, trackListing, type ListingFill, type ReadFrom } from '@/features/listing/ListingBox';
-import { fillText, ListingSigns } from '@/features/listing/ListingSigns';
+import { fillText, listingResult, ListingSigns } from '@/features/listing/ListingSigns';
 import { router } from '@/navigation';
 import { setFlags } from '@/state/appFlags';
 import { setListingDraft } from '@/state/listingDraft';
@@ -76,7 +77,7 @@ export default function CheckAnAd() {
           <AppText variant="caption" tone="muted" align="center">
             The ad goes with it, and you see the known problems of that model.
           </AppText>
-          <Button label="Edit the listing text" kind="ghost" onPress={() => show(false)} />
+          <Button label="Edit the ad’s text" kind="ghost" onPress={() => show(false)} />
           <Button
             label="Check another ad"
             kind="ghost"
@@ -106,6 +107,7 @@ export default function CheckAnAd() {
                 disabled={!text.trim() || !!cantCheck(text)}
                 onPress={() => {
                   trackListing(listingOverall(matches), readFrom);
+                  announce(listingResult(matches, text));
                   show(true);
                 }}
               />

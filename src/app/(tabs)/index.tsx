@@ -27,6 +27,7 @@ import { RoadScene } from '@/design/components/RoadScene';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { Screen } from '@/design/components/Screen';
 import { SearchBox } from '@/design/components/SearchBox';
+import { ErrorState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { minTouch, radius, space, useTheme, verdictColor } from '@/design/tokens';
 import { carKeys, useCars } from '@/hooks/useCars';
@@ -106,11 +107,20 @@ function NextStep({
     else router.push({ pathname: '/car/[id]', params: { id: car.id } }); // the report gates the free inspection
   };
   const action = next.kind === 'sell' && next.sold ? 'After the sale' : NEXT_ACTION_LABEL[next.kind];
+  // Read on its own by VoiceOver: "See the verdict" three times in a row didn't say of which car, nor what it is.
+  const state =
+    next.kind === 'verdict'
+      ? tr(next.label)
+      : next.kind === 'money'
+        ? [next.value, tr(next.text)].filter(Boolean).join(' ')
+        : next.kind === 'checking'
+          ? tr('{checked} of {total} checked', progress)
+          : null;
   const gauge = next.kind === 'checking' || (next.kind === 'sell' && !next.sold && progress.checked > 0);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={tr(action)}
+      accessibilityLabel={[carTitle(car), state, tr(action)].filter(Boolean).join(', ')}
       onPress={go}
       style={({ pressed }) => [styles.next, { borderTopColor: t.border, opacity: pressed ? 0.7 : 1 }]}>
       {next.kind === 'verdict' ? (
@@ -221,7 +231,14 @@ function CarCard({
     <View style={[styles.card, { backgroundColor: t.surface, borderColor: selected ? t.brand : t.border }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={carTitle(car) + (verdictLabel ? tr(', verdict {verdict}', { verdict: tr(verdictLabel) }) : '')}
+        accessibilityLabel={[
+          carTitle(car) + (verdictLabel ? tr(', verdict {verdict}', { verdict: tr(verdictLabel) }) : ''),
+          ...facts,
+          note,
+          tag ? tr(tag) : null,
+        ]
+          .filter(Boolean)
+          .join(', ')}
         accessibilityState={selecting ? { checked: !!selected } : undefined}
         onPress={() => (selecting ? onSelect?.() : router.push({ pathname: '/car/[id]', params: { id: car.id } }))}
         style={({ pressed }) => [styles.cardMain, { opacity: pressed ? 0.85 : 1 }]}>
@@ -305,6 +322,17 @@ export default function GarageScreen() {
   const [selected, setSelected] = useState<string[]>([]);
   const comparing = selecting && side === 'buy'; // comparing helps choose which one to buy
 
+  // The read failed (a locked or damaged database): never "Check your first car" at someone whose cars are still there.
+  const reads = [cars, summaries, comps, costs];
+  if (reads.some((q) => q.isError))
+    return (
+      <ErrorState
+        icon="alert-circle-outline"
+        title="Couldn’t open your cars"
+        message="They are still on this phone. Try again, or close the app and open it again."
+        onRetry={() => reads.forEach((q) => q.isError && q.refetch())}
+      />
+    );
   // Still opening the database: nothing yet, instead of flashing "Check your first car" at someone with cars.
   if (cars.isPending || summaries.isPending || comps.isPending || costs.isPending) return <Screen>{null}</Screen>;
 

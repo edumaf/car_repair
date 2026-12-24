@@ -19,14 +19,21 @@ import { space, useTheme } from '@/design/tokens';
 function RecallItem({ recall }: { recall: Recall }) {
   const [open, setOpen] = useState(false);
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ expanded: open }}
-      accessibilityLabel={tr('Recall: {component}', { component: tr(recallComponentLabel(recall.component)) })}
-      accessibilityHint={tr(open ? 'Hides details' : 'Shows details')}
-      onPress={() => setOpen((x) => !x)}
-      style={styles.recall}>
-      <View style={styles.recallHead}>
+    // Only the head is the button: VoiceOver reads nothing else inside one. The two warnings are in its label.
+    <View style={styles.recall}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={[
+          tr('Recall: {component}', { component: tr(recallComponentLabel(recall.component)) }),
+          recall.parkIt ? tr('NHTSA: don’t drive until fixed') : null,
+          recall.parkOutside ? tr('NHTSA: park outside (fire risk)') : null,
+        ]
+          .filter(Boolean)
+          .join('. ')}
+        accessibilityHint={tr(open ? 'Hides details' : 'Shows details')}
+        onPress={() => setOpen((x) => !x)}
+        style={styles.recallHead}>
         <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="bodyStrong">{recallComponentLabel(recall.component)}</AppText>
           <AppText variant="caption" tone="muted">
@@ -37,7 +44,7 @@ function RecallItem({ recall }: { recall: Recall }) {
         <AppText tone="brand" variant="label">
           {open ? 'Less' : 'More'}
         </AppText>
-      </View>
+      </Pressable>
       {recall.parkIt ? <Tag label="NHTSA: don’t drive until fixed" color="stop" icon="warning" /> : null}
       {recall.parkOutside ? <Tag label="NHTSA: park outside (fire risk)" color="stop" icon="flame" /> : null}
       <AppText variant="label" numberOfLines={open ? undefined : 2}>
@@ -53,7 +60,7 @@ function RecallItem({ recall }: { recall: Recall }) {
           Fix: {recall.remedy}
         </AppText>
       ) : null}
-    </Pressable>
+    </View>
   );
 }
 

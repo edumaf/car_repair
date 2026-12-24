@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { isRunningInExpoGo } from 'expo';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
@@ -18,6 +18,7 @@ import { space, useTheme } from '@/design/tokens';
 import { fontAssets, fonts } from '@/design/typography';
 import { tr } from '@/core/i18n/i18n';
 import { useLang } from '@/hooks/useLang';
+import { tellNotSaved } from '@/hooks/notSaved';
 
 SplashScreen.preventAutoHideAsync();
 // Expo Go shows its own splash screen and only warns about ours.
@@ -25,7 +26,11 @@ if (!isRunningInExpoGo()) SplashScreen.setOptions({ fade: true, duration: 300 })
 // The "Done" bar over number keyboards still needs it; the notice would only cover the screen while testing.
 LogBox.ignoreLogs([/^InputAccessoryView is deprecated/]);
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: Infinity, retry: false } },
+  // Every mutation writes to this phone. One that fails must say so: the form is already closed by then.
+  mutationCache: new MutationCache({ onError: (_error, _input, _context, mutation) => tellNotSaved(mutation.meta) }),
+});
 
 // CLAUDE.md §3: seed data is validated with zod at startup in dev builds.
 const seedProblems = __DEV__ ? [...validateSeed(rawSeed), ...validateParts(rawParts).map((x) => `parts.json: ${x}`)] : [];

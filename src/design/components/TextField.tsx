@@ -6,6 +6,7 @@ import { type } from '../typography';
 import { AppText } from './AppText';
 import { KeyboardDone, needsDoneBar } from './KeyboardDone';
 import { tr } from '@/core/i18n/i18n';
+import { latinDigits } from '@/core/parseNumber';
 
 interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
@@ -20,7 +21,7 @@ interface TextFieldProps extends Omit<TextInputProps, 'style'> {
 /** Number fields keep digits and separators ("£1,000" pasted next to our own £), and not more than a price needs. */
 const MAX_NUMBER = 12;
 const onlyNumber = (text: string) =>
-  text
+  latinDigits(text)
     .replace(/[^\d.,\s]/g, '')
     .replace(/^\D+/, '')
     .slice(0, MAX_NUMBER);
@@ -33,7 +34,7 @@ export function TextField({ label, prefix, suffix, hint, multiline, lines = 4, o
   return (
     <View style={styles.wrap}>
       <AppText variant="label">{label}</AppText>
-      <View style={[styles.box, { backgroundColor: t.surface, borderColor: t.border }, multiline && styles.multi]}>
+      <View style={[styles.box, { backgroundColor: t.surface, borderColor: t.fieldBorder }, multiline && styles.multi]}>
         {prefix ? <AppText tone="muted">{prefix}</AppText> : null}
         <TextInput
           returnKeyType="done"

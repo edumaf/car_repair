@@ -2,11 +2,11 @@
 // uploaded, never on the share card).
 import { Platform } from 'react-native';
 
-import { tr } from '@/core/i18n/i18n';
 import type { CarRecord } from '@/db/carsRepository';
-import { errorText, showAlert } from '@/design/alert';
+import { showAlert } from '@/design/alert';
 import { useUpdateCar } from '@/hooks/useCars';
-import { capturePhoto, deletePhotoFile, PhotoPermissionError, type PhotoSource } from '@/media/photos';
+import { tellPhotoFailed } from '@/media/photoErrors';
+import { capturePhoto, deletePhotoFile, type PhotoSource } from '@/media/photos';
 
 /** Asks for a photo (camera or library), or to change or remove the one there is. */
 export function useCarPhoto(car: Pick<CarRecord, 'id' | 'photoUri'> | null | undefined): () => void {
@@ -20,11 +20,7 @@ export function useCarPhoto(car: Pick<CarRecord, 'id' | 'photoUri'> | null | und
       const uri = await capturePhoto(source, 'car');
       if (uri) set(uri);
     } catch (e) {
-      const permission = e instanceof PhotoPermissionError;
-      showAlert(
-        permission ? 'Permission needed' : 'Couldn’t add the photo',
-        permission ? tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) }) : errorText(e),
-      );
+      tellPhotoFailed(e, 'Couldn’t add the photo');
     }
   };
   return () => {

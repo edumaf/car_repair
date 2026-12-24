@@ -13,6 +13,7 @@ import { REPAIR_COST_DISCLAIMER, SELF_CHECK_DISCLAIMER } from '@/core/verdict/st
 import { assessCar } from '@/core/verdict/carVerdict';
 import { INCOMPLETE_COVERAGE, NOT_TO_THEIR_FACE, problemNames } from '@/core/verdict/verdict';
 import { confirmedAnswers } from '@/db/answersRepository';
+import { safeJson } from '@/db/safeJson';
 import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { FormScroll } from '@/design/components/FormScroll';
@@ -21,7 +22,7 @@ import { Card } from '@/design/components/Card';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { CostRangeBar, usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
-import { ErrorState, LoadingState } from '@/design/components/States';
+import { LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { parsePrice } from '@/core/parseNumber';
 import { TextField } from '@/design/components/TextField';
@@ -40,6 +41,7 @@ import { plural, quoted, tr } from '@/core/i18n/i18n';
 import { progress, sectionsNotChecked } from '@/core/checklist/buildChecklist';
 import { track } from '@/analytics/analytics';
 import { coverageBucket } from '@/core/analyticsEvents';
+import { CarMissing } from '@/features/car/CarMissing';
 import { router } from '@/navigation';
 
 const STATUS_CHOICES = [
@@ -92,7 +94,7 @@ export default function VerdictScreen() {
   const signature = result ? `${result.verdict}|${result.possibleScam}` : null;
   useEffect(() => {
     if (!car || !result || inspection.answers.isPending) return;
-    const saved = car.verdictJson ? (JSON.parse(car.verdictJson) as { signature?: string }).signature : null;
+    const saved = safeJson<{ signature?: string }>(car.verdictJson, {}).signature ?? null;
     if (saved !== signature) {
       track('verdict_shown', { verdict: result.verdict, coverage: coverageBucket(result.coverage) });
       update.mutate({
@@ -109,7 +111,7 @@ export default function VerdictScreen() {
   }, [signature, car?.id, inspection.answers.isPending]);
 
   if (inspection.car.isPending || inspection.answers.isPending || comps.isPending) return <LoadingState label="Working out the verdict…" />;
-  if (!car || !assessment || !result) return <ErrorState title="Car not found" message="It may have been removed." />;
+  if (!car || !assessment || !result) return <CarMissing query={inspection.car} />;
 
   const { listing: listingMatches, price: priceResult } = assessment;
   const questions = sellerQuestions({
@@ -158,7 +160,7 @@ export default function VerdictScreen() {
         <FuelGauge checked={checked} total={inspection.entries.length} label="Based on" flush />
         {listingMatches.length ? (
           <AppText variant="caption" tone="onNightMuted">
-            Also counts the warning signs in the listing text.
+            Also counts the warning signs in the ad.
           </AppText>
         ) : null}
       </NightPanel>
@@ -195,7 +197,7 @@ export default function VerdictScreen() {
         {listingMatches.length ? (
           <View style={styles.flags}>
             <Divider />
-            <AppText variant="bodyStrong">Warning signs in the listing</AppText>
+            <AppText variant="bodyStrong">Warning signs in the ad</AppText>
             {listingMatches.map((m) => (
               <View key={m.flag.id} style={styles.flag}>
                 <Tag label={flagTagLabel(m)} color={FLAG_COLOR[m.flag.severity]} icon="alert-circle" />

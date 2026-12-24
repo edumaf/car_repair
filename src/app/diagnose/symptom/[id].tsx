@@ -5,8 +5,10 @@ import { useLocalSearchParams } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { toGarage } from '@/features/car/CarMissing';
 import { getSymptom } from '@/core/data/knowledge';
 import { outcomeUrgency } from '@/core/diagnose/codes';
+import { announce } from '@/design/announce';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
@@ -23,7 +25,7 @@ export default function SymptomFlow() {
   const [outcomeId, setOutcomeId] = useState<string | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
-  if (!symptom) return <ErrorState title="Not found" message="Go back and pick a symptom." />;
+  if (!symptom) return <ErrorState title="Not found" message="Go back and pick a symptom." action={toGarage} />;
 
   const question = symptom.questions.find((q) => q.id === path[path.length - 1]);
   const outcome = outcomeId ? symptom.outcomes.find((o) => o.id === outcomeId) : null;
@@ -32,6 +34,7 @@ export default function SymptomFlow() {
     Haptics.selectionAsync().catch(() => {});
     if (out) setOutcomeId(out);
     else if (next) setPath([...path, next]);
+    announce(symptom.outcomes.find((o) => o.id === out)?.title ?? symptom.questions.find((q) => q.id === next)?.text);
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
   const back = () => {
@@ -55,7 +58,9 @@ export default function SymptomFlow() {
 
       {outcome ? (
         <>
-          <AppText variant="heading">{outcome.title}</AppText>
+          <AppText variant="heading" accessibilityRole="header">
+            {outcome.title}
+          </AppText>
           <UrgencyBanner urgency={outcomeUrgency(symptom.id, outcome.urgency)} advice={outcome.advice} />
           {outcome.stop_if ? <StopIf signs={outcome.stop_if} /> : null}
           {/* In an emergency what to do comes before why it happened. */}
@@ -84,7 +89,9 @@ export default function SymptomFlow() {
           <AppText variant="overline" tone="muted">
             Question {path.length}
           </AppText>
-          <AppText variant="heading">{question.text}</AppText>
+          <AppText variant="heading" accessibilityRole="header">
+            {question.text}
+          </AppText>
           {question.options.map((o) => (
             <Pressable
               key={o.label}

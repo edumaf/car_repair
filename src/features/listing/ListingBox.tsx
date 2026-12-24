@@ -90,7 +90,7 @@ export function ListingBox({
         </AppText>
       ) : null}
       <TextField
-        label="Paste the listing text"
+        label="Paste the ad’s text"
         multiline
         lines={6}
         value={text}

@@ -30,9 +30,10 @@ import type { Answer, PhotoCheckType } from '@/core/types';
 import { normalizeVin, sameVin } from '@/core/vin/vin';
 import { confirmedAnswers, countPhotoChecks, type AnswerRecord, type PhotoCheckRecord } from '@/db/answersRepository';
 import { getDb } from '@/db/db';
+import { announce } from '@/design/announce';
 import { AnswerBar } from '@/design/components/AnswerBar';
 import type { CarRecord } from '@/db/carsRepository';
-import { errorText, showAlert } from '@/design/alert';
+import { errorText } from '@/design/alert';
 import { askAi } from '@/features/ai/askAi';
 import { useFlags } from '@/hooks/useFlags';
 import { AppText } from '@/design/components/AppText';
@@ -40,24 +41,27 @@ import { SECTION_ZONE, WalkaroundMap } from '@/design/components/WalkaroundMap';
 import { Button } from '@/design/components/Button';
 import { MiniSignal } from '@/design/components/MiniSignal';
 import { PhotoFindingChip } from '@/design/components/PhotoFindingChip';
-import { ErrorState, LoadingState } from '@/design/components/States';
-import { SeverityTag, Tag } from '@/design/components/Tag';
+import { LoadingState } from '@/design/components/States';
+import { SEVERITY_LABEL, SeverityTag, Tag } from '@/design/components/Tag';
 import { hairline, minTouch, radius, space, useTheme } from '@/design/tokens';
 import { type } from '@/design/typography';
 import { ApiError } from '@/core/api/types';
 import { canRunPhotoCheck } from '@/core/limits';
 import { useInspection } from '@/hooks/useInspection';
 import { useKeyboardShown } from '@/hooks/useKeyboardShown';
+import { useOnBackground } from '@/hooks/useOnBackground';
 import { AllChecksSheet } from '@/features/inspection/AllChecksSheet';
 import { PhotoViewer } from '@/features/inspection/PhotoViewer';
 import { useUpdateCar } from '@/hooks/useCars';
 import { usePremium } from '@/hooks/usePremium';
-import { capturePhoto, photoFileUri, PhotoPermissionError, type PhotoSource } from '@/media/photos';
-import { tr } from '@/core/i18n/i18n';
+import { tellPhotoFailed } from '@/media/photoErrors';
+import { capturePhoto, photoFileUri, type PhotoSource } from '@/media/photos';
+import { plural, tr } from '@/core/i18n/i18n';
 import { formatNumber } from '@/core/region';
 import { centerOffset } from '@/core/ui/centerOffset';
 import { isMine } from '@/core/deal/deal';
 import { gaugeSegments } from '@/core/report/lamps';
+import { CarMissing } from '@/features/car/CarMissing';
 import { router } from '@/navigation';
 
 type Inspection = ReturnType<typeof useInspection>;
@@ -355,6 +359,10 @@ function ItemCard({
     },
     [item.id, saveNote],
   );
+  useOnBackground(() => {
+    if (unsavedNote.current !== null) saveNote({ itemId: item.id, text: unsavedNote.current });
+    unsavedNote.current = null;
+  });
   const busy = inspection.photo.isPending && inspection.photo.variables?.itemId === item.id;
   const failed = inspection.photo.isError && inspection.photo.variables?.itemId === item.id ? inspection.photo.variables : null;
   const [viewing, setViewing] = useState<string | null>(null);
@@ -362,40 +370,72 @@ function ItemCard({
   const applicable = useMemo(() => new Set(inspection.entries.map((e) => e.item.id)), [inspection.entries]);
   // (The parent keys this card by item id, so note state starts fresh for every item.)
 
-  const runPhoto = (uri: string, photoType: PhotoCheckType | null, alreadySaved = false) =>
-    inspection.photo.mutate(
-      { itemId: item.id, uri, photoType, alreadySaved },
-      {
-        // The server is the source of truth for free checks once the backend is live.
-        onError: (e) => {
-          if (e instanceof ApiError && e.code === 'quota_exceeded')
-            router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
-        },
-      },
-    );
+  const outOfChecks = (e: unknown) => e instanceof ApiError && e.code === 'quota_exceeded';
+  const toPaywall = () => router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
+  const runPhoto = (uri: string, photoType: PhotoCheckType | null) =>
+    // The server is the source of truth for free checks once the backend is live.
+    inspection.photo.mutate({ itemId: item.id, uri, photoType }, { onError: (e) => outOfChecks(e) && toPaywall() });
+
+  // What happens to the photo, said aloud for VoiceOver: the results appear far from the button that was tapped.
+  const photoState = busy && inspection.photo.variables?.photoType ? 'Checking the photo…' : failed ? 'The AI check failed.' : null;
+  useEffect(() => announce(photoState), [photoState]);
+  const spoken = useRef(checks.length);
+  useEffect(() => {
+    const last = checks.at(-1);
+    if (last && checks.length > spoken.current) {
+      const found = last.result.findings.filter((f) => !INFO_FINDINGS.has(f.code)).map((f) => tr(findingLabel(f.code)));
+      announce(
+        !last.result.quality.ok
+          ? 'Photo unclear.'
+          : found.length || last.result.lights.length
+            ? tr('AI noticed: {what}. Confirm or dismiss it.', {
+                what: [...found, ...last.result.lights.map((l) => tr(LIGHT_LABEL[l]))].join(', '),
+              })
+            : 'AI didn’t spot anything in this photo.',
+      );
+    }
+    spoken.current = checks.length;
+  }, [checks]);
 
   // Said no to sending pictures to the AI: photos are only kept with the check.
   const { aiAllowed } = useFlags();
   const aiCheck = aiAllowed === false ? null : item.photo_check;
+  const photoUris = record?.photoUris ?? [];
+  // Taken without signal, over the free limit, or the app closed in between: the AI never saw it, and that must not look
+  // the same as "nothing found".
+  const unchecked = aiCheck
+    ? photoUris.filter((u) => !checks.some((c) => c.photoUri === u) && !(busy && inspection.photo.variables?.uri === u))
+    : [];
+
+  /** Free: 10 AI photo checks a month; the photo is always saved. (The server has its own count, and the last word.) */
+  const mayCheck = async () => {
+    const now = new Date();
+    const month = (add: number) => new Date(now.getFullYear(), now.getMonth() + add, 1).getTime();
+    return canRunPhotoCheck(premium, premium ? 0 : await countPhotoChecks(getDb(), month(0), month(1)));
+  };
+
+  const checkSaved = async () => {
+    try {
+      if (!(await askAi())) return;
+      for (const uri of unchecked) {
+        if (!(await mayCheck())) return toPaywall();
+        await inspection.photo.mutateAsync({ itemId: item.id, uri, photoType: aiCheck, alreadySaved: true });
+      }
+    } catch (e) {
+      if (outOfChecks(e)) toPaywall(); // anything else is said under the photos
+    }
+  };
 
   const addPhoto = async (source: PhotoSource) => {
     try {
       const photoCheck = aiCheck && (await askAi()) ? aiCheck : null;
       const uri = await capturePhoto(source, item.id);
       if (!uri) return;
-      // Free: 10 AI photo checks a month; the photo is always saved. (The server has its own count, and the last word.)
-      const now = new Date();
-      const used = premium ? 0 : await countPhotoChecks(getDb(), new Date(now.getFullYear(), now.getMonth(), 1).getTime());
-      const allowAi = canRunPhotoCheck(premium, used);
+      const allowAi = await mayCheck();
       runPhoto(uri, allowAi ? photoCheck : null);
-      if (photoCheck && !allowAi) router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
+      if (photoCheck && !allowAi) toPaywall();
     } catch (e) {
-      showAlert(
-        e instanceof PhotoPermissionError ? 'Permission needed' : 'Couldn’t add the photo',
-        e instanceof PhotoPermissionError
-          ? tr('{message} Turn it on in the iPhone Settings app.', { message: tr(e.message) })
-          : errorText(e),
-      );
+      tellPhotoFailed(e, 'Couldn’t add the photo');
     }
   };
 
@@ -404,7 +444,10 @@ function ItemCard({
       <View style={styles.head}>
         <View style={styles.headText}>
           {/* The section is already lit in the chip strip above: only the position here. */}
-          <View style={styles.tags} accessible accessibilityLabel={`${tr(sectionTitle)}, ${position}`}>
+          <View
+            style={styles.tags}
+            accessible
+            accessibilityLabel={`${tr(sectionTitle)}, ${position}, ${tr(SEVERITY_LABEL[item.severity])}`}>
             <SeverityTag severity={item.severity} />
             <AppText variant="caption" tone="muted">
               {position}
@@ -452,7 +495,7 @@ function ItemCard({
                 <AppText variant="bodyStrong">{p.title}</AppText>
                 {p.what_to_check.slice(0, 2).map((c, i) => (
                   <AppText key={i} variant="label">
-                    ✓ {c}
+                    → {c}
                   </AppText>
                 ))}
               </View>
@@ -470,7 +513,7 @@ function ItemCard({
       ) : null}
 
       <View style={styles.photoRow}>
-        {(record?.photoUris ?? []).map((uri) => (
+        {photoUris.map((uri) => (
           <Pressable
             key={uri}
             accessibilityRole="imagebutton"
@@ -528,18 +571,25 @@ function ItemCard({
       ) : null}
       {failed ? (
         <AppText variant="caption" tone="stop">
-          {inspection.photo.error instanceof ApiError && inspection.photo.error.code === 'quota_exceeded'
-            ? 'Photo saved. You’ve used this month’s free AI photo checks.'
-            : tr('Photo saved, but the AI check failed: {error}', { error: tr(errorText(inspection.photo.error)) })}
+          {!photoUris.includes(failed.uri)
+            ? 'The photo was not saved. Your phone’s storage may be full.'
+            : outOfChecks(inspection.photo.error)
+              ? 'Photo saved. You’ve used this month’s free AI photo checks.'
+              : tr('Photo saved, but the AI check failed: {error}', { error: tr(errorText(inspection.photo.error)) })}
         </AppText>
       ) : null}
-      {failed && !(inspection.photo.error instanceof ApiError && inspection.photo.error.code === 'quota_exceeded') ? (
-        <Pressable accessibilityRole="button" onPress={() => runPhoto(failed.uri, failed.photoType, true)} style={styles.addNote}>
-          <Ionicons name="refresh" size={18} color={t.brand} />
-          <AppText variant="label" tone="brand">
-            Check this photo again
+      {unchecked.length && !busy ? (
+        <View>
+          <AppText variant="label" tone="caution">
+            {plural(unchecked.length, 'The AI hasn’t looked at this photo yet.', 'The AI hasn’t looked at {n} of these photos yet.')}
           </AppText>
-        </Pressable>
+          <Pressable accessibilityRole="button" onPress={checkSaved} style={styles.addNote}>
+            <Ionicons name="refresh" size={18} color={t.brand} />
+            <AppText variant="label" tone="brand">
+              Check with AI now
+            </AppText>
+          </Pressable>
+        </View>
       ) : null}
       {inspection.car.data ? (
         <PhotoResults checks={checks} inspection={inspection} applicable={applicable} car={inspection.car.data} />
@@ -562,7 +612,7 @@ function ItemCard({
           returnKeyType="done"
           submitBehavior="blurAndSubmit"
           accessibilityLabel={tr('Note')}
-          style={[type.body, styles.note, { color: t.ink, borderColor: t.border, backgroundColor: t.surface }]}
+          style={[type.body, styles.note, { color: t.ink, borderColor: t.fieldBorder, backgroundColor: t.surface }]}
         />
       ) : (
         <Pressable
@@ -588,6 +638,9 @@ function ItemPage({ width, active, children }: { width: number; active: boolean;
     <ScrollView
       ref={scroll}
       style={{ width }}
+      // The checks before and after are drawn too, off screen: VoiceOver would walk into them on the way to the answers.
+      accessibilityElementsHidden={!active}
+      importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag">
@@ -602,6 +655,8 @@ export default function InspectRoute() {
   // Switching between quick and full starts at the first open check again.
   return <Inspect key={quick ? 'quick' : 'full'} id={id} quick={quick} />;
 }
+
+const DOUBLE_TAP_MS = 500;
 
 function Inspect({ id, quick }: { id: string; quick: boolean }) {
   const t = useTheme();
@@ -622,6 +677,7 @@ function Inspect({ id, quick }: { id: string; quick: boolean }) {
   const firstOpen = entries.findIndex((e) => !answers[e.item.id]);
   const index = chosen ?? (inspection.answers.isSuccess && entries.length ? (firstOpen === -1 ? 0 : firstOpen) : null);
   const [listOpen, setListOpen] = useState(false);
+  const lastTap = useRef({ on: '', at: 0 });
   // Where a button is scrolling to: the page it passes on the way must not become the current one (tapping quickly
   // could then answer the check before it).
   const target = useRef<number | null>(null);
@@ -655,8 +711,16 @@ function Inspect({ id, quick }: { id: string; quick: boolean }) {
     }
   };
 
+  // Another check is open now, by a button or a swipe: VoiceOver only knows the button that was tapped.
+  const open = index === null ? undefined : entries[index]?.item.title;
+  const announced = useRef(open);
+  useEffect(() => {
+    if (announced.current && open && announced.current !== open) announce(open);
+    announced.current = open;
+  }, [open]);
+
   if (inspection.car.isPending || inspection.answers.isPending) return <LoadingState label="Building your checklist…" />;
-  if (!inspection.car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
+  if (!inspection.car.data) return <CarMissing query={inspection.car} />;
   if (index === null || entries.length === 0) return <LoadingState label="Building your checklist…" />;
 
   const entry = entries[index];
@@ -671,6 +735,10 @@ function Inspect({ id, quick }: { id: string; quick: boolean }) {
   const toVerdict = () => router.push({ pathname: selling ? '/car/[id]/sell' : '/car/[id]/verdict', params: { id } });
 
   const onAnswer = (a: Answer) => {
+    // A nervous double tap is one answer: the second tap must not clear it again.
+    const tap = `${entry.item.id}:${a}`;
+    if (lastTap.current.on === tap && Date.now() - lastTap.current.at < DOUBLE_TAP_MS) return;
+    lastTap.current = { on: tap, at: Date.now() };
     const same = answers[entry.item.id] === a;
     setChosen(index); // stay on this item even though it's no longer the first unanswered one
     inspection.answer.mutate({ itemId: entry.item.id, value: same ? null : a });
@@ -686,7 +754,7 @@ function Inspect({ id, quick }: { id: string; quick: boolean }) {
       keyboardVerticalOffset={90}>
       <Stack.Screen
         options={{
-          title: tr(quick ? 'Quick inspection' : 'Inspection'),
+          title: quick ? tr('Quick check ({n} points)', { n: entries.length }) : tr('Inspection'),
           headerRight: () => (
             // A small traffic light makes the way to the verdict easy to spot (owner, phone test 2026-11-19).
             <Pressable

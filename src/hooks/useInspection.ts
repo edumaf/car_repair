@@ -24,6 +24,7 @@ import {
 import { getDb } from '@/db/db';
 import { deletePhotoFile } from '@/media/photos';
 
+import { OWN_ERROR } from './notSaved';
 import { carKeys, useCar } from './useCars';
 import { track } from '@/analytics/analytics';
 
@@ -77,6 +78,7 @@ export function useInspection(carId: string) {
 
   /** Saves the photo, then (for photo-check items) asks the AI and stores its findings as suggestions. */
   const photo = useMutation({
+    meta: OWN_ERROR,
     mutationFn: async ({
       itemId,
       uri,

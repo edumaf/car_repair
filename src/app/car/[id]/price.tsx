@@ -5,6 +5,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
+import { CarMissing } from '@/features/car/CarMissing';
 import { listingClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
 import { FIELD_FLAGS } from '@/core/data/seed';
@@ -23,7 +24,7 @@ import { CarDetailsEditor } from '@/features/car/CarDetailsEditor';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { Divider } from '@/design/components/Row';
-import { ErrorState, LoadingState } from '@/design/components/States';
+import { LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
 import { parseNumber, parsePrice } from '@/core/parseNumber';
 import { TextField } from '@/design/components/TextField';
@@ -112,7 +113,7 @@ export default function PriceCheckScreen() {
   };
 
   if (car.isPending || comps.isPending) return <LoadingState label="Loading…" />;
-  if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
+  if (!car.data) return <CarMissing query={car} />;
   const c = car.data;
   const unit = c.mileageUnit;
   const price = parsePrice(form.price);

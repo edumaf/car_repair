@@ -15,7 +15,7 @@ import {
   setDecision,
   setNote,
 } from './answersRepository';
-import { createCar, deleteCar, getCar } from './carsRepository';
+import { createCar, deleteCar, getCar, listCars } from './carsRepository';
 import { createTestDb } from './__testutils__/nodeSqlDb';
 
 const RESULT: PhotoCheckResult = {
@@ -61,15 +61,34 @@ describe('answersRepository', () => {
     expect(pc).toMatchObject({ id, itemId: 'tire_tread', sample: true, decisions: { tread_low: 'confirmed' } });
     expect(pc.result.findings[0].code).toBe('tread_low');
     // Counted from the first of the month on; a photo the AI couldn't use doesn't count.
-    expect(await countPhotoChecks(db, 5)).toBe(1);
-    expect(await countPhotoChecks(db, 6)).toBe(0);
+    expect(await countPhotoChecks(db, 5, 100)).toBe(1);
+    expect(await countPhotoChecks(db, 6, 100)).toBe(0);
+    // Taken while the phone's clock was a year ahead: not one of this month's.
+    expect(await countPhotoChecks(db, 0, 5)).toBe(0);
     const blurry = { ...RESULT, quality: { ok: false, retake_tip: 'Hold still.' } };
     await addPhotoCheck(db, carId, 'tire_tread', 'file:///p1.jpg', blurry, true, 7);
-    expect(await countPhotoChecks(db, 5)).toBe(1);
+    expect(await countPhotoChecks(db, 5, 100)).toBe(1);
 
     await removePhoto(db, carId, 'tire_tread', 'file:///p1.jpg');
     expect((await getAnswers(db, carId)).tire_tread.photoUris).toEqual([]);
     expect(await listPhotoChecks(db, carId)).toEqual([]);
+  });
+
+  it('damaged rows cost only themselves: the other answers, photos and cars stay', async () => {
+    await setAnswer(db, carId, 'vin_match', 'problem');
+    await addPhoto(db, carId, 'tire_tread', 'file:///p1.jpg');
+    await addPhotoCheck(db, carId, 'tire_tread', 'file:///p1.jpg', RESULT, true, 5);
+    const cut = await addPhotoCheck(db, carId, 'tire_tread', 'file:///p2.jpg', RESULT, true, 6);
+    await db.runAsync('UPDATE photo_checks SET result_json = ? WHERE id = ?', '{"result":{"qual', cut);
+    await db.runAsync("UPDATE answers SET photo_uris_json = '[\"file' WHERE item_id = 'tire_tread'");
+    await db.runAsync('UPDATE cars SET vehicle_report_json = ?, ready_json = ? WHERE id = ?', '{"decode":', '', carId);
+    expect((await listPhotoChecks(db, carId)).map((p) => p.photoUri)).toEqual(['file:///p1.jpg']);
+    expect(await countPhotoChecks(db, 0, 100)).toBe(1);
+    expect((await getAnswers(db, carId)).vin_match.answer).toBe('problem');
+    expect((await getAnswers(db, carId)).tire_tread.photoUris).toEqual([]);
+    await expect(setDecision(db, cut, 'tread_low', 'confirmed')).resolves.toBeUndefined();
+    const [car] = await listCars(db);
+    expect(car).toMatchObject({ id: carId, report: null, ready: [] });
   });
 
   it('deletes answers and photo checks with the car', async () => {
@@ -77,7 +96,7 @@ describe('answersRepository', () => {
     await addPhotoCheck(db, carId, 'tire_tread', 'file:///p.jpg', RESULT, false);
     await deleteCar(db, carId);
     expect(await getAnswers(db, carId)).toEqual({});
-    expect(await countPhotoChecks(db, 0)).toBe(0);
+    expect(await countPhotoChecks(db, 0, 100)).toBe(0);
   });
 
   it('keeps everything when a note, an answer and photos are saved at the same moment', async () => {

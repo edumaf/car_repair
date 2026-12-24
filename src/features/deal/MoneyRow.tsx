@@ -34,6 +34,7 @@ export function MoneyRow({ car, onPress }: { car: CarRecord; onPress: () => void
           </AppText>
         ) : undefined
       }
+      value={shown?.value}
       onPress={onPress}
     />
   );

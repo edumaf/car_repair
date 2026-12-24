@@ -30,29 +30,30 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
   const t = useTheme();
   const [open, setOpen] = useState(false);
   const cost = problem.repair_cost_id ? getRepairCost(problem.repair_cost_id) : undefined;
+  const how = tr(problem.frequency === 'common' ? 'Common' : 'Occasional');
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ expanded: open }}
-      accessibilityLabel={tr(problem.title)}
-      accessibilityHint={tr(open ? 'Hides details' : 'Shows what to check')}
-      onPress={() => setOpen((x) => !x)}
-      style={{ gap: space.sm }}>
-      <View style={styles.problemHead}>
-        <AppText variant="bodyStrong" style={{ flex: 1 }}>
-          {problem.title}
-        </AppText>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={t.faint} />
-      </View>
-      <View
-        style={styles.meta}
-        accessible
-        accessibilityLabel={`${tr(problem.frequency === 'common' ? 'Common' : 'Occasional')}, ${tr(SEVERITY_WORD[problem.severity])}`}>
-        <View style={[styles.dot, { backgroundColor: severityColor(t, problem.severity) }]} />
-        <AppText variant="caption" tone="muted">
-          {tr(problem.frequency === 'common' ? 'Common' : 'Occasional')} · {tr(SEVERITY_WORD[problem.severity])}
-        </AppText>
-      </View>
+    // Only the head is the button: VoiceOver reads a button's label and nothing inside it, so the details stay outside.
+    <View style={{ gap: space.sm }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`${tr(problem.title)}. ${how}, ${tr(SEVERITY_WORD[problem.severity])}`}
+        accessibilityHint={tr(open ? 'Hides details' : 'Shows what to check')}
+        onPress={() => setOpen((x) => !x)}
+        style={{ gap: space.sm }}>
+        <View style={styles.problemHead}>
+          <AppText variant="bodyStrong" style={{ flex: 1 }}>
+            {problem.title}
+          </AppText>
+          <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={t.faint} />
+        </View>
+        <View style={styles.meta}>
+          <View style={[styles.dot, { backgroundColor: severityColor(t, problem.severity) }]} />
+          <AppText variant="caption" tone="muted">
+            {how} · {tr(SEVERITY_WORD[problem.severity])}
+          </AppText>
+        </View>
+      </Pressable>
       {open ? (
         <View style={{ gap: space.xs }}>
           <AppText variant="overline" tone="muted">
@@ -68,7 +69,7 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
           </AppText>
           {problem.what_to_check.map((x, i) => (
             <View key={i} style={styles.tip}>
-              <Ionicons name="checkmark" size={16} color={t.go} style={{ marginTop: 1 }} />
+              <Ionicons name="arrow-forward" size={15} color={t.brand} style={{ marginTop: 2 }} />
               <AppText variant="label" style={{ flex: 1 }}>
                 {x}
               </AppText>
@@ -85,7 +86,7 @@ export function ProblemRow({ problem, showCost }: { problem: ModelProblem; showC
           ) : null}
         </View>
       ) : null}
-    </Pressable>
+    </View>
   );
 }
 

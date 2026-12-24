@@ -47,6 +47,20 @@ const parts = JSON.parse(fs.readFileSync(D + 'parts.json')).categories.map((c) =
     await x.go(`/car/${c}/inspect`);
     await K.check(26, [2, 5, 9], [4]);
     for (const u of ['', '/inspect', '/verdict', '/price', '/money', '/sell', '/share']) await see(`/car/${c}${u}`, 'car' + u.slice(1));
+    // The picture people post: everything on it must fit, the disclaimer and the app's name at the bottom above all.
+    for (const [name, chip] of [
+      ['story', /9:16/],
+      ['post', /4:5/],
+    ]) {
+      await x.radio(chip);
+      const cut = await x.page.evaluate(() => {
+        const card = document.querySelector('[data-testid=share-card]');
+        const end = card.getBoundingClientRect().bottom + 1;
+        return [...card.querySelectorAll('div[dir]')].filter((e) => e.getBoundingClientRect().bottom > end).map((e) => e.innerText);
+      });
+      if (cut.length) console.log('  CUT OFF share card', name, JSON.stringify(cut));
+      await x.S('share_' + name);
+    }
     for (const u of [
       '/',
       '/check',

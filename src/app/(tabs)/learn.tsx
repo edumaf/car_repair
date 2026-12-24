@@ -28,7 +28,7 @@ export default function LearnScreen() {
           <View style={[styles.lane, { backgroundColor: t.lane }]} />
         </View>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
-          Buy smarter
+          Guides for buyers
         </AppText>
         <AppText tone="onNightMuted">Short guides you can read before you go. They work offline.</AppText>
       </NightPanel>

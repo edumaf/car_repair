@@ -158,11 +158,15 @@ function DataCard() {
       },
     ]);
   const wipeLocal = async () => {
+    try {
+      await signOutLocal();
+      await wipeLocalData();
+      deleteAllPhotos();
+    } catch {
+      return showAlert('Not everything was deleted', 'Close the app, open it again and tap “Delete all my data” once more.');
+    }
     track('data_deleted', {});
     resetAnalytics();
-    await signOutLocal();
-    await wipeLocalData();
-    deleteAllPhotos();
     qc.clear();
     router.replace('/onboarding');
   };
@@ -197,7 +201,7 @@ function DataCard() {
           />
         }
       />
-      <Button label="Delete all my data" kind="ghost" icon="trash-outline" onPress={confirm} />
+      <Button label="Delete all my data" kind="danger" icon="trash-outline" onPress={confirm} />
     </Card>
   );
 }

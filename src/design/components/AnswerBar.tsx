@@ -45,7 +45,14 @@ export function AnswerBar({ value, onChange }: { value: Answer | null; onChange:
               (pressed || on) && { transform: [{ scale: pressed ? 0.96 : 1.02 }] },
             ]}>
             <Ionicons name={on ? o.icon : (`${o.icon}-outline` as never)} size={22} color={on ? onSolid : color} />
-            <AppText variant="label" style={{ color: on ? onSolid : color, fontSize: 12, fontWeight: '600' }} numberOfLines={1}>
+            <AppText
+              variant="label"
+              style={{ color: on ? onSolid : color, fontSize: 12, fontWeight: '600' }}
+              // Four in a row: with a large text size they'd all read "Loo…".
+              maxFontSizeMultiplier={1.3}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}>
               {o.label}
             </AppText>
           </Pressable>

@@ -19,8 +19,8 @@ export default function Welcome() {
   const finished = useRef(false);
   // A small phone, a zoomed display or large text: a smaller headline and road, or the headline runs off the top.
   const { height, fontScale } = useWindowDimensions();
-  const room = height / Math.min(fontScale, 1.3);
-  const size = room < 560 ? 44 : room < 640 ? 52 : 68;
+  const room = height / Math.min(fontScale, 1.4);
+  const size = room < 480 ? 34 : room < 560 ? 44 : room < 640 ? 52 : 68;
   const big = { fontSize: size, lineHeight: size - 2 };
   const start = async () => {
     if (finished.current) return; // a double tap
@@ -54,14 +54,14 @@ export default function Welcome() {
               {headline.slice(cut + 1)}
             </AppText>
           </AppText>
-          <AppText variant="heading" tone="onNightMuted">
+          <AppText variant="heading" tone="onNightMuted" maxFontSizeMultiplier={1.4}>
             Buying or selling, check any used car in 15 minutes.
           </AppText>
         </View>
         {size < 68 ? <RoadScene hero="sedan" heroWidth={170} height={120} /> : <RoadScene hero="sedan" heroWidth={230} height={170} />}
         <View style={styles.bottom}>
           <Button label="Get started" kind="road" icon="arrow-forward" onPress={start} />
-          <AppText variant="caption" tone="onNightMuted" align="center">
+          <AppText variant="caption" tone="onNightMuted" align="center" maxFontSizeMultiplier={1.4}>
             A guided self-check, not a professional inspection or vehicle history report. Not affiliated with NHTSA or any manufacturer.
           </AppText>
         </View>

@@ -4,6 +4,7 @@ import type { PhotoCheckResult } from '@/core/photoCheck/types';
 import type { Answer } from '@/core/types';
 
 import { newId } from './ids';
+import { safeJson, safeList } from './safeJson';
 import type { SqlDb } from './sqlDb';
 
 export interface AnswerRecord {
@@ -36,7 +37,7 @@ export async function getAnswers(db: SqlDb, carId: string): Promise<Record<strin
         answer: r.answer,
         fromAi: r.ai_suggested === 1,
         note: r.note,
-        photoUris: JSON.parse(r.photo_uris_json),
+        photoUris: safeList(r.photo_uris_json),
         updatedAt: r.updated_at,
       },
     ]),
@@ -179,8 +180,9 @@ export async function addPhotoCheck(
 
 export async function listPhotoChecks(db: SqlDb, carId: string): Promise<PhotoCheckRecord[]> {
   const rows = await db.getAllAsync<PhotoCheckRow>('SELECT * FROM photo_checks WHERE car_id = ? ORDER BY created_at', carId);
-  return rows.map((r) => {
-    const stored = JSON.parse(r.result_json) as { result: PhotoCheckResult; decisions: Decisions; sample: boolean };
+  return rows.flatMap((r) => {
+    const stored = safeJson<{ result?: PhotoCheckResult; decisions?: Decisions; sample?: boolean }>(r.result_json, {});
+    if (!stored.result) return []; // unreadable: the photo is offered for a check again
     return {
       id: r.id,
       itemId: r.item_id,
@@ -197,17 +199,23 @@ export function setDecision(db: SqlDb, photoCheckId: string, key: string, decisi
   return inTurn(async () => {
     const row = await db.getFirstAsync<PhotoCheckRow>('SELECT * FROM photo_checks WHERE id = ?', photoCheckId);
     if (!row) return;
-    const stored = JSON.parse(row.result_json);
-    stored.decisions = { ...(stored.decisions ?? {}), [key]: decision };
+    const stored = safeJson<{ decisions?: Decisions } | null>(row.result_json, null);
+    if (!stored) return;
+    stored.decisions = { ...stored.decisions, [key]: decision };
     await db.runAsync('UPDATE photo_checks SET result_json = ? WHERE id = ?', JSON.stringify(stored), photoCheckId);
   });
 }
 
-/** AI photo checks since this moment, on every car. Like on the server, a photo the AI couldn't use doesn't count. */
-export async function countPhotoChecks(db: SqlDb, since: number): Promise<number> {
+/**
+ * AI photo checks between these moments, on every car. Like on the server, a photo the AI couldn't use doesn't count. The end
+ * matters too: photos taken while the phone's clock was a year ahead would count in every month until then.
+ */
+export async function countPhotoChecks(db: SqlDb, since: number, until: number): Promise<number> {
   const row = await db.getFirstAsync<{ n: number }>(
-    "SELECT COUNT(*) AS n FROM photo_checks WHERE created_at >= ? AND json_extract(result_json, '$.result.quality.ok') = 1",
+    `SELECT COUNT(*) AS n FROM photo_checks WHERE created_at >= ? AND created_at < ?
+       AND CASE WHEN json_valid(result_json) THEN json_extract(result_json, '$.result.quality.ok') = 1 ELSE 0 END`,
     since,
+    until,
   );
   return row?.n ?? 0;
 }

@@ -5,7 +5,8 @@ import { useTheme, type SignalColor, type Theme } from '../tokens';
 import { type, type TypeVariant } from '../typography';
 import { curlyQuotes, tr } from '@/core/i18n/i18n';
 
-type Tone = 'ink' | 'muted' | 'faint' | 'brand' | 'go' | 'caution' | 'warn' | 'stop' | 'slate' | 'onBrand' | 'onNight' | 'onNightMuted' | 'lane';
+type Tone =
+  'ink' | 'muted' | 'faint' | 'brand' | 'go' | 'caution' | 'warn' | 'stop' | 'slate' | 'onBrand' | 'onNight' | 'onNightMuted' | 'lane';
 
 export interface AppTextProps extends TextProps {
   variant?: TypeVariant;
@@ -32,7 +33,12 @@ export function AppText({ variant = 'body', tone = 'ink', align, style, children
   // Huge display headlines still grow with the system text size, but capped so they can't push the screen apart.
   const maxScale = rest.maxFontSizeMultiplier ?? (variant === 'hero' ? 1.3 : variant === 'display' ? 1.6 : undefined);
   return (
-    <Text {...rest} maxFontSizeMultiplier={maxScale} style={[type[variant], { color: toneColor(t, tone), textAlign: align }, style]}>
+    <Text
+      // A title is a heading: VoiceOver users jump from one to the next.
+      accessibilityRole={variant === 'title' ? 'header' : undefined}
+      {...rest}
+      maxFontSizeMultiplier={maxScale}
+      style={[type[variant], { color: toneColor(t, tone), textAlign: align }, style]}>
       {raw ? children : translate(children)}
     </Text>
   );

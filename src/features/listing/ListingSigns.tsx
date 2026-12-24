@@ -28,6 +28,12 @@ export const fillText = (f: ListingFill): string =>
     .filter(Boolean)
     .join(' · ');
 
+/** The result in a few words, for VoiceOver: the button that was tapped is gone by then. */
+export const listingResult = (matches: readonly ListingFlagMatch[], text: string): string => {
+  const overall = listingOverall(matches);
+  return isUnreadable(text) && overall !== 'possible_scam' ? 'We can’t read this ad' : OVERALL[overall].label;
+};
+
 export function ListingSigns({ matches, text, note }: { matches: readonly ListingFlagMatch[]; text: string; note?: string | null }) {
   const overall = listingOverall(matches);
   // Never a green "Looks normal" on words the app can't read.
@@ -50,7 +56,7 @@ export function ListingSigns({ matches, text, note }: { matches: readonly Listin
         </AppText>
       ) : matches.length === 0 ? (
         <AppText variant="label" tone="muted">
-          No common warning signs in the listing text. Still meet in a safe place and see the title before you pay.
+          No common warning signs in the ad. Still meet in a safe place and see the title before you pay.
         </AppText>
       ) : null}
       {matches.map((m) => (

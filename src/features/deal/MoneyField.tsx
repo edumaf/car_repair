@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { parseNumber } from '@/core/parseNumber';
 import { currencyAffix } from '@/core/region';
 import { TextField } from '@/design/components/TextField';
+import { useOnBackground } from '@/hooks/useOnBackground';
 import { useRegion } from '@/hooks/useRegion';
 
 const textOf = (n: number | null) => (n === null ? '' : String(n));
@@ -13,12 +14,15 @@ export function MoneyField({
   label,
   value,
   onSave,
+  onType,
   hint,
   placeholder,
 }: {
   label: string;
   value: number | null;
   onSave: (n: number | null) => void;
+  /** Every change, before it's saved: for a form that opens while the keyboard is still up. */
+  onType?: (n: number | null) => void;
   hint?: string;
   placeholder?: string;
 }) {
@@ -29,14 +33,20 @@ export function MoneyField({
   useEffect(() => {
     save.current = onSave;
   });
-  const commit = () => {
-    if (unsaved.current === null) return;
-    save.current(parseNumber(unsaved.current));
+  /** Only an empty field clears the price: "12.5.6" is a slip, and the price that was there stays. */
+  const store = () => {
+    const typed = unsaved.current;
     unsaved.current = null;
+    if (typed === null) return true;
+    const n = parseNumber(typed);
+    if (n === null && typed.trim()) return false;
+    save.current(n);
+    return true;
   };
+  useOnBackground(store);
   useEffect(
     () => () => {
-      if (unsaved.current !== null) save.current(parseNumber(unsaved.current));
+      store();
     },
     [],
   );
@@ -51,8 +61,11 @@ export function MoneyField({
       onChangeText={(v) => {
         setText(v);
         unsaved.current = v;
+        onType?.(parseNumber(v));
       }}
-      onBlur={commit}
+      onBlur={() => {
+        if (!store()) setText(textOf(value));
+      }}
     />
   );
 }

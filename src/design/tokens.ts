@@ -37,6 +37,8 @@ function palette(scheme: 'light' | 'dark') {
     faint: withAlpha(ink, light ? 0.61 : 0.55),
     border: light ? '#E4E1D9' : '#2A2E33',
     borderStrong: light ? '#CFCBC0' : '#3A3F45',
+    /** Around a box you type in: 3:1 against it, so an empty one can be found in the sun and in dark mode. */
+    fieldBorder: light ? '#8F939B' : '#6E757E',
     ...base,
     /** Brand blue is slightly lighter on dark for contrast. */
     brand: light ? base.brand : '#4C8DF6',
