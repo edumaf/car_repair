@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 11, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **1,140 Jest tests**, 29 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 12, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **1,405 Jest tests**, 35 Deno tests, the database test ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
   (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
   check EN + RO, light + dark, iPhone SE + Pro Max.
@@ -654,7 +654,9 @@ not real people. Helpers only look; every report is checked before a fix, and ev
 | 126-145 | Car specialists (2 web sources per fact) | ✅ done, fixed; open points: `docs/mechanic-review-open-questions.md` |
 | 146-150 | Language | ✅ done, fixed |
 
-All 150 are done. What they found and what changed:
+All 150 are done. **Final run on the finished code (2026-12-24):** 115 earlier walks (p30 fails on purpose), 723 random taps with 0 errors, every page
+in 8 sizes/languages, the live server incl. down, slow, garbage and lost account, types, lint, all tests, iOS bundle. Not testable here: a real
+iPhone (camera, VoiceOver, share sheet, a call in between), real purchases, the real AI. What they found and what changed:
 
 - **Server (found by running the real server code against the real NHTSA):** a hiccup at NHTSA was kept for a week for everybody (a 5-star
   Civic shown as "Not rated", F-150 complaints asked under the wrong names, 31 makes missing from a year). Now `incomplete` / `partial`

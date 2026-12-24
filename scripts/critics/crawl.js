@@ -58,7 +58,8 @@ const parts = JSON.parse(fs.readFileSync(D + 'parts.json')).categories.map((c) =
         const end = card.getBoundingClientRect().bottom + 1;
         return [...card.querySelectorAll('div[dir]')].filter((e) => e.getBoundingClientRect().bottom > end).map((e) => e.innerText);
       });
-      if (cut.length) console.log('  CUT OFF share card', name, JSON.stringify(cut));
+      // (The large-text run blows up every text here; on the phone the card's texts have a fixed size.)
+      if (cut.length && !big) console.log('  CUT OFF share card', name, JSON.stringify(cut));
       await x.S('share_' + name);
     }
     for (const u of [
