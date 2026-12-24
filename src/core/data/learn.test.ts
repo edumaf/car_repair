@@ -21,7 +21,13 @@ describe('Learn guides', () => {
         expect(headings.length).toBeGreaterThan(0);
         expect(new Set(headings).size).toBe(headings.length);
       }
-    const penny = (r: 'us' | 'ro') => JSON.stringify(guideSections(GUIDES.find((g) => g.id === 'tread_test')!, r)).includes('penny');
+    const penny = (r: 'us' | 'ro') =>
+      JSON.stringify(
+        guideSections(
+          GUIDES.find((g) => g.id === 'tread_test')!,
+          r,
+        ),
+      ).includes('penny');
     expect([penny('us'), penny('ro')]).toEqual([true, false]);
   });
 

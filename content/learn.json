@@ -80,7 +80,7 @@
       "icon": "hardware-chip-outline",
       "minutes": 3,
       "sections": [
-        { "text": ["Almost every car from about 2001 (Europe) or 1996 (US) has a diagnostic socket. A cheap reader shows fault codes you can look up in the Diagnose tab."] },
+        { "text": ["Almost every car has a diagnostic socket: from about 1996 in the US; in Europe from about 2001 (petrol) or 2004 (diesel). A cheap reader shows fault codes you can look up in the Diagnose tab."] },
         { "heading": "How to use it", "bullets": ["Find the socket under the dashboard, usually near the driver’s knees.", "Plug the reader in and switch the ignition on (engine off or running, as the reader says).", "Read stored and pending codes, then type them in the Diagnose tab."] },
         { "heading": "When buying a car", "bullets": ["Check the readiness monitors: several “not ready” monitors can mean the codes were cleared recently to hide a fault.", "Ask the seller before plugging in anything.", "Never clear codes on someone else’s car."] }
       ]

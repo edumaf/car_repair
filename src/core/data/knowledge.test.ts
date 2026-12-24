@@ -78,6 +78,31 @@ describe('what a driver may do with a warning (critics 61-75)', () => {
 });
 
 // CLAUDE.md §2.5: brakes, steering, airbags and high voltage always go to a mechanic. Looking at the brake lights is fine.
+it('a cause is priced as itself, not as the whole gearbox or engine around it (car specialists, 2026-12-24)', () => {
+  const causes = [...OBD_CODES.flatMap((c) => c.causes), ...SYMPTOMS.flatMap((s) => s.outcomes.flatMap((o) => o.causes))];
+  const priced = (re: RegExp) => [...new Set(causes.filter((c) => re.test(c.text)).map((c) => c.repair_cost_id ?? null))];
+  expect(priced(/^Faulty (TCC )?solenoid$|^Solenoid fault$/)).toEqual(['transmission_solenoid']);
+  expect(priced(/VVT\)? solenoid$/)).toEqual(['vvt_solenoid']);
+  expect(priced(/^Engine computer fault$/)).toEqual(['engine_computer']);
+  expect(priced(/clutch hydraulics/)).toEqual(['clutch_hydraulics']);
+  expect(priced(/torque converter clutch$/)).toEqual(['torque_converter']);
+  expect(priced(/^Dirt in the charge port$|fuel cap/i)).toEqual([null]);
+});
+
+it('codes: the sensor itself is a cause of its own code, and a dirty air filter rarely makes the mixture rich', () => {
+  const code = (c: string) => OBD_CODES.find((x) => x.code === c)!;
+  expect(code('P0841').causes[0].text).toMatch(/sensor/);
+  expect(
+    code('P20EE')
+      .causes.map((c) => c.text)
+      .join(),
+  ).toMatch(/SCR catalyst/);
+  for (const c of ['P0172', 'P0175', 'P2188', 'P2190'])
+    expect(code(c).causes.find((x) => /air filter/.test(x.text))!.likelihood).toBe('rare');
+  expect(code('P0753').causes[0].text).toBe('Faulty solenoid');
+  expect(code('P0700').notes).not.toMatch(/real fault is in/);
+});
+
 it('gives no home checks for brakes, steering, airbags or high-voltage parts', () => {
   const NEVER = /\bbrak(?!e[ -]lights?\b)|steering|caliper|airbag|high[ -]voltage/i;
   const checks = [

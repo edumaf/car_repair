@@ -95,15 +95,15 @@ describe('verdict rules (CLAUDE.md §8.2), in priority order', () => {
 });
 
 describe('repair estimate', () => {
-  it('sums distinct repair_cost_ids once (both flood checks share one range)', () => {
+  it('sums distinct repair_cost_ids once (both wheel checks share one range)', () => {
     const r = computeVerdict(
-      input({ answers: { ...allAnswered('gas'), carpet_water: 'problem', flood_signs_exterior: 'problem', dents_scratches: 'problem' } }),
+      input({ answers: { ...allAnswered('gas'), tire_wheel_danger: 'problem', wheel_damage: 'problem', dents_scratches: 'problem' } }),
     );
-    const flood = cost('flood_damage');
+    const tires = cost('tires_pair');
     const dent = cost('dent_repair');
-    expect(r.repairs.map((l) => l.cost.id)).toEqual(['flood_damage', 'dent_repair']);
-    expect(r.repairs[0].itemIds).toEqual(['flood_signs_exterior', 'carpet_water']);
-    expect(r.repairEstimate).toEqual({ low: flood.low + dent.low, high: flood.high + dent.high });
+    expect(r.repairs.map((l) => l.cost.id).sort()).toEqual(['dent_repair', 'tires_pair']);
+    expect(r.repairs.find((l) => l.cost.id === 'tires_pair')!.itemIds).toEqual(['tire_wheel_danger', 'wheel_damage']);
+    expect(r.repairEstimate).toEqual({ low: tires.low + dent.low, high: tires.high + dent.high });
   });
 
   it('is null when no problem has a cost, and ignores not_sure items', () => {

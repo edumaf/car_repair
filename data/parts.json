@@ -380,7 +380,7 @@
       {"name": "Gates", "line": "PowerGrip", "known_for": "Belt specialist; kits with all the parts for the job.", "tier": "mid", "markets": "global"},
       {"name": "ContiTech", "line": null, "known_for": "Continental's belt brand and an original supplier.", "tier": "mid", "markets": "global"},
       {"name": "INA", "line": null, "known_for": "Schaeffler brand; original supplier of tensioners and pulleys.", "tier": "mid", "markets": "global"},
-      {"name": "Dayco", "line": null, "known_for": "Italian belt maker with complete kits.", "tier": "mid", "markets": "global"},
+      {"name": "Dayco", "line": null, "known_for": "American belt maker with complete kits.", "tier": "mid", "markets": "global"},
       {"name": "SKF", "line": "VKMA", "known_for": "Bearing maker; complete belt kits.", "tier": "mid", "markets": "global"},
       {"name": "Aisin", "line": null, "known_for": "Toyota-group original supplier; common for Japanese cars.", "tier": "mid", "markets": "global"}
      ]

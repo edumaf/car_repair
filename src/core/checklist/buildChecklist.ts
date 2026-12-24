@@ -20,14 +20,30 @@ export interface ChecklistSection {
 export interface ChecklistCar {
   powertrain: Powertrain;
   purpose?: CarPurpose;
+  /** "1.8 hybrid (122 hp)": tells a hybrid that can't be plugged in. */
+  engineDesc?: string | null;
 }
 
 /** Questions about a stranger's car: is it theirs, is the mileage true, did they warm it up. Not for your own. */
 const ONLY_WHEN_BUYING = new Set(['vin_match', 'title_status', 'odometer_plausible', 'engine_cold_start']);
 
+/** "1.8 hybrid" has no charge port; "eHybrid", "330e", "GTE" and a range extender do. Engine not known: the check says so. */
+const HYBRID = /hybrid|e:?hev|e-?power|e-tech/i;
+const HAS_PLUG = /plug|phev|\be-?hybrid|range|\br-?ev\b|reev|\brex\b|recharge|\d{3} ?e\b|4xe|energi|prime|gte|tfsi ?e/i;
+const cannotPlugIn = (car: ChecklistCar): boolean =>
+  car.powertrain === 'hybrid' && HYBRID.test(car.engineDesc ?? '') && !HAS_PLUG.test(car.engineDesc ?? '');
+
 export const appliesTo = (item: ChecklistItem, car: ChecklistCar): boolean =>
   (item.powertrain.includes('all') || item.powertrain.includes(car.powertrain)) &&
-  !(car.purpose === 'sell' && ONLY_WHEN_BUYING.has(item.id));
+  !(car.purpose === 'sell' && ONLY_WHEN_BUYING.has(item.id)) &&
+  !(item.id === 'ev_charging' && cannotPlugIn(car));
+
+/** The check as this car needs it: without parts it doesn't have, and without a seller when it's your own. */
+export const itemFor = (item: ChecklistItem, car: ChecklistCar): ChecklistItem => {
+  const fuel = item.by_fuel?.[car.powertrain];
+  const own = car.purpose === 'sell' ? item.own_car : undefined;
+  return fuel || own ? { ...item, ...fuel, ...own } : item;
+};
 
 /**
  * Filters items by the car (fuel, buying or selling), keeps sections in `order` (dropping empty ones), and within each
@@ -47,7 +63,7 @@ export function buildChecklist(
     .map((section) => {
       const entries = items
         .filter((i) => i.section === section.id && appliesTo(i, car))
-        .map((i) => (car.purpose === 'sell' && i.own_car ? { ...i, ...i.own_car } : i))
+        .map((i) => itemFor(i, car))
         .map((item) => ({
           item,
           knownProblemArea: (item.complaint_group !== null && top.has(item.complaint_group)) || problemsAbout(item, problems).length > 0,

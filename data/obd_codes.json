@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "version": 1,
+  "version": 2,
   "note": "Generic OBD-II codes (SAE J2012). Meanings follow the standard; causes and likelihoods are drafted by AI from general automotive knowledge, 2026-11-16, and need a mechanic's review. Manufacturer-specific codes are not listed."
  },
  "codes": [
@@ -139,7 +139,7 @@
     {
      "text": "Faulty oil control (VVT) solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Wiring fault",
@@ -162,7 +162,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -186,7 +186,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -205,7 +205,7 @@
     {
      "text": "Faulty oil control (VVT) solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Wiring fault",
@@ -228,7 +228,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -252,7 +252,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -281,8 +281,7 @@
     },
     {
      "text": "VVT solenoid / phaser fault",
-     "likelihood": "possible",
-     "repair_cost_id": "cam_phasers"
+     "likelihood": "possible"
     }
    ],
    "notes": "Do not ignore: a failing timing chain can destroy the engine."
@@ -332,8 +331,7 @@
     },
     {
      "text": "VVT solenoid / phaser fault",
-     "likelihood": "possible",
-     "repair_cost_id": "cam_phasers"
+     "likelihood": "possible"
     }
    ],
    "notes": "Do not ignore: a failing timing chain can destroy the engine."
@@ -373,7 +371,7 @@
     {
      "text": "Faulty oil control (VVT) solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Wiring fault",
@@ -396,7 +394,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -420,7 +418,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -439,7 +437,7 @@
     {
      "text": "Faulty oil control (VVT) solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Wiring fault",
@@ -462,7 +460,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -486,7 +484,7 @@
     {
      "text": "Sticking VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Stretched timing chain",
@@ -1965,14 +1963,14 @@
    "drive": "ok",
    "causes": [
     {
-     "text": "Leaking or stuck-open injector",
-     "likelihood": "possible",
-     "repair_cost_id": "fuel_injectors"
-    },
-    {
      "text": "Faulty MAF or oxygen sensor reading wrong",
      "likelihood": "common",
      "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Leaking or stuck-open injector",
+     "likelihood": "possible",
+     "repair_cost_id": "fuel_injectors"
     },
     {
      "text": "Fuel pressure too high (regulator)",
@@ -1980,7 +1978,7 @@
     },
     {
      "text": "Very dirty air filter",
-     "likelihood": "common",
+     "likelihood": "rare",
      "diy_check": "Look at the air filter"
     }
    ]
@@ -2064,14 +2062,14 @@
    "drive": "ok",
    "causes": [
     {
-     "text": "Leaking or stuck-open injector",
-     "likelihood": "possible",
-     "repair_cost_id": "fuel_injectors"
-    },
-    {
      "text": "Faulty MAF or oxygen sensor reading wrong",
      "likelihood": "common",
      "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Leaking or stuck-open injector",
+     "likelihood": "possible",
+     "repair_cost_id": "fuel_injectors"
     },
     {
      "text": "Fuel pressure too high (regulator)",
@@ -2079,7 +2077,7 @@
     },
     {
      "text": "Very dirty air filter",
-     "likelihood": "common",
+     "likelihood": "rare",
      "diy_check": "Look at the air filter"
     }
    ]
@@ -2436,8 +2434,7 @@
    "causes": [
     {
      "text": "Stuck wastegate or boost control valve",
-     "likelihood": "common",
-     "repair_cost_id": "turbo"
+     "likelihood": "common"
     },
     {
      "text": "Faulty boost pressure sensor",
@@ -4788,7 +4785,7 @@
     {
      "text": "Engine computer fault",
      "likelihood": "common",
-     "repair_cost_id": "electrical_diagnosis"
+     "repair_cost_id": "engine_computer"
     },
     {
      "text": "Bad software update / tuning",
@@ -4825,7 +4822,7 @@
     {
      "text": "Engine computer fault",
      "likelihood": "common",
-     "repair_cost_id": "electrical_diagnosis"
+     "repair_cost_id": "engine_computer"
     },
     {
      "text": "Bad software update / tuning",
@@ -4843,7 +4840,7 @@
     {
      "text": "Engine computer fault",
      "likelihood": "common",
-     "repair_cost_id": "electrical_diagnosis"
+     "repair_cost_id": "engine_computer"
     },
     {
      "text": "Bad software update / tuning",
@@ -4861,7 +4858,7 @@
     {
      "text": "Engine computer fault",
      "likelihood": "common",
-     "repair_cost_id": "electrical_diagnosis"
+     "repair_cost_id": "engine_computer"
     },
     {
      "text": "Low system voltage",
@@ -4881,7 +4878,7 @@
     {
      "text": "Engine computer fault",
      "likelihood": "common",
-     "repair_cost_id": "electrical_diagnosis"
+     "repair_cost_id": "engine_computer"
     },
     {
      "text": "Low system voltage",
@@ -4994,7 +4991,7 @@
     {
      "text": "Engine computer fault",
      "likelihood": "rare",
-     "repair_cost_id": "electrical_diagnosis"
+     "repair_cost_id": "engine_computer"
     }
    ],
    "notes": "Several sensors can stop at once: expect more codes and limp mode."
@@ -5013,7 +5010,7 @@
     {
      "text": "Engine computer fault",
      "likelihood": "rare",
-     "repair_cost_id": "electrical_diagnosis"
+     "repair_cost_id": "engine_computer"
     }
    ],
    "notes": "Several sensors can stop at once: expect more codes and limp mode."
@@ -5148,7 +5145,7 @@
      "diy_check": "Read the transmission computer with a better scanner or at a mechanic"
     }
    ],
-   "notes": "This code only says \"look at the transmission\". The real fault is in the transmission computer."
+   "notes": "This code only says \"look at the transmission\". The detailed code is stored in the transmission computer."
   },
   {
    "code": "P0705",
@@ -5412,7 +5409,7 @@
     {
      "text": "Solenoid fault",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked."
@@ -5437,7 +5434,7 @@
     {
      "text": "Faulty solenoid",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked: slipping gets worse quickly."
@@ -5462,7 +5459,7 @@
     {
      "text": "Solenoid fault",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked."
@@ -5487,7 +5484,7 @@
     {
      "text": "Solenoid fault",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked."
@@ -5512,7 +5509,7 @@
     {
      "text": "Solenoid fault",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked."
@@ -5537,7 +5534,7 @@
     {
      "text": "Solenoid fault",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked."
@@ -5562,7 +5559,7 @@
     {
      "text": "Solenoid fault",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked."
@@ -5587,7 +5584,7 @@
     {
      "text": "Solenoid fault",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Drive gently and have it checked."
@@ -5605,9 +5602,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5625,7 +5626,7 @@
     {
      "text": "Worn torque converter clutch",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "torque_converter"
     },
     {
      "text": "Low or old fluid",
@@ -5635,7 +5636,7 @@
     {
      "text": "Faulty TCC solenoid",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "Fuel use goes up; vibration at steady speed."
@@ -5650,7 +5651,7 @@
     {
      "text": "Worn torque converter clutch",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "torque_converter"
     },
     {
      "text": "Low or old fluid",
@@ -5660,7 +5661,7 @@
     {
      "text": "Faulty TCC solenoid",
      "likelihood": "possible",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     }
    ],
    "notes": "The engine may stall when you stop."
@@ -5673,18 +5674,18 @@
    "drive": "caution",
    "causes": [
     {
-     "text": "Low or old transmission fluid",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_service"
-    },
-    {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
-     "likelihood": "possible"
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
     }
    ]
   },
@@ -5701,9 +5702,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5724,9 +5729,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5742,18 +5751,18 @@
    "drive": "caution",
    "causes": [
     {
-     "text": "Low or old transmission fluid",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_service"
-    },
-    {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
-     "likelihood": "possible"
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
     }
    ]
   },
@@ -5770,9 +5779,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5794,9 +5807,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5813,18 +5830,18 @@
    "drive": "caution",
    "causes": [
     {
-     "text": "Low or old transmission fluid",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_service"
-    },
-    {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
-     "likelihood": "possible"
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
     }
    ],
    "notes": "May be stuck in one gear (limp mode)."
@@ -5842,9 +5859,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5866,9 +5887,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5885,18 +5910,18 @@
    "drive": "caution",
    "causes": [
     {
-     "text": "Low or old transmission fluid",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_service"
-    },
-    {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
-     "likelihood": "possible"
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
     }
    ],
    "notes": "May be stuck in one gear (limp mode)."
@@ -5914,9 +5939,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5938,9 +5967,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -5957,18 +5990,18 @@
    "drive": "caution",
    "causes": [
     {
-     "text": "Low or old transmission fluid",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_service"
-    },
-    {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
-     "likelihood": "possible"
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
     }
    ],
    "notes": "May be stuck in one gear (limp mode)."
@@ -5986,9 +6019,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -6010,9 +6047,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -6029,18 +6070,18 @@
    "drive": "caution",
    "causes": [
     {
-     "text": "Low or old transmission fluid",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_service"
-    },
-    {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
-     "likelihood": "possible"
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
     }
    ],
    "notes": "May be stuck in one gear (limp mode)."
@@ -6058,9 +6099,13 @@
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
+     "text": "Faulty solenoid",
      "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_solenoid"
+    },
+    {
+     "text": "Worn or sticking valve body",
+     "likelihood": "possible"
     },
     {
      "text": "Wiring / connector fault",
@@ -6076,14 +6121,18 @@
    "drive": "caution",
    "causes": [
     {
+     "text": "Faulty fluid pressure sensor or switch",
+     "likelihood": "common"
+    },
+    {
      "text": "Low or old transmission fluid",
      "likelihood": "common",
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "text": "Faulty solenoid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
@@ -6099,14 +6148,18 @@
    "drive": "caution",
    "causes": [
     {
+     "text": "Faulty fluid pressure sensor or switch",
+     "likelihood": "common"
+    },
+    {
      "text": "Low or old transmission fluid",
      "likelihood": "common",
      "repair_cost_id": "transmission_service"
     },
     {
-     "text": "Faulty solenoid or valve body",
-     "likelihood": "common",
-     "repair_cost_id": "transmission_repair"
+     "text": "Faulty solenoid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_solenoid"
     },
     {
      "text": "Wiring / connector fault",
@@ -6409,7 +6462,7 @@
     {
      "text": "Faulty VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Wiring fault",
@@ -6427,7 +6480,7 @@
     {
      "text": "Faulty VVT solenoid",
      "likelihood": "common",
-     "repair_cost_id": "cam_phasers"
+     "repair_cost_id": "vvt_solenoid"
     },
     {
      "text": "Wiring fault",
@@ -6570,6 +6623,10 @@
      "text": "Clogged AdBlue injector",
      "likelihood": "possible",
      "repair_cost_id": "adblue_system"
+    },
+    {
+     "text": "Worn or contaminated SCR catalyst",
+     "likelihood": "possible"
     }
    ],
    "notes": "Many cars start a countdown and will not restart after a set distance."
@@ -6953,14 +7010,14 @@
    "drive": "ok",
    "causes": [
     {
-     "text": "Leaking or stuck-open injector",
-     "likelihood": "possible",
-     "repair_cost_id": "fuel_injectors"
-    },
-    {
      "text": "Faulty MAF or oxygen sensor reading wrong",
      "likelihood": "common",
      "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Leaking or stuck-open injector",
+     "likelihood": "possible",
+     "repair_cost_id": "fuel_injectors"
     },
     {
      "text": "Fuel pressure too high (regulator)",
@@ -6968,7 +7025,7 @@
     },
     {
      "text": "Very dirty air filter",
-     "likelihood": "common",
+     "likelihood": "rare",
      "diy_check": "Look at the air filter"
     }
    ]
@@ -7007,14 +7064,14 @@
    "drive": "ok",
    "causes": [
     {
-     "text": "Leaking or stuck-open injector",
-     "likelihood": "possible",
-     "repair_cost_id": "fuel_injectors"
-    },
-    {
      "text": "Faulty MAF or oxygen sensor reading wrong",
      "likelihood": "common",
      "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Leaking or stuck-open injector",
+     "likelihood": "possible",
+     "repair_cost_id": "fuel_injectors"
     },
     {
      "text": "Fuel pressure too high (regulator)",
@@ -7022,7 +7079,7 @@
     },
     {
      "text": "Very dirty air filter",
-     "likelihood": "common",
+     "likelihood": "rare",
      "diy_check": "Look at the air filter"
     }
    ]

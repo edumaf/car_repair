@@ -30,6 +30,7 @@ describe('Romanian data translations', () => {
           ...(i.own_car?.how_to_check ?? []),
           ...(i.own_car?.bad_signs ?? []),
           i.ask_seller,
+          ...Object.values(i.by_fuel ?? {}).flatMap((v) => [v.title, ...(v.how_to_check ?? []), ...(v.bad_signs ?? []), v.ask_seller]),
         ]),
       ),
     ).toEqual([]);

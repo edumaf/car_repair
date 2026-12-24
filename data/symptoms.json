@@ -1988,10 +1988,14 @@
      "urgency": "stop_now",
      "causes": [
       {
-       "text": "Leaking fuel line, injector seal or fuel cap",
+       "text": "Leaking fuel line or injector seal",
        "likelihood": "common",
-       "diy_check": "Look under the car for drips; do not smoke or run the engine if the smell is strong",
-       "repair_cost_id": "fuel_injectors"
+       "diy_check": "Look under the car for drips; do not smoke or run the engine if the smell is strong"
+      },
+      {
+       "text": "Fuel cap loose or worn",
+       "likelihood": "common",
+       "diy_check": "Tighten the cap until it clicks"
       }
      ],
      "see_mechanic_if": [],
@@ -3431,9 +3435,13 @@
        "repair_cost_id": "transmission_service"
       },
       {
-       "text": "Solenoid or valve body fault",
+       "text": "Faulty solenoid",
        "likelihood": "possible",
-       "repair_cost_id": "transmission_repair"
+       "repair_cost_id": "transmission_solenoid"
+      },
+      {
+       "text": "Worn or sticking valve body",
+       "likelihood": "possible"
       },
       {
        "text": "Software needs an update/adaptation",
@@ -3468,7 +3476,7 @@
        "text": "Sensor or solenoid fault",
        "likelihood": "common",
        "diy_check": "Read the codes (the gearbox has its own computer)",
-       "repair_cost_id": "transmission_repair"
+       "repair_cost_id": "transmission_solenoid"
       },
       {
        "text": "Low fluid",
@@ -3590,7 +3598,7 @@
       {
        "text": "Leak in the clutch hydraulics",
        "likelihood": "common",
-       "repair_cost_id": "clutch"
+       "repair_cost_id": "clutch_hydraulics"
       },
       {
        "text": "Broken clutch cable or pedal spring",
@@ -4119,9 +4127,13 @@
        "diy_check": "Try another charger, best from another network"
       },
       {
-       "text": "Dirt or a bent pin in the charge port",
+       "text": "Dirt in the charge port",
        "likelihood": "possible",
-       "diy_check": "Look only: never touch or scrape the pins",
+       "diy_check": "Look only: never touch or scrape the pins"
+      },
+      {
+       "text": "Bent or burnt pin in the charge port",
+       "likelihood": "possible",
        "repair_cost_id": "ev_charger_port"
       },
       {

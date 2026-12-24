@@ -25,7 +25,7 @@ import { problemsAbout } from '@/core/checklist/problemsAbout';
 import { progress, type ChecklistEntry } from '@/core/checklist/buildChecklist';
 import { getChecklistItem } from '@/core/data/seed';
 import { LIGHT_LABEL, mapDashboardLights } from '@/core/photoCheck/dashboard';
-import { INFO_FINDINGS, findingLabel } from '@/core/photoCheck/findings';
+import { INFO_FINDINGS, checkOfFinding, findingLabel } from '@/core/photoCheck/findings';
 import type { Answer, PhotoCheckType } from '@/core/types';
 import { normalizeVin, sameVin } from '@/core/vin/vin';
 import { confirmedAnswers, countPhotoChecks, type AnswerRecord, type PhotoCheckRecord } from '@/db/answersRepository';
@@ -229,10 +229,20 @@ function PhotoResults({
                   detail={`${tr(f.description)} ${tr(CONFIDENCE_LABEL[f.confidence])}`}
                   decision={pc.decisions[f.code]}
                   onConfirm={() =>
-                    inspection.decide.mutate({ photoCheckId: pc.id, key: f.code, decision: 'confirmed', targetItemId: pc.itemId })
+                    inspection.decide.mutate({
+                      photoCheckId: pc.id,
+                      key: f.code,
+                      decision: 'confirmed',
+                      targetItemId: checkOfFinding(f.code, pc.itemId),
+                    })
                   }
                   onDismiss={() =>
-                    inspection.decide.mutate({ photoCheckId: pc.id, key: f.code, decision: 'dismissed', targetItemId: pc.itemId })
+                    inspection.decide.mutate({
+                      photoCheckId: pc.id,
+                      key: f.code,
+                      decision: 'dismissed',
+                      targetItemId: checkOfFinding(f.code, pc.itemId),
+                    })
                   }
                 />
               ))}

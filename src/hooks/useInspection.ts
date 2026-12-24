@@ -132,8 +132,9 @@ export function useInspection(carId: string) {
       decision: 'confirmed' | 'dismissed';
       targetItemId: string;
     }) => {
-      await setDecision(getDb(), photoCheckId, key, decision);
+      // The answer first: if the app closes in between, "Confirmed" must not stand there without the problem.
       if (decision === 'confirmed') await setAnswer(getDb(), carId, targetItemId, 'problem', { fromAi: true });
+      await setDecision(getDb(), photoCheckId, key, decision);
     },
     onSuccess: (_r, { key, decision }) => {
       track(decision === 'confirmed' ? 'photo_finding_confirmed' : 'photo_finding_dismissed', { code: key });

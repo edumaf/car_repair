@@ -113,7 +113,7 @@ const GOOD_SHOWN = 8;
 
 /** A problem in one of these and the praise would contradict it a few lines further down ("No warning lights" · "Airbag light problems"). */
 const NOT_WITH: Record<string, string[]> = {
-  tire_tread: ['tire_wear_pattern', 'tire_age_damage'],
+  tire_tread: ['tire_wear_pattern', 'tire_age_damage', 'tire_wheel_danger'],
   brakes_drive: ['brake_rotors_visual', 'brake_fluid'],
   start_idle: ['engine_power', 'engine_cold_start'],
   transmission_shifts: ['trans_fluid', 'clutch_feel'],
