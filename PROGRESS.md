@@ -528,6 +528,8 @@ the fixed app. Fixed from what they found:
   dev builds. Browser-checked at SE / 15 / Pro Max, EN + RO (fits; RO on an SE scrolls a little in dev only because of
   the dev note). Romanian: pass renamed "Permis de 30 de zile", two shorter benefit lines (owner to review).
 - Owner feedback for later: the **share card** could be nicer and should carry the **app name** (after the name exists).
+- **The critics' tools are in `scripts/critics/`** (2026-12-24, README there): browser build, 115 people, random tapping, page
+  crawler, contrast, the database as a hacker, the app against the real server code.
 - Dev notes: the browser preview needs a **temporary `metro.config.js`** (not committed): `config.resolver.assetExts.push
   ('wasm')` + response headers `Cross-Origin-Embedder-Policy: credentialless` and `Cross-Origin-Opener-Policy:
   same-origin` (expo-sqlite web). In the cloud container Metro's file watcher misses edits: restart the web server (and

@@ -24,7 +24,7 @@ export function ErrorState({ title, message, onRetry }: { title: string; message
     <View style={styles.center}>
       {/* A connection problem can be tried again; anything else ("Car not found") isn't about the network. */}
       <Ionicons name={onRetry ? 'cloud-offline-outline' : 'help-circle-outline'} size={40} color={t.muted} />
-      <AppText variant="title" align="center">
+      <AppText variant="title" align="center" accessibilityRole="header">
         {title}
       </AppText>
       <AppText tone="muted" align="center">

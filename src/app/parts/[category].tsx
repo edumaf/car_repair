@@ -40,7 +40,7 @@ export default function PartsCategory() {
     return (
       <View style={[styles.content, { flex: 1, backgroundColor: t.bg, justifyContent: 'center' }]}>
         <Stack.Screen options={{ title: '' }} />
-        <AppText variant="title" align="center">
+        <AppText variant="title" align="center" accessibilityRole="header">
           Not for this car
         </AppText>
         <AppText tone="muted" align="center">
@@ -72,11 +72,7 @@ export default function PartsCategory() {
 
         {shown.condition ? <NoteBox text={shown.condition} color="caution" icon="help-circle" /> : null}
         {shown.manualOnly ? (
-          <NoteBox
-            text="Only cars with a manual gearbox (a clutch pedal) have this. Automatics don’t."
-            color="slate"
-            icon="cog"
-          />
+          <NoteBox text="Only cars with a manual gearbox (a clutch pedal) have this. Automatics don’t." color="slate" icon="cog" />
         ) : null}
 
         {shown.purposes.length > 1 ? (
