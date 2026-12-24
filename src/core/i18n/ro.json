@@ -1320,5 +1320,6 @@
   "It is still on this phone. Try again, or close the app and open it again.": "E tot pe telefon. Încearcă din nou sau închide aplicația și deschide-o iar.",
   "Couldn’t save": "Nu am putut salva",
   "Your last change was not saved. Your phone’s storage may be full: free some space, then try again.": "Ultima modificare nu a fost salvată. Poate că telefonul nu mai are spațiu: eliberează puțin, apoi încearcă din nou.",
-  "{message} Turn it on in Settings.": "{message} Pornește-l din Configurări."
+  "{message} Turn it on in Settings.": "{message} Pornește-l din Configurări.",
+  "This is taking longer than usual. Keep waiting, or go on without it.": "Durează mai mult ca de obicei. Mai așteaptă sau continuă fără căutare."
 }

@@ -20,6 +20,7 @@ import { ErrorState, LoadingState } from '@/design/components/States';
 import { space, useTheme } from '@/design/tokens';
 import { CarDetailsForm, newDetails, useDetailsValues } from '@/features/add/CarDetailsForm';
 import { useCars, useCreateCar } from '@/hooks/useCars';
+import { useSlow } from '@/hooks/useSlow';
 import { useComplaints, withComplaints } from '@/hooks/useComplaints';
 import { plural } from '@/core/i18n/i18n';
 import { bodyKind } from '@/core/vehicle/bodyKind';
@@ -55,6 +56,7 @@ export default function ConfirmCar() {
   const create = useCreateCar();
   const [details, setDetails] = useState(newDetails);
   const values = useDetailsValues(details);
+  const slow = useSlow(!!lookup && report.isPending);
   const notFound = report.isError && report.error instanceof ApiError && report.error.code === 'not_found';
 
   // A VIN NHTSA doesn't know is usually a car built for another market: continue with our model list.
@@ -63,7 +65,28 @@ export default function ConfirmCar() {
   }, [notFound, p.vin]);
 
   if (!lookup) return <ErrorState title="Nothing to look up" message="Go back and enter a VIN or pick a car." action={toGarage} />;
-  if (report.isPending) return <LoadingState label="Looking up the car with NHTSA…" />;
+  // Our model list works offline, so it's the way forward when NHTSA can't be reached.
+  const pickInstead = (
+    <Button
+      label="Pick make and model instead"
+      icon="list-outline"
+      onPress={() => router.replace({ pathname: '/add/model', params: p.vin ? { vin: p.vin } : {} })}
+    />
+  );
+  if (report.isPending)
+    return (
+      <View style={{ flex: 1, backgroundColor: t.bg }}>
+        <LoadingState label="Looking up the car with NHTSA…" />
+        {slow ? (
+          <View style={styles.errorActions}>
+            <AppText variant="label" tone="muted" align="center">
+              This is taking longer than usual. Keep waiting, or go on without it.
+            </AppText>
+            {pickInstead}
+          </View>
+        ) : null}
+      </View>
+    );
   if (report.isError) {
     const e = report.error;
     const notFound = e instanceof ApiError && e.code === 'not_found';
@@ -75,12 +98,7 @@ export default function ConfirmCar() {
           onRetry={notFound ? undefined : () => report.refetch()}
         />
         <View style={styles.errorActions}>
-          {/* Our model list works offline, so it's the way forward when NHTSA can't be reached. */}
-          <Button
-            label="Pick make and model instead"
-            icon="list-outline"
-            onPress={() => router.replace({ pathname: '/add/model', params: p.vin ? { vin: p.vin } : {} })}
-          />
+          {pickInstead}
           {p.vin ? (
             <Button
               label="Edit the VIN"

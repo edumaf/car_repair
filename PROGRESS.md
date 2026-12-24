@@ -645,14 +645,14 @@ not real people. Helpers only look; every report is checked before a fix, and ev
 
 | Critics | Who | State |
 |---|---|---|
-| 1-25 | Buyers | helper at work |
+| 1-25 | Buyers | ✅ done, fixed |
 | 26-60 | Private sellers and dealers | ✅ done, fixed |
 | 61-75 | Owners with a fault | ✅ done, fixed |
-| 76-90 | First impression and looks | helper at work |
-| 91-105 | People who break things | helper at work |
-| 106-125 | Launch: hacker, AI bill, Apple, privacy, refund, slow server, free plan | server and free plan ✅; Apple, privacy, refund texts still to do |
-| 126-145 | Car specialists (2 web sources per fact) | to do |
-| 146-150 | Language | to do |
+| 76-90 | First impression and looks | ✅ done, fixed |
+| 91-105 | People who break things | ✅ done, fixed |
+| 106-125 | Launch: hacker, AI bill, Apple, privacy, refund, slow server, free plan | ✅ done, fixed |
+| 126-145 | Car specialists (2 web sources per fact) | ✅ done, fixed; open points: `docs/mechanic-review-open-questions.md` |
+| 146-150 | Language | helper at work |
 
 If the chat stops: do the rows that aren't ✅ (the task list and the rules for the critics are in the owner's message: 150 critics in these
 groups, helpers at most 3 at a time, each with its own `CRITICS_DIR` copy of the build).
@@ -681,7 +681,29 @@ groups, helpers at most 3 at a time, each with its own `CRITICS_DIR` copy of the
   US: fake cashier's checks.
 - **For the mechanic's list:** P0016-P0019 (keep driving or not: sources disagree), soot-filter advice, "broken timing belt: don't keep trying".
   Not written, no official page found: taking a car sold abroad off the Romanian register.
-- **For the RevenueCat step:** switch on Apple's server notifications in RevenueCat, or a refunded pass keeps working (README "Backend").
+- **Buyers:** real ads are read as people write them ("no accidents", "tax write off", German and Romanian phrases, an Arabic ad says "we can't
+  read this"); a VIN names the car outside the US for many more makes; a BMW 330i or F-150 XLT is found by its everyday name; the suggested
+  offer never goes under a fair price without a reason; several unchecked critical points say "mechanic first".
+- **EU recalls:** "Peugeot 2008" was read as the year 2008 (a 2013 208 showed 14 recalls of later cars); Takata airbags were hidden from petrol
+  Audis, BMWs and Hondas; 204 alerts about one fuel were shown to all. Corrections with their proof: `scripts/europe/corrections.py`, applied by
+  `recalls.py`. The official Romanian text said an airbag is "installed" when it goes off: corrected.
+- **Car facts** (`scripts/catalog/critics_2026_12.py`, run last, sources named inside; tests `carFacts.test.ts`): belts on chain engines and
+  belts nobody mentioned (24 pages), the dry DSG on 2.0 engines (24 pages), CVTs, a "rotary shifter" recall that never was, 20 missing faults
+  and recalls (BMW EGR fire, Hyundai/Kia ABS fire and theft, Mercedes balance shaft and subframe, Jeep and Ford roll-away…), BMW 128i/135i to
+  2013. "Very reliable" and "very safe" are gone. A page with two generations of one name (RS4 B7/B8) opens the one that was picked.
+- **Checks fit the car** (`by_fuel` in `inspection_checklist.json`, `itemFor`): no oil, belts or spark plugs on an electric car, no charging
+  check on a hybrid without a plug. New check "No tire bulges, no cracked wheels" (55 → 56 checks). A damp carpet or a missing battery report
+  no longer adds $3,000-20,000 to the repairs. Causes are priced as themselves (a solenoid isn't a new gearbox): 5 new price ranges.
+- **Breaking things** (`src/appBreaks.test.tsx`): a double tap on an answer erased it; a save that fails (full phone) says so; a failed read
+  isn't an empty garage; photos the AI never saw say so and can be checked later; a half-typed note or price survives a phone call; a wrong
+  clock can't block the AI photos; Arabic, Persian and Hindi digits work.
+- **Looks and VoiceOver** (`src/appVoiceOver.test.tsx`): the 4:5 share card lost its disclaimer, "Free check" and the app's name for every car;
+  its texts have a fixed size now and `crawl.js` measures it. Settings' switches, recall details, off-screen checks and the garage's buttons
+  read correctly; results are announced. Large text: answers, Diagnose tiles, welcome. One name per thing: "ad" (not "listing") for the ad being
+  checked, "MOT" in the UK. "Page not found" has a way to the garage; "Open Settings" when the camera is off.
+- **Slow server:** after 8 seconds the VIN lookup offers "Pick make and model instead" (it could spin for a minute).
+- **For the RevenueCat step:** after "Delete all my data" the pass belongs to the old anonymous account: say so there, and make "Restore
+  purchases" bring it back. Also switch on Apple's server notifications in RevenueCat, or a refunded pass keeps working (README "Backend").
 
 ## What exists today
 

@@ -29,6 +29,16 @@ const ctl = (q) => fetch('http://localhost:9999/ctl?' + q).then((r) => r.json())
   await vin('5YJ3E1EA5KF900001', 'garbage answer', /Couldn.t look up/);
   await ctl('mode=ok&kill=1');
   await vin('5YJ3E1EA5KF900001', 'account lost', /Tesla/);
+  // Every answer 6 s late (the account, then the car): after 8 s there is a way to go on without it.
+  await ctl('mode=slow&kill=1');
+  await x.go('/add/vin');
+  await x.fill(0, '1N4AL3AP4DC900001');
+  await x.press('Look it up', 9500);
+  console.log((/longer than usual/.test(await text()) ? 'ok   ' : 'WRONG ') + 'slow server: another way after 8 s');
+  await x.S('slow');
+  for (let i = 0; i < 40 && /Looking up the car/.test(await text()); i++) await x.W(500);
+  console.log((/Altima/.test(await text()) ? 'ok   ' : 'WRONG ') + 'slow server: the car still comes');
+  await ctl('mode=ok');
   await x.end();
 })().catch((e) => {
   console.log('STOP', e.message.slice(0, 300));
