@@ -371,6 +371,8 @@ module.exports = ({ ph, RO, EN, US }) => {
           await x.press(/^Full check/, 900);
           if (at() !== want) console.log('   MISSING free plan', want, 'got', x.page.url());
           if (want === 'paywall') await x.S('second');
+          // Opening the checklist isn't a check: the first answer is what uses the month's free one.
+          if (want === 'inspect') await x.radio(/^Looks OK/);
         }
       },
     ],
