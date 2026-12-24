@@ -25,7 +25,7 @@ import { Card } from '@/design/components/Card';
 import { Divider } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
-import { parseNumber } from '@/core/parseNumber';
+import { parseNumber, parsePrice } from '@/core/parseNumber';
 import { TextField } from '@/design/components/TextField';
 import { space, useTheme, type SignalColor } from '@/design/tokens';
 import { usePriceCheck } from '@/hooks/usePriceCheck';
@@ -117,7 +117,7 @@ export default function PriceCheckScreen() {
   if (!car.data) return <ErrorState title="Car not found" message="It may have been removed." />;
   const c = car.data;
   const unit = c.mileageUnit;
-  const price = parseNumber(form.price);
+  const price = parsePrice(form.price);
 
   const addComp = () => {
     if (!price) return;

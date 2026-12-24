@@ -35,6 +35,15 @@
      "fuel": "gas"
     },
     {
+     "id": "st25",
+     "name": "2.5 turbo ST/RS",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2011
+     ]
+    },
+    {
      "id": "tdci16",
      "name": "1.6 TDCi (90-109 hp)",
      "fuel": "diesel"
@@ -46,17 +55,8 @@
     },
     {
      "id": "tdci20",
-     "name": "2.0 TDCi (136 hp)",
+     "name": "2.0 TDCi (110-136 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "st25",
-     "name": "2.5 turbo ST/RS",
-     "fuel": "gas",
-     "years": [
-      2005,
-      2011
-     ]
     }
    ],
    "strengths": [
@@ -264,6 +264,15 @@
      "id": "gdi20",
      "name": "2.0 GDI (US, 160 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "st20",
+     "name": "2.0 EcoBoost ST / 2.3 RS (250-350 hp)",
+     "fuel": "gas",
+     "years": [
+      2012,
+      2018
+     ]
     },
     {
      "id": "tdci15",
@@ -476,6 +485,7 @@
       "eb16",
       "tivct16",
       "gdi20",
+      "st20",
       "tdci15",
       "tdci20",
       "ev"
@@ -542,6 +552,15 @@
      "id": "eb15",
      "name": "1.5 EcoBoost (150-182 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "st23",
+     "name": "2.3 EcoBoost ST (280 hp)",
+     "fuel": "gas",
+     "years": [
+      2019,
+      2025
+     ]
     },
     {
      "id": "ecoblue",
@@ -643,6 +662,20 @@
      "id": "zetec",
      "name": "1.25/1.4/1.6 petrol",
      "fuel": "gas"
+    },
+    {
+     "id": "rocam13",
+     "name": "1.3 (60-70 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "st20",
+     "name": "2.0 ST (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2008
+     ]
     },
     {
      "id": "tdci14",
@@ -748,6 +781,11 @@
      "years": [
       2002,
       2012
+     ],
+     "engines": [
+      "zetec",
+      "rocam13",
+      "tdci14"
      ]
     }
    ]
@@ -942,11 +980,38 @@
      "fuel": "gas"
     },
     {
+     "id": "eb16",
+     "name": "1.6 EcoBoost (160 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
      "id": "eb20",
      "name": "2.0 EcoBoost (203-240 hp)",
      "fuel": "gas",
      "years": [
       2010,
+      2015
+     ]
+    },
+    {
+     "id": "t25",
+     "name": "2.5 five-cylinder turbo (220 hp)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
+     "id": "tdci16",
+     "name": "1.6 TDCi (115 hp)",
+     "fuel": "diesel",
+     "years": [
+      2011,
       2015
      ]
     },
@@ -1113,6 +1178,14 @@
      "years": [
       2006,
       2015
+     ],
+     "engines": [
+      "duratec",
+      "eb16",
+      "eb20",
+      "tdci16",
+      "tdci18",
+      "tdci20"
      ]
     }
    ]
@@ -1137,6 +1210,15 @@
    ],
    "engines": [
     {
+     "id": "eb10",
+     "name": "1.0 EcoBoost (125 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
      "id": "eb15",
      "name": "1.5/1.6 EcoBoost (150-180 hp)",
      "fuel": "gas"
@@ -1150,6 +1232,11 @@
      "id": "gas25",
      "name": "2.5 (US, 175 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "tdci15",
+     "name": "1.5/1.6 TDCi (115-120 hp)",
+     "fuel": "diesel"
     },
     {
      "id": "tdci20",
@@ -1318,8 +1405,10 @@
       2022
      ],
      "engines": [
+      "eb10",
       "eb15",
       "eb20",
+      "tdci15",
       "tdci20",
       "hybrid"
      ]
@@ -2085,6 +2174,15 @@
      "fuel": "gas"
     },
     {
+     "id": "n52",
+     "name": "125i/130i/135i six-cylinder (218-326 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2011
+     ]
+    },
+    {
      "id": "n47",
      "name": "118d/120d/123d (N47)",
      "fuel": "diesel",
@@ -2279,6 +2377,15 @@
      "fuel": "gas"
     },
     {
+     "id": "n55",
+     "name": "M135i/M140i six-cylinder (320-340 hp)",
+     "fuel": "gas",
+     "years": [
+      2012,
+      2019
+     ]
+    },
+    {
      "id": "n47",
      "name": "116d-125d (N47, to 2015)",
      "fuel": "diesel",
@@ -2458,7 +2565,7 @@
    "engines": [
     {
      "id": "n46",
-     "name": "318i/320i (N43/N46)",
+     "name": "316i/318i/320i (N43/N45/N46)",
      "fuel": "gas"
     },
     {
@@ -2473,7 +2580,7 @@
     },
     {
      "id": "n47",
-     "name": "318d/320d (N47, 2007+)",
+     "name": "316d/318d/320d (N47, 2007+)",
      "fuel": "diesel",
      "years": [
       2007,
@@ -2482,7 +2589,7 @@
     },
     {
      "id": "m47",
-     "name": "320d (M47, to 2007)",
+     "name": "318d/320d (M47, to 2007)",
      "fuel": "diesel",
      "years": [
       2005,
@@ -2719,6 +2826,15 @@
      "id": "n55",
      "name": "335i/340i (N55/B58)",
      "fuel": "gas"
+    },
+    {
+     "id": "b38",
+     "name": "318i (B38 3-cyl, 136 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
     },
     {
      "id": "n47",
@@ -3059,6 +3175,29 @@
      "fuel": "gas"
     },
     {
+     "id": "v8",
+     "name": "540i/545i/550i V8",
+     "fuel": "gas"
+    },
+    {
+     "id": "m54",
+     "name": "520i/525i/530i (M54, to 2005)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2005
+     ]
+    },
+    {
+     "id": "n46",
+     "name": "520i (N43/N46 four, 2007+)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
      "id": "m57",
      "name": "525d/530d/535d (M57)",
      "fuel": "diesel"
@@ -3080,11 +3219,6 @@
       2003,
       2007
      ]
-    },
-    {
-     "id": "v8",
-     "name": "540i/545i/550i V8",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -3289,6 +3423,20 @@
      "fuel": "gas"
     },
     {
+     "id": "n63",
+     "name": "550i V8 (N63)",
+     "fuel": "gas"
+    },
+    {
+     "id": "n52",
+     "name": "523i/528i/530i six (N52/N53, to 2011)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2011
+     ]
+    },
+    {
      "id": "n47",
      "name": "518d/520d (N47, to 2014)",
      "fuel": "diesel",
@@ -3310,11 +3458,6 @@
      "id": "n57",
      "name": "525d/530d/535d (N57)",
      "fuel": "diesel"
-    },
-    {
-     "id": "n63",
-     "name": "550i V8 (N63)",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -3612,6 +3755,15 @@
      "id": "n46",
      "name": "18i (N46)",
      "fuel": "gas"
+    },
+    {
+     "id": "n52",
+     "name": "25i/28i six (N52, to 2011)",
+     "fuel": "gas",
+     "years": [
+      2009,
+      2011
+     ]
     },
     {
      "id": "n47",
@@ -3982,6 +4134,15 @@
      "id": "n52",
      "name": "2.5i/3.0i/3.0si (M54/N52)",
      "fuel": "gas"
+    },
+    {
+     "id": "n46",
+     "name": "2.0i (N46, 150 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2010
+     ]
     },
     {
      "id": "m47",
@@ -4450,14 +4611,28 @@
      ]
     },
     {
+     "id": "n63",
+     "name": "xDrive50i V8 (N63)",
+     "fuel": "gas"
+    },
+    {
+     "id": "n62",
+     "name": "4.8i V8 (N62, 355 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2010
+     ]
+    },
+    {
      "id": "m57",
      "name": "3.0d/xDrive30d (M57/N57)",
      "fuel": "diesel"
     },
     {
-     "id": "n63",
-     "name": "xDrive50i V8 (N63)",
-     "fuel": "gas"
+     "id": "m57s",
+     "name": "35d/40d/M50d (M57/N57, 286-381 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -5070,14 +5245,28 @@
      "fuel": "gas"
     },
     {
+     "id": "v6",
+     "name": "C240-C350 V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "m111",
+     "name": "C180/C200 (M111, to 2002)",
+     "fuel": "gas",
+     "years": [
+      2000,
+      2002
+     ]
+    },
+    {
      "id": "om646",
      "name": "C200/C220 CDI",
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "C240-C350 V6",
-     "fuel": "gas"
+     "id": "cdi30",
+     "name": "C270/C320 CDI (170-224 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -5385,7 +5574,12 @@
    "engines": [
     {
      "id": "m274",
-     "name": "C180-C300 petrol (M274/M264)",
+     "name": "C160-C300 petrol (M274/M264)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "C400/C43 V6 (333-390 hp)",
      "fuel": "gas"
     },
     {
@@ -5399,11 +5593,20 @@
     },
     {
      "id": "om654",
-     "name": "C200d/C220d (OM654, 2018+)",
+     "name": "C180d-C300d (OM654, 2018+)",
      "fuel": "diesel",
      "years": [
       2018,
       2021
+     ]
+    },
+    {
+     "id": "om626",
+     "name": "C180d/C200d 1.6 (OM626, 116-136 hp)",
+     "fuel": "diesel",
+     "years": [
+      2014,
+      2018
      ]
     },
     {
@@ -5530,6 +5733,16 @@
    ],
    "engines": [
     {
+     "id": "v6",
+     "name": "E200K-E350 petrol",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "E500/E550 V8 (306-388 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "om646",
      "name": "E200/E220 CDI",
      "fuel": "diesel"
@@ -5540,9 +5753,13 @@
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "E200K-E350 petrol",
-     "fuel": "gas"
+     "id": "cdi6",
+     "name": "E270/E280/E320 CDI (OM647/OM648, to 2005)",
+     "fuel": "diesel",
+     "years": [
+      2002,
+      2005
+     ]
     }
    ],
    "strengths": [
@@ -5658,16 +5875,6 @@
    ],
    "engines": [
     {
-     "id": "cdi22",
-     "name": "E200-E250 CDI (OM651)",
-     "fuel": "diesel"
-    },
-    {
-     "id": "cdi30",
-     "name": "E300/E350 CDI V6 (OM642)",
-     "fuel": "diesel"
-    },
-    {
      "id": "m274",
      "name": "E200/E250 petrol",
      "fuel": "gas",
@@ -5680,6 +5887,30 @@
      "id": "v6",
      "name": "E350 V6 petrol",
      "fuel": "gas"
+    },
+    {
+     "id": "m271",
+     "name": "E200/E250 CGI (M271, to 2013)",
+     "fuel": "gas",
+     "years": [
+      2009,
+      2013
+     ]
+    },
+    {
+     "id": "v8",
+     "name": "E500/E550 V8 (388-408 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "cdi22",
+     "name": "E200-E250 CDI (OM651)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "cdi30",
+     "name": "E300/E350 CDI V6 (OM642)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -5820,6 +6051,11 @@
      "fuel": "gas"
     },
     {
+     "id": "v6",
+     "name": "E400/E450 six-cylinder petrol (333-367 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "om654",
      "name": "E200d/E220d (OM654)",
      "fuel": "diesel"
@@ -5828,6 +6064,15 @@
      "id": "om656",
      "name": "E350d/E400d (OM656)",
      "fuel": "diesel"
+    },
+    {
+     "id": "om642",
+     "name": "E350d V6 (OM642, to 2018)",
+     "fuel": "diesel",
+     "years": [
+      2016,
+      2018
+     ]
     },
     {
      "id": "phev",
@@ -6235,6 +6480,15 @@
      "id": "cdi22",
      "name": "GLC 220d/250d (OM651/OM654)",
      "fuel": "diesel"
+    },
+    {
+     "id": "om642",
+     "name": "GLC 350d V6 (258 hp)",
+     "fuel": "diesel",
+     "years": [
+      2016,
+      2018
+     ]
     },
     {
      "id": "phev",
@@ -6952,14 +7206,23 @@
    ],
    "engines": [
     {
+     "id": "twinair",
+     "name": "0.9 TwinAir",
+     "fuel": "gas"
+    },
+    {
      "id": "fire12",
      "name": "1.1/1.2 8v (54-69 hp)",
      "fuel": "gas"
     },
     {
-     "id": "twinair",
-     "name": "0.9 TwinAir",
-     "fuel": "gas"
+     "id": "fire14",
+     "name": "1.4 16v 100HP (100 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2010
+     ]
     },
     {
      "id": "mj13",
@@ -7077,17 +7340,26 @@
    ],
    "engines": [
     {
-     "id": "fire14",
-     "name": "1.4 16v / 1.4 T-Jet",
-     "fuel": "gas"
-    },
-    {
      "id": "fire10",
      "name": "1.0 / 1.5 hybrid",
      "fuel": "gas",
      "years": [
       2020,
       2026
+     ]
+    },
+    {
+     "id": "fire14",
+     "name": "1.4 16v / 1.4 T-Jet",
+     "fuel": "gas"
+    },
+    {
+     "id": "etorq16",
+     "name": "1.6 E.torQ (110 hp)",
+     "fuel": "gas",
+     "years": [
+      2016,
+      2020
      ]
     },
     {
@@ -9994,6 +10266,15 @@
      "id": "zetec",
      "name": "1.4/1.6/1.8/2.0 Zetec (75-130 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "st",
+     "name": "2.0 ST170 / RS (173-215 hp)",
+     "fuel": "gas",
+     "years": [
+      2002,
+      2004
+     ]
     },
     {
      "id": "tddi",

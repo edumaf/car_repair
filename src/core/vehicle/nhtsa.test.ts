@@ -233,7 +233,7 @@ describe('getVehicleReport with names NHTSA files differently', () => {
       [/recallsByVehicle/, { count: 1, results: [recall('16V001000')] }],
     ]);
     await getVehicleReport(http, { year: 2016, make: 'MERCEDES-BENZ', model: 'C300' });
-    expect(calls.filter((u) => /recallsByVehicle/.test(u)).map((u) => /model=([^&]+)/.exec(u)![1])).toEqual(['C300', 'C-CLASS']);
+    expect(calls.filter((u) => /recallsByVehicle/.test(u)).map((u) => /model=([^&]+)/.exec(u)![1])).toEqual(['C300', 'C%20300', 'C-CLASS']);
   });
 });
 
@@ -280,7 +280,8 @@ describe('nameFamily: how NHTSA files one car', () => {
     expect(ask('BMW', '330i', ['3 SERIES', 'M3']).recalls).toEqual(['330i', '3 SERIES']);
     expect(ask('Audi', 'A4', ['AUDI A4']).recalls).toEqual(['A4', 'AUDI A4']);
     expect(ask('GMC', 'Sierra 1500', ['SIERRA 1500']).recalls).toEqual(['SIERRA 1500', 'Sierra']);
-    expect(ask('Mercedes-Benz', 'C300', ['C300', 'C-CLASS']).complaints).toEqual(['C300', 'C-CLASS']);
+    expect(ask('Mercedes-Benz', 'C300', ['C300', 'C-CLASS']).complaints).toEqual(['C300', 'C 300', 'C-CLASS']);
+    expect(ask('Lexus', 'IS250', ['IS250']).recalls).toEqual(['IS250', 'IS 250']);
     // A hybrid's complaints only when there is nothing nearer.
     expect(ask('Honda', 'Civic', ['CIVIC', 'CIVIC SI']).complaints).toEqual(['CIVIC']);
     expect(ask('Toyota', 'Sienna', ['SIENNA HYBRID']).recalls).toEqual(['Sienna', 'SIENNA HYBRID']);

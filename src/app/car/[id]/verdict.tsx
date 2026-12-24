@@ -23,7 +23,7 @@ import { CostRangeBar, usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
 import { ErrorState, LoadingState } from '@/design/components/States';
 import { Tag } from '@/design/components/Tag';
-import { parseNumber } from '@/core/parseNumber';
+import { parsePrice } from '@/core/parseNumber';
 import { TextField } from '@/design/components/TextField';
 import { VerdictSignal } from '@/design/components/VerdictSignal';
 import { NightPanel } from '@/design/components/NightPanel';
@@ -279,8 +279,8 @@ export default function VerdictScreen() {
               <Button
                 label="Save price"
                 kind="secondary"
-                disabled={parseNumber(price) == null}
-                onPress={() => update.mutate({ askingPrice: parseNumber(price) })}
+                disabled={parsePrice(price) == null}
+                onPress={() => update.mutate({ askingPrice: parsePrice(price) })}
               />
             </View>
           ) : offer != null ? (

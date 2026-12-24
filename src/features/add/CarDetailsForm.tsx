@@ -5,7 +5,7 @@ import { currencyAffix, defaultMileageUnit, exampleAmount, formatNumber, getRegi
 import type { CarPurpose, MileageUnit, SellerType } from '@/core/types';
 import { AppText } from '@/design/components/AppText';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
-import { parseNumber } from '@/core/parseNumber';
+import { parseNumber, parsePrice } from '@/core/parseNumber';
 import { TextField } from '@/design/components/TextField';
 import { space } from '@/design/tokens';
 import { useRegion } from '@/hooks/useRegion';
@@ -51,7 +51,7 @@ export function useDetailsValues(d: CarDetails): {
 } {
   const region = useRegion();
   return {
-    askingPrice: parseNumber(d.price),
+    askingPrice: parsePrice(d.price),
     mileage: parseNumber(d.mileage),
     ...sellerValues(d.seller),
     mileageUnit: defaultMileageUnit(region),

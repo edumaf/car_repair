@@ -91,6 +91,11 @@ describe('searchSymptoms', () => {
     ['hard to put in reverse', 'gear_manual'],
   ])('"%s" is about %s', (q, id) => expect(ids(q)).toEqual([id]));
 
+  it('puts the rarer word first: a noise in reverse is about the gearbox before any other noise', () => {
+    expect(ids('când bag în marșarier se aude un zgomot')[0]).toBe('gear_manual');
+    expect(ids('strange noise')).toHaveLength(5);
+  });
+
   it('has everyday words for every symptom, and only for symptoms that exist', () => {
     expect(Object.keys(SYMPTOM_WORDS).sort()).toEqual(SYMPTOMS.map((s) => s.id).sort());
   });

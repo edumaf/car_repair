@@ -423,7 +423,7 @@ export default function GarageScreen() {
             resumed={!comparing && c.id === resume?.id}
           />
         ))}
-        {side === 'buy' && list.length >= 2 ? (
+        {side === 'buy' && list.length >= 2 && (comparing || shown.length) ? (
           comparing ? (
             <View style={{ gap: space.sm }}>
               <Button

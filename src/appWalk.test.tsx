@@ -150,6 +150,13 @@ it('goes from the welcome to a verdict', async () => {
   await press('Look it up', 2500);
   await press(/^Save/, 2500);
   altima = await savedCar();
+  // The owner complaints came after the rest, and are kept with the car.
+  const { report } = (await mockSql.getFirstAsync<{ report: string }>(
+    'SELECT vehicle_report_json AS report FROM cars WHERE id = ?',
+    altima,
+  ))!;
+  expect(JSON.parse(report)).toMatchObject({ complaints: { total: expect.any(Number) }, recalls: expect.any(Array) });
+  expect(JSON.parse(report).complaintsAsk).toBeUndefined();
 
   // The inspection, tapped quickly: every answer is kept.
   await press('Full check', 1000);
@@ -364,6 +371,12 @@ it('goes back from the save page of a car with one engine (an electric car) to i
   await press('Check a car like this', 1000);
   sees('Which year?');
 }, 60_000);
+
+it('opens the garage for a link it doesn’t know', async () => {
+  await act(async () => router.push('/not/a-page' as never));
+  await settle(800);
+  expect(at()).toBe('/');
+});
 
 it('looks up a model without adding a car', async () => {
   const cars = await mockSql.getAllAsync('SELECT id FROM cars');

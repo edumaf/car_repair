@@ -202,7 +202,8 @@ const badgesIn = (s: string): Searchable['engines'][number]['badges'] =>
     end: m[6] ?? m[3] ?? '',
   }));
 
-const mkNumber = (word: string): string[] => /^mk(\d+)$/.exec(word)?.slice(1) ?? [];
+/** "Mk6" and "6th gen" are both typed as "6". */
+const mkNumber = (word: string): string[] => (/^mk(\d+)$/.exec(word) ?? /^(\d+)(?:st|nd|rd|th)$/.exec(word))?.slice(1) ?? [];
 
 const BMW_BADGES = [16, 18, 20, 23, 25, 28, 30, 35, 40, 45, 50];
 
@@ -348,7 +349,7 @@ function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode,
     // "Mk6" is listed as "6" too: one word uses both up.
     const { x } = free[i];
     free.splice(i, 1);
-    const twin = free.findIndex((f) => f.x === `mk${x}` || `mk${f.x}` === x);
+    const twin = free.findIndex((f) => mkNumber(f.x)[0] === x || mkNumber(x)[0] === f.x);
     if (twin >= 0) free.splice(twin, 1);
     strong = true;
     return true;
@@ -372,6 +373,7 @@ function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode,
     rest.push(w);
   }
   const last = words[words.length - 1];
+  const numbered = car.generation.some((x) => /^\d+(?:st|nd|rd|th)$/.test(x));
   for (const w of rest.sort((a, b) => b.length - a.length)) {
     if (/^(19|20)\d\d$/.test(w)) {
       if (Number(w) < from || Number(w) > (to ?? thisYear)) return null;
@@ -379,7 +381,9 @@ function fit(e: Entry, typed: readonly string[], makeTyped: boolean, mode: Mode,
       continue;
     }
     // One letter is the start of a word only while it's being typed ("golf v…").
-    if (!/^\d\.\d$/.test(w) && (w.length > 1 || w === last || /\d/.test(w)) && take(w, (x) => x.startsWith(w))) {
+    // "octavia 1" is the 1st generation, not the start of the second one's code ("1Z").
+    const starts = (x: string) => x.startsWith(w) && !(/^\d$/.test(w) && numbered && /^\d[a-z]$/.test(x));
+    if (!/^\d\.\d$/.test(w) && (w.length > 1 || w === last || /\d/.test(w)) && take(w, starts)) {
       whole = false;
       continue;
     }

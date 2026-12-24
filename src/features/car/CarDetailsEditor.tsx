@@ -12,7 +12,7 @@ import { AppText } from '@/design/components/AppText';
 import { InfoLine } from '@/design/components/InfoLine';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
-import { parseNumber } from '@/core/parseNumber';
+import { parseNumber, parsePrice } from '@/core/parseNumber';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { CarDetailsForm, sellerValues, type CarDetails } from '@/features/add/CarDetailsForm';
 import { useUpdateCar } from '@/hooks/useCars';
@@ -122,8 +122,8 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
         onPress={() =>
           update.mutate(
             bought
-              ? { targetPrice: parseNumber(form.price), mileage: parseNumber(form.mileage) }
-              : { askingPrice: parseNumber(form.price), mileage: parseNumber(form.mileage), ...sellerValues(form.seller) },
+              ? { targetPrice: parsePrice(form.price), mileage: parseNumber(form.mileage) }
+              : { askingPrice: parsePrice(form.price), mileage: parseNumber(form.mileage), ...sellerValues(form.seller) },
             { onSuccess: () => setEditing(false) },
           )
         }

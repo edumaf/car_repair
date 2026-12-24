@@ -195,7 +195,14 @@ function otherNames(make: string, model: string): string[] {
   const size = /^(.+?) [123]500( ?HD)?$/i.exec(m)?.[1];
   const heavy = /^ford$/i.test(make) ? /^F-?([2-6]50)$/i.exec(m)?.[1] : undefined;
   const benz = /^mercedes/i.test(make) ? /^([A-Z]{1,3}) ?\d{2,3}/i.exec(m)?.[1] : undefined;
-  return [...(size ? [size] : []), ...(heavy ? [`F-${heavy} SD`] : []), ...(benz ? [`${benz.toUpperCase()}-CLASS`] : [])];
+  // "IS250" for the complaints, "IS 250" for the recalls.
+  const code = /^(mercedes|lexus|infiniti)/i.test(make) ? /^([A-Z]{1,3}) ?(\d{2,3}[A-Z]{0,2})$/i.exec(m) : null;
+  return [
+    ...(code ? [`${code[1]}${code[2]}`, `${code[1]} ${code[2]}`] : []),
+    ...(size ? [size] : []),
+    ...(heavy ? [`F-${heavy} SD`] : []),
+    ...(benz ? [`${benz.toUpperCase()}-CLASS`] : []),
+  ];
 }
 
 /**

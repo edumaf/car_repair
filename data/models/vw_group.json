@@ -23,8 +23,33 @@
    ],
    "engines": [
     {
+     "id": "i14",
+     "name": "1.4 16v (75 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "mpi16",
      "name": "1.6 (75-105 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas18t",
+     "name": "1.8 T (150-180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas20",
+     "name": "2.0 (115-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v5",
+     "name": "2.3 V5 (150-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.8 V6 / R32 (174-241 hp)",
      "fuel": "gas"
     },
     {
@@ -33,9 +58,9 @@
      "fuel": "diesel"
     },
     {
-     "id": "gas18t",
-     "name": "1.8 T (150-180 hp)",
-     "fuel": "gas"
+     "id": "sdi19",
+     "name": "1.9 SDI (68 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -187,6 +212,29 @@
    ],
    "engines": [
     {
+     "id": "tsi14tc",
+     "name": "1.4 TSI twincharger (140-170 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2009
+     ]
+    },
+    {
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi14",
+     "name": "1.4 TSI (122 hp)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2009
+     ]
+    },
+    {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
      "fuel": "gas"
@@ -197,8 +245,18 @@
      "fuel": "gas"
     },
     {
-     "id": "tsi14tc",
-     "name": "1.4 TSI twincharger (140-170 hp)",
+     "id": "tfsi20",
+     "name": "2.0 TFSI GTI (200 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas25",
+     "name": "2.5 five-cylinder (US, 150-170 hp)",
      "fuel": "gas",
      "years": [
       2006,
@@ -206,9 +264,13 @@
      ]
     },
     {
-     "id": "tfsi20",
-     "name": "2.0 TFSI GTI (200 hp)",
-     "fuel": "gas"
+     "id": "v6",
+     "name": "3.2 V6 R32 (250 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2009
+     ]
     },
     {
      "id": "tdi19",
@@ -217,7 +279,12 @@
     },
     {
      "id": "tdi20pd",
-     "name": "2.0 TDI PD (140 hp)",
+     "name": "2.0 TDI PD (140-170 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "sdi20",
+     "name": "2.0 SDI (75 hp)",
      "fuel": "diesel"
     }
    ],
@@ -409,9 +476,11 @@
       2009
      ],
      "engines": [
+      "tsi14tc",
+      "i14",
+      "tsi14",
       "fsi16",
       "mpi16",
-      "tsi14tc",
       "tdi19",
       "tdi20pd"
      ]
@@ -461,13 +530,28 @@
      "fuel": "gas"
     },
     {
+     "id": "i14",
+     "name": "1.4 16v (80 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "mpi16",
      "name": "1.6 MPI (102 hp)",
      "fuel": "gas"
     },
     {
+     "id": "tsi18",
+     "name": "1.8 TSI (160 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tsi20",
-     "name": "2.0 TSI GTI (210 hp)",
+     "name": "2.0 TSI GTI/R (210-270 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas25",
+     "name": "2.5 five-cylinder (US, 170 hp)",
      "fuel": "gas"
     },
     {
@@ -479,11 +563,6 @@
      "id": "tdi20",
      "name": "2.0 TDI (110-170 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "gas25",
-     "name": "2.5 five-cylinder (US, 170 hp)",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -745,6 +824,7 @@
      "engines": [
       "tsi12",
       "tsi14",
+      "i14",
       "mpi16",
       "tdi16",
       "tdi20"
@@ -1260,6 +1340,24 @@
    ],
    "engines": [
     {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-110 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2017
+     ]
+    },
+    {
+     "id": "mpi10",
+     "name": "1.0 MPI (60-75 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2017
+     ]
+    },
+    {
      "id": "mpi12",
      "name": "1.2 (60-70 hp, 3-cyl)",
      "fuel": "gas",
@@ -1274,11 +1372,20 @@
      "fuel": "gas"
     },
     {
-     "id": "tsi10",
-     "name": "1.0 TSI (95-110 hp)",
+     "id": "i14",
+     "name": "1.4 16v (85 hp)",
      "fuel": "gas",
      "years": [
-      2015,
+      2009,
+      2014
+     ]
+    },
+    {
+     "id": "gti",
+     "name": "1.4/1.8 TSI GTI (180-192 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
       2017
      ]
     },
@@ -1292,21 +1399,21 @@
      ]
     },
     {
-     "id": "tdi16",
-     "name": "1.6 TDI (75-105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2014
-     ]
-    },
-    {
      "id": "tdi14",
      "name": "1.4 TDI (75-90 hp)",
      "fuel": "diesel",
      "years": [
       2014,
       2017
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (75-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2014
      ]
     }
    ],
@@ -1614,9 +1721,9 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI (100-130 hp)",
-     "fuel": "diesel"
+     "id": "i16",
+     "name": "1.6 (100-102 hp)",
+     "fuel": "gas"
     },
     {
      "id": "gas18t",
@@ -1624,14 +1731,43 @@
      "fuel": "gas"
     },
     {
-     "id": "tdi25",
-     "name": "2.5 V6 TDI (150-180 hp)",
-     "fuel": "diesel"
+     "id": "i18",
+     "name": "1.8 20v (125 hp)",
+     "fuel": "gas"
     },
     {
      "id": "gas20",
      "name": "2.0 (115 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "v5",
+     "name": "2.3 V5 (150-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.8 V6 / 4.0 W8 (190-275 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi20pd",
+     "name": "2.0 TDI PD (136 hp)",
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2005
+     ]
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (150-180 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -1746,8 +1882,22 @@
    ],
    "engines": [
     {
+     "id": "tsi14",
+     "name": "1.4 TSI (122 hp)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
      "fuel": "gas"
     },
     {
@@ -1759,6 +1909,25 @@
      "id": "tfsi20",
      "name": "2.0 TFSI (200 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.2/3.6 V6 (250-300 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2010
+     ]
     },
     {
      "id": "tdi19",
@@ -2018,14 +2187,9 @@
      "fuel": "gas"
     },
     {
-     "id": "tdi16",
-     "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel"
-    },
-    {
-     "id": "tdi20",
-     "name": "2.0 TDI (140-177 hp)",
-     "fuel": "diesel"
+     "id": "tsi20",
+     "name": "2.0 TSI (210 hp)",
+     "fuel": "gas"
     },
     {
      "id": "gas25",
@@ -2036,6 +2200,16 @@
      "id": "vr6",
      "name": "3.6 VR6 (US)",
      "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (140-177 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -2250,6 +2424,15 @@
      "fuel": "gas"
     },
     {
+     "id": "tsi18",
+     "name": "1.8 TSI (180 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
      "id": "tsi20",
      "name": "2.0 TSI (190-280 hp)",
      "fuel": "gas"
@@ -2432,22 +2615,13 @@
    ],
    "engines": [
     {
-     "id": "gas20",
-     "name": "2.0 (115 hp, US base)",
+     "id": "tsi12",
+     "name": "1.2 TSI (105 hp)",
      "fuel": "gas"
     },
     {
-     "id": "gas25",
-     "name": "2.5 five-cylinder (170 hp)",
-     "fuel": "gas",
-     "years": [
-      2010,
-      2014
-     ]
-    },
-    {
      "id": "tsi14",
-     "name": "1.4 TSI (150 hp)",
+     "name": "1.4 TSI (122-160 hp)",
      "fuel": "gas"
     },
     {
@@ -2460,8 +2634,32 @@
      ]
     },
     {
+     "id": "gas20",
+     "name": "2.0 (115 hp, US base)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI GLI (200-210 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas25",
+     "name": "2.5 five-cylinder (170 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2014
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel"
+    },
+    {
      "id": "tdi20",
-     "name": "2.0 TDI (140 hp)",
+     "name": "2.0 TDI (110-150 hp)",
      "fuel": "diesel"
     },
     {
@@ -3070,6 +3268,33 @@
    ],
    "engines": [
     {
+     "id": "tsi12",
+     "name": "1.2 TSI (105 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
+     "id": "tsi14",
+     "name": "1.4 TSI (140-170 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
+     "id": "cng",
+     "name": "1.4/2.0 EcoFuel (CNG, 109-150 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
      "fuel": "gas",
@@ -3079,11 +3304,29 @@
      ]
     },
     {
-     "id": "tsi14",
-     "name": "1.4 TSI (140-170 hp)",
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
      "fuel": "gas",
      "years": [
-      2006,
+      2003,
+      2010
+     ]
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2008
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2010,
       2015
      ]
     },
@@ -3103,15 +3346,6 @@
      "years": [
       2003,
       2010
-     ]
-    },
-    {
-     "id": "tdi16",
-     "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2010,
-      2015
      ]
     },
     {
@@ -3500,6 +3734,16 @@
    ],
    "engines": [
     {
+     "id": "v6",
+     "name": "3.2/3.6 V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "4.2 V8 / 6.0 W12 (306-450 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi25",
      "name": "2.5 R5 TDI (174 hp)",
      "fuel": "diesel"
@@ -3510,9 +3754,9 @@
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "3.2/3.6 V6",
-     "fuel": "gas"
+     "id": "v10d",
+     "name": "5.0 V10 TDI (313-350 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -3607,14 +3851,19 @@
    ],
    "engines": [
     {
+     "id": "v6",
+     "name": "3.6 V6",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi30",
      "name": "3.0 V6 TDI (204-262 hp)",
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "3.6 V6",
-     "fuel": "gas"
+     "id": "v8d",
+     "name": "4.2 V8 TDI (340 hp)",
+     "fuel": "diesel"
     },
     {
      "id": "hybrid",
@@ -4035,12 +4284,26 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI",
-     "fuel": "diesel",
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas",
      "years": [
-      2003,
+      2004,
       2010
+     ]
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6/1.2 TSI petrol",
+     "fuel": "gas"
+    },
+    {
+     "id": "cng",
+     "name": "2.0 EcoFuel / 1.4 TGI (CNG, 109-110 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2020
      ]
     },
     {
@@ -4053,14 +4316,27 @@
      ]
     },
     {
+     "id": "tdi19",
+     "name": "1.9 TDI",
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2010
+     ]
+    },
+    {
      "id": "tdi20",
      "name": "2.0 TDI",
      "fuel": "diesel"
     },
     {
-     "id": "mpi16",
-     "name": "1.6/1.2 TSI petrol",
-     "fuel": "gas"
+     "id": "sdi20",
+     "name": "2.0 SDI (69-70 hp)",
+     "fuel": "diesel",
+     "years": [
+      2004,
+      2010
+     ]
     }
    ],
    "strengths": [
@@ -4197,17 +4473,22 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI (85-105 hp)",
-     "fuel": "diesel",
+     "id": "gas20",
+     "name": "2.0 petrol / 2.0 TSI (115-204 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.2 V6 (231-235 hp)",
+     "fuel": "gas",
      "years": [
       2003,
       2009
      ]
     },
     {
-     "id": "tdi25",
-     "name": "2.5 TDI R5 (130-174 hp)",
+     "id": "tdi19",
+     "name": "1.9 TDI (85-105 hp)",
      "fuel": "diesel",
      "years": [
       2003,
@@ -4221,6 +4502,15 @@
      "years": [
       2009,
       2015
+     ]
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 TDI R5 (130-174 hp)",
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2009
      ]
     }
    ],
@@ -4423,6 +4713,11 @@
    ],
    "engines": [
     {
+     "id": "tsi20",
+     "name": "2.0 TSI (150-204 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi20",
      "name": "2.0 TDI (84-204 hp)",
      "fuel": "diesel"
@@ -4582,9 +4877,9 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI (90-130 hp)",
-     "fuel": "diesel"
+     "id": "i14",
+     "name": "1.4 (60-75 hp)",
+     "fuel": "gas"
     },
     {
      "id": "mpi16",
@@ -4595,6 +4890,26 @@
      "id": "gas18t",
      "name": "1.8 T (150-180 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "i18",
+     "name": "1.8 20v (125 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas20",
+     "name": "2.0 (115-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "sdi19",
+     "name": "1.9 SDI (68 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -4704,20 +5019,6 @@
    ],
    "engines": [
     {
-     "id": "mpi16",
-     "name": "1.6 MPI (102 hp)",
-     "fuel": "gas"
-    },
-    {
-     "id": "fsi16",
-     "name": "1.6 FSI (115 hp)",
-     "fuel": "gas",
-     "years": [
-      2004,
-      2008
-     ]
-    },
-    {
      "id": "tsi12",
      "name": "1.2 TSI (105 hp)",
      "fuel": "gas",
@@ -4736,6 +5037,25 @@
      ]
     },
     {
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fsi16",
+     "name": "1.6 FSI (115 hp)",
+     "fuel": "gas",
+     "years": [
+      2004,
+      2008
+     ]
+    },
+    {
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
      "fuel": "gas",
@@ -4748,6 +5068,24 @@
      "id": "tfsi20",
      "name": "2.0 TFSI RS (200 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2004,
+      2008
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2013
+     ]
     },
     {
      "id": "tdi19",
@@ -4765,15 +5103,6 @@
      "years": [
       2004,
       2008
-     ]
-    },
-    {
-     "id": "tdi16",
-     "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2013
      ]
     },
     {
@@ -5060,6 +5389,15 @@
      "id": "tsi14",
      "name": "1.4/1.5 TSI (140-150 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "cng",
+     "name": "1.4/1.5 G-TEC (CNG, 110-130 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2020
+     ]
     },
     {
      "id": "tsi18",
@@ -5414,8 +5752,22 @@
      "fuel": "gas"
     },
     {
-     "id": "tdi16",
-     "name": "1.6 TDI (75-105 hp)",
+     "id": "tsi14rs",
+     "name": "1.4 TSI RS (180 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2014
+     ]
+    },
+    {
+     "id": "i16",
+     "name": "1.6 16v (105 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi12",
+     "name": "1.2 TDI (75 hp)",
      "fuel": "diesel",
      "years": [
       2010,
@@ -5425,6 +5777,24 @@
     {
      "id": "tdi14",
      "name": "1.4 TDI PD (70-80 hp)",
+     "fuel": "diesel",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (75-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2014
+     ]
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI PD (105 hp)",
      "fuel": "diesel",
      "years": [
       2007,
@@ -5746,6 +6116,15 @@
      "fuel": "gas"
     },
     {
+     "id": "tsi20",
+     "name": "2.0 TSI (200 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
      "id": "v6",
      "name": "3.6 V6 4x4",
      "fuel": "gas"
@@ -5754,6 +6133,15 @@
      "id": "tdi16",
      "name": "1.6 TDI (105 hp)",
      "fuel": "diesel"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2010
+     ]
     },
     {
      "id": "tdi20",
@@ -5995,6 +6383,15 @@
      "fuel": "gas"
     },
     {
+     "id": "tsi18",
+     "name": "1.8 TSI (180 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2018
+     ]
+    },
+    {
      "id": "tsi20",
      "name": "2.0 TSI (190-280 hp)",
      "fuel": "gas"
@@ -6213,6 +6610,20 @@
      "fuel": "gas"
     },
     {
+     "id": "mpi16",
+     "name": "1.6 MPI (90-110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi14",
+     "name": "1.4 TDI (90 hp)",
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
      "id": "tdi16",
      "name": "1.6 TDI (90-115 hp)",
      "fuel": "diesel"
@@ -6389,6 +6800,15 @@
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2015
+     ]
     },
     {
      "id": "tdi20",
@@ -6888,11 +7308,6 @@
    ],
    "engines": [
     {
-     "id": "mpi16",
-     "name": "1.6 MPI (102 hp)",
-     "fuel": "gas"
-    },
-    {
      "id": "tsi12",
      "name": "1.2 TSI (105 hp)",
      "fuel": "gas",
@@ -6911,6 +7326,16 @@
      ]
     },
     {
+     "id": "i14",
+     "name": "1.4 16v (85-86 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
      "fuel": "gas",
@@ -6923,6 +7348,24 @@
      "id": "tfsi20",
      "name": "2.0 TFSI FR/Cupra (200-265 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2009
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (90-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2012
+     ]
     },
     {
      "id": "tdi19",
@@ -6940,15 +7383,6 @@
      "years": [
       2005,
       2009
-     ]
-    },
-    {
-     "id": "tdi16",
-     "name": "1.6 TDI (90-105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2012
      ]
     },
     {
@@ -7257,6 +7691,15 @@
      "fuel": "gas"
     },
     {
+     "id": "cng",
+     "name": "1.4/1.5 TGI (CNG, 110-130 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2020
+     ]
+    },
+    {
      "id": "tsi18",
      "name": "1.8 TSI (180 hp)",
      "fuel": "gas"
@@ -7455,13 +7898,17 @@
    ],
    "engines": [
     {
-     "id": "mpi12",
-     "name": "1.2 (60-70 hp, 3-cyl)",
-     "fuel": "gas"
+     "id": "tsi10",
+     "name": "1.0 MPI / TSI (75-110 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2017
+     ]
     },
     {
-     "id": "mpi14",
-     "name": "1.4 (85 hp)",
+     "id": "mpi12",
+     "name": "1.2 (60-70 hp, 3-cyl)",
      "fuel": "gas"
     },
     {
@@ -7474,9 +7921,46 @@
      ]
     },
     {
+     "id": "mpi14",
+     "name": "1.4 (85 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tsi14",
      "name": "1.4 TSI (150-180 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 16v (105 hp)",
+     "fuel": "gas",
+     "years": [
+      2008,
+      2015
+     ]
+    },
+    {
+     "id": "tsi18",
+     "name": "1.8 TSI Cupra (192 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2017
+     ]
+    },
+    {
+     "id": "tdi12",
+     "name": "1.2 TDI",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2015
+     ]
+    },
+    {
+     "id": "tdi14",
+     "name": "1.4 TDI (75-105 hp)",
+     "fuel": "diesel"
     },
     {
      "id": "tdi16",
@@ -7484,8 +7968,17 @@
      "fuel": "diesel"
     },
     {
-     "id": "tdi12",
-     "name": "1.2 TDI",
+     "id": "tdi19",
+     "name": "1.9 TDI (90-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2010
+     ]
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI FR (143 hp)",
      "fuel": "diesel",
      "years": [
       2009,
@@ -8107,11 +8600,6 @@
    ],
    "engines": [
     {
-     "id": "mpi16",
-     "name": "1.6 (102 hp)",
-     "fuel": "gas"
-    },
-    {
      "id": "tsi14",
      "name": "1.2/1.4 TFSI (105-125 hp)",
      "fuel": "gas",
@@ -8119,6 +8607,11 @@
       2007,
       2013
      ]
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 (102 hp)",
+     "fuel": "gas"
     },
     {
      "id": "tsi18",
@@ -8133,6 +8626,33 @@
      "id": "tfsi20",
      "name": "2.0 TFSI (200 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2008
+     ]
+    },
+    {
+     "id": "v6",
+     "name": "3.2 V6 (250 hp)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2009
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (90-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2013
+     ]
     },
     {
      "id": "tdi19",
@@ -8150,15 +8670,6 @@
      "years": [
       2003,
       2008
-     ]
-    },
-    {
-     "id": "tdi16",
-     "name": "1.6 TDI (90-105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2013
      ]
     },
     {
@@ -8654,8 +9165,28 @@
    ],
    "engines": [
     {
+     "id": "i16",
+     "name": "1.6 (102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t18",
+     "name": "1.8 T (163 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tfsi20",
      "name": "2.0 TFSI (200 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i20",
+     "name": "2.0 (130 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.2 FSI V6 (255 hp)",
      "fuel": "gas"
     },
     {
@@ -9068,6 +9599,15 @@
    ],
    "engines": [
     {
+     "id": "tsi14",
+     "name": "1.4 TFSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
      "id": "tsi20",
      "name": "2.0 TFSI (150-265 hp)",
      "fuel": "gas"
@@ -9195,6 +9735,11 @@
      "years": [
       2016,
       2024
+     ],
+     "engines": [
+      "tsi20",
+      "tdi20",
+      "tdi30"
      ]
     }
    ]
@@ -9218,6 +9763,25 @@
    ],
    "engines": [
     {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (170 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2011
+     ]
+    },
+    {
+     "id": "v6",
+     "name": "2.4/2.8/3.2 V6, 3.0 TFSI",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "4.2 V8 (335-350 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140 hp)",
      "fuel": "diesel",
@@ -9239,11 +9803,6 @@
      "id": "tdi27",
      "name": "2.7/3.0 V6 TDI (180-240 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "v6",
-     "name": "2.4/2.8/3.2 V6, 3.0 TFSI",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -9423,8 +9982,22 @@
    ],
    "engines": [
     {
+     "id": "tsi18",
+     "name": "1.8 TFSI (190 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
      "id": "tsi20",
      "name": "2.0 TFSI (180-252 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.0 TFSI supercharged",
      "fuel": "gas"
     },
     {
@@ -9436,11 +10009,6 @@
      "id": "tdi30",
      "name": "3.0 V6 TDI (204-326 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "v6",
-     "name": "3.0 TFSI supercharged",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -12098,6 +12666,11 @@
    ],
    "engines": [
     {
+     "id": "i16",
+     "name": "1.6 (100-102 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "t18",
      "name": "1.8 / 1.8 T (125-150 hp)",
      "fuel": "gas"
@@ -12287,6 +12860,11 @@
    ],
    "engines": [
     {
+     "id": "i16",
+     "name": "1.6 (102 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "t18",
      "name": "1.8 T (150-190 hp)",
      "fuel": "gas"
@@ -12294,6 +12872,11 @@
     {
      "id": "petrol",
      "name": "2.0/3.0 petrol (130-220 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.4 V6 (170 hp)",
      "fuel": "gas"
     },
     {
@@ -12469,6 +13052,11 @@
       1999,
       2004
      ]
+    },
+    {
+     "id": "v8",
+     "name": "4.2 V8 (300 hp)",
+     "fuel": "gas"
     },
     {
      "id": "tdi19",
@@ -12809,6 +13397,11 @@
      "fuel": "gas"
     },
     {
+     "id": "gas20",
+     "name": "2.0 (115-116 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi",
      "name": "1.4/1.9 TDI / SDI (64-130 hp)",
      "fuel": "diesel"
@@ -12933,8 +13526,31 @@
      "fuel": "gas"
     },
     {
+     "id": "i16",
+     "name": "1.6 16v (105 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2009
+     ]
+    },
+    {
+     "id": "gti18",
+     "name": "1.8 T GTI (150-180 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2009
+     ]
+    },
+    {
      "id": "tdi",
      "name": "1.4/1.9 TDI (70-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "sdi19",
+     "name": "1.9 SDI (64 hp)",
      "fuel": "diesel"
     }
    ],

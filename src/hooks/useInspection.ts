@@ -1,6 +1,6 @@
 // Everything the inspection screen needs for one car: the car, its checklist, answers and photo checks.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 import { photoCheckClient } from '@/core/api/clients';
 import { aiIsSample } from '@/core/api/mode';
@@ -8,6 +8,7 @@ import { flattenChecklist } from '@/core/checklist/buildChecklist';
 import { quickEntries } from '@/core/checklist/quickCheck';
 import { sanitizePhotoResult } from '@/core/photoCheck/findings';
 import type { PhotoCheckType, Answer } from '@/core/types';
+import type { ComplaintSummary } from '@/core/vehicle/types';
 import { checklistForCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
 import {
   addPhoto,
@@ -38,7 +39,14 @@ export function useInspection(carId: string) {
   const photoChecks = useQuery({ queryKey: inspectionKeys.photoChecks(carId), queryFn: () => listPhotoChecks(getDb(), carId) });
 
   // Known problem areas: NHTSA's top complaint groups plus the ones our model database lists for this engine/year.
-  const known = useMemo(() => (car.data ? knowledgeOfCar(car.data) : null), [car.data]);
+  // The owner complaints may arrive while someone is already checking: the order of the checks stays as it was when they
+  // started, or the question in front of them would turn into another one.
+  const [complaints, setComplaints] = useState<ComplaintSummary | null | undefined>();
+  if (car.data && complaints === undefined) setComplaints(car.data.report?.complaints ?? null);
+  const known = useMemo(() => {
+    const c = car.data;
+    return c && complaints !== undefined ? knowledgeOfCar({ ...c, report: c.report && { ...c.report, complaints } }) : null;
+  }, [car.data, complaints]);
   const model = known?.model;
   const topGroups = useMemo(() => known?.topGroups ?? [], [known]);
   const modelProblems = useMemo(() => known?.problems ?? [], [known]);

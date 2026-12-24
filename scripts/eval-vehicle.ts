@@ -56,8 +56,8 @@ const MODELS: [string, string, number, string?][] = [
   ['BMW', '328I', 2015],
   ['MERCEDES-BENZ', 'C300', 2016, 'C-CLASS'],
   ['MERCEDES-BENZ', 'E350', 2014, 'E-CLASS'],
-  ['LEXUS', 'ES 350', 2015],
-  ['LEXUS', 'IS 250', 2013],
+  ['LEXUS', 'ES350', 2015],
+  ['LEXUS', 'IS250', 2013],
   ['ACURA', 'MDX', 2016],
   ['INFINITI', 'Q50', 2016],
 ];
@@ -135,13 +135,16 @@ async function evalModel(make: string, model: string, year: number, complaintNam
 
 async function main() {
   const rows: Row[] = [];
-  for (const [make, model, year, complaintName] of MODELS) {
+  // npm run eval:vehicle -- LEXUS → only those, printed, nothing written.
+  const only = process.argv[2]?.toUpperCase();
+  for (const [make, model, year, complaintName] of MODELS.filter(([m]) => !only || m === only)) {
     const row = await evalModel(make, model, year, complaintName);
     rows.push(row);
     console.log(
       `${row.verdict === 'OK' ? 'ok ' : '!! '} ${row.car} → ${row.decoded} | recalls ${row.recallsByVin ?? '-'}/${row.recallsByName} | complaints ${row.complaintsByVin ?? '-'}/${row.complaintsByName} | ${row.rating} | ${row.verdict}`,
     );
   }
+  if (only) return;
   const ok = rows.filter((r) => r.verdict === 'OK').length;
   const md = [
     '# Eval light §16.1 — NHTSA data by VIN',

@@ -92,14 +92,23 @@ const PHRASES: readonly [string, { word: string; open: boolean }[][]][] = Object
   text.split(', ').map((phrase) => phrase.split(' ').map((w) => ({ word: w.replace('*', ''), open: w.endsWith('*') }))),
 ]);
 
+const keyOf = (phrase: { word: string; open: boolean }[]) => phrase.map((w) => w.word + (w.open ? '*' : '')).join(' ');
+/** How many symptoms have the same phrase. */
+const SHARED = new Map<string, number>();
+for (const [, phrases] of PHRASES) for (const key of new Set(phrases.map(keyOf))) SHARED.set(key, (SHARED.get(key) ?? 0) + 1);
+
 /** How many words of the best phrase were typed (0 = none fits), with a little extra for every other word it explains. */
 function saidScore(phrases: { word: string; open: boolean }[][], words: readonly string[]): number {
   const hit = (p: { word: string; open: boolean }) => words.find((w) => (p.open ? w.startsWith(p.word) : w === p.word));
-  const fits = phrases.map((phrase) => phrase.map(hit)).filter((found) => found.every(Boolean));
+  const all = phrases.map((phrase) => phrase.map(hit));
+  const found = all.map((words) => words.every(Boolean));
+  const fits = all.filter((_, i) => found[i]);
   if (!fits.length) return 0;
   // Two stars on one word ("schimb* schimb*") don't count twice.
   const longest = Math.max(...fits.map((f) => new Set(f).size));
-  return longest + new Set(fits.flat()).size / 100;
+  // Of "a noise in reverse", "reverse" says more than "noise", which five symptoms share.
+  const rarest = Math.min(...phrases.filter((_, i) => found[i]).map((p) => SHARED.get(keyOf(p)) ?? 1));
+  return longest + 0.5 / rarest + new Set(fits.flat()).size / 100;
 }
 
 /**

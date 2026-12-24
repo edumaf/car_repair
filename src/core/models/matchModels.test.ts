@@ -539,6 +539,29 @@ describe('every generation since 1992 (owner, 2026-12-21)', () => {
   });
 });
 
+// The specialists (2026-12-24): common engines that couldn't be picked, only "Not sure".
+it.each([
+  ['golf 4 1.4', 'Golf Mk4'],
+  ['golf 5 1.4 tsi 2008', 'Golf Mk5'],
+  ['passat b5 1.6', 'Passat B5/B5.5'],
+  ['polo 6r 1.4', 'Polo 6R/6C'],
+  ['octavia 1 1.4', 'Octavia 1st gen (1U)'],
+  ['fabia 2 1.6', 'Fabia 2nd gen (5J)'],
+  ['a4 b6 1.6', 'A4 B6'],
+  ['a4 b7 1.8t', 'A4 B7'],
+  ['astra h 1.3 cdti', 'Astra H'],
+  ['insignia a 1.6 cdti', 'Insignia A'],
+  ['megane 2 2.0 dci', 'Megane 2nd gen'],
+  ['peugeot 206 1.6 hdi', '206 206 / 206+'],
+  ['peugeot 307 2.0 benzina', '307 307'],
+  ['focus 3 2.3', 'Focus Mk3'],
+  ['mondeo mk4 1.6 tdci', 'Mondeo Mk4'],
+  ['touran 1.6 mpi', 'Touran 1T'],
+])('"%s" is a car with that engine', (q, car) => {
+  const { entry } = searchCars(q, 30, false, 2026).cars[0];
+  expect(entry.kind === 'page' ? `${entry.model.model} ${entry.model.generation}`.trim() : entry.name.name).toBe(car);
+});
+
 describe('adviceFor (strengths and tips for this engine only)', () => {
   const gas = { id: 'a', name: '1.2-1.4 TSI (85-140 hp)', fuel: 'gas' } as const;
   const diesel = { id: 'b', name: '1.6 TDI (90-105 hp)', fuel: 'diesel' } as const;

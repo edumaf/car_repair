@@ -196,8 +196,50 @@
    ]
   },
   {
+   "code": "P0013",
+   "title": "Exhaust camshaft timing actuator circuit (bank 1)",
+   "system": "Engine",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty oil control (VVT) solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0014",
    "title": "Exhaust camshaft timing over-advanced (bank 1)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old oil",
+     "likelihood": "common",
+     "diy_check": "Check the oil level"
+    },
+    {
+     "text": "Sticking VVT solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Stretched timing chain",
+     "likelihood": "possible",
+     "repair_cost_id": "timing_chain"
+    }
+   ]
+  },
+  {
+   "code": "P0015",
+   "title": "Exhaust camshaft timing over-retarded (bank 1)",
    "system": "Engine",
    "severity": "major",
    "drive": "caution",
@@ -271,6 +313,189 @@
    "notes": "Do not ignore: a failing timing chain can destroy the engine."
   },
   {
+   "code": "P0018",
+   "title": "Crankshaft/camshaft position correlation (bank 2, intake)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Stretched timing chain or jumped belt",
+     "likelihood": "common",
+     "diy_check": "Listen for rattle at cold start",
+     "repair_cost_id": "timing_chain"
+    },
+    {
+     "text": "Faulty cam or crank sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "camshaft_sensor"
+    },
+    {
+     "text": "VVT solenoid / phaser fault",
+     "likelihood": "possible",
+     "repair_cost_id": "cam_phasers"
+    }
+   ],
+   "notes": "Do not ignore: a failing timing chain can destroy the engine."
+  },
+  {
+   "code": "P0019",
+   "title": "Crankshaft/camshaft position correlation (bank 2, exhaust)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Stretched timing chain",
+     "likelihood": "common",
+     "repair_cost_id": "timing_chain"
+    },
+    {
+     "text": "Faulty sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "camshaft_sensor"
+    },
+    {
+     "text": "VVT fault",
+     "likelihood": "possible",
+     "repair_cost_id": "cam_phasers"
+    }
+   ],
+   "notes": "Do not ignore: a failing timing chain can destroy the engine."
+  },
+  {
+   "code": "P0020",
+   "title": "Camshaft timing actuator circuit (bank 2)",
+   "system": "Engine",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty oil control (VVT) solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0021",
+   "title": "Camshaft timing over-advanced (bank 2)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low, old or wrong oil",
+     "likelihood": "common",
+     "diy_check": "Check the oil level and when it was changed"
+    },
+    {
+     "text": "Sticking VVT solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Stretched timing chain",
+     "likelihood": "possible",
+     "repair_cost_id": "timing_chain"
+    }
+   ]
+  },
+  {
+   "code": "P0022",
+   "title": "Camshaft timing over-retarded (bank 2)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old oil",
+     "likelihood": "common",
+     "diy_check": "Check the oil level"
+    },
+    {
+     "text": "Sticking VVT solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Stretched timing chain",
+     "likelihood": "possible",
+     "repair_cost_id": "timing_chain"
+    }
+   ]
+  },
+  {
+   "code": "P0023",
+   "title": "Exhaust camshaft timing actuator circuit (bank 2)",
+   "system": "Engine",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty oil control (VVT) solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0024",
+   "title": "Exhaust camshaft timing over-advanced (bank 2)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old oil",
+     "likelihood": "common",
+     "diy_check": "Check the oil level"
+    },
+    {
+     "text": "Sticking VVT solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Stretched timing chain",
+     "likelihood": "possible",
+     "repair_cost_id": "timing_chain"
+    }
+   ]
+  },
+  {
+   "code": "P0025",
+   "title": "Exhaust camshaft timing over-retarded (bank 2)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old oil",
+     "likelihood": "common",
+     "diy_check": "Check the oil level"
+    },
+    {
+     "text": "Sticking VVT solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "text": "Stretched timing chain",
+     "likelihood": "possible",
+     "repair_cost_id": "timing_chain"
+    }
+   ]
+  },
+  {
    "code": "P0030",
    "title": "Oxygen sensor heater control circuit (bank 1 sensor 1)",
    "system": "Emissions",
@@ -290,8 +515,198 @@
    ]
   },
   {
+   "code": "P0031",
+   "title": "Oxygen sensor heater control circuit low (bank 1 sensor 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0032",
+   "title": "Oxygen sensor heater control circuit high (bank 1 sensor 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
    "code": "P0036",
    "title": "Oxygen sensor heater control circuit (bank 1 sensor 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0037",
+   "title": "Oxygen sensor heater control circuit low (bank 1 sensor 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0038",
+   "title": "Oxygen sensor heater control circuit high (bank 1 sensor 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0050",
+   "title": "Oxygen sensor heater control circuit (bank 2 sensor 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0051",
+   "title": "Oxygen sensor heater control circuit low (bank 2 sensor 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0052",
+   "title": "Oxygen sensor heater control circuit high (bank 2 sensor 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0056",
+   "title": "Oxygen sensor heater control circuit (bank 2 sensor 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0057",
+   "title": "Oxygen sensor heater control circuit low (bank 2 sensor 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0058",
+   "title": "Oxygen sensor heater control circuit high (bank 2 sensor 2)",
    "system": "Emissions",
    "severity": "minor",
    "drive": "ok",
@@ -531,6 +946,47 @@
    ]
   },
   {
+   "code": "P0104",
+   "title": "Mass air flow (MAF) sensor signal intermittent",
+   "system": "Air intake",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Unplugged or corroded MAF connector",
+     "likelihood": "common",
+     "diy_check": "Check the MAF connector is clicked in and clean"
+    },
+    {
+     "text": "Faulty MAF sensor",
+     "likelihood": "common",
+     "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0105",
+   "title": "Manifold pressure (MAP) sensor circuit",
+   "system": "Air intake",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty MAP sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Connector or wiring fault",
+     "likelihood": "common",
+     "diy_check": "Check the connector"
+    }
+   ]
+  },
+  {
    "code": "P0106",
    "title": "Manifold pressure (MAP) sensor range/performance",
    "system": "Air intake",
@@ -597,6 +1053,24 @@
   {
    "code": "P0110",
    "title": "Intake air temperature sensor circuit",
+   "system": "Air intake",
+   "severity": "info",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Unplugged or faulty sensor (often built into the MAF)",
+     "likelihood": "common",
+     "diy_check": "Check the connector"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0111",
+   "title": "Intake air temperature sensor range/performance",
    "system": "Air intake",
    "severity": "info",
    "drive": "ok",
@@ -723,6 +1197,25 @@
      "likelihood": "common"
     }
    ]
+  },
+  {
+   "code": "P0119",
+   "title": "Engine coolant temperature sensor signal intermittent",
+   "system": "Cooling",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty coolant temperature sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Corroded connector",
+     "likelihood": "common",
+     "diy_check": "Check the connector"
+    }
+   ],
+   "notes": "The temperature gauge may be wrong. Watch for real overheating."
   },
   {
    "code": "P0120",
@@ -891,8 +1384,56 @@
    ]
   },
   {
+   "code": "P0132",
+   "title": "Upstream oxygen sensor high voltage (bank 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak near the sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring or connector damage",
+     "likelihood": "possible",
+     "diy_check": "Look for melted or chafed wires near the exhaust"
+    }
+   ]
+  },
+  {
    "code": "P0133",
    "title": "Upstream oxygen sensor slow response (bank 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak near the sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring or connector damage",
+     "likelihood": "possible",
+     "diy_check": "Look for melted or chafed wires near the exhaust"
+    }
+   ]
+  },
+  {
+   "code": "P0134",
+   "title": "Upstream oxygen sensor: no activity (bank 1)",
    "system": "Emissions",
    "severity": "minor",
    "drive": "ok",
@@ -1003,6 +1544,52 @@
    ]
   },
   {
+   "code": "P0139",
+   "title": "Downstream oxygen sensor slow response (bank 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0140",
+   "title": "Downstream oxygen sensor: no activity (bank 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0141",
    "title": "Downstream oxygen sensor heater circuit (bank 1)",
    "system": "Emissions",
@@ -1018,6 +1605,315 @@
      "text": "Fuse or wiring fault",
      "likelihood": "possible",
      "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0150",
+   "title": "Upstream oxygen sensor circuit (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak near the sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring or connector damage",
+     "likelihood": "possible",
+     "diy_check": "Look for melted or chafed wires near the exhaust"
+    }
+   ]
+  },
+  {
+   "code": "P0151",
+   "title": "Upstream oxygen sensor low voltage (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak near the sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring or connector damage",
+     "likelihood": "possible",
+     "diy_check": "Look for melted or chafed wires near the exhaust"
+    }
+   ]
+  },
+  {
+   "code": "P0152",
+   "title": "Upstream oxygen sensor high voltage (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak near the sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring or connector damage",
+     "likelihood": "possible",
+     "diy_check": "Look for melted or chafed wires near the exhaust"
+    }
+   ]
+  },
+  {
+   "code": "P0153",
+   "title": "Upstream oxygen sensor slow response (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak near the sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring or connector damage",
+     "likelihood": "possible",
+     "diy_check": "Look for melted or chafed wires near the exhaust"
+    }
+   ]
+  },
+  {
+   "code": "P0154",
+   "title": "Upstream oxygen sensor: no activity (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak near the sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring or connector damage",
+     "likelihood": "possible",
+     "diy_check": "Look for melted or chafed wires near the exhaust"
+    }
+   ]
+  },
+  {
+   "code": "P0155",
+   "title": "Upstream oxygen sensor heater circuit (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed oxygen sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Blown fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse for the O2 sensor heaters"
+    }
+   ]
+  },
+  {
+   "code": "P0156",
+   "title": "Downstream oxygen sensor circuit (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0157",
+   "title": "Downstream oxygen sensor low voltage (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0158",
+   "title": "Downstream oxygen sensor high voltage (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0159",
+   "title": "Downstream oxygen sensor slow response (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0160",
+   "title": "Downstream oxygen sensor: no activity (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0161",
+   "title": "Downstream oxygen sensor heater circuit (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed sensor heater",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Fuse or wiring fault",
+     "likelihood": "possible",
+     "diy_check": "Check the fuse"
+    }
+   ]
+  },
+  {
+   "code": "P0170",
+   "title": "Fuel/air mixture correction out of range (bank 1)",
+   "system": "Fuel/air mixture",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Vacuum or intake air leak (cracked hose, intake gasket)",
+     "likelihood": "common",
+     "diy_check": "Listen for a hiss around the engine at idle",
+     "repair_cost_id": "vacuum_leak"
+    },
+    {
+     "text": "Dirty or faulty mass air flow (MAF) sensor",
+     "likelihood": "common",
+     "diy_check": "Check the air filter and the MAF connector",
+     "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Weak fuel pump or clogged fuel filter",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Leaking PCV valve / crankcase breather",
+     "likelihood": "possible",
+     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
+     "repair_cost_id": "pcv_valve"
+    },
+    {
+     "text": "Exhaust leak before the oxygen sensor",
+     "likelihood": "rare",
+     "repair_cost_id": "exhaust_leak"
     }
    ]
   },
@@ -1087,6 +1983,42 @@
    ]
   },
   {
+   "code": "P0173",
+   "title": "Fuel/air mixture correction out of range (bank 2)",
+   "system": "Fuel/air mixture",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Vacuum or intake air leak (cracked hose, intake gasket)",
+     "likelihood": "common",
+     "diy_check": "Listen for a hiss around the engine at idle",
+     "repair_cost_id": "vacuum_leak"
+    },
+    {
+     "text": "Dirty or faulty mass air flow (MAF) sensor",
+     "likelihood": "common",
+     "diy_check": "Check the air filter and the MAF connector",
+     "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Weak fuel pump or clogged fuel filter",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Leaking PCV valve / crankcase breather",
+     "likelihood": "possible",
+     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
+     "repair_cost_id": "pcv_valve"
+    },
+    {
+     "text": "Exhaust leak before the oxygen sensor",
+     "likelihood": "rare",
+     "repair_cost_id": "exhaust_leak"
+    }
+   ]
+  },
+  {
    "code": "P0174",
    "title": "System too lean (bank 2)",
    "system": "Fuel/air mixture",
@@ -1152,8 +2084,62 @@
    ]
   },
   {
+   "code": "P0190",
+   "title": "Fuel rail pressure sensor circuit",
+   "system": "Fuel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty rail pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Fuel pressure actually wrong (pump or regulator)",
+     "likelihood": "possible",
+     "repair_cost_id": "high_pressure_fuel_pump"
+    }
+   ]
+  },
+  {
    "code": "P0191",
    "title": "Fuel rail pressure sensor range/performance",
+   "system": "Fuel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty rail pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Fuel pressure actually wrong (pump or regulator)",
+     "likelihood": "possible",
+     "repair_cost_id": "high_pressure_fuel_pump"
+    }
+   ]
+  },
+  {
+   "code": "P0192",
+   "title": "Fuel rail pressure sensor signal low",
+   "system": "Fuel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty rail pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Fuel pressure actually wrong (pump or regulator)",
+     "likelihood": "possible",
+     "repair_cost_id": "high_pressure_fuel_pump"
+    }
+   ]
+  },
+  {
+   "code": "P0193",
+   "title": "Fuel rail pressure sensor signal high",
    "system": "Fuel",
    "severity": "major",
    "drive": "caution",
@@ -1290,6 +2276,44 @@
    "notes": "Usually comes with a misfire on cylinder 6."
   },
   {
+   "code": "P0207",
+   "title": "Injector circuit, cylinder 7",
+   "system": "Fuel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty injector",
+     "likelihood": "common",
+     "repair_cost_id": "fuel_injectors"
+    },
+    {
+     "text": "Damaged injector wiring or connector",
+     "likelihood": "common",
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
+    }
+   ]
+  },
+  {
+   "code": "P0208",
+   "title": "Injector circuit, cylinder 8",
+   "system": "Fuel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty injector",
+     "likelihood": "common",
+     "repair_cost_id": "fuel_injectors"
+    },
+    {
+     "text": "Damaged injector wiring or connector",
+     "likelihood": "common",
+     "diy_check": "Engine off and cold: look whether a plug on the injectors is loose or damaged, without pulling it"
+    }
+   ]
+  },
+  {
    "code": "P0217",
    "title": "Engine overheating",
    "system": "Cooling",
@@ -1324,6 +2348,60 @@
     }
    ],
    "notes": "Stop as soon as it is safe and switch the engine off. Driving while overheating can destroy the engine."
+  },
+  {
+   "code": "P0221",
+   "title": "Throttle position sensor B range/performance",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or worn throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0222",
+   "title": "Throttle position sensor B signal low",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty throttle position sensor",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring short",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0223",
+   "title": "Throttle position sensor B signal high",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty throttle position sensor",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
   },
   {
    "code": "P0230",
@@ -1439,6 +2517,90 @@
     },
     {
      "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0263",
+   "title": "Cylinder 1 contributes too much or too little power",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty or clogged injector",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low compression in that cylinder",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Damaged injector wiring or connector",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0266",
+   "title": "Cylinder 2 contributes too much or too little power",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty or clogged injector",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low compression in that cylinder",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Damaged injector wiring or connector",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0269",
+   "title": "Cylinder 3 contributes too much or too little power",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty or clogged injector",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low compression in that cylinder",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Damaged injector wiring or connector",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0272",
+   "title": "Cylinder 4 contributes too much or too little power",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty or clogged injector",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low compression in that cylinder",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Damaged injector wiring or connector",
      "likelihood": "possible"
     }
    ]
@@ -1823,6 +2985,41 @@
    ]
   },
   {
+   "code": "P0316",
+   "title": "Misfire right after starting the engine",
+   "system": "Ignition",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Worn spark plugs",
+     "likelihood": "common",
+     "diy_check": "Check when the plugs were last changed",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "text": "Air leak",
+     "likelihood": "common",
+     "repair_cost_id": "vacuum_leak"
+    },
+    {
+     "text": "Low fuel pressure",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Ignition coil(s)",
+     "likelihood": "possible",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "text": "Timing chain/belt issue",
+     "likelihood": "rare",
+     "repair_cost_id": "timing_chain"
+    }
+   ],
+   "notes": "If the check-engine light flashes, stop driving: unburned fuel can destroy the catalytic converter."
+  },
+  {
    "code": "P0325",
    "title": "Knock sensor circuit (bank 1)",
    "system": "Ignition",
@@ -1856,6 +3053,55 @@
   {
    "code": "P0328",
    "title": "Knock sensor signal high (bank 1)",
+   "system": "Ignition",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty knock sensor or wiring",
+     "likelihood": "common"
+    },
+    {
+     "text": "Real engine knock (poor fuel, carbon)",
+     "likelihood": "possible",
+     "diy_check": "Use the fuel grade the maker recommends"
+    }
+   ]
+  },
+  {
+   "code": "P0330",
+   "title": "Knock sensor circuit (bank 2)",
+   "system": "Ignition",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty knock sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common"
+    }
+   ],
+   "notes": "The engine may run with less power to protect itself."
+  },
+  {
+   "code": "P0332",
+   "title": "Knock sensor signal low (bank 2)",
+   "system": "Ignition",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty knock sensor or wiring",
+     "likelihood": "common"
+    }
+   ]
+  },
+  {
+   "code": "P0333",
+   "title": "Knock sensor signal high (bank 2)",
    "system": "Ignition",
    "severity": "minor",
    "drive": "ok",
@@ -1909,6 +3155,25 @@
    ]
   },
   {
+   "code": "P0339",
+   "title": "Crankshaft position sensor signal intermittent",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed crankshaft sensor",
+     "likelihood": "common",
+     "repair_cost_id": "camshaft_sensor"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The engine can stall suddenly or not start."
+  },
+  {
    "code": "P0340",
    "title": "Camshaft position sensor circuit",
    "system": "Engine",
@@ -1951,6 +3216,106 @@
      "repair_cost_id": "timing_chain"
     }
    ]
+  },
+  {
+   "code": "P0342",
+   "title": "Camshaft position sensor signal low",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed camshaft sensor",
+     "likelihood": "common",
+     "repair_cost_id": "camshaft_sensor"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible",
+     "diy_check": "Check the sensor connector"
+    },
+    {
+     "text": "Timing chain/belt stretched or jumped",
+     "likelihood": "rare",
+     "repair_cost_id": "timing_chain"
+    }
+   ],
+   "notes": "Can cause hard starting or stalling."
+  },
+  {
+   "code": "P0343",
+   "title": "Camshaft position sensor signal high",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed camshaft sensor",
+     "likelihood": "common",
+     "repair_cost_id": "camshaft_sensor"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible",
+     "diy_check": "Check the sensor connector"
+    },
+    {
+     "text": "Timing chain/belt stretched or jumped",
+     "likelihood": "rare",
+     "repair_cost_id": "timing_chain"
+    }
+   ],
+   "notes": "Can cause hard starting or stalling."
+  },
+  {
+   "code": "P0344",
+   "title": "Camshaft position sensor signal intermittent",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed camshaft sensor",
+     "likelihood": "common",
+     "repair_cost_id": "camshaft_sensor"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible",
+     "diy_check": "Check the sensor connector"
+    },
+    {
+     "text": "Timing chain/belt stretched or jumped",
+     "likelihood": "rare",
+     "repair_cost_id": "timing_chain"
+    }
+   ],
+   "notes": "Can cause hard starting or stalling."
+  },
+  {
+   "code": "P0345",
+   "title": "Camshaft position sensor circuit (bank 2)",
+   "system": "Engine",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed camshaft sensor",
+     "likelihood": "common",
+     "repair_cost_id": "camshaft_sensor"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible",
+     "diy_check": "Check the sensor connector"
+    },
+    {
+     "text": "Timing chain/belt stretched or jumped",
+     "likelihood": "rare",
+     "repair_cost_id": "timing_chain"
+    }
+   ],
+   "notes": "Can cause hard starting or stalling."
   },
   {
    "code": "P0351",
@@ -2015,6 +3380,86 @@
   {
    "code": "P0354",
    "title": "Ignition coil D circuit",
+   "system": "Ignition",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed ignition coil",
+     "likelihood": "common",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "text": "Coil connector or wiring",
+     "likelihood": "possible",
+     "diy_check": "Check the coil connector is clicked in"
+    }
+   ],
+   "notes": "Usually comes with a misfire."
+  },
+  {
+   "code": "P0355",
+   "title": "Ignition coil E circuit",
+   "system": "Ignition",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed ignition coil",
+     "likelihood": "common",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "text": "Coil connector or wiring",
+     "likelihood": "possible",
+     "diy_check": "Check the coil connector is clicked in"
+    }
+   ],
+   "notes": "Usually comes with a misfire."
+  },
+  {
+   "code": "P0356",
+   "title": "Ignition coil F circuit",
+   "system": "Ignition",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed ignition coil",
+     "likelihood": "common",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "text": "Coil connector or wiring",
+     "likelihood": "possible",
+     "diy_check": "Check the coil connector is clicked in"
+    }
+   ],
+   "notes": "Usually comes with a misfire."
+  },
+  {
+   "code": "P0357",
+   "title": "Ignition coil G circuit",
+   "system": "Ignition",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed ignition coil",
+     "likelihood": "common",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "text": "Coil connector or wiring",
+     "likelihood": "possible",
+     "diy_check": "Check the coil connector is clicked in"
+    }
+   ],
+   "notes": "Usually comes with a misfire."
+  },
+  {
+   "code": "P0358",
+   "title": "Ignition coil H circuit",
    "system": "Ignition",
    "severity": "major",
    "drive": "caution",
@@ -2192,6 +3637,42 @@
    ]
   },
   {
+   "code": "P0405",
+   "title": "EGR valve position sensor signal low",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty EGR valve motor/solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "egr_valve"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0406",
+   "title": "EGR valve position sensor signal high",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty EGR valve motor/solenoid",
+     "likelihood": "common",
+     "repair_cost_id": "egr_valve"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0410",
    "title": "Secondary air injection system",
    "system": "Emissions",
@@ -2256,8 +3737,62 @@
    "notes": "Not urgent to drive, but it will fail an emissions inspection. A catalytic converter is expensive: check the cheap causes first."
   },
   {
+   "code": "P0421",
+   "title": "Front catalytic converter efficiency below threshold (bank 1)",
+   "system": "Emissions",
+   "severity": "major",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn-out catalytic converter",
+     "likelihood": "common",
+     "repair_cost_id": "catalytic_converter"
+    },
+    {
+     "text": "Faulty rear oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Engine misfires that damaged the catalyst",
+     "likelihood": "possible",
+     "repair_cost_id": "spark_plugs_coils"
+    }
+   ],
+   "notes": "Not urgent to drive, but it will fail an emissions inspection. A catalytic converter is expensive: check the cheap causes first."
+  },
+  {
    "code": "P0430",
    "title": "Catalytic converter efficiency below threshold (bank 2)",
+   "system": "Emissions",
+   "severity": "major",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn-out catalytic converter",
+     "likelihood": "common",
+     "repair_cost_id": "catalytic_converter"
+    },
+    {
+     "text": "Faulty rear oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    }
+   ]
+  },
+  {
+   "code": "P0431",
+   "title": "Front catalytic converter efficiency below threshold (bank 2)",
    "system": "Emissions",
    "severity": "major",
    "drive": "ok",
@@ -2366,6 +3901,42 @@
    ]
   },
   {
+   "code": "P0444",
+   "title": "EVAP purge valve circuit open",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty purge valve",
+     "likelihood": "common",
+     "repair_cost_id": "evap_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0445",
+   "title": "EVAP purge valve circuit shorted",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty purge valve",
+     "likelihood": "common",
+     "repair_cost_id": "evap_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0446",
    "title": "EVAP vent control circuit",
    "system": "Emissions",
@@ -2398,6 +3969,74 @@
     },
     {
      "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0450",
+   "title": "EVAP pressure sensor circuit",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty EVAP pressure sensor (often on the fuel tank)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0451",
+   "title": "EVAP pressure sensor range/performance",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty EVAP pressure sensor (often on the fuel tank)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0452",
+   "title": "EVAP pressure sensor signal low",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty EVAP pressure sensor (often on the fuel tank)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0453",
+   "title": "EVAP pressure sensor signal high",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty EVAP pressure sensor (often on the fuel tank)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
      "likelihood": "possible"
     }
    ]
@@ -2514,6 +4153,90 @@
    "notes": "The fuel gauge may be wrong."
   },
   {
+   "code": "P0470",
+   "title": "Exhaust pressure sensor circuit",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sensor pipe blocked with soot",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0471",
+   "title": "Exhaust pressure sensor range/performance",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sensor pipe blocked with soot",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0472",
+   "title": "Exhaust pressure sensor signal low",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sensor pipe blocked with soot",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0473",
+   "title": "Exhaust pressure sensor signal high",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sensor pipe blocked with soot",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0480",
    "title": "Cooling fan 1 control circuit",
    "system": "Cooling",
@@ -2606,6 +4329,59 @@
    "notes": "The speedometer and cruise control may not work."
   },
   {
+   "code": "P0501",
+   "title": "Vehicle speed sensor range/performance",
+   "system": "Drivetrain",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty speed sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "ABS wheel speed sensor fault",
+     "likelihood": "possible",
+     "repair_cost_id": "abs_module"
+    }
+   ],
+   "notes": "The speedometer and cruise control may not work."
+  },
+  {
+   "code": "P0503",
+   "title": "Vehicle speed sensor signal intermittent",
+   "system": "Drivetrain",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty speed sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "ABS wheel speed sensor fault",
+     "likelihood": "possible",
+     "repair_cost_id": "abs_module"
+    }
+   ],
+   "notes": "The speedometer and cruise control may not work."
+  },
+  {
+   "code": "P0504",
+   "title": "Brake switch signals disagree",
+   "system": "Electrical",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty brake light switch",
+     "likelihood": "common",
+     "diy_check": "Ask someone to check the brake lights work"
+    }
+   ],
+   "notes": "Brake lights or cruise control may not work: get it fixed soon."
+  },
+  {
    "code": "P0505",
    "title": "Idle air control system",
    "system": "Throttle",
@@ -2661,6 +4437,25 @@
      "repair_cost_id": "throttle_body"
     }
    ]
+  },
+  {
+   "code": "P0513",
+   "title": "Key not recognized (immobilizer)",
+   "system": "Electronics",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Weak or damaged chip in the key",
+     "likelihood": "common",
+     "diy_check": "Try the spare key, and take other keys off the ring"
+    },
+    {
+     "text": "Immobilizer antenna or module fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The car may not start, or start and stop at once."
   },
   {
    "code": "P0520",
@@ -2783,6 +4578,98 @@
    "notes": "A/C may not work; the car is fine to drive."
   },
   {
+   "code": "P0532",
+   "title": "A/C pressure sensor signal low",
+   "system": "Climate",
+   "severity": "info",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low refrigerant",
+     "likelihood": "possible",
+     "repair_cost_id": "ac_recharge"
+    }
+   ],
+   "notes": "A/C may not work; the car is fine to drive."
+  },
+  {
+   "code": "P0533",
+   "title": "A/C pressure sensor signal high",
+   "system": "Climate",
+   "severity": "info",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low refrigerant",
+     "likelihood": "possible",
+     "repair_cost_id": "ac_recharge"
+    }
+   ],
+   "notes": "A/C may not work; the car is fine to drive."
+  },
+  {
+   "code": "P0544",
+   "title": "Exhaust temperature sensor circuit",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust temperature sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The soot filter may stop cleaning itself: don’t leave it for long."
+  },
+  {
+   "code": "P0545",
+   "title": "Exhaust temperature sensor signal low",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust temperature sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The soot filter may stop cleaning itself: don’t leave it for long."
+  },
+  {
+   "code": "P0546",
+   "title": "Exhaust temperature sensor signal high",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust temperature sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The soot filter may stop cleaning itself: don’t leave it for long."
+  },
+  {
    "code": "P0560",
    "title": "System voltage",
    "system": "Electrical",
@@ -2864,6 +4751,31 @@
    "notes": "Brake lights or cruise control may not work: get it fixed soon."
   },
   {
+   "code": "P0600",
+   "title": "Engine computer can’t communicate",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Wiring or connector fault on the CAN bus",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty control module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Low battery voltage",
+     "likelihood": "possible",
+     "diy_check": "Check the battery",
+     "repair_cost_id": "battery_12v"
+    }
+   ]
+  },
+  {
    "code": "P0601",
    "title": "Engine control module memory error",
    "system": "Electronics",
@@ -2901,8 +4813,64 @@
    ]
   },
   {
+   "code": "P0604",
+   "title": "Engine control module RAM error",
+   "system": "Electronics",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Engine computer fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Bad software update / tuning",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0605",
+   "title": "Engine control module ROM error",
+   "system": "Electronics",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Engine computer fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Bad software update / tuning",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0606",
    "title": "Engine control module processor fault",
+   "system": "Electronics",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Engine computer fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Low system voltage",
+     "likelihood": "possible",
+     "diy_check": "Check the battery",
+     "repair_cost_id": "battery_12v"
+    }
+   ]
+  },
+  {
+   "code": "P0607",
+   "title": "Engine control module performance",
    "system": "Electronics",
    "severity": "major",
    "drive": "caution",
@@ -2940,6 +4908,25 @@
    "notes": "The battery may stop charging."
   },
   {
+   "code": "P0622",
+   "title": "Alternator field control circuit",
+   "system": "Electrical",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failing alternator",
+     "likelihood": "common",
+     "repair_cost_id": "alternator"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The battery may stop charging."
+  },
+  {
    "code": "P0627",
    "title": "Fuel pump control circuit open",
    "system": "Fuel",
@@ -2955,6 +4942,195 @@
      "likelihood": "possible"
     }
    ]
+  },
+  {
+   "code": "P0628",
+   "title": "Fuel pump control circuit low",
+   "system": "Fuel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Fuel pump control module or relay",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0629",
+   "title": "Fuel pump control circuit high",
+   "system": "Fuel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Fuel pump control module or relay",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0641",
+   "title": "Sensor supply voltage A (5 V) out of range",
+   "system": "Electronics",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "A sensor or its wire is shorted",
+     "likelihood": "common"
+    },
+    {
+     "text": "Engine computer fault",
+     "likelihood": "rare",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ],
+   "notes": "Several sensors can stop at once: expect more codes and limp mode."
+  },
+  {
+   "code": "P0651",
+   "title": "Sensor supply voltage B (5 V) out of range",
+   "system": "Electronics",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "A sensor or its wire is shorted",
+     "likelihood": "common"
+    },
+    {
+     "text": "Engine computer fault",
+     "likelihood": "rare",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ],
+   "notes": "Several sensors can stop at once: expect more codes and limp mode."
+  },
+  {
+   "code": "P0670",
+   "title": "Glow plug control module circuit",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed glow plug(s)",
+     "likelihood": "common",
+     "repair_cost_id": "glow_plugs"
+    },
+    {
+     "text": "Glow plug control module or relay",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Hard starting in cold weather."
+  },
+  {
+   "code": "P0671",
+   "title": "Glow plug circuit, cylinder 1",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed glow plug(s)",
+     "likelihood": "common",
+     "repair_cost_id": "glow_plugs"
+    },
+    {
+     "text": "Glow plug control module or relay",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Hard starting in cold weather."
+  },
+  {
+   "code": "P0672",
+   "title": "Glow plug circuit, cylinder 2",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed glow plug(s)",
+     "likelihood": "common",
+     "repair_cost_id": "glow_plugs"
+    },
+    {
+     "text": "Glow plug control module or relay",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Hard starting in cold weather."
+  },
+  {
+   "code": "P0673",
+   "title": "Glow plug circuit, cylinder 3",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed glow plug(s)",
+     "likelihood": "common",
+     "repair_cost_id": "glow_plugs"
+    },
+    {
+     "text": "Glow plug control module or relay",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Hard starting in cold weather."
+  },
+  {
+   "code": "P0674",
+   "title": "Glow plug circuit, cylinder 4",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Failed glow plug(s)",
+     "likelihood": "common",
+     "repair_cost_id": "glow_plugs"
+    },
+    {
+     "text": "Glow plug control module or relay",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Hard starting in cold weather."
+  },
+  {
+   "code": "P0685",
+   "title": "Main engine relay circuit open",
+   "system": "Electronics",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty main (engine computer) relay",
+     "likelihood": "common"
+    },
+    {
+     "text": "Weak battery or bad connections",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The car may not start or may stall."
   },
   {
    "code": "P0700",
@@ -2990,8 +5166,132 @@
    "notes": "The car may not start in Park or show the wrong gear."
   },
   {
+   "code": "P0706",
+   "title": "Transmission range sensor range/performance",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty range (PRNDL) sensor or adjustment",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The car may not start in Park or show the wrong gear."
+  },
+  {
+   "code": "P0710",
+   "title": "Transmission fluid temperature sensor circuit",
+   "system": "Transmission",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty fluid temperature sensor (inside the transmission)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0711",
+   "title": "Transmission fluid temperature sensor range/performance",
+   "system": "Transmission",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty fluid temperature sensor (inside the transmission)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0712",
+   "title": "Transmission fluid temperature sensor signal low",
+   "system": "Transmission",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty fluid temperature sensor (inside the transmission)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0713",
+   "title": "Transmission fluid temperature sensor signal high",
+   "system": "Transmission",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty fluid temperature sensor (inside the transmission)",
+     "likelihood": "common"
+    },
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0715",
    "title": "Transmission input speed sensor circuit",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty input speed sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Harsh or wrong shifts; possible limp mode."
+  },
+  {
+   "code": "P0716",
+   "title": "Transmission input speed sensor range/performance",
    "system": "Transmission",
    "severity": "major",
    "drive": "caution",
@@ -3042,6 +5342,40 @@
    ]
   },
   {
+   "code": "P0721",
+   "title": "Transmission output speed sensor range/performance",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty output speed sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0722",
+   "title": "Transmission output speed sensor no signal",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty output speed sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0725",
    "title": "Engine speed input to transmission",
    "system": "Transmission",
@@ -3054,6 +5388,31 @@
      "repair_cost_id": "camshaft_sensor"
     }
    ]
+  },
+  {
+   "code": "P0729",
+   "title": "Gear 6 incorrect ratio",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Worn clutch pack for that gear",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Low or burnt fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Solenoid fault",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_repair"
+    }
+   ],
+   "notes": "Drive gently and have it checked."
   },
   {
    "code": "P0730",
@@ -3181,6 +5540,56 @@
    "notes": "Drive gently and have it checked."
   },
   {
+   "code": "P0735",
+   "title": "Gear 5 incorrect ratio",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Worn clutch pack for that gear",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Low or burnt fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Solenoid fault",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_repair"
+    }
+   ],
+   "notes": "Drive gently and have it checked."
+  },
+  {
+   "code": "P0736",
+   "title": "Reverse incorrect ratio",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Worn clutch pack for that gear",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Low or burnt fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Solenoid fault",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_repair"
+    }
+   ],
+   "notes": "Drive gently and have it checked."
+  },
+  {
    "code": "P0740",
    "title": "Torque converter clutch circuit",
    "system": "Transmission",
@@ -3229,6 +5638,31 @@
    "notes": "Fuel use goes up; vibration at steady speed."
   },
   {
+   "code": "P0742",
+   "title": "Torque converter clutch stuck on",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Worn torque converter clutch",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Low or old fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty TCC solenoid",
+     "likelihood": "possible",
+     "repair_cost_id": "transmission_repair"
+    }
+   ],
+   "notes": "The engine may stall when you stop."
+  },
+  {
    "code": "P0743",
    "title": "Torque converter clutch electrical",
    "system": "Transmission",
@@ -3252,8 +5686,125 @@
    ]
   },
   {
+   "code": "P0744",
+   "title": "Torque converter clutch circuit intermittent",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0746",
+   "title": "Pressure control solenoid A performance",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0748",
+   "title": "Pressure control solenoid A electrical",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
    "code": "P0750",
    "title": "Shift solenoid A circuit",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
+   "code": "P0751",
+   "title": "Shift solenoid A performance",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
+   "code": "P0753",
+   "title": "Shift solenoid A electrical",
    "system": "Transmission",
    "severity": "major",
    "drive": "caution",
@@ -3300,6 +5851,54 @@
    "notes": "May be stuck in one gear (limp mode)."
   },
   {
+   "code": "P0756",
+   "title": "Shift solenoid B performance",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
+   "code": "P0758",
+   "title": "Shift solenoid B electrical",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
    "code": "P0760",
    "title": "Shift solenoid C circuit",
    "system": "Transmission",
@@ -3324,8 +5923,104 @@
    "notes": "May be stuck in one gear (limp mode)."
   },
   {
+   "code": "P0761",
+   "title": "Shift solenoid C performance",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
+   "code": "P0763",
+   "title": "Shift solenoid C electrical",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
    "code": "P0765",
    "title": "Shift solenoid D circuit",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
+   "code": "P0766",
+   "title": "Shift solenoid D performance",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "May be stuck in one gear (limp mode)."
+  },
+  {
+   "code": "P0768",
+   "title": "Shift solenoid D electrical",
    "system": "Transmission",
    "severity": "major",
    "drive": "caution",
@@ -3373,6 +6068,29 @@
   {
    "code": "P0841",
    "title": "Transmission fluid pressure sensor/switch A",
+   "system": "Transmission",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low or old transmission fluid",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "text": "Faulty solenoid or valve body",
+     "likelihood": "common",
+     "repair_cost_id": "transmission_repair"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P0842",
+   "title": "Transmission fluid pressure sensor A signal low",
    "system": "Transmission",
    "severity": "major",
    "drive": "caution",
@@ -3526,6 +6244,39 @@
    "notes": "Common on some diesels and direct-injection petrols."
   },
   {
+   "code": "P2006",
+   "title": "Intake manifold runner stuck closed (bank 1)",
+   "system": "Air intake",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Sticking intake flaps (carbon)",
+     "likelihood": "common",
+     "repair_cost_id": "vacuum_leak"
+    },
+    {
+     "text": "Broken flap actuator or linkage",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Common on some diesels and direct-injection petrols."
+  },
+  {
+   "code": "P2014",
+   "title": "Intake manifold runner position sensor circuit",
+   "system": "Air intake",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn intake manifold flap linkage or sensor",
+     "likelihood": "common"
+    }
+   ],
+   "notes": "Common on VW/Audi/Ford engines; often needs a new intake manifold or a repair kit."
+  },
+  {
    "code": "P2015",
    "title": "Intake manifold runner position sensor range",
    "system": "Air intake",
@@ -3538,6 +6289,26 @@
     }
    ],
    "notes": "Common on VW/Audi/Ford engines; often needs a new intake manifold or a repair kit."
+  },
+  {
+   "code": "P203B",
+   "title": "AdBlue (DEF) level sensor range/performance",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "AdBlue tank nearly empty",
+     "likelihood": "common",
+     "diy_check": "Top up AdBlue (sold at fuel stations)"
+    },
+    {
+     "text": "Faulty level sensor",
+     "likelihood": "possible",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "notes": "If ignored, the car may not restart."
   },
   {
    "code": "P203F",
@@ -3558,6 +6329,72 @@
     }
    ],
    "notes": "If ignored, the car may not restart."
+  },
+  {
+   "code": "P204F",
+   "title": "AdBlue (DEF) system performance",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Poor-quality or contaminated AdBlue (DEF)",
+     "likelihood": "common",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "text": "Faulty NOx sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Clogged AdBlue injector",
+     "likelihood": "possible",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "notes": "Many cars start a countdown and will not restart after a set distance."
+  },
+  {
+   "code": "P207F",
+   "title": "AdBlue (DEF) quality",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Poor-quality or contaminated AdBlue (DEF)",
+     "likelihood": "common",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "text": "Faulty NOx sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Clogged AdBlue injector",
+     "likelihood": "possible",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "notes": "Many cars start a countdown and will not restart after a set distance."
+  },
+  {
+   "code": "P2080",
+   "title": "Exhaust temperature sensor range/performance",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Faulty exhaust temperature sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "The soot filter may stop cleaning itself: don’t leave it for long."
   },
   {
    "code": "P2088",
@@ -3592,6 +6429,30 @@
     {
      "text": "Wiring fault",
      "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P208A",
+   "title": "AdBlue (DEF) pump circuit",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed AdBlue pump or heater",
+     "likelihood": "common",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "text": "Crystallised or frozen AdBlue line",
+     "likelihood": "possible",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "text": "Low AdBlue level",
+     "likelihood": "possible",
+     "diy_check": "Top up AdBlue"
     }
    ]
   },
@@ -3635,6 +6496,30 @@
      "text": "Worn catalytic converter",
      "likelihood": "possible",
      "repair_cost_id": "catalytic_converter"
+    }
+   ]
+  },
+  {
+   "code": "P20BA",
+   "title": "AdBlue (DEF) heater performance",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Failed AdBlue pump or heater",
+     "likelihood": "common",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "text": "Crystallised or frozen AdBlue line",
+     "likelihood": "possible",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "text": "Low AdBlue level",
+     "likelihood": "possible",
+     "diy_check": "Top up AdBlue"
     }
    ]
   },
@@ -3687,8 +6572,103 @@
    "notes": "Many cars start a countdown and will not restart after a set distance."
   },
   {
+   "code": "P2100",
+   "title": "Throttle actuator motor circuit open",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
    "code": "P2101",
    "title": "Throttle actuator control motor range/performance",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2102",
+   "title": "Throttle actuator motor signal low",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2103",
+   "title": "Throttle actuator motor signal high",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2106",
+   "title": "Throttle system: power limited",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2110",
+   "title": "Throttle system: engine speed limited",
    "system": "Throttle",
    "severity": "major",
    "drive": "caution",
@@ -3736,6 +6716,44 @@
    "notes": "Often causes limp mode."
   },
   {
+   "code": "P2118",
+   "title": "Throttle actuator motor current out of range",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2119",
+   "title": "Throttle body range/performance",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Dirty or failing throttle body",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
    "code": "P2122",
    "title": "Accelerator pedal sensor D signal low",
    "system": "Throttle",
@@ -3757,6 +6775,43 @@
   {
    "code": "P2123",
    "title": "Accelerator pedal sensor D signal high",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty pedal sensor",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P2127",
+   "title": "Accelerator pedal sensor E signal low",
+   "system": "Throttle",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty pedal sensor",
+     "likelihood": "common",
+     "repair_cost_id": "throttle_body"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2128",
+   "title": "Accelerator pedal sensor E signal high",
    "system": "Throttle",
    "severity": "major",
    "drive": "caution",
@@ -3810,6 +6865,33 @@
     }
    ],
    "notes": "Often causes limp mode."
+  },
+  {
+   "code": "P2177",
+   "title": "System too lean off idle (bank 1)",
+   "system": "Fuel/air mixture",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Vacuum or intake air leak (cracked hose, intake gasket)",
+     "likelihood": "common",
+     "diy_check": "Listen for a hiss around the engine at idle",
+     "repair_cost_id": "vacuum_leak"
+    },
+    {
+     "text": "Leaking PCV valve / crankcase breather",
+     "likelihood": "possible",
+     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
+     "repair_cost_id": "pcv_valve"
+    },
+    {
+     "text": "Dirty or faulty mass air flow (MAF) sensor",
+     "likelihood": "common",
+     "diy_check": "Check the air filter and the MAF connector",
+     "repair_cost_id": "maf_sensor"
+    }
+   ]
   },
   {
    "code": "P2181",
@@ -3891,6 +6973,61 @@
    ]
   },
   {
+   "code": "P2189",
+   "title": "System too lean at idle (bank 2)",
+   "system": "Fuel/air mixture",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Vacuum or intake air leak (cracked hose, intake gasket)",
+     "likelihood": "common",
+     "diy_check": "Listen for a hiss around the engine at idle",
+     "repair_cost_id": "vacuum_leak"
+    },
+    {
+     "text": "Leaking PCV valve / crankcase breather",
+     "likelihood": "possible",
+     "diy_check": "Remove the oil cap at idle: strong suction or whistling points to it",
+     "repair_cost_id": "pcv_valve"
+    },
+    {
+     "text": "Dirty or faulty mass air flow (MAF) sensor",
+     "likelihood": "common",
+     "diy_check": "Check the air filter and the MAF connector",
+     "repair_cost_id": "maf_sensor"
+    }
+   ]
+  },
+  {
+   "code": "P2190",
+   "title": "System too rich at idle (bank 2)",
+   "system": "Fuel/air mixture",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Leaking or stuck-open injector",
+     "likelihood": "possible",
+     "repair_cost_id": "fuel_injectors"
+    },
+    {
+     "text": "Faulty MAF or oxygen sensor reading wrong",
+     "likelihood": "common",
+     "repair_cost_id": "maf_sensor"
+    },
+    {
+     "text": "Fuel pressure too high (regulator)",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Very dirty air filter",
+     "likelihood": "common",
+     "diy_check": "Look at the air filter"
+    }
+   ]
+  },
+  {
    "code": "P2195",
    "title": "Oxygen sensor stuck lean (bank 1)",
    "system": "Emissions",
@@ -3929,6 +7066,146 @@
    ]
   },
   {
+   "code": "P2197",
+   "title": "Oxygen sensor stuck lean (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Air or exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "vacuum_leak"
+    }
+   ]
+  },
+  {
+   "code": "P2198",
+   "title": "Oxygen sensor stuck rich (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Leaking injector",
+     "likelihood": "possible",
+     "repair_cost_id": "fuel_injectors"
+    }
+   ]
+  },
+  {
+   "code": "P2200",
+   "title": "NOx sensor circuit",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty NOx sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Many cars start a countdown and will not restart after a set distance."
+  },
+  {
+   "code": "P2201",
+   "title": "NOx sensor range/performance",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty NOx sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Many cars start a countdown and will not restart after a set distance."
+  },
+  {
+   "code": "P2202",
+   "title": "NOx sensor signal low",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty NOx sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Many cars start a countdown and will not restart after a set distance."
+  },
+  {
+   "code": "P2203",
+   "title": "NOx sensor signal high",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty NOx sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Many cars start a countdown and will not restart after a set distance."
+  },
+  {
+   "code": "P2262",
+   "title": "Turbo boost pressure not detected",
+   "system": "Turbo",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Boost leak (split intercooler hose, loose clamp)",
+     "likelihood": "common",
+     "diy_check": "With the engine off, check intercooler hoses for oil, splits or loose clamps",
+     "repair_cost_id": "vacuum_leak"
+    },
+    {
+     "text": "Sticking turbo vanes or wastegate",
+     "likelihood": "common",
+     "repair_cost_id": "turbo"
+    },
+    {
+     "text": "Faulty boost control valve",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Worn turbo",
+     "likelihood": "possible",
+     "repair_cost_id": "turbo"
+    }
+   ],
+   "notes": "Often causes limp mode (low power). Common on diesels."
+  },
+  {
    "code": "P2263",
    "title": "Turbo boost system performance",
    "system": "Turbo",
@@ -3948,6 +7225,98 @@
     },
     {
      "text": "Faulty boost sensor",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P2270",
+   "title": "Downstream oxygen sensor stuck lean (bank 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P2271",
+   "title": "Downstream oxygen sensor stuck rich (bank 1)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P2272",
+   "title": "Downstream oxygen sensor stuck lean (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "code": "P2273",
+   "title": "Downstream oxygen sensor stuck rich (bank 2)",
+   "system": "Emissions",
+   "severity": "minor",
+   "drive": "ok",
+   "causes": [
+    {
+     "text": "Worn oxygen sensor",
+     "likelihood": "common",
+     "repair_cost_id": "o2_sensor"
+    },
+    {
+     "text": "Exhaust leak",
+     "likelihood": "possible",
+     "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "text": "Wiring fault",
      "likelihood": "possible"
     }
    ]
@@ -3978,6 +7347,24 @@
    ]
   },
   {
+   "code": "P229F",
+   "title": "NOx sensor range/performance, after the catalyst",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty NOx sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Many cars start a countdown and will not restart after a set distance."
+  },
+  {
    "code": "P242F",
    "title": "Diesel particulate filter restriction: ash build-up",
    "system": "Diesel",
@@ -3993,6 +7380,68 @@
      "text": "Wrong engine oil (not low-ash)",
      "likelihood": "possible",
      "diy_check": "Use the oil spec the maker requires"
+    }
+   ]
+  },
+  {
+   "code": "P244A",
+   "title": "Pressure over the DPF too low",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Damaged or removed DPF",
+     "likelihood": "common",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "text": "Faulty DPF pressure sensor or hoses",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "A missing (removed) DPF is illegal on public roads in many countries."
+  },
+  {
+   "code": "P244B",
+   "title": "Pressure over the DPF too high",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Too many short trips (DPF cannot regenerate)",
+     "likelihood": "common",
+     "diy_check": "A 20-30 minute drive at steady motorway speed may let it regenerate",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "text": "Faulty EGR valve or injectors making extra soot",
+     "likelihood": "possible",
+     "repair_cost_id": "egr_valve"
+    },
+    {
+     "text": "Faulty DPF sensor",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Left too long, a forced regeneration or a new DPF may be needed."
+  },
+  {
+   "code": "P2452",
+   "title": "DPF pressure sensor circuit",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty DPF pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Split or blocked sensor hoses",
+     "likelihood": "common",
+     "diy_check": "Check the two small hoses from the DPF to the sensor"
     }
    ]
   },
@@ -4013,6 +7462,92 @@
      "diy_check": "Check the two small hoses from the DPF to the sensor"
     }
    ]
+  },
+  {
+   "code": "P2454",
+   "title": "DPF pressure sensor signal low",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty DPF pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Split or blocked sensor hoses",
+     "likelihood": "common",
+     "diy_check": "Check the two small hoses from the DPF to the sensor"
+    }
+   ]
+  },
+  {
+   "code": "P2455",
+   "title": "DPF pressure sensor signal high",
+   "system": "Diesel",
+   "severity": "minor",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty DPF pressure sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Split or blocked sensor hoses",
+     "likelihood": "common",
+     "diy_check": "Check the two small hoses from the DPF to the sensor"
+    }
+   ]
+  },
+  {
+   "code": "P2458",
+   "title": "DPF cleaning takes too long",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Too many short trips (DPF cannot regenerate)",
+     "likelihood": "common",
+     "diy_check": "A 20-30 minute drive at steady motorway speed may let it regenerate",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "text": "Faulty EGR valve or injectors making extra soot",
+     "likelihood": "possible",
+     "repair_cost_id": "egr_valve"
+    },
+    {
+     "text": "Faulty DPF sensor",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Left too long, a forced regeneration or a new DPF may be needed."
+  },
+  {
+   "code": "P2459",
+   "title": "DPF cleans itself too often",
+   "system": "Diesel",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Too many short trips (DPF cannot regenerate)",
+     "likelihood": "common",
+     "diy_check": "A 20-30 minute drive at steady motorway speed may let it regenerate",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "text": "Faulty EGR valve or injectors making extra soot",
+     "likelihood": "possible",
+     "repair_cost_id": "egr_valve"
+    },
+    {
+     "text": "Faulty DPF sensor",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Left too long, a forced regeneration or a new DPF may be needed."
   },
   {
    "code": "P2463",
@@ -4040,6 +7575,94 @@
    "notes": "Left too long, a forced regeneration or a new DPF may be needed."
   },
   {
+   "code": "P2562",
+   "title": "Turbo vane position sensor circuit",
+   "system": "Turbo",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty turbo actuator or its position sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sticking turbo vanes",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode (low power)."
+  },
+  {
+   "code": "P2563",
+   "title": "Turbo vane position sensor range/performance",
+   "system": "Turbo",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty turbo actuator or its position sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sticking turbo vanes",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode (low power)."
+  },
+  {
+   "code": "P2564",
+   "title": "Turbo vane position sensor signal low",
+   "system": "Turbo",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty turbo actuator or its position sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sticking turbo vanes",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode (low power)."
+  },
+  {
+   "code": "P2565",
+   "title": "Turbo vane position sensor signal high",
+   "system": "Turbo",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Faulty turbo actuator or its position sensor",
+     "likelihood": "common"
+    },
+    {
+     "text": "Sticking turbo vanes",
+     "likelihood": "possible"
+    },
+    {
+     "text": "Wiring or connector fault",
+     "likelihood": "possible"
+    }
+   ],
+   "notes": "Often causes limp mode (low power)."
+  },
+  {
    "code": "P2BAD",
    "title": "NOx exceedance: root cause unknown",
    "system": "Diesel",
@@ -4059,6 +7682,31 @@
      "text": "EGR fault",
      "likelihood": "possible",
      "repair_cost_id": "egr_valve"
+    }
+   ]
+  },
+  {
+   "code": "U0001",
+   "title": "High-speed data network (CAN) fault",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Wiring or connector fault on the CAN bus",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty control module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Low battery voltage",
+     "likelihood": "possible",
+     "diy_check": "Check the battery",
+     "repair_cost_id": "battery_12v"
     }
    ]
   },
@@ -4140,6 +7788,31 @@
    "notes": "The gearbox may go into limp mode."
   },
   {
+   "code": "U0102",
+   "title": "Lost communication with the transfer case (4x4) module",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ]
+  },
+  {
    "code": "U0121",
    "title": "Lost communication with the ABS module",
    "system": "Network",
@@ -4164,6 +7837,83 @@
     }
    ],
    "notes": "ABS and stability control may be off: brake earlier."
+  },
+  {
+   "code": "U0126",
+   "title": "Lost communication with the steering angle sensor",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ]
+  },
+  {
+   "code": "U0129",
+   "title": "Lost communication with the brake control module",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ],
+   "notes": "ABS and stability control may be off: brake earlier."
+  },
+  {
+   "code": "U0131",
+   "title": "Lost communication with the power steering module",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ],
+   "notes": "Steering may get heavy."
   },
   {
    "code": "U0140",
@@ -4242,6 +7992,108 @@
     }
    ],
    "notes": "Gauges and warnings may not show."
+  },
+  {
+   "code": "U0164",
+   "title": "Lost communication with the climate control module",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ]
+  },
+  {
+   "code": "U0401",
+   "title": "Invalid data from the engine computer (ECM)",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ]
+  },
+  {
+   "code": "U0415",
+   "title": "Invalid data from the ABS module",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ],
+   "notes": "ABS and stability control may be off: brake earlier."
+  },
+  {
+   "code": "U0422",
+   "title": "Invalid data from the body control module",
+   "system": "Network",
+   "severity": "major",
+   "drive": "caution",
+   "causes": [
+    {
+     "text": "Low battery voltage",
+     "likelihood": "common",
+     "diy_check": "Have the battery tested",
+     "repair_cost_id": "battery_12v"
+    },
+    {
+     "text": "Wiring / connector fault",
+     "likelihood": "common",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "text": "Faulty module",
+     "likelihood": "possible",
+     "repair_cost_id": "electrical_diagnosis"
+    }
+   ],
+   "notes": "Lights, locks or wipers may misbehave."
   }
  ]
 }

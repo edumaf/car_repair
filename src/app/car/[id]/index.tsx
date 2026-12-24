@@ -170,6 +170,7 @@ export default function CarReport() {
         : { year: c.year!, make: c.make!, model: c.model!, powertrainHint: c.powertrain };
       const fresh = await vehicleClient.getReport(lookup);
       await update.mutateAsync({ report: mergeReport(report, fresh) });
+      owners.retry?.();
     } catch (e) {
       showAlert('Couldn’t refresh', errorText(e));
     } finally {

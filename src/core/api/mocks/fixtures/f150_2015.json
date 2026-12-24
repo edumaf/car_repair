@@ -155,14 +155,136 @@
     }
   ],
   "complaints": {
-    "total": 0,
-    "crashes": 0,
-    "fires": 0,
-    "injuries": 0,
-    "deaths": 0,
-    "groups": [],
-    "ungrouped": 0
+    "total": 1425,
+    "crashes": 40,
+    "fires": 12,
+    "injuries": 78,
+    "deaths": 2,
+    "groups": [
+      {
+        "group": "brakes",
+        "count": 309,
+        "samples": [
+          "brakes failed all fluid leaked out",
+          "Front passenger side brake line (plastic) burst - causing no braking on vehicle. This happened when parked and just starting to drive vehicle out of carport. Vehicle was towed to service center (Car…",
+          "The contact owns a 2015 Ford F-150. The contact stated while driving 60 MPH, the vehicle abruptly downshifted with the transmission warning light illuminated. The contact stated that the vehicle…"
+        ]
+      },
+      {
+        "group": "engine",
+        "count": 252,
+        "samples": [
+          "The contact owns a 2015 Ford F-150. The contact stated that while driving 75 MPH, the accelerator pedal was depressed; however, the vehicle failed to accelerate as intended. In addition, the check…",
+          "The engine while operating at normal speed loses power to a rough idle and is remedied by putting the vehicle in park and restarting the engine. The engine never fails to start after restarting, but…",
+          "The contact owns a 2015 Ford F-150. The contact stated that while operating the vehicle, the check engine warning light remained illuminated. The vehicle was taken to an independent mechanic who…"
+        ]
+      },
+      {
+        "group": "transmission",
+        "count": 198,
+        "samples": [
+          "Transmission down shifts while accelerating, slips when starting from a dead stop, and shifts extremely hard when shifting. It is a safety risk especially when pulling out at an intersection, as it…",
+          "Galvanic corrosion of transfer case.",
+          "I have 80,000 and my transmission went out driving up a mountain road No waring light no over heating it just stop going . My shop believes it was from the factory the trans pump went out.I see your…"
+        ]
+      },
+      {
+        "group": "structure",
+        "count": 169,
+        "samples": [
+          "Driver side Door latch won’t latch when cold- below freezing temperatures. The door stays frozen in the open position and is unable to latch closed Stays open when driving",
+          "The contact owns a 2015 Ford F-150. The contact stated that the front driver’s side door failed to unlock while using the key fob or the key. The contact stated that while inside the vehicle, the…",
+          "The contact owns a 2015 Ford F-150. The contact stated while driving approximately 70 MPH, there was an abnormal sound coming from the rear window. No warning light was illuminated. The vehicle was…"
+        ]
+      },
+      {
+        "group": "driver_assist",
+        "count": 147,
+        "samples": [
+          "The contact owns a 2015 Ford F-150. The contact stated that while driving 75 MPH, the accelerator pedal was depressed; however, the vehicle failed to accelerate as intended. In addition, the check…",
+          "i was driving my truck down the highway and all of a sudden my rears wheels locked up making me lose control of my truck take goodness i did'nt rollover no my transmission is shifting threw gears…",
+          "The contact owns a 2015 Ford F-150. The contact stated that the rearview camera displayed a distorted image while the vehicle was in reverse(R). The contact stated that the failure obstructed the…"
+        ]
+      },
+      {
+        "group": "electrical",
+        "count": 135,
+        "samples": [
+          "While parked and shut off at a gas station in Lakeside, CA, my 2015 Ford F‑150 XLT spontaneously caught fire under the hood. The fire appeared to originate in the fuse box area, specifically where…",
+          "The engine while operating at normal speed loses power to a rough idle and is remedied by putting the vehicle in park and restarting the engine. The engine never fails to start after restarting, but…",
+          "The contact owns a 2015 Ford F-150. The contact stated that the front passenger's side and seat heater and cooler were inoperable. The contact stated that upon inspecting underneath the passenger's…"
+        ]
+      },
+      {
+        "group": "lighting_visibility",
+        "count": 105,
+        "samples": [
+          "The contact owns a 2015 Ford F-150. The contact stated while the driving at an undisclosed speed, there was an abnormal sound coming from the rear sliding glass. The contact stated that the rear…",
+          "The sliding rear window assembly which is attached with 4 adhesive tape strips have come loose. The sliding window comes out of the frame and could become airborne if hit from the rear or in a front…",
+          "It's the same issue as Recall Notice 22S02/NHTSA Recall 22v011. The replacement part is MR3Z-7583-A 1X ($2-$5 part with 30 second install), but they do not show it under parts for my truck, they…"
+        ]
+      },
+      {
+        "group": "steering",
+        "count": 80,
+        "samples": [
+          "For the past 3 days, I have had intermittent loss of steering from a power steering failure while driving on interstates/highways. Almost completely unable to steer it to safety on the side of the…",
+          "I am the original owner and from the start of ownership in 2015 I noticed after 30 plus minutes of driving when making a sweeping left turn, like around an S turn in a road, the steering wheel would…",
+          "The 2015 F150 shifted itself from drive at 60mph to 1st gear. I as leading traffic when this occurred. The rest of traffic went around me as, I went to shoulder of rd. The F150 shuttered and was…"
+        ]
+      },
+      {
+        "group": "fuel",
+        "count": 76,
+        "samples": [
+          "While parked and shut off at a gas station in Lakeside, CA, my 2015 Ford F‑150 XLT spontaneously caught fire under the hood. The fire appeared to originate in the fuse box area, specifically where…",
+          "It's the same issue as Recall Notice 22S02/NHTSA Recall 22v011. The replacement part is MR3Z-7583-A 1X ($2-$5 part with 30 second install), but they do not show it under parts for my truck, they…",
+          "Fuel inlet light on"
+        ]
+      },
+      {
+        "group": "tires_wheels",
+        "count": 44,
+        "samples": [
+          "The contact owns a 2015 Ford F-150. The contact stated while driving at highway speeds, there was a hissing sound coming from the steering column. The vehicle was taken to the local dealer who was…",
+          "The contact owns a 2015 Ford F-150. The contact drove the vehicle to a local dealer for brake service and the dealer informed the contact that all 4 lug nuts were swollen and needed to be replaced…",
+          "LR wheel fell off on Hwy 40. Shop that towed us in and fixed the problem said probably caused by swollen lugs nuts and subsequent torquing issue."
+        ]
+      },
+      {
+        "group": "airbags",
+        "count": 32,
+        "samples": [
+          "The contact owns a 2015 Ford F-150. The contact stated that while his son was driving at an undisclosed speed, white smoke was coming from the base of the driver's seat belt clip. The contact stated…",
+          "The airbag cover on the steering wheel is separating/cracking along the mould lines and near the emblem.",
+          "On September 13, 2020, my father was driving his 2015 Ford F150, with me in the passenger seat. We were hit in a high speed head-on collision on I-55/I-240 in Memphis, TN by an oncoming driver…"
+        ]
+      },
+      {
+        "group": "suspension",
+        "count": 11,
+        "samples": [
+          "Unknown my truck at 65 to 69 shakes crazy bad and everybody i talk to says theirs does as well and Walter's Ford in pikeville ky has no clue y it is doing it therefore they couldn't fix it and it…",
+          "The contact owns a 2015 Ford F-150. The contact stated that while driving at an undisclosed speed, the contact heard a snap and cracking sound coming from the front driver’s side wheel. The contact…",
+          "The contact owns a 2015 Ford F-150. The contact stated that while an independent mechanic was performing an oil change on the vehicle, the contact was informed that there was a hole in the…"
+        ]
+      },
+      {
+        "group": "climate",
+        "count": 6,
+        "samples": [
+          "2015 FORD F-150. CONSUMER WRITES IN REGARDS TO AIRBAG PROBLEMS, IGNITION PROBLEMS AND VEHICLE TIRES ISSUES. *SMD THE CONSUMER STATED THE A/C BLEW OUT HOT AIR, THE TRANSMISSION WAS JERKY WHEN HE…",
+          "WHEN PASSING A SEMI TRUCK ON THE LEFT (SEMI IS TO THE RIGHT OF ME) USING THE ADAPTIVE CRUISE CONTROL FUNCTION, THE TRUCK SLAMMED ON ITS BRAKES AND SAID COLLISION WARNING. CAR BEHIND ME ALMOST REAR…",
+          "ADAPTIVE CUISSE CONTROL FALSELY DETECTS POTENTIAL COLLISION WHEN PASSING SEMITRUCK (18-WHEELER) ON INTERSTATE/FREEWAY HIGHWAYS AS SPEED OF 70MHP. THE BRAKES ARE AUTOMATICALLY APPLIED AND COLLISION…"
+        ]
+      }
+    ],
+    "ungrouped": 152
   },
-  "safety": null,
-  "fetchedAt": 1794819112323
+  "safety": {
+    "overall": 5,
+    "vehicleDescription": "2015 Ford F-150 Regular Cab PU/RC 4x4"
+  },
+  "coverage": "nhtsa",
+  "fetchedAt": 1798133219936
 }
