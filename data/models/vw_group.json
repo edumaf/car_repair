@@ -143,7 +143,12 @@
      "id": "timing_belt_mk4",
      "title": "Timing belt overdue (interference engines)",
      "engines": [
-      "all"
+      "i14",
+      "mpi16",
+      "gas18t",
+      "gas20",
+      "tdi19",
+      "sdi19"
      ],
      "frequency": "common",
      "severity": "critical",
@@ -298,7 +303,8 @@
      "id": "timing_chain_tsi",
      "title": "Timing chain stretch (1.2/1.4 TSI petrol, older type)",
      "engines": [
-      "tsi14tc"
+      "tsi14tc",
+      "tsi14"
      ],
      "frequency": "common",
      "severity": "major",
@@ -601,7 +607,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -940,9 +950,7 @@
       "tsi12",
       "tsi14",
       "tsi18",
-      "tsi20",
-      "tdi16",
-      "tdi20"
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -1063,26 +1071,6 @@
      ],
      "complaint_group": "driver_assist",
      "repair_cost_id": "adas_sensor"
-    },
-    {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
     }
    ],
    "buying_tips": [
@@ -1233,9 +1221,7 @@
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
       "tsi10",
-      "tsi15",
-      "tsi20",
-      "tdi20"
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -1253,7 +1239,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -1567,7 +1553,7 @@
     }
    ],
    "buying_tips": [
-    "The 1.2 TSI from 2014+ (belt-driven) is a safer choice than early chain engines"
+    "The 1.2 TSI from 2014 on has a belt: fewer known faults than the early chain engines"
    ],
    "vin": {
     "wmi": [
@@ -1632,7 +1618,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2141,10 +2128,34 @@
      "engines": [
       "all"
      ]
+    },
+    {
+     "id": "timing_chain_tsi",
+     "title": "Timing chain stretch (1.2/1.4 TSI petrol, older type)",
+     "engines": [
+      "tsi14"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle for 2-3 seconds at cold start",
+      "Check-engine light",
+      "Rough running"
+     ],
+     "what_to_check": [
+      "Listen at a COLD start (ask the seller not to warm it up)",
+      "Ask for an invoice for a chain/tensioner replacement"
+     ],
+     "years": [
+      2007,
+      2010
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_chain"
     }
    ],
    "buying_tips": [
-    "The 1.9 TDI and later 2.0 TDI CR (2008+) are the safer diesels"
+    "The 1.9 TDI and later 2.0 TDI CR (2008+) have the better name among the diesels"
    ],
    "vin": {
     "wmi": [
@@ -2269,7 +2280,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2486,9 +2499,8 @@
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
       "tsi14",
-      "tsi20",
-      "tdi16",
-      "tdi20"
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2548,7 +2560,7 @@
     },
     {
      "id": "adblue_b8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -3111,9 +3123,7 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "tsi14",
-      "tsi20",
-      "tdi20"
+      "tsi14"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3192,7 +3202,7 @@
     },
     {
      "id": "adblue_tiguan2",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -3435,7 +3445,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "cng",
+      "mpi16",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3932,25 +3946,6 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "egr_valve"
-    },
-    {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi30"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
     }
    ],
    "buying_tips": [],
@@ -4197,7 +4192,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -4788,7 +4784,7 @@
     },
     {
      "id": "adblue_t6",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -5242,7 +5238,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5430,7 +5430,12 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "cng",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5669,9 +5674,7 @@
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
       "tsi10",
-      "tsi15",
-      "tsi20",
-      "tdi20"
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5689,7 +5692,7 @@
     },
     {
      "id": "adblue_oct4",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -6249,7 +6252,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6449,9 +6454,8 @@
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
       "tsi14",
-      "tsi20",
-      "tdi16",
-      "tdi20"
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6511,7 +6515,7 @@
     },
     {
      "id": "adblue_superb3",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -6892,7 +6896,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7079,7 +7085,7 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7156,7 +7162,7 @@
     },
     {
      "id": "adblue_kodiaq",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -7223,7 +7229,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7521,7 +7528,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7729,7 +7740,12 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "cng",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -8041,7 +8057,12 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -8270,7 +8291,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -8807,7 +8829,10 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -9005,9 +9030,7 @@
      "engines": [
       "tsi10",
       "tsi18",
-      "tsi20",
-      "tdi16",
-      "tdi20"
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -9688,7 +9711,7 @@
     },
     {
      "id": "adblue_b9",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20",
       "tdi30"
@@ -10065,8 +10088,7 @@
      "id": "ea189_recall",
      "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
      "engines": [
-      "tdi20",
-      "tdi30"
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -10291,8 +10313,7 @@
      "id": "ea189_recall",
      "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
      "engines": [
-      "tdi20",
-      "tdi30"
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -10696,7 +10717,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tfsi10",
+      "tfsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -10851,7 +10873,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -10950,7 +10972,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20",
       "tdi30"
@@ -11146,7 +11168,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -11290,7 +11312,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20",
       "tdi30"
@@ -11540,7 +11562,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi30"
      ],
@@ -11669,7 +11691,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -11856,7 +11878,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -12024,7 +12046,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],

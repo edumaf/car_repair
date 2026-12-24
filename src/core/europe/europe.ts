@@ -128,6 +128,16 @@ function recallsFor(key: string, car: EuropeCar): EuRecall[] {
   return [...out.values()].sort((a, b) => b.published - a.published || num(b.id) - num(a.id));
 }
 
+/**
+ * The tests of cars with this fuel, unless most of the model's tests aren't filed under any fuel we know: 2,594 of the Leaf's
+ * 42,784 were, and only those few would say it hardly ever fails.
+ */
+function inspectionFor(stats: Partial<Record<FuelKey, InspectionStat>>, fuel: Powertrain): InspectionStat | null {
+  const { all = null, ...byFuel } = stats;
+  const known = Object.values(byFuel).reduce((sum, s) => sum + s.tests, 0);
+  return all && known < all.tests / 2 ? all : (stats[fuel] ?? all);
+}
+
 const NO_DATA: EuropeData = { recalls: null, inspection: null, crash: null };
 
 /** Everything the European sources say about this car's model, build year and fuel. */
@@ -141,7 +151,7 @@ export function europeOfCar(car: EuropeCar): EuropeData {
   const ours = (year: number) => year >= model.years[0] - 1 && year <= (model.years[1] ?? year);
   return {
     recalls: recallsFor(key, car),
-    inspection: stats?.[car.powertrain] ?? stats?.all ?? null,
+    inspection: stats && inspectionFor(stats, car.powertrain),
     crash: crash && {
       ...(crash.us && ours(crash.us.year) ? { us: crash.us } : {}),
       ...(crash.eu && ours(crash.eu.year) ? { eu: { year: crash.eu.year, url: `${NCAP_PAGE}${crash.eu.page}/` } } : {}),

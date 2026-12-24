@@ -104,16 +104,24 @@ export const carsOnPageById = (id: string): CarModel[] | null => {
 /** Was this car sold that year (one year of slack: model years and registrations differ)? */
 export const yearFits = (m: CarModel, year: number) => inYears(m, year, 1);
 
-/** The name entry of a saved car on its page (its own generation code), or the page itself. */
-export function carOnPage(page: CarModel, make: string | null, model: string | null): CarModel {
-  const cars = carsOnPage(page);
-  return cars.find((c) => norm(c.make) === norm(make ?? '') && modelKey(c.model) === modelKey(model ?? '')) ?? page;
+/**
+ * The name entry of a saved car on its page (its own generation code), or the page itself. A page can hold two generations
+ * of one name (RS4 B7 and B8, BMW 1 Series hatchback and coupe): the year decides.
+ */
+export function carOnPage(page: CarModel, make: string | null, model: string | null, year: number | null = null): CarModel {
+  const named = carsOnPage(page).filter((c) => norm(c.make) === norm(make ?? '') && modelKey(c.model) === modelKey(model ?? ''));
+  return (year !== null && (named.find((c) => inYears(c, year, 0)) ?? named.find((c) => yearFits(c, year)))) || named[0] || page;
 }
 
 /** The model page of a saved car, read as that car: its own engines and only its problems. */
-export function modelOfCar(car: { modelId: string | null; make: string | null; model: string | null }): CarModel | undefined {
+export function modelOfCar(car: {
+  modelId: string | null;
+  make: string | null;
+  model: string | null;
+  year?: number | null;
+}): CarModel | undefined {
   const page = car.modelId ? MODELS.find((m) => m.id === car.modelId) : undefined;
-  return page && carOnPage(page, car.make, car.model);
+  return page && carOnPage(page, car.make, car.model, car.year ?? null);
 }
 
 // One collator for every sort: localeCompare with options builds a new one each time, and the lists are long.
@@ -259,8 +267,9 @@ export function modelGroupsForMake(make: string, pagesOnly = false, thisYear: nu
 }
 
 type GroupEntry = ModelGroup['entries'][number];
-/** One entry of a make's list, as a route param ("vw-golf-mk6:Golf", "Tiggo 7:2016"). */
-export const entryKey = (e: GroupEntry) => (e.kind === 'page' ? `${e.model.id}:${e.model.model}` : `${e.name.name}:${e.name.years[0]}`);
+/** One entry of a make's list, as a route param ("vw-golf-mk6:Golf:2008", "Tiggo 7:2016"). */
+export const entryKey = (e: GroupEntry) =>
+  e.kind === 'page' ? `${e.model.id}:${e.model.model}:${e.model.years[0]}` : `${e.name.name}:${e.name.years[0]}`;
 /** The entry a key names, as a model to show or pick (car-list names have no known problems). */
 export function modelByEntryKey(make: string, key: string): CarModel | null {
   for (const g of modelGroupsForMake(make))

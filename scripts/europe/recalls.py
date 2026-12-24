@@ -8,6 +8,7 @@ import collections, glob, html, json, os, re, sys
 import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cars import ROOT, Names, base, makes, norm, pages
+import corrections
 from recall_titles import part as part_of, risk as risk_of
 
 PRODUCT = re.compile(r'\bcars?\b|\bvans?\b|commercial|pick-?up|\bsuv\b|^vehicles?$|minibus|off-?road', re.I)
@@ -45,21 +46,21 @@ def short(s, limit=230):
     if len(out) > 420: out = out[:417].rsplit(' ', 1)[0] + '…'
     return out[:1].upper() + out[1:]
 
-def years(text, published):
-    """(first, last) build year with the last one stretched to the next year for cars built after June; None = unknown."""
+def years(text, published, brand=''):
+    """(first, last) build year with the last one stretched to the next year for cars built after June; None = unknown.
+    A bare 2008 next to a Peugeot is the car, not the year ("2008 II 5.01.2024 - 10.01.2026")."""
     t = html.unescape(text or '').replace('\xa0', ' '); t = re.sub(r'\b[A-Z0-9]*\d[A-Z0-9]*[A-Z][A-Z0-9]{5,}\b|\*\S+', ' ', t)
     pts = []
     def add(y, m):
         y = int(y); y += 2000 if y < 40 else 1900 if y < 100 else 0
         if 1985 <= y <= published + 1 and 1 <= m <= 12: pts.append((y, m))
-    def dmy(m):
-        a, b, y = m.groups(); add(y, int(b) if int(b) <= 12 else int(a)); return ' '
-    t = re.sub(r'\b(\d{1,2})\s?[./-]\s?(\d{1,2})\s?[./-]\s?(\d{4}|\d{2})\b', dmy, t)
+    # The same sign twice: "3 - 6.04.2023" (a Mazda3) isn't the 3rd of June 2004.
+    t = re.sub(r'\b(\d{1,2})\s?(?:([./-])\s?(\d{1,2})\s?\2)\s?(\d{4}|\d{2})\b', lambda m: (add(m[4], int(m[3]) if int(m[3]) <= 12 else int(m[1])), ' ')[1], t)
     t = re.sub(r'\b(\d{4})[/-](\d{1,2})[/-]\d{1,2}\b', lambda m: (add(m[1], int(m[2])), ' ')[1], t)
     t = re.sub(r'\b(\d{1,2})[./](\d{4})\b', lambda m: (add(m[2], int(m[1])), ' ')[1], t)
     mon = '|'.join(MONTHS) + '|' + '|'.join(x[:3] for x in MONTHS) + '|sept'
     t = re.sub(rf'\b({mon})\b\.?,?\s*(?:of )?(\d{{4}})\b', lambda m: (add(m[2], [x[:3] for x in MONTHS].index(m[1].lower()[:3]) + 1), ' ')[1], t, flags=re.I)
-    single = len(pts)
+    if 'peugeot' in brand.lower(): t = re.sub(r'\b2008\b(?!\s*(?:model|MY))', ' ', t)
     for m in re.finditer(r'(?<![\d.])((?:19|20)\d{2})(?![\d.]\d)', t): pts.append((int(m[1]), 0)) if 1985 <= int(m[1]) <= published + 1 else None
     if not pts: return None
     lo, hi = min(pts), max(pts, key=lambda p: (p[0], p[1] or 12))
@@ -102,7 +103,7 @@ def main(en, ro):
         seen.add(x['caseNumber']); why['alerts'] += 1
         text = clean(x['danger']); pub = int(x['publicationDate'][-4:])
         if not text: why['no text'] += 1; continue
-        span = years(x['productionDates'], pub) or years(' '.join(re.findall(r'(?:produc|manufactur|built|made|model ?years?|MY\b)[^.]{0,120}|\d{4}[^.]{0,30}model ?year', x['description'], re.I)), pub)
+        span = years(x['productionDates'], pub, x['brand']) or years(' '.join(re.findall(r'(?:produc|manufactur|built|made|model ?years?|MY\b)[^.]{0,120}|\d{4}[^.]{0,30}model ?year', x['description'], re.I)), pub, x['brand'])
         if not span: why['no build dates'] += 1; continue
         lo, hi = span[0], span[1]; last = span[2] if len(span) > 2 else hi
         hits = set()
@@ -131,9 +132,11 @@ def main(en, ro):
                     else: why['between two generations'] += 1
         if not hits: why['no page of ours'] += 1; continue
         why['used'] += 1
-        whole = ' '.join([x['name'], text])
+        # A fuel only when every model in the name has it, or the text says so: "Q5, Q5 Hybrid" is about petrol cars too.
+        models = [m for m in re.split(r'[,;/&]|\band\b', x['name']) if m.strip()] or ['']
+        text_ = re.sub(r'plug-?in (?:contact|connector|coupling|connection)|hybrid electronic control|hybrid[”"’]? type', '', text, flags=re.I)
         what = part_of(text)
-        fuel = next((f for f, r in FUEL if re.search(r, whole, re.I)), None)
+        fuel = next((f for f, r in FUEL if all(re.search(r, m, re.I) for m in models) or re.search(r, text_, re.I)), None)
         rid = x['reference'].rstrip('/').split('/')[-1]
         # Old alerts without a page of their own ("/-11433") get no link in the app.
         if not rid.isdigit(): rid = 'x' + re.sub(r'\D', '', x['caseNumber'])
@@ -141,6 +144,7 @@ def main(en, ro):
         if fuel: r['fuel'] = fuel.split(',')
         recalls[rid] = r
         for h in hits: cars[h].add(rid)
+    corrections.fix(recalls, cars)
     # The same recall is often published twice (another country or a correction): keep the newest one.
     def key(i): r = recalls[i]; return (norm(r['en'])[:90], r['from'], r['to'])
     out_cars = {}
@@ -161,4 +165,4 @@ def main(en, ro):
         f.write('\n },\n "cars": {\n' + ',\n'.join(line(k, v) for k, v in out_cars.items()) + '\n }\n}\n')
     print(dict(why)); print(len(recalls), 'recalls,', len(out_cars), 'cars,', os.path.getsize(path), 'bytes', 'no RO', sum(not r['ro'] for r in recalls.values()))
 
-main(*sys.argv[1:3])
+if __name__ == '__main__': main(*sys.argv[1:3])

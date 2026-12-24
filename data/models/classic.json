@@ -2724,7 +2724,9 @@
      "complaint_group": "engine",
      "repair_cost_id": "timing_belt",
      "engines": [
-      "all"
+      "e1",
+      "e3",
+      "e4"
      ]
     }
    ],
@@ -5210,7 +5212,8 @@
      "complaint_group": "engine",
      "repair_cost_id": "spark_plugs_coils",
      "engines": [
-      "all"
+      "e1",
+      "e2"
      ]
     }
    ],
@@ -5635,12 +5638,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -5726,12 +5729,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -7373,12 +7376,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -7713,12 +7716,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -8392,12 +8395,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -8457,7 +8460,7 @@
    ],
    "strengths": [
     "Cheap to run",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -9727,7 +9730,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -9803,7 +9806,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -9905,7 +9908,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -10023,7 +10026,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -10108,7 +10111,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -10202,7 +10205,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -10287,7 +10290,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -10406,7 +10409,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Simple mechanics"
    ],
    "problems": [
@@ -10481,7 +10484,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -10594,7 +10597,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -10668,7 +10671,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -10741,7 +10744,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -10792,7 +10795,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -10886,7 +10889,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -10981,7 +10984,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -11112,7 +11115,7 @@
    ],
    "strengths": [
     "Tough and capable",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -11515,7 +11518,7 @@
    ],
    "strengths": [
     "Fun rear-wheel drive",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -11605,7 +11608,7 @@
    ],
    "strengths": [
     "Fun rear-wheel drive",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -11695,7 +11698,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -11774,7 +11777,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -11847,7 +11850,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -11905,7 +11908,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -11985,7 +11988,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap parts"
    ],
    "problems": [
@@ -12472,7 +12475,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -13462,7 +13465,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Good to drive"
    ],
    "problems": [
@@ -14678,7 +14681,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -14827,7 +14830,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -14915,7 +14918,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -15024,7 +15027,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -15130,7 +15133,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -15455,7 +15458,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -15618,7 +15622,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -15695,7 +15700,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -15846,7 +15852,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -16548,6 +16555,10 @@
      "repair_cost_id": "timing_chain",
      "engines": [
       "e1"
+     ],
+     "years": [
+      2014,
+      2015
      ]
     },
     {
@@ -16655,7 +16666,7 @@
      ],
      "years": [
       2013,
-      2016
+      2015
      ]
     },
     {
@@ -16781,7 +16792,7 @@
      ],
      "years": [
       2014,
-      2016
+      2015
      ]
     },
     {
@@ -17319,6 +17330,10 @@
      "repair_cost_id": "timing_chain",
      "engines": [
       "e1"
+     ],
+     "years": [
+      2011,
+      2015
      ]
     },
     {
@@ -17947,7 +17962,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -18284,23 +18299,6 @@
      "engines": [
       "e2"
      ]
-    },
-    {
-     "id": "timing_belt_mk4",
-     "title": "Timing belt overdue (interference engines)",
-     "frequency": "common",
-     "severity": "critical",
-     "symptoms": [
-      "None until it breaks, then severe engine damage"
-     ],
-     "what_to_check": [
-      "Ask for the last timing belt + water pump change (date and km)"
-     ],
-     "complaint_group": "engine",
-     "repair_cost_id": "timing_belt",
-     "engines": [
-      "e1"
-     ]
     }
    ],
    "buying_tips": [],
@@ -18345,7 +18343,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -18447,7 +18445,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -19305,12 +19303,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -19427,12 +19425,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -19670,7 +19668,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -19967,7 +19965,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -20804,7 +20802,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -20826,12 +20824,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -21508,7 +21506,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -21546,12 +21544,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -21696,12 +21694,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -21900,12 +21898,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -22012,12 +22010,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -22145,12 +22143,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -22266,12 +22264,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -22422,12 +22420,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -22504,7 +22502,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -22542,12 +22540,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -23038,7 +23036,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -24290,12 +24288,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -24531,12 +24529,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -25740,12 +25738,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -25855,12 +25853,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -25947,7 +25945,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -25968,12 +25966,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -26055,12 +26053,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -26151,12 +26149,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -26992,12 +26990,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -27871,7 +27869,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -27974,7 +27972,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -28724,7 +28722,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -28862,7 +28860,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -29693,7 +29691,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -30102,7 +30100,7 @@
    ],
    "strengths": [
     "Good to drive",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -32203,12 +32201,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -32325,6 +32323,10 @@
      "repair_cost_id": "oil_consumption_repair",
      "engines": [
       "e1"
+     ],
+     "years": [
+      2014,
+      2016
      ]
     }
    ],
@@ -32686,7 +32688,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -32875,7 +32878,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap parts"
    ],
    "problems": [
@@ -33818,7 +33821,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -33938,12 +33941,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -33987,7 +33990,7 @@
    ],
    "strengths": [
     "Tough and capable",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -34061,7 +34064,7 @@
    ],
    "strengths": [
     "Tough and capable",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -34179,7 +34182,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Roomy and comfortable"
    ],
    "problems": [
@@ -34256,7 +34259,7 @@
    ],
    "strengths": [
     "Roomy and comfortable",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -34347,7 +34350,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -34423,7 +34426,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -34505,7 +34508,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -34601,7 +34604,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -34695,7 +34698,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -35595,12 +35598,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -35826,6 +35829,27 @@
      "repair_cost_id": "dsg_mechatronic",
      "engines": [
       "all"
+     ]
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2012,
+      2017
      ]
     }
    ],
@@ -36649,6 +36673,27 @@
      "engines": [
       "e2"
      ]
+    },
+    {
+     "id": "gm_brake_assist",
+     "title": "Brake assist pump recall: the pedal can get hard and braking takes longer",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Hard brake pedal"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "brakes",
+     "years": [
+      2015,
+      2018
+     ]
     }
    ],
    "buying_tips": [],
@@ -37193,8 +37238,11 @@
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_service",
      "engines": [
-      "e2",
-      "e3"
+      "e2"
+     ],
+     "years": [
+      2017,
+      2022
      ]
     }
    ],
@@ -39283,7 +39331,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -40099,7 +40148,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -40721,7 +40770,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -40798,7 +40847,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -40860,7 +40909,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -40918,7 +40967,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -41350,7 +41399,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -41371,12 +41420,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -41532,7 +41581,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -41633,7 +41682,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -41734,7 +41783,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -42040,7 +42089,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -42080,12 +42129,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -42134,7 +42183,7 @@
    "engines": [
     {
      "id": "e1",
-     "name": "Electric (126-340 hp)",
+     "name": "Electric (126-322 hp)",
      "fuel": "ev"
     }
    ],
@@ -42315,12 +42364,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -42414,7 +42463,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -43999,7 +44048,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -46458,7 +46507,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -46532,7 +46581,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -48825,7 +48874,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -48927,7 +48976,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -49217,7 +49266,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -49320,7 +49369,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -49401,7 +49450,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -49475,7 +49524,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -49536,7 +49585,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -49618,7 +49667,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -49672,7 +49721,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Capable 4x4"
    ],
    "problems": [
@@ -49780,7 +49829,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -49859,7 +49908,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -50027,7 +50076,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -50115,7 +50164,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -50199,7 +50248,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Capable 4x4"
    ],
    "problems": [
@@ -50272,7 +50321,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Capable 4x4"
    ],
    "problems": [
@@ -50524,7 +50573,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Roomy and comfortable"
    ],
    "problems": [
@@ -50602,7 +50651,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Roomy and comfortable"
    ],
    "problems": [
@@ -50695,7 +50744,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Roomy and comfortable"
    ],
    "problems": [
@@ -50833,7 +50882,7 @@
    ],
    "strengths": [
     "Tough and capable",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51033,7 +51082,7 @@
    ],
    "strengths": [
     "Very practical",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51128,7 +51177,7 @@
    ],
    "strengths": [
     "Roomy and comfortable",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51182,7 +51231,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51343,7 +51392,7 @@
    ],
    "strengths": [
     "Fun rear-wheel drive",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51420,7 +51469,7 @@
    ],
    "strengths": [
     "Roomy and comfortable",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51538,7 +51587,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51632,7 +51681,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -51700,7 +51749,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Good to drive"
    ],
    "problems": [
@@ -51788,7 +51837,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Good to drive"
    ],
    "problems": [
@@ -51859,7 +51908,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Roomy and comfortable"
    ],
    "problems": [
@@ -52212,7 +52261,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -52395,7 +52444,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -52508,7 +52557,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -52717,7 +52766,7 @@
    ],
    "strengths": [
     "Very practical",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -52800,7 +52849,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -52887,7 +52936,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Roomy and comfortable"
    ],
    "problems": [
@@ -52955,7 +53004,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap parts"
    ],
    "problems": [
@@ -53107,7 +53156,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -53326,7 +53375,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Good to drive"
    ],
    "problems": [
@@ -53482,7 +53531,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -53604,7 +53653,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -54960,7 +55009,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -55267,7 +55316,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -57324,7 +57373,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -58318,6 +58367,30 @@
      "engines": [
       "all"
      ]
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2014,
+      2018
+     ],
+     "cars": [
+      "Forte"
+     ]
     }
    ],
    "buying_tips": [],
@@ -58998,7 +59071,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -59067,7 +59140,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable",
+    "Good safety reputation, comfortable",
     "Very practical"
    ],
    "problems": [
@@ -59215,7 +59288,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap parts"
    ],
    "problems": [
@@ -59294,7 +59367,7 @@
    ],
    "strengths": [
     "Capable 4x4",
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -59363,7 +59436,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap parts"
    ],
    "problems": [
@@ -59727,12 +59800,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -59815,19 +59888,19 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "frequency": "occasional",
      "severity": "major",
      "symptoms": [
@@ -61814,12 +61887,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -63727,7 +63800,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -63853,12 +63927,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -63917,12 +63991,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -64435,7 +64509,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -66334,12 +66409,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -66451,12 +66526,12 @@
      "frequency": "common",
      "severity": "minor",
      "symptoms": [
-      "Worn clutch, tired suspension"
+      "Tired suspension; a worn clutch on manual gearboxes"
      ],
      "what_to_check": [
-      "Check clutch bite and load area"
+      "Check the load area, the doors and the floor",
+      "With a manual gearbox, feel where the clutch bites"
      ],
-     "repair_cost_id": "clutch",
      "engines": [
       "all"
      ]
@@ -66809,6 +66884,27 @@
      "repair_cost_id": "tie_rod_ends",
      "engines": [
       "all"
+     ]
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2018,
+      2021
      ]
     }
    ],
@@ -67346,7 +67442,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Very practical"
    ],
    "problems": [
@@ -67901,6 +67997,27 @@
      "years": [
       2021,
       2023
+     ]
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2021,
+      2022
      ]
     }
    ],
@@ -76305,7 +76422,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap parts"
    ],
    "problems": [
@@ -79631,7 +79748,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends",
@@ -80512,7 +80630,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -80600,7 +80718,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -80742,7 +80860,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -80878,7 +80996,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -80938,7 +81056,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -81104,7 +81222,7 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
@@ -81173,7 +81291,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Good to drive"
    ],
    "problems": [
@@ -81407,7 +81525,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Fun rear-wheel drive"
    ],
    "problems": [
@@ -81497,7 +81615,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -81570,7 +81688,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -81690,7 +81808,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Good to drive"
    ],
    "problems": [
@@ -81741,7 +81859,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Good to drive"
    ],
    "problems": [
@@ -81877,7 +81995,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Fun rear-wheel drive"
    ],
    "problems": [
@@ -82255,7 +82373,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap parts"
    ],
    "problems": [
@@ -82333,7 +82451,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Tough and capable"
    ],
    "problems": [
@@ -82426,7 +82544,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Tough and capable"
    ],
    "problems": [
@@ -82532,7 +82650,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -82914,7 +83032,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -82968,7 +83086,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -83024,7 +83142,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Rear-wheel drive handling"
    ],
    "problems": [
@@ -83075,7 +83193,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Comfortable long-distance car"
    ],
    "problems": [
@@ -83945,7 +84063,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Rear-wheel drive handling"
    ],
    "problems": [
@@ -84230,7 +84348,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Rear-wheel drive handling"
    ],
    "problems": [
@@ -86169,7 +86287,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable",
+    "Good safety reputation, comfortable",
     "Rear-wheel drive handling"
    ],
    "problems": [
@@ -89374,7 +89492,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Simple mechanics"
    ],
    "problems": [
@@ -91908,8 +92026,13 @@
    "engines": [
     {
      "id": "e1",
-     "name": "1.2 petrol/hybrid (100-110 hp)",
+     "name": "1.2 petrol (100 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "hyb12",
+     "name": "1.2 hybrid (110 hp)",
+     "fuel": "hybrid"
     },
     {
      "id": "e2",
@@ -92001,8 +92124,13 @@
    "engines": [
     {
      "id": "e1",
-     "name": "1.2 petrol/hybrid (130-145 hp)",
+     "name": "1.2 petrol (130 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "hyb12",
+     "name": "1.2 hybrid (136-145 hp)",
+     "fuel": "hybrid"
     },
     {
      "id": "e2",

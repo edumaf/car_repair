@@ -70,6 +70,7 @@
      "title": "Timing belt replacement due",
      "engines": [
       "tivct16",
+      "st25",
       "tdci16",
       "tdci18",
       "tdci20"
@@ -149,9 +150,11 @@
     },
     {
      "id": "focus2_ignition",
-     "title": "Ignition coil and lock barrel faults",
+     "title": "Ignition coil faults",
      "engines": [
-      "all"
+      "tivct16",
+      "duratec18",
+      "st25"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -181,6 +184,22 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "focus2_ignition_lock",
+     "title": "Ignition lock barrel faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "The key is hard to turn"
+     ],
+     "what_to_check": [
+      "Turn the key several times and start the engine twice"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [
@@ -362,8 +381,7 @@
       "tivct16",
       "gdi20",
       "tdci15",
-      "tdci20",
-      "cmax_hybrid"
+      "tdci20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -422,8 +440,10 @@
      "id": "timing_belt_due",
      "title": "Timing belt replacement due",
      "engines": [
+      "eb16",
       "tivct16",
-      "tdci15"
+      "tdci15",
+      "tdci20"
      ],
      "frequency": "common",
      "severity": "critical",
@@ -451,12 +471,16 @@
       "Open and close every door firmly"
      ],
      "complaint_group": "structure",
-     "repair_cost_id": "door_lock_actuator"
+     "repair_cost_id": "door_lock_actuator",
+     "years": [
+      2012,
+      2015
+     ]
     }
    ],
    "buying_tips": [
     "Avoid PowerShift automatics without proof of clutch/module repairs",
-    "Manual 1.6/2.0 petrol is the safest"
+    "The manual 1.6/2.0 petrol avoids the PowerShift gearbox"
    ],
    "vin": {
     "wmi": [
@@ -599,7 +623,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "ecoblue"
      ],
@@ -630,6 +654,23 @@
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [
@@ -1090,7 +1131,9 @@
      "id": "timing_belt_due",
      "title": "Timing belt replacement due",
      "engines": [
-      "duratec",
+      "t25",
+      "eb16",
+      "tdci16",
       "tdci18",
       "tdci20"
      ],
@@ -1142,6 +1185,23 @@
       2006,
       2015
      ]
+    },
+    {
+     "id": "timing_belt_some",
+     "title": "Timing belt replacement due (only the 1.6; the 2.0 and 2.3 have a chain)",
+     "engines": [
+      "duratec"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [],
@@ -1277,23 +1337,24 @@
     },
     {
      "id": "fusion_shifter",
-     "title": "Rotary gear shifter / shift-to-park recall",
+     "title": "Gear shift cable recall (US): it can roll away although the lever says Park",
      "engines": [
       "all"
      ],
      "frequency": "occasional",
-     "severity": "major",
+     "severity": "critical",
      "symptoms": [
-      "Car rolls when \"in Park\""
+      "The lever says Park but the gearbox isn't in Park"
      ],
      "what_to_check": [
-      "Ask if the recall was done"
-     ],
-     "years": [
-      2016,
-      2020
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
      ],
      "complaint_group": "transmission",
+     "years": [
+      2013,
+      2016
+     ],
      "cars": [
       "Fusion"
      ]
@@ -1319,7 +1380,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdci20"
      ],
@@ -1380,6 +1441,70 @@
      "cars": [
       "Mondeo"
      ]
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "eb15",
+      "tdci15",
+      "tdci20"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "tdci20"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt",
+     "years": [
+      2018,
+      2022
+     ]
+    },
+    {
+     "id": "ecoboost10_coolant",
+     "title": "Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear",
+     "engines": [
+      "eb10"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Overheating warning",
+      "Low oil pressure warning (belt debris)"
+     ],
+     "what_to_check": [
+      "Check the coolant level and for leaks",
+      "Ask for coolant hose / belt replacement records"
+     ],
+     "years": [
+      2014,
+      2018
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "head_gasket"
     }
    ],
    "buying_tips": [],
@@ -1548,6 +1673,48 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_repair"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "eb15",
+      "tdci20"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "escape_shifter",
+     "title": "Gear shift cable recall (US): it can roll away although the lever says Park",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "The lever says Park but the gearbox isn't in Park"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "transmission",
+     "years": [
+      2013,
+      2019
+     ],
+     "cars": [
+      "Escape"
+     ]
     }
    ],
    "buying_tips": [],
@@ -1690,7 +1857,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "ecoblue"
      ],
@@ -1773,6 +1940,15 @@
     {
      "id": "v8_54",
      "name": "5.4 V8 (310 hp)",
+     "fuel": "gas",
+     "years": [
+      2009,
+      2010
+     ]
+    },
+    {
+     "id": "v8_46",
+     "name": "4.6 V8 (248-292 hp)",
      "fuel": "gas",
      "years": [
       2009,
@@ -1890,6 +2066,27 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "id": "f150_downshift",
+     "title": "Gearbox recall: it can drop into first gear at speed",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "A sudden hard slow-down while driving"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "transmission",
+     "years": [
+      2011,
+      2014
+     ]
     }
    ],
    "buying_tips": [],
@@ -2157,10 +2354,11 @@
    "generation": "E81/E87/E88",
    "years": [
     2004,
-    2011
+    2013
    ],
    "markets": [
-    "eu"
+    "eu",
+    "us"
    ],
    "body": [
     "hatchback",
@@ -2175,11 +2373,11 @@
     },
     {
      "id": "n52",
-     "name": "125i/130i/135i six-cylinder (218-326 hp)",
+     "name": "125i/128i/130i/135i six-cylinder (218-326 hp)",
      "fuel": "gas",
      "years": [
       2005,
-      2011
+      2013
      ]
     },
     {
@@ -2188,7 +2386,7 @@
      "fuel": "diesel",
      "years": [
       2007,
-      2011
+      2013
      ]
     },
     {
@@ -2335,7 +2533,27 @@
      "5UX",
      "5YM"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "BMW",
+     "model": "1 Series",
+     "generation": "E81/E87",
+     "years": [
+      2004,
+      2011
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "1 Series",
+     "generation": "E82/E88 coupé, cabrio",
+     "years": [
+      2007,
+      2013
+     ]
+    }
+   ]
   },
   {
    "id": "bmw_1_f20",
@@ -2447,7 +2665,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -2912,7 +3130,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -3019,6 +3237,27 @@
       2011,
       2017
      ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n47",
+      "b47",
+      "n57"
+     ]
     }
    ],
    "buying_tips": [
@@ -3106,7 +3345,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47",
       "b57"
@@ -3381,6 +3620,24 @@
       2003,
       2006
      ]
+    },
+    {
+     "id": "n62_seals",
+     "title": "Worn valve seals (blue smoke) and oil leak at the alternator bracket (N62 V8)",
+     "engines": [
+      "v8"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Blue smoke when you pull away after idling"
+     ],
+     "what_to_check": [
+      "Let it idle ten minutes, then watch the exhaust as it pulls away",
+      "Ask how much oil it uses"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
     }
    ],
    "buying_tips": [],
@@ -3503,7 +3760,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -3606,6 +3863,27 @@
       2013,
       2017
      ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n47",
+      "b47",
+      "n57"
+     ]
     }
    ],
    "buying_tips": [],
@@ -3684,7 +3962,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47",
       "b57"
@@ -3813,7 +4091,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -3998,7 +4276,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47"
      ],
@@ -4380,7 +4658,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -4447,6 +4725,27 @@
      "years": [
       2016,
       2017
+     ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n47",
+      "b47",
+      "n57"
      ]
     }
    ],
@@ -4527,7 +4826,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47",
       "b57"
@@ -4747,6 +5046,24 @@
      "engines": [
       "all"
      ]
+    },
+    {
+     "id": "n62_seals",
+     "title": "Worn valve seals (blue smoke) and oil leak at the alternator bracket (N62 V8)",
+     "engines": [
+      "n62"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Blue smoke when you pull away after idling"
+     ],
+     "what_to_check": [
+      "Let it idle ten minutes, then watch the exhaust as it pulls away",
+      "Ask how much oil it uses"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
     }
    ],
    "buying_tips": [],
@@ -4865,7 +5182,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "n57"
      ],
@@ -4899,6 +5216,25 @@
      "years": [
       2013,
       2017
+     ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n57"
      ]
     }
    ],
@@ -4942,7 +5278,7 @@
     }
    ],
    "strengths": [
-    "Tall, practical, safe"
+    "Tall and practical"
    ],
    "problems": [
     {
@@ -5362,6 +5698,27 @@
       2004,
       2007
      ]
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2005,
+      2007
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [],
@@ -5536,6 +5893,65 @@
      "engines": [
       "all"
      ]
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2007,
+      2008
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
+    },
+    {
+     "id": "mb_rear_subframe",
+     "title": "Rear subframe can rust through from the inside",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2010,
+      2014
+     ],
+     "symptoms": [
+      "Knocks or loose handling at the back"
+     ],
+     "what_to_check": [
+      "Have a mechanic look at the rear subframe on a lift",
+      "In the US, ask a dealer about the longer warranty for this part"
+     ],
+     "complaint_group": "structure"
+    },
+    {
+     "id": "w204_steering_lock",
+     "title": "Electronic steering lock fails: the car won't start",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "The key goes in, but nothing happens"
+     ],
+     "what_to_check": [
+      "Start it several times, also after a break",
+      "Ask if the steering lock was replaced"
+     ],
+     "complaint_group": "electrical"
     }
    ],
    "buying_tips": [],
@@ -5666,7 +6082,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22",
       "om654"
@@ -5838,6 +6254,28 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6",
+      "v8"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2005,
+      2008
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [],
@@ -6011,6 +6449,27 @@
       2010,
       2016
      ]
+    },
+    {
+     "id": "mb_rear_subframe",
+     "title": "Rear subframe can rust through from the inside",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2010,
+      2016
+     ],
+     "symptoms": [
+      "Knocks or loose handling at the back"
+     ],
+     "what_to_check": [
+      "Have a mechanic look at the rear subframe on a lift",
+      "In the US, ask a dealer about the longer warranty for this part"
+     ],
+     "complaint_group": "structure"
     }
    ],
    "buying_tips": [],
@@ -6087,7 +6546,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "om654",
       "om656"
@@ -6256,6 +6715,28 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6",
+      "v8"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2005,
+      2008
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [],
@@ -6376,7 +6857,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22",
       "cdi30"
@@ -6502,7 +6983,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22"
      ],
@@ -6702,7 +7183,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22",
       "cdi30"
@@ -7341,10 +7822,19 @@
    "engines": [
     {
      "id": "fire10",
-     "name": "1.0 / 1.5 hybrid",
+     "name": "1.0 (100 hp)",
      "fuel": "gas",
      "years": [
       2020,
+      2026
+     ]
+    },
+    {
+     "id": "hyb15",
+     "name": "1.5 hybrid (130 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
       2026
      ]
     },
@@ -7479,7 +7969,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable",
+    "Good safety reputation, comfortable",
     "Durable 5-cylinder diesel"
    ],
    "problems": [
@@ -7650,7 +8140,7 @@
     }
    ],
    "strengths": [
-    "Very safe 7-seater",
+    "7-seater with a good safety reputation",
     "Luxurious"
    ],
    "problems": [
@@ -7707,7 +8197,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "d5"
      ],
@@ -7770,7 +8260,7 @@
     }
    ],
    "strengths": [
-    "Safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -8218,7 +8708,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b57"
      ],
@@ -8309,7 +8799,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "om608",
       "om654"
@@ -8462,7 +8952,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "om654"
      ],
@@ -8649,7 +9139,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "om654"
      ],
@@ -8730,7 +9220,7 @@
    "problems": [
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "om651",
       "om642"
@@ -8823,7 +9313,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "ecoblue"
      ],
@@ -8854,6 +9344,47 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_service"
+    },
+    {
+     "id": "ford_15_injector",
+     "title": "Fuel injector recall (1.5 EcoBoost): fire risk",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Smell of fuel"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "fuel",
+     "engines": [
+      "eb15"
+     ],
+     "years": [
+      2020,
+      2023
+     ],
+     "cars": [
+      "Escape"
+     ]
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [
@@ -8967,6 +9498,29 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_service"
+    },
+    {
+     "id": "ford_27_valve",
+     "title": "Engine valve recall (2.7/3.0 EcoBoost)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Sudden loss of power",
+      "The engine won't restart"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "eb30"
+     ],
+     "years": [
+      2021,
+      2022
+     ]
     }
    ],
    "buying_tips": [
@@ -9050,6 +9604,29 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "cam_phasers"
+    },
+    {
+     "id": "ford_27_valve",
+     "title": "Engine valve recall (2.7/3.0 EcoBoost)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Sudden loss of power",
+      "The engine won't restart"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is free"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "v6_27"
+     ],
+     "years": [
+      2021,
+      2022
+     ]
     }
    ],
    "buying_tips": [
@@ -9218,7 +9795,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -9532,7 +10109,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "ecoblue"
      ],
@@ -9567,6 +10144,23 @@
       2015,
       2017
      ]
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [
@@ -9633,7 +10227,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable"
+    "Good safety reputation, comfortable"
    ],
    "problems": [
     {
@@ -9781,7 +10375,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "v6d"
      ],
@@ -9879,7 +10473,7 @@
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "i6d"
      ],
@@ -10491,6 +11085,24 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "tdci",
+      "t25"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [
