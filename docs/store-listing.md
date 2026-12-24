@@ -62,7 +62,7 @@ ALSO
 • Short guides: tire date codes, the coin tread test, test-drive routes, paperwork
 
 PREMIUM
-Your first full inspection is free, and vehicle reports are always free. For more, choose:
+One full inspection a month is free, and vehicle reports are always free. For more, choose:
 • 30-day Car Hunt Pass: one payment, no subscription. It simply ends after 30 days.
 • Pro, yearly: for people who check many cars. Renews yearly; cancel anytime in your Apple ID settings.
 

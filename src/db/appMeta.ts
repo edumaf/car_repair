@@ -6,8 +6,8 @@ export const META = {
   onboardingDone: 'onboarding_done',
   /** '1' once the paywall was shown after the first vehicle report (CLAUDE.md §9 placements). */
   firstPaywallShown: 'first_paywall_shown',
-  /** Id of the car whose inspection is the free one (CLAUDE.md §9). */
-  freeInspectionCarId: 'free_inspection_car_id',
+  /** JSON: which cars had a free check, and in which month (core/limits.ts). */
+  freeChecks: 'free_checks',
   /** Dev-only: '1' = pretend the user has Premium (CLAUDE.md §9). */
   simulatePremium: 'dev_simulate_premium',
   /** Dev-only: API mode picked in Settings (mock / direct / live). */

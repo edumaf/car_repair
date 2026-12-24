@@ -60,7 +60,12 @@ describe('answersRepository', () => {
     const [pc] = await listPhotoChecks(db, carId);
     expect(pc).toMatchObject({ id, itemId: 'tire_tread', sample: true, decisions: { tread_low: 'confirmed' } });
     expect(pc.result.findings[0].code).toBe('tread_low');
-    expect(await countPhotoChecks(db, carId)).toBe(1);
+    // Counted from the first of the month on; a photo the AI couldn't use doesn't count.
+    expect(await countPhotoChecks(db, 5)).toBe(1);
+    expect(await countPhotoChecks(db, 6)).toBe(0);
+    const blurry = { ...RESULT, quality: { ok: false, retake_tip: 'Hold still.' } };
+    await addPhotoCheck(db, carId, 'tire_tread', 'file:///p1.jpg', blurry, true, 7);
+    expect(await countPhotoChecks(db, 5)).toBe(1);
 
     await removePhoto(db, carId, 'tire_tread', 'file:///p1.jpg');
     expect((await getAnswers(db, carId)).tire_tread.photoUris).toEqual([]);
@@ -72,7 +77,7 @@ describe('answersRepository', () => {
     await addPhotoCheck(db, carId, 'tire_tread', 'file:///p.jpg', RESULT, false);
     await deleteCar(db, carId);
     expect(await getAnswers(db, carId)).toEqual({});
-    expect(await countPhotoChecks(db, carId)).toBe(0);
+    expect(await countPhotoChecks(db, 0)).toBe(0);
   });
 
   it('keeps everything when a note, an answer and photos are saved at the same moment', async () => {

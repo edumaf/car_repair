@@ -7,7 +7,8 @@ import { Linking, Pressable, ScrollView, StyleSheet, useWindowDimensions, View }
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
-import { paywallHeadline, type PaywallPlacement } from '@/core/limits';
+import { nextFreeDay, paywallHeadline, type PaywallPlacement } from '@/core/limits';
+import { formatDate } from '@/core/region';
 import { PRIVACY_URL, TERMS_URL } from '@/core/legal';
 import { saveFlag } from '@/db/db';
 import { showAlert } from '@/design/alert';
@@ -48,20 +49,22 @@ const BENEFITS = [
   { icon: 'share-outline', text: 'Share cards without the “Free check” mark' },
 ] as const;
 
-const REASON: Record<PaywallPlacement, string | null> = {
-  first_report: null,
-  second_inspection: 'Your free inspection was used on another car.',
-  photo_limit: 'You’ve used the 10 free AI photo checks.',
-  premium_feature: 'This is a Premium feature.',
-};
+/** Why they see this page, and when the next free check is: nobody should think the free plan is over for good. */
+function reasonFor(placement: PaywallPlacement, freeCar: string | undefined): string {
+  const date = formatDate(nextFreeDay(new Date()).getTime());
+  if (placement === 'second_inspection')
+    return freeCar
+      ? tr('Free again on {date}. This month’s check: {car}.', { car: freeCar, date })
+      : tr('You’ve used this month’s free check. Free again on {date}.', { date });
+  if (placement === 'photo_limit') return tr('You’ve used this month’s 10 free AI photos. 10 new ones: {date}.', { date });
+  if (placement === 'premium_feature') return tr('This is a Premium feature.');
+  return tr('One car a month is free. Premium is for more.');
+}
 
 export default function Paywall() {
   const t = useTheme();
   const { placement = 'first_report', freeCar } = useLocalSearchParams<{ placement?: PaywallPlacement; freeCar?: string }>();
-  const reason =
-    placement === 'second_inspection' && freeCar
-      ? tr('Your free inspection is on the {car}.', { car: freeCar })
-      : REASON[placement as PaywallPlacement];
+  const reason = reasonFor(placement as PaywallPlacement, freeCar);
   const [plan, setPlan] = useState<(typeof PLANS)[number]['id']>('car_hunt_pass_30d');
   const insets = useSafeAreaInsets();
   const { height, fontScale } = useWindowDimensions();
@@ -103,7 +106,7 @@ export default function Paywall() {
         <View style={[styles.hero, { backgroundColor: t.night, paddingTop: Math.max(insets.top, space.sm) }]}>
           <View style={styles.heroTop}>
             <AppText variant="overline" tone="lane" style={{ flex: 1 }} numberOfLines={2}>
-              {reason ?? 'Used Car Check Premium'}
+              {reason}
             </AppText>
             <Pressable
               accessibilityRole="button"

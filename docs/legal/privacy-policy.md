@@ -23,7 +23,7 @@ Contact: [support email]. Last updated: [date].
 |---|---|---|---|
 | Your cars, checklist answers, notes, photos, similar listings, settings | Only on your phone (local database and app folder) | So the app works, also offline | Until you delete the car, delete all data, or remove the app |
 | An anonymous account ID (random, created on first launch) | Our backend (Supabase, [region, e.g. EU – Frankfurt]) | To count free checks and daily limits, and to know if you have Premium | Until you delete all data |
-| Daily and lifetime usage counters (number of AI photo checks, screenshot reads, VIN photo reads) | Our backend | Free limits and fair use | Until you delete all data |
+| Daily and monthly usage counters (number of AI photo checks, screenshot reads, VIN photo reads) | Our backend | Free limits and fair use | Until you delete all data |
 | A VIN, or year/make/model, when you look up a car | Our backend, which asks the U.S. National Highway Traffic Safety Administration (NHTSA) | To show decode, recalls, complaints and crash ratings | The NHTSA answer is kept by VIN for about 7 days, then deleted, **without** any link to you |
 | A photo you send for an AI check (tire, rust, dashboard, VIN plate…) | Our backend and our AI provider ([Anthropic / Google], as a processor) | To describe what is visible in the photo | Not stored by us; the AI provider may keep it briefly for abuse monitoring under its terms ([link]) |
 | Listing screenshots you choose to read | Our backend and our AI provider | To read the ad's text, price and mileage | Not stored by us; phone numbers and emails in the ad are removed from the result |

@@ -28,7 +28,8 @@ import { LIGHT_LABEL, mapDashboardLights } from '@/core/photoCheck/dashboard';
 import { INFO_FINDINGS, findingLabel } from '@/core/photoCheck/findings';
 import type { Answer, PhotoCheckType } from '@/core/types';
 import { normalizeVin, sameVin } from '@/core/vin/vin';
-import { confirmedAnswers, type AnswerRecord, type PhotoCheckRecord } from '@/db/answersRepository';
+import { confirmedAnswers, countPhotoChecks, type AnswerRecord, type PhotoCheckRecord } from '@/db/answersRepository';
+import { getDb } from '@/db/db';
 import { AnswerBar } from '@/design/components/AnswerBar';
 import type { CarRecord } from '@/db/carsRepository';
 import { errorText, showAlert } from '@/design/alert';
@@ -372,8 +373,10 @@ function ItemCard({
       const photoCheck = aiCheck && (await askAi()) ? aiCheck : null;
       const uri = await capturePhoto(source, item.id);
       if (!uri) return;
-      // Free tier: 10 AI photo checks per free inspection; the photo is always saved.
-      const allowAi = canRunPhotoCheck(premium, inspection.photoChecks.data?.length ?? 0);
+      // Free: 10 AI photo checks a month; the photo is always saved. (The server has its own count, and the last word.)
+      const now = new Date();
+      const used = premium ? 0 : await countPhotoChecks(getDb(), new Date(now.getFullYear(), now.getMonth(), 1).getTime());
+      const allowAi = canRunPhotoCheck(premium, used);
       runPhoto(uri, allowAi ? photoCheck : null);
       if (photoCheck && !allowAi) router.push({ pathname: '/paywall', params: { placement: 'photo_limit' } });
     } catch (e) {
@@ -516,7 +519,7 @@ function ItemCard({
       {failed ? (
         <AppText variant="caption" tone="stop">
           {inspection.photo.error instanceof ApiError && inspection.photo.error.code === 'quota_exceeded'
-            ? 'Photo saved. You’ve used your free AI photo checks.'
+            ? 'Photo saved. You’ve used this month’s free AI photo checks.'
             : tr('Photo saved, but the AI check failed: {error}', { error: tr(errorText(inspection.photo.error)) })}
         </AppText>
       ) : null}

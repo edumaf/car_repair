@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { track } from '@/analytics/analytics';
 import { flattenChecklist, progress } from '@/core/checklist/buildChecklist';
 import { quickEntries } from '@/core/checklist/quickCheck';
-import { canInspectFree } from '@/core/limits';
+import { freeCheck, monthOf, type FreeChecks } from '@/core/limits';
 import type { Answer } from '@/core/types';
 import { checklistForCar, knowledgeOfCar } from '@/core/verdict/carVerdict';
 import { confirmedAnswers, getAnswers } from '@/db/answersRepository';
@@ -52,15 +52,20 @@ export function useStartInspection(car: CarRecord | null | undefined) {
   const premium = usePremium();
   return async (mode: CheckMode, checked: number) => {
     if (!car) return;
-    // Free tier: one inspected car (lifetime); others need Premium (CLAUDE.md §9).
-    const freeId = await getMeta(getDb(), META.freeInspectionCarId);
-    if (!premium && !canInspectFree(freeId, car.id)) {
-      // Say which car has the free inspection, so the paywall isn't a surprise.
-      const freeCar = freeId ? await getCar(getDb(), freeId) : null;
-      router.push({ pathname: '/paywall', params: { placement: 'second_inspection', freeCar: freeCar ? carTitle(freeCar) : '' } });
-      return;
+    if (!premium) {
+      // Free: one car a month (core/limits.ts).
+      const saved = await getMeta(getDb(), META.freeChecks);
+      const used = saved ? (JSON.parse(saved) as FreeChecks) : null;
+      const now = new Date();
+      const { free, takes } = freeCheck(used, car.id, now);
+      if (!free) {
+        // Say which car had this month's, so the paywall isn't a surprise.
+        const last = await getCar(getDb(), used!.cars[used!.cars.length - 1]);
+        router.push({ pathname: '/paywall', params: { placement: 'second_inspection', freeCar: last ? carTitle(last) : '' } });
+        return;
+      }
+      if (takes) await setMeta(getDb(), META.freeChecks, JSON.stringify({ month: monthOf(now), cars: [...(used?.cars ?? []), car.id] }));
     }
-    if (!freeId && !premium) await setMeta(getDb(), META.freeInspectionCarId, car.id);
     if (checked === 0) {
       track(mode === 'quick' ? 'quick_check_started' : 'inspection_started', {});
       if (getFlags().quickFirst !== (mode === 'quick')) await saveFlag('quickFirst', mode === 'quick'); // first in line next time

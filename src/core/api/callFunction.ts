@@ -20,7 +20,9 @@ async function post(name: string, body: unknown, token: string, timeoutMs: numbe
 
 /** Maps a function's HTTP response to an ApiError (exported for tests). */
 export function errorFor(name: string, status: number, body: { error?: string } | null): ApiError {
-  if (status === 402) return new ApiError('quota_exceeded', 'You’ve used your free checks.');
+  if (status === 402) return new ApiError('quota_exceeded', 'You’ve used this month’s free checks.');
+  if (status === 429 && body?.error === 'monthly_limit')
+    return new ApiError('daily_limit', 'You’ve used this month’s 10 free VIN photos. Type or scan the VIN instead: that’s always free.');
   if (status === 429) return new ApiError('daily_limit', 'You’ve reached today’s limit. Try again tomorrow.');
   // Our functions answer 404 { error: "not_found" }; a 404 without it means the function isn't deployed.
   if (status === 404) {

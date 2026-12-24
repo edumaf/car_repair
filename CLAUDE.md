@@ -353,7 +353,8 @@ RevenueCat: verify how it reports expiry for **non-renewing** purchases. If it d
 **Free (server-enforced where it costs money):**
 - Unlimited vehicle reports (decode, recalls, complaint problem areas, ratings) — this is the hook and ASO value.
 - Pasted-text listing check (offline).
-- **1 full inspection** (checklist + up to 10 photo checks + verdict + script) — lifetime, for the first car.
+- **1 full inspection every month** (checklist + up to 10 photo checks + verdict + script), and 10 VIN photos a month. A car
+  that had its free check stays free. (Owner, 2026-12-24; it was one car, once.)
 - Learn guides.
 
 **Premium:** unlimited inspections and photo checks (fair-use cap 60/day), screenshot listing checks, price check with comps, compare, share card without the "Free check" watermark.
@@ -363,7 +364,7 @@ RevenueCat: verify how it reports expiry for **non-renewing** purchases. If it d
 - Benefit rows; **pass pre-selected** with "One payment, no subscription" badge; annual option second.
 - Trust line: *"No subscription on the pass. It simply ends after 30 days."*
 - Clear price/terms, restore, Terms + Privacy links, visible close button.
-- Placements: after the first vehicle report → when starting a second inspection, when the free photo checks run out, when tapping a Premium feature.
+- Placements: after the first vehicle report → when starting a second inspection in the same month, when the free photo checks run out, when tapping a Premium feature.
 - Local notification 2 days before the pass expires (if allowed): "Still shopping? Your pass ends in 2 days."
 
 In Expo Go purchases are mocked; add a dev-only "simulate premium" toggle.

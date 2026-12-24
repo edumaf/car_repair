@@ -2,7 +2,7 @@ import { assertEquals } from 'jsr:@std/assert@1';
 
 import { supabaseKey } from '../_shared/keys.ts';
 import { makeRevenueCatCheck, passExpiresAt, premiumFromSubscriber } from '../_shared/premium.ts';
-import { FREE_PHOTO_CHECKS_TOTAL, makeQuota, type QuotaStore } from '../_shared/quota.ts';
+import { FREE_PER_MONTH, makeQuota, PREMIUM_PER_DAY, type Check, type QuotaStore } from '../_shared/quota.ts';
 import { handleQuota } from './handler.ts';
 
 const auth = () => Promise.resolve('user-1');
@@ -17,18 +17,18 @@ function memoryStore(): QuotaStore & { free: number; today: number; deleted: str
     free: 0,
     today: 0,
     deleted: [] as string[],
-    consumePhotoCheck(_u: string, _d: string, premium: boolean) {
-      if (premium ? s.today >= 60 : s.free >= FREE_PHOTO_CHECKS_TOTAL) return Promise.resolve('limit' as const);
+    consume(_u: string, _d: string, check: Check, premium: boolean) {
+      if (check !== 'photo_checks') return Promise.resolve('ok' as const);
+      if (premium ? s.today >= PREMIUM_PER_DAY[check] : s.free >= FREE_PER_MONTH[check]) return Promise.resolve('limit' as const);
       s.today += 1;
       if (!premium) s.free += 1;
       return Promise.resolve('ok' as const);
     },
-    refundPhotoCheck(_u: string, _d: string, premium: boolean) {
+    refund(_u: string, _d: string, _c: Check, premium: boolean) {
       s.today -= 1;
       if (!premium) s.free -= 1;
       return Promise.resolve();
     },
-    consumeDaily: () => Promise.resolve('ok' as const),
     status: () => Promise.resolve({ photoChecksToday: s.today, freePhotoChecks: s.free, listingChecksToday: 0 }),
     deleteUser: (u: string) => (s.deleted.push(u), Promise.resolve()),
   };
@@ -73,7 +73,7 @@ Deno.test('RevenueCat lookup: no key → not premium; HTTP error → null (fail 
 Deno.test('status reports usage and pass expiry; free photo checks run out at 10', async () => {
   const store = memoryStore();
   const quota = makeQuota({ store, isPremium: () => Promise.resolve({ active: false, passExpiresAt: null }), log: quiet });
-  for (let i = 0; i < FREE_PHOTO_CHECKS_TOTAL; i++) assertEquals((await quota.beginPhotoCheck('user-1', '2026-12-10')).allowed, true);
+  for (let i = 0; i < FREE_PER_MONTH.photo_checks; i++) assertEquals((await quota.beginPhotoCheck('user-1', '2026-12-10')).allowed, true);
   assertEquals(await quota.beginPhotoCheck('user-1', '2026-12-10'), { allowed: false, reason: 'paywall' });
   const res = await handleQuota(post({ action: 'status', local_day: '2026-12-10' }), {
     authenticate: auth,
@@ -104,13 +104,25 @@ Deno.test('all free users together at the ceiling, or the database down: free wa
       isPremium: () => Promise.resolve({ active: premium, passExpiresAt: null }),
       log: quiet,
     });
-  const full = { consumePhotoCheck: () => Promise.resolve('busy' as const), consumeDaily: () => Promise.resolve('busy' as const) };
+  const full = { consume: () => Promise.resolve('busy' as const) };
   assertEquals(await as(false, full).beginPhotoCheck('u', '2026-12-10'), { allowed: false, reason: 'busy' });
   assertEquals(await as(false, full).beginVinRead('u', '2026-12-10'), { allowed: false, reason: 'busy' });
-  const down = { consumePhotoCheck: () => Promise.reject(new Error('42501')), consumeDaily: () => Promise.reject(new Error('42501')) };
+  const down = { consume: () => Promise.reject(new Error('42501')) };
   assertEquals(await as(false, down).beginPhotoCheck('u', '2026-12-10'), { allowed: false, reason: 'busy' });
   assertEquals((await as(true, down).beginPhotoCheck('u', '2026-12-10')).allowed, true);
   assertEquals((await as(true, down).beginListingCheck('u', '2026-12-10')).allowed, true);
+});
+
+Deno.test('at the month’s end of free checks: photos offer Premium, VIN photos say to type it', async () => {
+  const at = (premium: boolean) =>
+    makeQuota({
+      store: { ...memoryStore(), consume: () => Promise.resolve('limit' as const) },
+      isPremium: () => Promise.resolve({ active: premium, passExpiresAt: null }),
+      log: quiet,
+    });
+  assertEquals(await at(false).beginPhotoCheck('u', '2026-12-10'), { allowed: false, reason: 'paywall' });
+  assertEquals(await at(false).beginVinRead('u', '2026-12-10'), { allowed: false, reason: 'monthly_limit' });
+  assertEquals(await at(true).beginVinRead('u', '2026-12-10'), { allowed: false, reason: 'daily_limit' });
 });
 
 Deno.test('finds the project keys under the old and the new names', () => {

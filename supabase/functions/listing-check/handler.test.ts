@@ -26,7 +26,10 @@ function provider(outputs: (string | Error)[]): VisionProvider & { calls: Vision
   };
 }
 
-function gateQuota(listing: 'ok' | 'paywall' | 'daily_limit', vin: 'ok' | 'daily_limit' = 'ok'): Quota & { refunds: number } {
+function gateQuota(
+  listing: 'ok' | 'paywall' | 'daily_limit',
+  vin: 'ok' | 'daily_limit' | 'monthly_limit' = 'ok',
+): Quota & { refunds: number } {
   const q = {
     ...allowAllQuota,
     refunds: 0,
@@ -80,19 +83,23 @@ Deno.test('vin_ocr: cleans the VIN; unreadable → null', async () => {
     log: quiet,
   });
   assertEquals(await r1.json(), { vin: '1HGFC2F59JA012345'.slice(0, 17) });
+  const unreadable = gateQuota('ok');
   const r2 = await handleListingCheck(post({ mode: 'vin_ocr', images: [JPEG] }), {
     provider: provider([JSON.stringify({ vin: 'ABC' })]),
     authenticate: auth,
+    quota: unreadable,
     log: quiet,
   });
   assertEquals(await r2.json(), { vin: null });
+  assertEquals(unreadable.refunds, 1); // not charged
 });
 
-Deno.test('quota: listing screenshots are Premium (402), VIN reads have a daily cap (429)', async () => {
+Deno.test('quota: listing screenshots are Premium (402), VIN photos have a monthly one (429)', async () => {
   const deps = (q: Quota) => ({ provider: provider([]), authenticate: auth, quota: q, log: quiet });
   assertEquals((await handleListingCheck(post({ mode: 'listing', images: [JPEG] }), deps(gateQuota('paywall')))).status, 402);
   assertEquals((await handleListingCheck(post({ mode: 'listing', images: [JPEG] }), deps(gateQuota('daily_limit')))).status, 429);
-  assertEquals((await handleListingCheck(post({ mode: 'vin_ocr', images: [JPEG] }), deps(gateQuota('ok', 'daily_limit')))).status, 429);
+  const vin = await handleListingCheck(post({ mode: 'vin_ocr', images: [JPEG] }), deps(gateQuota('ok', 'monthly_limit')));
+  assertEquals([vin.status, await vin.json()], [429, { error: 'monthly_limit' }]);
 });
 
 Deno.test('retry then 502 refunds; model error refunds; bad input rejected', async () => {

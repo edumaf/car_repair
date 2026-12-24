@@ -11,15 +11,7 @@ import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.1
 
 import { supabaseKey } from './keys.ts';
 import { makeRevenueCatCheck } from './premium.ts';
-import {
-  FREE_AI_CHECKS_PER_DAY,
-  FREE_PHOTO_CHECKS_TOTAL,
-  makeQuota,
-  PREMIUM_PHOTO_CHECKS_PER_DAY,
-  type Counted,
-  type Quota,
-  type QuotaStore,
-} from './quota.ts';
+import { FREE_AI_CHECKS_PER_DAY, FREE_PER_MONTH, makeQuota, PREMIUM_PER_DAY, type Counted, type Quota, type QuotaStore } from './quota.ts';
 
 export function serviceClient(): SupabaseClient | null {
   const url = Deno.env.get('SUPABASE_URL');
@@ -34,26 +26,19 @@ function supabaseStore(db: SupabaseClient, freeTotal: number): QuotaStore {
     return data as T;
   };
   return {
-    consumePhotoCheck: (userId, day, premium) =>
-      rpc<Counted>('consume_photo_check', {
+    consume: (userId, day, check, premium) =>
+      rpc<Counted>('consume_check', {
         p_user: userId,
         p_day: day,
+        p_field: check,
         p_premium: premium,
-        p_daily_limit: PREMIUM_PHOTO_CHECKS_PER_DAY,
-        p_free_limit: FREE_PHOTO_CHECKS_TOTAL,
+        p_daily_limit: PREMIUM_PER_DAY[check],
+        p_month_limit: FREE_PER_MONTH[check],
         p_free_total: freeTotal,
       }),
-    refundPhotoCheck: async (userId, day, premium) => {
-      await rpc('refund_photo_check', { p_user: userId, p_day: day, p_premium: premium });
+    refund: async (userId, day, check, premium) => {
+      await rpc('refund_check', { p_user: userId, p_day: day, p_field: check, p_premium: premium });
     },
-    consumeDaily: (userId, day, field, limit, premium) =>
-      rpc<Counted>('consume_daily', {
-        p_user: userId,
-        p_day: day,
-        p_field: field,
-        p_limit: limit,
-        p_free_total: premium ? null : freeTotal,
-      }),
     status: async (userId, day) => {
       const rows = await rpc<{ photo_checks_today: number; free_photo_checks: number; listing_checks_today: number }[]>('usage_status', {
         p_user: userId,

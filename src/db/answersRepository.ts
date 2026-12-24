@@ -203,8 +203,11 @@ export function setDecision(db: SqlDb, photoCheckId: string, key: string, decisi
   });
 }
 
-/** Number of photo checks run for a car (free tier: 10 on the free inspection, CLAUDE.md §9). */
-export async function countPhotoChecks(db: SqlDb, carId: string): Promise<number> {
-  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM photo_checks WHERE car_id = ?', carId);
+/** AI photo checks since this moment, on every car. Like on the server, a photo the AI couldn't use doesn't count. */
+export async function countPhotoChecks(db: SqlDb, since: number): Promise<number> {
+  const row = await db.getFirstAsync<{ n: number }>(
+    "SELECT COUNT(*) AS n FROM photo_checks WHERE created_at >= ? AND json_extract(result_json, '$.result.quality.ok') = 1",
+    since,
+  );
   return row?.n ?? 0;
 }

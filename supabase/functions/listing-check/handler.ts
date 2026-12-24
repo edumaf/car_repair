@@ -1,7 +1,7 @@
 // /listing-check request handling (CLAUDE.md §7.3), separated from Deno.serve so it can be unit-tested with fakes.
 // POST { mode: "listing", images: [1–3 base64 JPEG] } → 200 { extracted_text, fields }       (Premium)
-// POST { mode: "vin_ocr", images: [1 base64 JPEG] }    → 200 { vin: string | null }          (free, daily cap)
-//   402 { error: "quota", paywall: true } | 429 { error: "daily_limit" } | 503 { error: "busy" } | 502/504
+// POST { mode: "vin_ocr", images: [1 base64 JPEG] }    → 200 { vin: string | null }          (free: 10 a month)
+//   402 { error: "quota", paywall: true } | 429 { error: "daily_limit" | "monthly_limit" } | 503 { error: "busy" } | 502/504
 import {
   cleanVin,
   LISTING_JSON_SCHEMA,
@@ -63,7 +63,7 @@ export async function handleListingCheck(req: Request, deps: ListingDeps): Promi
   if (!gate.allowed) {
     log({ mode: r.mode, error: gate.reason });
     if (gate.reason === 'busy') return json(503, { error: 'busy' });
-    return gate.reason === 'paywall' ? json(402, { error: 'quota', paywall: true }) : json(429, { error: 'daily_limit' });
+    return gate.reason === 'paywall' ? json(402, { error: 'quota', paywall: true }) : json(429, { error: gate.reason });
   }
 
   const usage: VisionUsage = { inputTokens: 0, outputTokens: 0, thinkingTokens: 0 };
@@ -109,6 +109,8 @@ export async function handleListingCheck(req: Request, deps: ListingDeps): Promi
     }
     const response =
       'extracted_text' in out.value ? postProcessListing(out.value) : { vin: cleanVin((out.value as { vin: string | null }).vin) };
+    // A photo without a readable VIN doesn't use up one of the free ones.
+    if ('vin' in response && !response.vin) await gate.refund();
     log({ ...metrics, ok: true });
     return json(200, response);
   } catch (e) {

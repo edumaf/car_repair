@@ -33,7 +33,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
 - `main` has everything up to PR edumaf/car_repair#6 (Expo update, latest SDK 58 versions, expo-doctor 20/20).
 - PR edumaf/car_repair#7 (branch `claude/happy-carson-cytxx9`): **interface pass** (see "Session 2026-12-21" below).
 - PR edumaf/car_repair#8 (branch `claude/nice-davinci-o4z8bu`, **base `claude/happy-carson-cytxx9`**): **final sweep**
-  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 11, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **1,137 Jest tests**, 28 Deno tests ·
+  (see "Session 2026-12-21, final sweep" below, incl. rounds 2 to 11, and the new parts for dealers, sellers and browsing). Quality gates: `tsc` clean · **1,140 Jest tests**, 29 Deno tests ·
   `expo lint` **0 errors, 0 warnings** · iOS bundle exports · expo-doctor 19/20
   (8 Expo packages got a patch release on 2026-12-22: run `npx expo install --fix` **after** phone test T, not before) · browser
   check EN + RO, light + dark, iPhone SE + Pro Max.
@@ -709,6 +709,11 @@ exports. Clicked through in a browser: Romanian Golf 6 VIN → engine → report
 with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufacturer code P1234.
 
 ## Decisions made
+- **Free plan = one car a month** (owner, 2026-12-24; was one car, once): every calendar month one full check with 10 AI photo
+  checks, and 10 VIN photos (was 10 a day). A car that had its free check stays free. `core/limits.ts` decides what the app
+  offers, `consume_check` in the migration counts on the server (per month for free, per day for Premium). The payment page says
+  which car had this month's check and when the next one is. Premium and prices unchanged. Why: people check a car a few times
+  a year, so a free check next month is a reason to keep the app. If it doesn't work out: `FREE_PER_MONTH` + the texts.
 
 - Plain SQL; seed/knowledge data read straight from bundled JSON (validated by tests and at dev startup).
 - Dev-only direct NHTSA mode; release builds can't use it (§2.8).

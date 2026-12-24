@@ -91,7 +91,9 @@ function PremiumCard() {
       <Row
         icon={premium ? 'checkmark-circle' : 'lock-closed-outline'}
         title={premium ? 'Premium is active' : 'Free plan'}
-        subtitle={premium ? 'Unlimited inspections and photo checks' : '1 full inspection, 10 AI photo checks, unlimited reports'}
+        subtitle={
+          premium ? 'Unlimited inspections and photo checks' : 'Every month: 1 full check and 10 AI photos. Reports are always free.'
+        }
         onPress={premium ? undefined : () => router.push({ pathname: '/paywall', params: { placement: 'premium_feature' } })}
       />
       <Divider />

@@ -159,8 +159,16 @@ it('goes from the welcome to a verdict', async () => {
   expect(JSON.parse(report).complaintsAsk).toBeUndefined();
 
   // The inspection, tapped quickly: every answer is kept.
+  // One car a month is free: this is the second one, so it waits for the next month or Premium.
   await press('Full check', 1000);
-  if (at() !== `/car/${altima}/inspect`) await go(`/car/${altima}/inspect`);
+  expect(at()).toBe('/paywall');
+  shown.getByText(/^Free again on .*This month’s check: .*Golf\.$/);
+  await press('Close', 1000);
+  const today = Date.now();
+  jest.setSystemTime(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1, 9));
+  await press('Full check', 1000);
+  expect(at()).toBe(`/car/${altima}/inspect`);
+  jest.setSystemTime(today);
   for (let n = 0; n < 24; n++) {
     await pick(n === 7 ? 'Problem' : n === 9 ? 'Not sure' : 'Looks OK', 60);
     await press('Next item', 60);
