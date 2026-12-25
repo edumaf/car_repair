@@ -130,7 +130,7 @@ First release. Scan a VIN, see recalls and known problem areas, inspect the car 
 
 ## Romanian (ro) — same structure, for the Romanian App Store page
 
-- Nume: **Rust or Trust: Verifică mașina** (30)
+- Nume: **Rust or Trust: Verifica masina** (30)
 - Subtitlu: **Inspecție, VIN și rechemări** (27)
 - Text promoțional: Nu cumpăra o rablă. Scanează VIN-ul, vezi problemele cunoscute ale modelului și verifică mașina
   pas cu pas. Primești un verdict clar.

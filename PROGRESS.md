@@ -709,7 +709,7 @@ iPhone (camera, VoiceOver, share sheet, a call in between), real purchases, the 
   ads ("bank transfer in advance", "mașina se află în depozit") had no warning.
 - **Owner's answers (2026-12-25):** no more "in 15 minutes" (welcome, garage, store text: "step by step"). **Icon: number 2** (half rusty, half
   clean), now in `assets/`. **Name:** Rust or Trust is fine, but with "car" in it so people find it by chance. ✅ Owner said yes: store name **"Rust or
-  Trust: Used Car Check"** (29 of 30 characters; Romanian page: "Rust or Trust: Verifică mașina"), "Rust or Trust" under the icon. It's
+  Trust: Used Car Check"** (29 of 30 characters; Romanian page: "Rust or Trust: Verifica masina", without diacritics, owner's choice), "Rust or Trust" under the icon. It's
   everywhere now (`src/core/appName.ts`, app.json, share card, permission texts, legal and store texts). The internal name (slug) changed too,
   so Expo Go starts with an empty garage once. Bundle ID, with the owner's accounts: suggested `com.rustortrust.app` (can't change later). Looked up again 2026-12-25: no app of that name in the US and UK stores ("rust" alone
   finds only the video game), .com and .app free. **No mechanic:** the owner knows none; open points take the careful side (section 11 of
