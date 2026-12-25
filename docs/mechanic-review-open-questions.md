@@ -1,6 +1,8 @@
 # For the mechanic: what the sources don't agree on (critics round 12, 2026-12-24)
 
-Nothing here was changed in the app's data. Please say what is right; one line per point is enough.
+**2026-12-25: the owner knows no mechanic, so the app takes the careful side for now** (`critics_2026_12.py`, section 11): a fault with weak or
+no proof for a car was taken out, one that got rarer says "occasional", unclear prices are wider or gone, and unclear codes say when to stop.
+If a mechanic ever reads this: please say what is right; one line per point is enough. The points below are as they were found.
 
 ## Models (`data/models/*.json`)
 

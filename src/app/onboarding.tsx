@@ -55,7 +55,7 @@ export default function Welcome() {
             </AppText>
           </AppText>
           <AppText variant="heading" tone="onNightMuted" maxFontSizeMultiplier={1.4}>
-            Buying or selling, check any used car in 15 minutes.
+            Buying or selling? Check any used car, step by step.
           </AppText>
         </View>
         {size < 68 ? <RoadScene hero="sedan" heroWidth={170} height={120} /> : <RoadScene hero="sedan" heroWidth={230} height={170} />}

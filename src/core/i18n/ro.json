@@ -26,7 +26,6 @@
   "Add a note": "Adaugă o notiță",
   "Add at least 3 listings with mileage for a fair range.": "Adaugă cel puțin 3 anunțuri cu kilometraj pentru un interval de preț corect.",
   "Add listing": "Adaugă anunț",
-  "Add the car you’re looking at. We’ll pull its recalls and known problem areas, then guide you through a 15-minute check.": "Adaugă mașina care te interesează. Îți arătăm rechemările și punctele slabe cunoscute, apoi te ghidăm printr-o verificare de 15 minute.",
   "Add this car’s mileage for a fair range.": "Adaugă kilometrajul acestei mașini pentru un interval de preț corect.",
   "Airbag": "Airbag",
   "Airbags": "Airbaguri",
@@ -46,7 +45,6 @@
   "Below typical": "Sub medie",
   "Body (airbags, comfort, lights)": "Caroserie (airbaguri, confort, lumini)",
   "Body structure & latches": "Caroserie și încuietori",
-  "Body text in Inter. Check any used car in 15 minutes.": "Text în Inter. Verifică orice mașină second-hand în 15 minute.",
   "Bought": "Cumpărată",
   "Brake system": "Sistem de frânare",
   "Brakes": "Frâne",
@@ -538,7 +536,6 @@
   "Add the car": "Adaugă mașina",
   "Scan the VIN or pick the make and model.": "Scanează VIN-ul sau alege marca și modelul.",
   "Walk around it": "Dă-i ocol",
-  "A 15-minute guided check, problem areas first.": "O verificare ghidată de 15 minute, întâi zonele cu probleme.",
   "Get a clear verdict": "Primești un verdict clar",
   "Likely repairs, questions for the seller and an offer.": "Reparații probabile, întrebări pentru vânzător și o ofertă.",
   "Pick make and model instead": "Alege marca și modelul",
@@ -1179,7 +1176,6 @@
   "Your list": "Lista ta",
   "Check your next car": "Verifică următoarea mașină",
   "Show the welcome again": "Arată din nou bun venit",
-  "Buying or selling, check any used car in 15 minutes.": "Cumperi sau vinzi, verifici orice mașină în 15 minute.",
   "Buying it to resell?": "O cumperi ca s-o revinzi?",
   "See the most you can pay for the profit you want": "Vezi cât poți să dai cel mult, pentru profitul pe care îl vrei",
   "Buying": "Cumpăr",
@@ -1324,5 +1320,9 @@
   "What you found, questions for the seller and what to say.": "Ce ai găsit, întrebări pentru vânzător și ce să-i spui.",
   "AI photo findings can be wrong. Not a vehicle history report. Not affiliated with NHTSA or any manufacturer.": "Ce observă AI-ul în poze poate fi greșit. Nu e un raport de istoric. Nu suntem afiliați cu NHTSA sau cu vreun producător.",
   "Data sources and licences": "Sursele datelor și licențele",
-  "Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA).": "Date despre rechemări, reclamații și evaluări: U.S. National Highway Traffic Safety Administration (NHTSA)."
+  "Recall, complaint and rating data: U.S. National Highway Traffic Safety Administration (NHTSA).": "Date despre rechemări, reclamații și evaluări: U.S. National Highway Traffic Safety Administration (NHTSA).",
+  "Buying or selling? Check any used car, step by step.": "Cumperi sau vinzi? Verifici orice mașină, pas cu pas.",
+  "Body text in Inter. Check any used car, step by step.": "Text în Inter. Verifică orice mașină second-hand, pas cu pas.",
+  "Add the car you’re looking at. We’ll pull its recalls and known problem areas, then guide you step by step.": "Adaugă mașina care te interesează. Îți arătăm rechemările și punctele slabe cunoscute, apoi te ghidăm pas cu pas.",
+  "A guided check, problem areas first.": "O verificare ghidată, întâi zonele cu probleme."
 }

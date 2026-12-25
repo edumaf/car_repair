@@ -284,7 +284,7 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "Do not ignore: a failing timing chain can destroy the engine."
+   "notes": "A failing timing chain can destroy the engine. Rattling, misfires or hard starting? Don’t drive it: have it towed."
   },
   {
    "code": "P0017",
@@ -309,7 +309,7 @@
      "repair_cost_id": "cam_phasers"
     }
    ],
-   "notes": "Do not ignore: a failing timing chain can destroy the engine."
+   "notes": "A failing timing chain can destroy the engine. Rattling, misfires or hard starting? Don’t drive it: have it towed."
   },
   {
    "code": "P0018",
@@ -334,7 +334,7 @@
      "likelihood": "possible"
     }
    ],
-   "notes": "Do not ignore: a failing timing chain can destroy the engine."
+   "notes": "A failing timing chain can destroy the engine. Rattling, misfires or hard starting? Don’t drive it: have it towed."
   },
   {
    "code": "P0019",
@@ -359,7 +359,7 @@
      "repair_cost_id": "cam_phasers"
     }
    ],
-   "notes": "Do not ignore: a failing timing chain can destroy the engine."
+   "notes": "A failing timing chain can destroy the engine. Rattling, misfires or hard starting? Don’t drive it: have it towed."
   },
   {
    "code": "P0020",
@@ -4543,8 +4543,7 @@
     },
     {
      "text": "Failing oil pump or blocked pickup",
-     "likelihood": "possible",
-     "repair_cost_id": "engine_replacement"
+     "likelihood": "possible"
     },
     {
      "text": "Worn engine bearings",
@@ -6255,8 +6254,7 @@
    "causes": [
     {
      "text": "High-voltage insulation fault (cable, inverter, A/C compressor)",
-     "likelihood": "common",
-     "repair_cost_id": "electrical_diagnosis"
+     "likelihood": "common"
     }
    ],
    "notes": "High-voltage safety fault. Do not touch orange cables; have it checked by a hybrid-trained mechanic."

@@ -31,7 +31,7 @@ export default function DesignPreview() {
       <AppText variant="display">Display · Barlow Condensed</AppText>
       <AppText variant="title">Title</AppText>
       <AppText variant="heading">Heading</AppText>
-      <AppText>Body text in Inter. Check any used car in 15 minutes.</AppText>
+      <AppText>Body text in Inter. Check any used car, step by step.</AppText>
       <AppText variant="caption" tone="muted">
         Caption, muted
       </AppText>

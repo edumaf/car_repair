@@ -29,3 +29,11 @@ it('asks in the phone’s language, with the same text everywhere', () => {
   // One name in all of them: the app's.
   for (const text of [...Object.values(en), ...Object.values(ro)] as string[]) expect(text.startsWith(expo.name)).toBe(true);
 });
+
+it('nothing promises a check in 15 minutes, and nothing says a mechanic checked our data (owner, 2026-12-25)', () => {
+  const read = (file: string) => readFileSync(file, 'utf8');
+  for (const file of ['src/app/onboarding.tsx', 'src/app/(tabs)/index.tsx', 'docs/store-listing.md'])
+    expect(read(file)).not.toMatch(/15[ -]minut/i);
+  for (const file of ['src/core/i18n/ro.json', 'data/i18n/ro.json', 'docs/store-listing.md', 'content/learn.json'])
+    expect(read(file)).not.toMatch(/(reviewed|approved|verified) by (a )?mechanic|mechanic-(reviewed|approved)/i);
+});

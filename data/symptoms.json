@@ -175,8 +175,7 @@
       },
       {
        "text": "Oil pump or engine bearing failure",
-       "likelihood": "possible",
-       "repair_cost_id": "engine_replacement"
+       "likelihood": "possible"
       },
       {
        "text": "Faulty oil pressure sensor",
@@ -200,8 +199,7 @@
       },
       {
        "text": "Worn engine or oil pump",
-       "likelihood": "possible",
-       "repair_cost_id": "engine_replacement"
+       "likelihood": "possible"
       },
       {
        "text": "Faulty sensor",
@@ -1144,8 +1142,7 @@
       {
        "text": "Wheels out of balance",
        "likelihood": "common",
-       "diy_check": "Look for missing wheel weights; have the wheels balanced",
-       "repair_cost_id": "alignment"
+       "diy_check": "Look for missing wheel weights; have the wheels balanced"
       },
       {
        "text": "Bent rim or damaged tire",
@@ -3355,8 +3352,7 @@
      "causes": [
       {
        "text": "Front wheels out of balance",
-       "likelihood": "common",
-       "repair_cost_id": "alignment"
+       "likelihood": "common"
       },
       {
        "text": "Warped front brake discs (shakes when braking)",

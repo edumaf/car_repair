@@ -2156,7 +2156,6 @@
      "id": "eb_cam_phaser",
      "title": "Cam phaser rattle at cold start (EcoBoost)",
      "engines": [
-      "eb27",
       "eb35"
      ],
      "frequency": "common",
@@ -2633,7 +2632,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -3098,7 +3097,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -3728,7 +3727,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -4626,7 +4625,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -6384,7 +6383,7 @@
      "engines": [
       "cdi30"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Oil in the engine valley, burning smell"
@@ -6844,7 +6843,7 @@
      "engines": [
       "cdi30"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Oil in the engine valley, burning smell"
@@ -9586,24 +9585,6 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_service"
-    },
-    {
-     "id": "eb_cam_phaser",
-     "title": "Cam phaser rattle at cold start (EcoBoost)",
-     "engines": [
-      "v6_27",
-      "v6_35"
-     ],
-     "frequency": "common",
-     "severity": "major",
-     "symptoms": [
-      "Rattle for a few seconds at cold start"
-     ],
-     "what_to_check": [
-      "Listen at a cold start"
-     ],
-     "complaint_group": "engine",
-     "repair_cost_id": "cam_phasers"
     },
     {
      "id": "ford_27_valve",

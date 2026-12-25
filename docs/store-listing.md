@@ -8,13 +8,13 @@ change any text. Rules that apply (CLAUDE.md §15): no "guaranteed", no "certifi
 
 | Field | Limit | Draft |
 |---|---|---|
-| Name | 30 | **Owner to choose**: *Rust or Trust* (favourite) or *Motorspect*. Not *Used Car Check* (two US apps already have it) or *Lemon Check* (taken) |
-| Subtitle | 30 | **Inspect any car in 15 minutes** (29) · alt: *VIN check, recalls, checklist* (29) |
+| Name | 30 | **Rust or Trust: Used Car Check** (29), waiting for the owner's yes; *Rust or Trust* under the icon. "Rust" alone finds only a video game, so "used car check" is in the name (then take *used car* out of the keywords: Apple counts the name too) |
+| Subtitle | 30 | **Inspection, VIN and recalls** (27) · alt: *VIN check, recalls, checklist* (29) |
 
 ## Promotional text (170, can change without a new review)
 
 Don't buy a lemon. Scan the VIN, see recalls and known problem areas, then walk around the car with a guided
-15-minute checklist and get a clear verdict.
+guided checklist and get a clear verdict.
 
 ## Description (4000)
 
@@ -117,7 +117,7 @@ Real UI with a caption bar on top. Order:
 
 1. **"Don't buy a lemon."** — the welcome screen (night road)
 2. **"Scan the VIN. See recalls and problem areas."** — vehicle report of the sample Altima (recalls + complaint bars)
-3. **"A 15-minute guided inspection"** — inspection screen with a "Known problem area" item
+3. **"A guided inspection, step by step"** — inspection screen with a "Known problem area" item
 4. **"AI points out what it sees. You decide."** — a tire photo with an AI suggestion chip
 5. **"A clear verdict, likely repairs and what to say"** — verdict screen with the traffic light and the script
 6. **"Spot scam warning signs before you go"** — listing check showing "Possible scam" with the warning signs
@@ -125,15 +125,15 @@ Real UI with a caption bar on top. Order:
 
 ## What's new (1.0)
 
-First release. Scan a VIN, see recalls and known problem areas, inspect the car in 15 minutes and get a clear verdict.
+First release. Scan a VIN, see recalls and known problem areas, inspect the car step by step and get a clear verdict.
 
 ---
 
 ## Romanian (ro) — same structure, for the Romanian App Store page
 
-- Subtitlu: **Verifică mașina în 15 minute** (26)
+- Subtitlu: **Inspecție, VIN și rechemări** (28)
 - Text promoțional: Nu cumpăra o rablă. Scanează VIN-ul, vezi problemele cunoscute ale modelului și verifică mașina
-  pas cu pas în 15 minute. Primești un verdict clar.
+  pas cu pas. Primești un verdict clar.
 - Cuvinte cheie: `masina second hand,verificare,vin,inspectie,anunt,teapa,test drive,obd,mecanic,pret,istoric`
 - Descriere: tradusă din cea de mai sus de proprietar (în loc de datele NHTSA: rechemări UE, câte pică
   la inspecția anuală și ce pică, crash-test unde există).

@@ -706,8 +706,13 @@ iPhone (camera, VoiceOver, share sheet, a call in between), real purchases, the 
   "de" from 20 up (`{total:de}` in a translation); British papers and MOT (a V5C has no mileage), American words on the selling plan; the
   longest warnings are half as long. No promises: safety praise is gone from the model pages, "usually free" for recalls (US law covers about 15
   years), Premium says "up to 60 AI photos a day", our ad says "my own check, not a mechanic's". A fuel leak has no home check. Two plain scam
-  ads ("bank transfer in advance", "mașina se află în depozit") had no warning. **For the owner to decide:** the slogan "in 15 minutes" (the full
-  check has 56 points; the quick one fits).
+  ads ("bank transfer in advance", "mașina se află în depozit") had no warning.
+- **Owner's answers (2026-12-25):** no more "in 15 minutes" (welcome, garage, store text: "step by step"). **Icon: number 2** (half rusty, half
+  clean), now in `assets/`. **Name:** Rust or Trust is fine, but with "car" in it so people find it by chance. Suggested: store name **"Rust or
+  Trust: Used Car Check"** (29 of 30 characters), "Rust or Trust" under the icon; waiting for the owner's yes, then put it everywhere (app.json,
+  welcome, share card, texts, legal pages; bundle ID with it). Looked up again 2026-12-25: no app of that name in the US and UK stores ("rust" alone
+  finds only the video game), .com and .app free. **No mechanic:** the owner knows none; open points take the careful side (section 11 of
+  `critics_2026_12.py`), and no text may say a mechanic checked the data.
 - **Slow server:** after 8 seconds the VIN lookup offers "Pick make and model instead" (it could spin for a minute).
 - **For the RevenueCat step:** after "Delete all my data" the pass belongs to the old anonymous account: say so there, and make "Restore
   purchases" bring it back. Also switch on Apple's server notifications in RevenueCat, or a refunded pass keeps working (README "Backend").
@@ -826,8 +831,8 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 3. **RevenueCat + App Store Connect**: products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99),
    trial yes/no; Apple Developer account in good standing.
 4. **Expo account** (for EAS builds) → dev build on the iPhone.
-5. **App name + bundle ID** (§18.1); options from the 2026-12-22 search are under "Round 7" above; favourite: **Rust or Trust**.
-   **App icon:** choose one of the 4 in `docs/icon-options/`.
+5. **App name + bundle ID** (§18.1): **Rust or Trust: Used Car Check**, waiting for the owner's yes.
+   **App icon:** ✅ number 2 (2026-12-25).
 6. **Privacy policy + terms**: fill in the [brackets] in `docs/legal/*.md`, have them checked, publish them (e.g. GitHub
    Pages), send me the URLs + a **support email**.
 7. **PostHog** (optional): EU project key, if you want analytics at launch.

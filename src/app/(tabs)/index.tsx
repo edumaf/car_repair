@@ -501,7 +501,7 @@ export default function GarageScreen() {
         <AppText tone="onNightMuted">
           {side === 'sell'
             ? 'Add your car. We’ll show you what to sort first, the papers you need and what buyers will ask.'
-            : 'Add the car you’re looking at. We’ll pull its recalls and known problem areas, then guide you through a 15-minute check.'}
+            : 'Add the car you’re looking at. We’ll pull its recalls and known problem areas, then guide you step by step.'}
         </AppText>
         <RoadScene hero="hatchback" heroWidth={170} height={128} />
         <Button
@@ -536,7 +536,7 @@ export default function GarageScreen() {
 
 const STEPS = [
   { title: 'Add the car', text: 'Scan the VIN or pick the make and model.' },
-  { title: 'Walk around it', text: 'A 15-minute guided check, problem areas first.' },
+  { title: 'Walk around it', text: 'A guided check, problem areas first.' },
   { title: 'Get a clear verdict', text: tk('Likely repairs, questions for the seller and an offer.') },
 ];
 /** Repair prices, and the offer made from them, exist only for the US. */

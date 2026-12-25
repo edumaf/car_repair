@@ -1,5 +1,5 @@
 // "About this model" (CLAUDE.md §20.2): strengths, commonly reported problems for the car's engine and year, buying
-// tips. Data from data/models/*.json (AI-drafted, mechanic-reviewed); never a diagnosis of this particular car.
+// tips. Data from data/models/*.json (AI-drafted, checked against public sources, not by a mechanic); never a diagnosis of this particular car.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { makeModel } from '@/core/models/carName';
 import { useState } from 'react';

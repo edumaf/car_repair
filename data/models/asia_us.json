@@ -411,7 +411,7 @@
       "vvti16",
       "t12"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Judder pulling away",
@@ -815,7 +815,7 @@
      "engines": [
       "vvti10"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Judder pulling away",
@@ -1128,7 +1128,7 @@
      "engines": [
       "petrol"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Judder pulling away",
@@ -4435,7 +4435,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "qr25",
+      "dci16"
      ],
      "frequency": "common",
      "severity": "major",

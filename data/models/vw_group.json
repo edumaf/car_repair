@@ -450,7 +450,7 @@
     }
    ],
    "buying_tips": [
-    "The 1.6 MPI and 1.9 TDI are the simplest, most durable choices"
+    "The 1.6 MPI and 1.9 TDI are the simplest choices"
    ],
    "vin": {
     "wmi": [
@@ -3369,7 +3369,7 @@
    ],
    "strengths": [
     "Very practical family car, 7 seats available",
-    "Durable 1.9 TDI"
+    "Simple 1.9 TDI"
    ],
    "problems": [
     {
@@ -5342,7 +5342,7 @@
     }
    ],
    "buying_tips": [
-    "1.6 MPI and 1.9 TDI are the most robust; check chain history on TSI petrols"
+    "1.6 MPI and 1.9 TDI are the simplest; check chain history on TSI petrols"
    ],
    "vin": {
     "wmi": [
@@ -5512,26 +5512,6 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
-    },
-    {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
     },
     {
      "id": "dual_mass_flywheel",
@@ -7824,26 +7804,6 @@
      "repair_cost_id": "dpf_clean"
     },
     {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
-    },
-    {
      "id": "dual_mass_flywheel",
      "title": "Dual-mass flywheel wear (manual gearbox)",
      "engines": [
@@ -9111,26 +9071,6 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
-    },
-    {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
     },
     {
      "id": "haldex_awd",

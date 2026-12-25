@@ -1,32 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2F7BF5"/>
-      <stop offset="1" stop-color="#1449B8"/>
-    </linearGradient>
-  </defs>
-  <rect width="1024" height="1024" fill="url(#bg)"/>
-  <!-- car, front view -->
-  <g fill="#FFFFFF">
-    <!-- roof + windshield frame -->
-    <path d="M330 300 Q345 262 385 262 H639 Q679 262 694 300 L742 440 H282 Z"/>
-    <!-- body -->
-    <rect x="220" y="420" width="584" height="230" rx="70"/>
-    <!-- mirrors -->
-    <rect x="186" y="430" width="70" height="42" rx="21"/>
-    <rect x="768" y="430" width="70" height="42" rx="21"/>
-    <!-- wheels -->
-    <rect x="262" y="620" width="120" height="120" rx="34"/>
-    <rect x="642" y="620" width="120" height="120" rx="34"/>
-  </g>
-  <!-- windshield -->
-  <path d="M368 312 Q376 296 398 296 H626 Q648 296 656 312 L690 412 H334 Z" fill="#1D5FD6"/>
-  <!-- headlights -->
-  <circle cx="318" cy="520" r="42" fill="#1D5FD6"/>
-  <circle cx="706" cy="520" r="42" fill="#1D5FD6"/>
-  <!-- grille -->
-  <rect x="420" y="540" width="184" height="30" rx="15" fill="#1D5FD6"/>
-  <!-- check badge -->
-  <circle cx="742" cy="738" r="150" fill="#16A34A" stroke="#FFFFFF" stroke-width="28"/>
-  <path d="M672 740 L725 793 L820 690" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="l"><rect width="512" height="1024"/></clipPath><clipPath id="r"><rect x="512" width="512" height="1024"/></clipPath></defs><rect width="1024" height="1024" fill="#0E1A2B"/><g transform="translate(512 512) scale(1.04) translate(-512 -541)"><g clip-path="url(#l)"><g fill="#D9521E">
+<path fill-rule="evenodd" d="M236 520 L312 302 Q334 240 400 240 H624 Q690 240 712 302 L788 520 Z M336 484 H688 L638 340 Q630 316 604 316 H420 Q394 316 386 340 Z"/>
+<rect x="110" y="404" width="128" height="64" rx="32"/><rect x="786" y="404" width="128" height="64" rx="32"/>
+<path d="M250 484 H774 Q862 484 862 572 V700 Q862 742 820 742 H204 Q162 742 162 700 V572 Q162 484 250 484 Z"/>
+<rect x="196" y="690" width="150" height="152" rx="44"/><rect x="678" y="690" width="150" height="152" rx="44"/></g><g fill="#8F3410"><path d="M162 700 V612 Q186 596 204 622 Q222 650 250 636 Q286 622 296 660 Q306 700 346 690 Q392 680 400 716 Q404 742 380 742 H204 Q162 742 162 700 Z"/><path d="M196 700 H346 V742 Q318 730 300 752 Q280 776 250 758 Q222 744 196 768 Z"/><path d="M300 484 Q318 512 350 504 Q384 494 402 512 Q424 520 436 484 Z"/><path d="M258 458 L284 382 Q306 396 298 424 Q292 446 270 452 Z"/></g></g><g clip-path="url(#r)"><g fill="#F7F6F2">
+<path fill-rule="evenodd" d="M236 520 L312 302 Q334 240 400 240 H624 Q690 240 712 302 L788 520 Z M336 484 H688 L638 340 Q630 316 604 316 H420 Q394 316 386 340 Z"/>
+<rect x="110" y="404" width="128" height="64" rx="32"/><rect x="786" y="404" width="128" height="64" rx="32"/>
+<path d="M250 484 H774 Q862 484 862 572 V700 Q862 742 820 742 H204 Q162 742 162 700 V572 Q162 484 250 484 Z"/>
+<rect x="196" y="690" width="150" height="152" rx="44"/><rect x="678" y="690" width="150" height="152" rx="44"/></g></g><rect x="503" y="200" width="18" height="600" fill="#0E1A2B"/><g stroke="#0E1A2B" stroke-width="42" stroke-linecap="round"><path d="M254 566 L338 650 M338 566 L254 650"/></g><circle cx="728" cy="608" r="64" fill="#FFC83D"/></g></svg>

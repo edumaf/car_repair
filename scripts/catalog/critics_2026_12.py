@@ -392,6 +392,33 @@ put("jeep_wrangler_jk", {"id": "jk36_head", "title": tr("Left cylinder head faul
                          "symptoms": [tr("Ticking and a misfire", "Ticăit și rateuri")], "what_to_check": [tr("Ask if the left cylinder head was replaced", "Întreabă dacă s-a schimbat chiulasa stângă")],
                          "complaint_group": "engine", "years": [2012, 2013]})
 
+# ---- 11. The owner knows no mechanic (2026-12-25), so where the sources disagree the page takes the careful side: a fault with
+# weak or no proof for these cars goes, one that got rarer says "occasional", and nothing is called the most durable.
+def rarer(pid, fid):
+    fault(pid, fid)["frequency"] = "occasional"
+
+
+for pid in ("bmw_1_f20", "bmw_3_f30", "bmw_5_f10", "bmw_x3_f25", "bmw_4_series_f32_f33_f36_c", "bmw_2_series_f22_f23_c", "bmw_5_series_gt_f07_c"):
+    rarer(pid, "n47_timing_chain")  # the worst were built up to 2009-2011
+for pid in ("mb_e_w212", "mb_ml_w166", "mb_cls_c218_c", "mb_s_class_w222_c"):
+    rarer(pid, "om642_oil_cooler")  # better seals from about 2010
+for pid in ("toyota_corolla_e170", "toyota_yaris_xp130", "toyota_rav4_xa40"):
+    rarer(pid, "cvt_judder")  # mostly old fluid
+for pid in ("skoda_octavia_3", "seat_leon_3", "audi_a3_8v"):
+    drop(pid, "ea189_recall")  # lists differ on the first cars; a dealer's VIN check still finds any open recall
+fault("ford_f150_13", "eb_cam_phaser")["engines"] = ["eb35"]  # Ford's programs 21B10 and 21N03: the 3.5 of 2017-2020 only
+drop("ford_f150_14", "eb_cam_phaser")
+fault("nissan_rogue_t32", "cvt_judder")["engines"] = ["qr25", "dci16"]  # 1.3 DIG-T: dual clutch (uk.nissannews.com, auto-data.net 36772)
+CALMER = {
+    "vw_golf_mk5": ("The 1.6 MPI and 1.9 TDI are the simplest, most durable choices", tr("The 1.6 MPI and 1.9 TDI are the simplest choices", "1.6 MPI și 1.9 TDI sunt alegerile cele mai simple")),
+    "skoda_octavia_2": ("1.6 MPI and 1.9 TDI are the most robust; check chain history on TSI petrols",
+                        tr("1.6 MPI and 1.9 TDI are the simplest; check chain history on TSI petrols", "1.6 MPI și 1.9 TDI sunt cele mai simple; la TSI pe benzină verifică istoricul lanțului")),
+    "vw_touran_1": ("Durable 1.9 TDI", tr("Simple 1.9 TDI", "1.9 TDI simplu")),
+}
+for pid, (old, new) in CALMER.items():
+    for key in ("strengths", "buying_tips"):
+        P[pid][key] = [new if x == old else x for x in P[pid][key]]
+
 # No price is an absent key, as everywhere else.
 for m in P.values():
     for p in m["problems"]:
@@ -403,7 +430,7 @@ for f, d in files.items():
         out.write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
 # Texts nothing uses any more.
 used = json.dumps([files, *(json.load(open(f, encoding="utf8")) for f in glob.glob("data/*.json") if "catalog" not in f)], ensure_ascii=False)
-for old in [*WORDS, *TEXTS, "Rotary gear shifter / shift-to-park recall", "Check clutch bite and load area", "Check clutch bite and the load area", "Worn clutch, tired suspension",
+for old in [*WORDS, *TEXTS, *(old for old, _ in CALMER.values()), "Rotary gear shifter / shift-to-park recall", "Check clutch bite and load area", "Check clutch bite and the load area", "Worn clutch, tired suspension",
             "Check steering parts for play; test drive at 70-100 km/h", "AdBlue (DEF) system faults", "Ignition coil and lock barrel faults"]:
     if json.dumps(old, ensure_ascii=False) not in used:
         ro.pop(old, None)

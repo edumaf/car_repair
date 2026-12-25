@@ -16672,7 +16672,7 @@
     {
      "id": "n47_timing_chain",
      "title": "Timing chain wear at the back of the engine (N47 2.0 diesel)",
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -16798,7 +16798,7 @@
     {
      "id": "n47_timing_chain",
      "title": "Timing chain wear at the back of the engine (N47 2.0 diesel)",
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -16904,7 +16904,7 @@
     {
      "id": "n47_timing_chain",
      "title": "Timing chain wear at the back of the engine (N47 2.0 diesel)",
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -20371,7 +20371,7 @@
     {
      "id": "om642_oil_cooler",
      "title": "Oil cooler seal leaks (V6 3.0 CDI)",
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Oil in the engine valley, burning smell"
@@ -40889,7 +40889,7 @@
     {
      "id": "om642_oil_cooler",
      "title": "Oil cooler seal leaks (V6 3.0 CDI)",
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Oil in the engine valley, burning smell"
