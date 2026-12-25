@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Used Car Check",
-    "slug": "used-car-check",
+    "name": "Rust or Trust",
+    "slug": "rust-or-trust",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "usedcarcheck",
+    "scheme": "rustortrust",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png",
@@ -14,7 +14,7 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "NSPhotoLibraryAddUsageDescription": "Used Car Check saves your share card to your photos when you choose Save Image."
+        "NSPhotoLibraryAddUsageDescription": "Rust or Trust saves your share card to your photos when you choose Save Image."
       }
     },
     "android": {
@@ -52,7 +52,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Used Car Check uses the camera to scan VINs and photograph the car you're inspecting.",
+          "cameraPermission": "Rust or Trust uses the camera to scan VINs and photograph the car you're inspecting.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -60,8 +60,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Used Car Check opens your photos so you can add listing screenshots and photos of the car.",
-          "cameraPermission": "Used Car Check uses the camera to scan VINs and photograph the car you're inspecting.",
+          "photosPermission": "Rust or Trust opens your photos so you can add listing screenshots and photos of the car.",
+          "cameraPermission": "Rust or Trust uses the camera to scan VINs and photograph the car you're inspecting.",
           "microphonePermission": false
         }
       ],

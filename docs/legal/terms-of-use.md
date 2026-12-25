@@ -4,12 +4,12 @@
 > next to the privacy policy. Apple's standard licence (EULA) also applies; these terms add what is specific to this
 > app. Romanian users: publish a Romanian version too.
 
-**Used Car Check** — provided by [Owner's legal name or company], [country]. Contact: [support email].
+**Rust or Trust** — provided by [Owner's legal name or company], [country]. Contact: [support email].
 Last updated: [date].
 
 ## 1. What the app is — and isn't
 
-Used Car Check is a **guided self-check**. It helps you look at a used car, ask the right questions and decide whether
+Rust or Trust is a **guided self-check**. It helps you look at a used car, ask the right questions and decide whether
 to get it inspected. It is **not** a professional inspection, a mechanical diagnosis, a vehicle history report, a
 valuation or legal or financial advice. A verdict such as "Looks good so far" only means you didn't find problems in
 the checks you did. **Always get a pre-purchase inspection by an independent mechanic before you pay.**

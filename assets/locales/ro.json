@@ -1,7 +1,7 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Used Car Check folosește camera ca să scaneze VIN-ul și să fotografieze mașina pe care o verifici.",
-    "NSPhotoLibraryUsageDescription": "Used Car Check îți deschide pozele ca să adaugi capturi din anunțuri și poze cu mașina.",
-    "NSPhotoLibraryAddUsageDescription": "Used Car Check salvează cardul în pozele tale când alegi Salvează imaginea."
+    "NSCameraUsageDescription": "Rust or Trust folosește camera ca să scaneze VIN-ul și să fotografieze mașina pe care o verifici.",
+    "NSPhotoLibraryUsageDescription": "Rust or Trust îți deschide pozele ca să adaugi capturi din anunțuri și poze cu mașina.",
+    "NSPhotoLibraryAddUsageDescription": "Rust or Trust salvează cardul în pozele tale când alegi Salvează imaginea."
   }
 }

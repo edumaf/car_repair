@@ -1,4 +1,4 @@
--- Used Car Check backend tables (CLAUDE.md §5.3, §9, §10). Safe to run more than once.
+-- Rust or Trust backend tables (CLAUDE.md §5.3, §9, §10). Safe to run more than once.
 -- Run once: Supabase dashboard → SQL Editor → New query → paste this whole file → Run.
 --
 -- Only the Edge Functions (service role) read and write these tables. Row Level Security is on with no policies

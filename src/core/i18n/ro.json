@@ -453,7 +453,6 @@
   "Unknown component": "Componentă necunoscută",
   "Unusually clean engine bay": "Motor neobișnuit de curat",
   "Urgent": "Urgent",
-  "Used Car Check": "Used Car Check",
   "Used car check": "Verificare mașină second-hand",
   "Usually OK for short, gentle trips. Book a mechanic in the next days.": "De obicei e OK pentru drumuri scurte și liniștite. Programează-te la mecanic în zilele următoare.",
   "Usually OK to drive": "De obicei poți conduce",
@@ -580,7 +579,6 @@
   "Which screens and buttons are used. Never VINs, prices, text or photos.": "Ce ecrane și butoane sunt folosite. Niciodată VIN-uri, prețuri, text sau poze.",
   "Look up an error code, or answer a few questions about what the car is doing.": "Caută un cod de eroare sau răspunde la câteva întrebări despre ce face mașina.",
   "No code matches. Type the code exactly as the reader shows it (e.g. P0420), or describe the problem below.": "Niciun cod nu se potrivește. Scrie codul exact cum îl arată testerul (de ex. P0420) sau descrie problema mai jos.",
-  "Used Car Check Premium": "Used Car Check Premium",
   "now": "prezent",
   "Asking {price}": "Cere {price}",
   "mileage ?": "kilometraj ?",
@@ -1324,5 +1322,6 @@
   "Buying or selling? Check any used car, step by step.": "Cumperi sau vinzi? Verifici orice mașină, pas cu pas.",
   "Body text in Inter. Check any used car, step by step.": "Text în Inter. Verifică orice mașină second-hand, pas cu pas.",
   "Add the car you’re looking at. We’ll pull its recalls and known problem areas, then guide you step by step.": "Adaugă mașina care te interesează. Îți arătăm rechemările și punctele slabe cunoscute, apoi te ghidăm pas cu pas.",
-  "A guided check, problem areas first.": "O verificare ghidată, întâi zonele cu probleme."
+  "A guided check, problem areas first.": "O verificare ghidată, întâi zonele cu probleme.",
+  "Rust or Trust": "Rust or Trust"
 }

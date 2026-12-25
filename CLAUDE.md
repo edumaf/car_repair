@@ -1,4 +1,4 @@
-# Used Car Check — Build Brief for Claude Code (Expo / React Native)
+# Rust or Trust: Used Car Check — Build Brief for Claude Code (Expo / React Native)
 
 > **Progress log:** read [`PROGRESS.md`](./PROGRESS.md) before starting any work — it records what is done, decisions already made, what the owner still owes, and the next steps. Update it at the end of every milestone or session, in the same PR.
 
@@ -11,7 +11,7 @@
 >
 > **The owner already shipped one app with this stack** ("Crystal Check": Expo + Supabase + RevenueCat + a vision LLM). If the owner gives you the path to that project, **reuse its infrastructure modules** (Supabase client/auth, image resize pipeline, quota function, RevenueCat wiring, share-card renderer, analytics wrapper) — but **never its UI, design tokens, copy or screen layouts**. This app must look and feel like a different product (App Store guideline 4.3).
 >
-> "Used Car Check" is a working name. Final name, bundle ID and store listing come from the owner (§18).
+> **Name (owner, 2026-12-25): Rust or Trust**; "Rust or Trust: Used Car Check" in the App Store. "Used Car Check" below was the working name. Bundle ID and store listing come from the owner (§18).
 
 ---
 

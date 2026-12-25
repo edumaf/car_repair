@@ -1,6 +1,8 @@
 // What only shows in a store build: Expo Go has its own permission texts, so a missing one never fails on the owner's phone.
 import { readFileSync } from 'node:fs';
 
+import { APP_NAME } from './appName';
+
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const { expo } = json('app.json');
 const optionsOf = (plugin: string) => expo.plugins.find((p: unknown) => Array.isArray(p) && p[0] === plugin)?.[1] ?? {};
@@ -36,4 +38,11 @@ it('nothing promises a check in 15 minutes, and nothing says a mechanic checked 
     expect(read(file)).not.toMatch(/15[ -]minut/i);
   for (const file of ['src/core/i18n/ro.json', 'data/i18n/ro.json', 'docs/store-listing.md', 'content/learn.json'])
     expect(read(file)).not.toMatch(/(reviewed|approved|verified) by (a )?mechanic|mechanic-(reviewed|approved)/i);
+});
+
+it('has one name everywhere: under the icon, in the app, in the permission questions', () => {
+  expect(expo.name).toBe(APP_NAME);
+  for (const lang of ['en', 'ro'])
+    for (const text of Object.values(json(`assets/locales/${lang}.json`).ios)) expect(text).toMatch(/^Rust or Trust /);
+  expect(readFileSync('app.json', 'utf8')).not.toMatch(/used.?car.?check/i);
 });

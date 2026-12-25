@@ -199,7 +199,7 @@ async function start(
             if (/^[·,.)]/.test(txt)) out.push(['DOT', txt]);
             if (
               L.ro &&
-              !/^Used Car Check/.test(txt) &&
+              !/^Rust or Trust/.test(txt) &&
               !/INPUT|TEXTAREA/.test(e.tagName) &&
               /\b(the|and|your|with|from|this|for|check|not|you)\b/i.test(txt)
             )

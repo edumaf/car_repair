@@ -12,6 +12,7 @@ import { captureRef } from 'react-native-view-shot';
 import { ApiError } from '@/core/api/types';
 import { getModel } from '@/core/data/knowledge';
 import { CarMissing } from '@/features/car/CarMissing';
+import { APP_NAME } from '@/core/appName';
 import { tr } from '@/core/i18n/i18n';
 import { showRepairCosts } from '@/core/region';
 import { shareFacts } from '@/core/share/shareFacts';
@@ -150,8 +151,8 @@ export default function ShareCard() {
               <AppText variant="caption" maxFontSizeMultiplier={1} style={{ color: t.onNightMuted }} align="center">
                 Guided self-check, not a professional inspection.
               </AppText>
-              <AppText variant="label" maxFontSizeMultiplier={1} style={{ color: t.lane }} align="center">
-                Used Car Check
+              <AppText variant="label" maxFontSizeMultiplier={1} style={{ color: t.lane }} align="center" raw>
+                {APP_NAME}
               </AppText>
             </View>
           </View>

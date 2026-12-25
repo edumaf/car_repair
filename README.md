@@ -1,4 +1,4 @@
-# Used Car Check
+# Rust or Trust: Used Car Check
 
 An iPhone app (Expo / React Native) that helps people avoid buying a bad used car. See [`CLAUDE.md`](./CLAUDE.md) for the
 full brief and [`PROGRESS.md`](./PROGRESS.md) for where the project stands.

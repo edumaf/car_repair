@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { track } from '@/analytics/analytics';
+import { APP_NAME } from '@/core/appName';
 import { tr } from '@/core/i18n/i18n';
 import { saveFlag } from '@/db/db';
 import { AppText } from '@/design/components/AppText';
@@ -43,8 +44,8 @@ export default function Welcome() {
       <SafeAreaView style={styles.root}>
         <View style={styles.brandRow}>
           <View style={[styles.brandDot, { backgroundColor: t.lane }]} />
-          <AppText variant="overline" tone="onNightMuted">
-            Used Car Check
+          <AppText variant="overline" tone="onNightMuted" raw>
+            {APP_NAME}
           </AppText>
         </View>
         <View style={styles.welcomeText}>

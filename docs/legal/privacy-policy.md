@@ -5,7 +5,7 @@
 > (for example a GitHub Pages site or Notion page). Apple needs that URL in App Store Connect and in the app.
 > Romanian users: publish a Romanian version too.
 
-**Used Car Check** ("the app", "we") — [Owner's legal name or company], [address], [country].
+**Rust or Trust** ("the app", "we") — [Owner's legal name or company], [address], [country].
 Contact: [support email]. Last updated: [date].
 
 ## The short version

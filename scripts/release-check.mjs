@@ -12,7 +12,7 @@ const url = (v) => /^https:\/\/[^\s/]+\.[^\s]+$/.test(v ?? '');
 const drafts = readdirSync('docs/legal').filter((f) => /\[(?!x\])[^\]\n]+\](?!\()|DRAFT/.test(readFileSync(`docs/legal/${f}`, 'utf8')));
 
 const checks = [
-  ['App name chosen (app.json, "name")', expo.name !== 'Used Car Check'],
+  ['App name (app.json, "name")', expo.name === 'Rust or Trust'],
   ['Bundle ID (app.json, ios.bundleIdentifier)', /^[\w-]+(\.[\w-]+)+$/.test(expo.ios?.bundleIdentifier ?? '')],
   ['Expo project linked (eas init)', !!expo.extra?.eas?.projectId],
   ['Server address (EXPO_PUBLIC_SUPABASE_URL)', url(env.EXPO_PUBLIC_SUPABASE_URL)],

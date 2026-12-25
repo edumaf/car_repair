@@ -1,4 +1,4 @@
-# Used Car Check — Progress log
+# Rust or Trust (working name: Used Car Check) — Progress log
 
 > **For every new chat / Claude session:** read `CLAUDE.md` (the brief) and then this file before doing anything.
 > Update this file at the end of every milestone or work session (what was done, what's next, open owner actions),
@@ -39,7 +39,7 @@ edumaf/car_repair#8, stacked on #7, waiting for the owner's phone test T). 2026-
   check EN + RO, light + dark, iPhone SE + Pro Max.
 - **Next: owner phone test T** (covers #7 and #8 together, below). Then **merge #7 first**, then change #8's base to
   `main` (GitHub: Edit next to the PR title → base `main`) and merge #8.
-- **App name and icon: owner to choose** (name search in round 7, 4 icons in round 8). Then the **share card** (nicer + the app name), then
+- **App name and icon: ✅ chosen 2026-12-25** (Rust or Trust; icon 2). Then the **share card** (nicer + the app name), then
   the owner's accounts.
 - **After any package update:** restart with `npx expo start --clear` and fully close Expo Go on the phone. On
   2026-12-20 all pictures vanished after the Expo update until the owner did that (stale cache, not an app bug).
@@ -708,9 +708,10 @@ iPhone (camera, VoiceOver, share sheet, a call in between), real purchases, the 
   years), Premium says "up to 60 AI photos a day", our ad says "my own check, not a mechanic's". A fuel leak has no home check. Two plain scam
   ads ("bank transfer in advance", "mașina se află în depozit") had no warning.
 - **Owner's answers (2026-12-25):** no more "in 15 minutes" (welcome, garage, store text: "step by step"). **Icon: number 2** (half rusty, half
-  clean), now in `assets/`. **Name:** Rust or Trust is fine, but with "car" in it so people find it by chance. Suggested: store name **"Rust or
-  Trust: Used Car Check"** (29 of 30 characters), "Rust or Trust" under the icon; waiting for the owner's yes, then put it everywhere (app.json,
-  welcome, share card, texts, legal pages; bundle ID with it). Looked up again 2026-12-25: no app of that name in the US and UK stores ("rust" alone
+  clean), now in `assets/`. **Name:** Rust or Trust is fine, but with "car" in it so people find it by chance. ✅ Owner said yes: store name **"Rust or
+  Trust: Used Car Check"** (29 of 30 characters; Romanian page: "Rust or Trust: Verifică mașina"), "Rust or Trust" under the icon. It's
+  everywhere now (`src/core/appName.ts`, app.json, share card, permission texts, legal and store texts). The internal name (slug) changed too,
+  so Expo Go starts with an empty garage once. Bundle ID, with the owner's accounts: suggested `com.rustortrust.app` (can't change later). Looked up again 2026-12-25: no app of that name in the US and UK stores ("rust" alone
   finds only the video game), .com and .app free. **No mechanic:** the owner knows none; open points take the careful side (section 11 of
   `critics_2026_12.py`), and no text may say a mechanic checked the data.
 - **Slow server:** after 8 seconds the VIN lookup offers "Pick make and model instead" (it could spin for a minute).
@@ -831,7 +832,7 @@ with "Known for this model" → Diagnose: P0301, "shakes at idle" flow, manufact
 3. **RevenueCat + App Store Connect**: products `car_hunt_pass_30d` ($14.99 non-renewing) and `pro_annual` ($39.99),
    trial yes/no; Apple Developer account in good standing.
 4. **Expo account** (for EAS builds) → dev build on the iPhone.
-5. **App name + bundle ID** (§18.1): **Rust or Trust: Used Car Check**, waiting for the owner's yes.
+5. **App name:** ✅ Rust or Trust. **Bundle ID** (§18.1): with the Apple account, suggested `com.rustortrust.app`.
    **App icon:** ✅ number 2 (2026-12-25).
 6. **Privacy policy + terms**: fill in the [brackets] in `docs/legal/*.md`, have them checked, publish them (e.g. GitHub
    Pages), send me the URLs + a **support email**.
@@ -946,7 +947,7 @@ Expo Go fully on the phone and scan the QR code.
    h. Diagnose → type what you'd say, e.g. `masina nu porneste` or `scartaie la frane` → the right symptom is first.
    i. **New on 2026-12-24:** in an inspection tap **Problem** twice, quickly → it stays chosen. Turn on airplane mode, take a photo of a check →
       it says the AI hasn't looked at it yet; airplane mode off → **Check with AI now**.
-   j. A checked car → verdict → **Share card** → **Post 4:5** → everything is on the picture, down to "Used Car Check" at the bottom.
+   j. A checked car → verdict → **Share card** → **Post 4:5** → everything is on the picture, down to "Rust or Trust" at the bottom.
 1. **Garage:** "Your list" on Buying, "Your cars" on Selling (no capitals anywhere except the welcome screen). The car you last
    answered checks on is first. The yellow **Continue** button reopens it; its card shows the gauge without a second
    "Continue". With Premium off, **Compare cars** shows a lock.

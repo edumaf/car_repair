@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Linking, Platform, Switch, View } from 'react-native';
 
 import { quotaClient } from '@/core/api/clients';
+import { APP_NAME } from '@/core/appName';
 import { availableModes, getApiMode, onApiModeChange, type ApiMode } from '@/core/api/mode';
 import { signOutLocal } from '@/core/api/supabase';
 import { MANAGE_SUBSCRIPTIONS_URL, PRIVACY_URL, REFUND_URL, SUPPORT_EMAIL, TERMS_URL } from '@/core/legal';
@@ -326,8 +327,8 @@ export default function SettingsScreen() {
         </>
       ) : null}
 
-      <AppText variant="caption" tone="faint" align="center">
-        Used Car Check {Constants.expoConfig?.version ?? ''}
+      <AppText variant="caption" tone="faint" align="center" raw>
+        {APP_NAME} {Constants.expoConfig?.version ?? ''}
       </AppText>
     </Screen>
   );
