@@ -6,6 +6,7 @@ import { type } from '../typography';
 import { AppText } from './AppText';
 import { KeyboardDone, needsDoneBar } from './KeyboardDone';
 import { tr } from '@/core/i18n/i18n';
+import { latinDigits } from '@/core/parseNumber';
 
 interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
@@ -13,9 +14,19 @@ interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   prefix?: string;
   suffix?: string;
   hint?: string;
+  /** Multi-line boxes: how many lines are there before it grows. */
+  lines?: number;
 }
 
-export function TextField({ label, prefix, suffix, hint, multiline, ...rest }: TextFieldProps) {
+/** Number fields keep digits and separators ("£1,000" pasted next to our own £), and not more than a price needs. */
+const MAX_NUMBER = 12;
+const onlyNumber = (text: string) =>
+  latinDigits(text)
+    .replace(/[^\d.,\s]/g, '')
+    .replace(/^\D+/, '')
+    .slice(0, MAX_NUMBER);
+
+export function TextField({ label, prefix, suffix, hint, multiline, lines = 4, onChangeText, ...rest }: TextFieldProps) {
   const t = useTheme();
   // Every keyboard can be closed: Enter closes it (also in multi-line boxes), number pads get a Done bar.
   const doneId = useId();
@@ -23,18 +34,23 @@ export function TextField({ label, prefix, suffix, hint, multiline, ...rest }: T
   return (
     <View style={styles.wrap}>
       <AppText variant="label">{label}</AppText>
-      <View style={[styles.box, { backgroundColor: t.surface, borderColor: t.border }, multiline && styles.multi]}>
+      <View style={[styles.box, { backgroundColor: t.surface, borderColor: t.fieldBorder }, multiline && styles.multi]}>
         {prefix ? <AppText tone="muted">{prefix}</AppText> : null}
         <TextInput
           returnKeyType="done"
           submitBehavior="blurAndSubmit"
           inputAccessoryViewID={doneBar ? doneId : undefined}
           {...rest}
+          onChangeText={
+            rest.keyboardType && /^(number|decimal)-pad$/.test(rest.keyboardType)
+              ? (text) => onChangeText?.(onlyNumber(text))
+              : onChangeText
+          }
           placeholder={rest.placeholder ? tr(rest.placeholder) : undefined}
           multiline={multiline}
           accessibilityLabel={tr(label)}
           placeholderTextColor={t.faint}
-          style={[type.body, styles.input, { color: t.ink }, multiline && styles.multiInput]}
+          style={[type.body, styles.input, { color: t.ink }, multiline && [styles.multiInput, { minHeight: lines * 22 }]]}
         />
         {suffix ? <AppText tone="muted">{suffix}</AppText> : null}
       </View>
@@ -48,12 +64,6 @@ export function TextField({ label, prefix, suffix, hint, multiline, ...rest }: T
   );
 }
 
-/** Parses "15,900" / "$15900" into 15900; empty or invalid → null. */
-export function parseNumber(text: string): number | null {
-  const n = Number(text.replace(/[^0-9.]/g, ''));
-  return text.trim() === '' || !Number.isFinite(n) ? null : n;
-}
-
 const styles = StyleSheet.create({
   wrap: { gap: space.xs },
   box: {
@@ -65,7 +75,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     minHeight: minTouch + 4,
   },
-  input: { flex: 1, paddingVertical: space.sm },
+  input: { flex: 1, minWidth: 0, minHeight: minTouch, paddingVertical: space.sm },
   multi: { alignItems: 'flex-start', paddingVertical: space.xs },
-  multiInput: { minHeight: 88, textAlignVertical: 'top' },
+  multiInput: { textAlignVertical: 'top' },
 });

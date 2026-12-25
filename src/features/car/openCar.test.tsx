@@ -1,5 +1,7 @@
-import { Stack, router } from 'expo-router';
+import { Stack } from 'expo-router';
 import { act, renderRouter } from 'expo-router/testing-library';
+
+import { router } from '@/navigation';
 
 import { openCarStep } from './openCar';
 

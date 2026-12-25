@@ -1,14 +1,17 @@
 // Year make model + trim/engine/drive line + powertrain tag (+ VIN). Used on confirm and report screens.
 // With `kind` (body type), it becomes a night-road panel with our line-art drawing of that body type.
+import { trGen } from '@/core/i18n/i18n';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, View } from 'react-native';
 
 import type { Powertrain } from '@/core/types';
 import type { BodyKind } from '@/core/vehicle/bodyKind';
-import { powertrainLabel } from '@/core/vehicle/labels';
+import { fuelLabel } from '@/core/vehicle/labels';
+import { useRegion } from '@/hooks/useRegion';
 
 import { radius, space, useTheme } from '../tokens';
 import { AppText } from './AppText';
+import { InfoLine } from './InfoLine';
 import { CarArt } from './CarArt';
 import { NightPanel } from './NightPanel';
 import { Tag } from './Tag';
@@ -22,7 +25,8 @@ interface CarHeaderProps {
   engineDesc?: string | null;
   drive?: string | null;
   body?: string | null;
-  powertrain: Powertrain;
+  /** null = not known yet: no fuel tag. */
+  powertrain: Powertrain | null;
   vin?: string | null;
   overline?: string;
   kind?: BodyKind;
@@ -30,7 +34,8 @@ interface CarHeaderProps {
 
 export function CarHeader(props: CarHeaderProps) {
   const t = useTheme();
-  const details = [props.trim, props.engineDesc, props.drive, props.body].filter(Boolean).join(' · ');
+  const region = useRegion();
+  const details = [props.trim ? trGen(props.trim) : null, props.engineDesc ? trGen(props.engineDesc) : null, props.drive, props.body];
   if (props.kind) {
     return (
       <NightPanel style={styles.night}>
@@ -46,13 +51,15 @@ export function CarHeader(props: CarHeaderProps) {
         <AppText variant="display" tone="onNight" accessibilityRole="header">
           {props.title}
         </AppText>
-        {details ? <AppText tone="onNightMuted">{details}</AppText> : null}
-        <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
-          <Ionicons name={PT_ICON[props.powertrain]} size={13} color={t.lane} />
-          <AppText variant="overline" tone="lane">
-            {powertrainLabel(props.powertrain)}
-          </AppText>
-        </View>
+        <InfoLine parts={details} tone="onNightMuted" />
+        {props.powertrain ? (
+          <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
+            <Ionicons name={PT_ICON[props.powertrain]} size={13} color={t.lane} />
+            <AppText variant="overline" tone="lane">
+              {fuelLabel(props.powertrain, region)}
+            </AppText>
+          </View>
+        ) : null}
         {props.vin ? <VinText vin={props.vin} onNight /> : null}
       </NightPanel>
     );
@@ -67,9 +74,9 @@ export function CarHeader(props: CarHeaderProps) {
       <AppText variant="display" accessibilityRole="header">
         {props.title}
       </AppText>
-      {details ? <AppText tone="muted">{details}</AppText> : null}
+      <InfoLine parts={details} tone="muted" />
       <View style={styles.tags}>
-        <Tag label={powertrainLabel(props.powertrain)} color="brand" icon={PT_ICON[props.powertrain]} />
+        {props.powertrain ? <Tag label={fuelLabel(props.powertrain, region)} color="brand" icon={PT_ICON[props.powertrain]} /> : null}
       </View>
       {props.vin ? <VinText vin={props.vin} /> : null}
     </View>

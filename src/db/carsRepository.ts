@@ -1,8 +1,10 @@
 // Cars the user is checking (the `cars` table). The vehicle report is stored with the car so it works offline.
-import type { Car, CarStatus, MileageUnit, Powertrain, SellerType } from '@/core/types';
+import type { Car, CarPurpose, CarStatus, MileageUnit, Powertrain, SellerType } from '@/core/types';
+import { makeModel } from '@/core/models/carName';
 import type { VehicleReport } from '@/core/vehicle/types';
 
 import { newId } from './ids';
+import { safeJson, safeList } from './safeJson';
 import type { SqlDb } from './sqlDb';
 
 interface CarRow {
@@ -30,13 +32,31 @@ interface CarRow {
   verdict_json: string | null;
   model_id: string | null;
   engine_id: string | null;
+  purpose: CarPurpose;
+  paid_price: number | null;
+  paid_on: string | null;
+  target_price: number | null;
+  goal_profit: number | null;
+  sold_price: number | null;
+  sold_on: string | null;
+  ready_json: string;
+  photo_uri: string | null;
 }
 
 export interface CarRecord extends Car {
   report: VehicleReport | null;
   verdict: string | null;
   verdictJson: string | null;
+  /** The user's own photo of the car (a file on the phone). */
+  photoUri: string | null;
 }
+
+/** A report without its decoded car (cut short, or from a version that never shipped) is no report. */
+const reportFrom = (json: string | null): VehicleReport | null => {
+  const saved = safeJson<Partial<VehicleReport> | null>(json, null);
+  if (!saved?.decode) return null;
+  return { ...saved, recalls: Array.isArray(saved.recalls) ? saved.recalls : null } as VehicleReport;
+};
 
 const fromRow = (r: CarRow): CarRecord => ({
   id: r.id,
@@ -60,9 +80,18 @@ const fromRow = (r: CarRow): CarRecord => ({
   status: r.status,
   modelId: r.model_id,
   engineId: r.engine_id,
-  report: r.vehicle_report_json ? (JSON.parse(r.vehicle_report_json) as VehicleReport) : null,
+  purpose: r.purpose,
+  paidPrice: r.paid_price,
+  paidOn: r.paid_on,
+  targetPrice: r.target_price,
+  goalProfit: r.goal_profit,
+  soldPrice: r.sold_price,
+  soldOn: r.sold_on,
+  ready: safeList(r.ready_json),
+  report: reportFrom(r.vehicle_report_json),
   verdict: r.verdict,
   verdictJson: r.verdict_json,
+  photoUri: r.photo_uri,
 });
 
 export interface NewCar {
@@ -75,6 +104,9 @@ export interface NewCar {
   mileageUnit?: MileageUnit;
   modelId?: string | null;
   engineId?: string | null;
+  purpose?: CarPurpose;
+  /** The ad checked before the car was added. */
+  listingText?: string | null;
 }
 
 export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Promise<string> {
@@ -82,8 +114,8 @@ export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Pro
   const d = input.report.decode;
   await db.runAsync(
     `INSERT INTO cars (id, created_at, updated_at, vin, year, make, model, trim, body, powertrain, engine_desc, drive,
-       asking_price, mileage, seller_type, status, vehicle_report_json, mileage_unit, model_id, engine_id)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'considering', ?, ?, ?, ?)`,
+       asking_price, mileage, seller_type, status, vehicle_report_json, mileage_unit, model_id, engine_id, purpose, listing_text)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'considering', ?, ?, ?, ?, ?, ?)`,
     id,
     now,
     now,
@@ -103,6 +135,8 @@ export async function createCar(db: SqlDb, input: NewCar, now = Date.now()): Pro
     input.mileageUnit ?? 'mi',
     input.modelId ?? null,
     input.engineId ?? null,
+    input.purpose ?? 'buy',
+    input.listingText ?? null,
   );
   return id;
 }
@@ -133,6 +167,15 @@ export interface CarPatch {
   modelId?: string | null;
   engineId?: string | null;
   mileageUnit?: MileageUnit;
+  purpose?: CarPurpose;
+  paidPrice?: number | null;
+  paidOn?: string | null;
+  targetPrice?: number | null;
+  goalProfit?: number | null;
+  soldPrice?: number | null;
+  soldOn?: string | null;
+  ready?: string[];
+  photoUri?: string | null;
 }
 
 const COLUMNS: Record<keyof CarPatch, string> = {
@@ -149,12 +192,21 @@ const COLUMNS: Record<keyof CarPatch, string> = {
   modelId: 'model_id',
   engineId: 'engine_id',
   mileageUnit: 'mileage_unit',
+  purpose: 'purpose',
+  paidPrice: 'paid_price',
+  paidOn: 'paid_on',
+  targetPrice: 'target_price',
+  goalProfit: 'goal_profit',
+  soldPrice: 'sold_price',
+  soldOn: 'sold_on',
+  ready: 'ready_json',
+  photoUri: 'photo_uri',
 };
 
 export async function updateCar(db: SqlDb, id: string, patch: CarPatch, now = Date.now()): Promise<void> {
   const keys = (Object.keys(patch) as (keyof CarPatch)[]).filter((k) => patch[k] !== undefined);
   if (keys.length === 0) return;
-  const values = keys.map((k) => (k === 'report' ? JSON.stringify(patch.report) : (patch[k] as string | number | null)));
+  const values = keys.map((k) => (k === 'report' || k === 'ready' ? JSON.stringify(patch[k]) : (patch[k] as string | number | null)));
   await db.runAsync(`UPDATE cars SET ${keys.map((k) => `${COLUMNS[k]} = ?`).join(', ')}, updated_at = ? WHERE id = ?`, ...values, now, id);
 }
 
@@ -165,5 +217,5 @@ export async function deleteCar(db: SqlDb, id: string): Promise<void> {
 /** "2018 Honda Civic EX" (or the nickname). */
 export function carTitle(car: Pick<Car, 'year' | 'make' | 'model'> & { nickname?: string | null }): string {
   if (car.nickname) return car.nickname;
-  return [car.year, car.make, car.model].filter(Boolean).join(' ') || 'Unknown car';
+  return [car.year, makeModel(car.make, car.model)].filter(Boolean).join(' ') || 'Unknown car';
 }

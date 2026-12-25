@@ -11,6 +11,7 @@ const live = () => getApiMode() === 'live';
 
 export const vehicleClient: VehicleClient = {
   getReport: (l) => pickVehicle().getReport(l),
+  getComplaints: (a) => pickVehicle().getComplaints(a),
   listMakes: (y) => pickVehicle().listMakes(y),
   listModels: (y, m) => pickVehicle().listModels(y, m),
 };

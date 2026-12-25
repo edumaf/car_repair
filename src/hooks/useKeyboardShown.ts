@@ -8,7 +8,10 @@ import { Keyboard, Platform } from 'react-native';
 export function useKeyboardShown(onShow?: () => void): boolean {
   const [shown, setShown] = useState(false);
   const cb = useRef(onShow);
-  cb.current = onShow;
+  // The latest callback, without re-subscribing to the keyboard on every render (refs are written in effects only).
+  useEffect(() => {
+    cb.current = onShow;
+  });
   useEffect(() => {
     const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => {
       setShown(true);

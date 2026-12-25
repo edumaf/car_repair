@@ -1,0 +1,4200 @@
+# Mechanic review: newer cars (2026-12 sweep)
+
+Added or changed in `data/models/*.json` by `scripts/catalog/generations_2026.py` (every page carries `"review"`).
+AI-drafted from general knowledge. Please check the years, the engines and the problems below.
+
+## Pages with problems (check each problem applies to this generation and engine)
+
+- **Toyota Corolla · E150 (2006–2013); Toyota Auris · E150 (2006–2012)**
+  - Head gasket / oil consumption (2.0-2.2 D-4D "AD" diesel)
+  - MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear
+  - Water pump leaks (1.6/1.8)
+  - Hybrid battery ageing (high mileage / older cars)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Corolla · E170/E180 (2012–2019); Toyota Auris · E180 (2012–2018)**
+  - CVT automatic: judder, whine or slipping
+  - Hybrid battery ageing (high mileage / older cars)
+  - Water pump leaks
+- **Toyota Prius · XW30 (3rd gen) (2009–2015); Lexus CT · ZWA10 (2011–2022)**
+  - Hybrid battery ageing (high mileage / older cars)
+  - EGR cooler clogging leading to head gasket failure
+  - Inverter faults (recall)
+- **Toyota Hilux · 7th gen (2005–2015); Toyota Tacoma · 2nd gen (2005–2015)**
+  - Frame rust (Tacoma frame replacement program)
+  - Injector failures (D-4D)
+  - Leaf spring wear from overloading
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Jazz · 2nd and 3rd gen (2008–2020); Honda Fit · 2nd and 3rd gen (2008–2020)**
+  - MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear
+  - CVT automatic: judder, whine or slipping
+  - Ignition coil failure
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Qashqai · J11 (2013–2021); Nissan Rogue Sport · J11 (2017–2022)**
+  - High oil use and timing chain wear (1.2 DIG-T, same as Renault 1.2 TCe)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - CVT automatic: judder, whine or slipping
+  - Driver-assist sensor / camera faults
+- **Nissan X-Trail · T32 (2013–2021); Nissan Rogue · T32 (2013–2020)**
+  - CVT automatic: judder, whine or slipping
+  - EGR valve and DPF clogging (diesel, short trips)
+  - False automatic emergency braking (US Rogue)
+- **Nissan Leaf · ZE0 / ZE1 (2010–2025)**
+  - Battery capacity loss (no active battery cooling; worse in hot climates)
+  - Onboard charger / charge port faults
+- **Mazda Mazda6 · GJ/GL (3rd gen) (2012–2024)**
+  - Oil level rising, DPF and injector carbon issues (2.2 Skyactiv-D, short trips)
+  - Electronic parking brake / rear caliper faults
+- **Hyundai i30 · FD (2007–2012); Kia Ceed · ED (2006–2012)**
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Clutch wear
+  - Broken rear coil springs
+- **Hyundai i30 · GD (2012–2017); Kia Ceed · JD (2012–2018)**
+  - Carbon build-up and oil use (direct-injection petrol)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Hyundai i30 · PD (2017–2026); Kia Ceed · CD (2018–2026); Kia ProCeed · CD (2018–2026); Kia XCeed · CD (2019–2026)**
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+  - Oil use and carbon (T-GDI)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Hyundai ix35 · LM (2010–2015); Hyundai Tucson · LM (2009–2015); Kia Sportage · SL (2009–2015)**
+  - Engine bearing failure / seizure (2.0T/2.4 Theta II; recall and extended warranty in the US)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+  - AWD coupling faults
+- **Hyundai Tucson · TL (2015–2021); Kia Sportage · QL (2015–2021)**
+  - Engine bearing failure / seizure (2.0T/2.4 Theta II; recall and extended warranty in the US)
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Carbon build-up and oil use (direct-injection petrol)
+- **Hyundai Sonata · YF (2010–2015); Kia Optima · TF (2010–2015)**
+  - Engine bearing failure / seizure (2.0T/2.4 Theta II; recall and extended warranty in the US)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Electric steering clunk / column
+- **Hyundai Santa Fe · DM (2012–2018); Kia Sorento · XM / UM (2009–2020)**
+  - Engine bearing failure / seizure (2.0T/2.4 Theta II; recall and extended warranty in the US)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+  - AWD coupling / transfer case faults
+- **Kia Rio · UB (2011–2017); Kia Picanto · TA (2011–2017)**
+  - Clutch and release bearing wear
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mitsubishi Outlander · 3rd gen (2012–2021); Mitsubishi Outlander PHEV · 3rd gen (2013–2021)**
+  - PHEV battery capacity loss and charging faults
+  - CVT automatic: judder, whine or slipping
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Underbody corrosion
+- **Mitsubishi ASX · 1st gen (2010–2023); Mitsubishi Outlander Sport · 1st gen (US) (2011–2024); Mitsubishi Lancer · X (2007–2017)**
+  - CVT automatic: judder, whine or slipping
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Clutch and DMF wear (DI-D)
+- **Suzuki Vitara · LY (2013–2026); Suzuki SX4 S-Cross · JY (2013–2021); Suzuki S-Cross · 2nd gen (2022–2026)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AllGrip 4x4 coupling not serviced
+- **Subaru Outback · BR / BS (2008–2019); Subaru Legacy · BM / BN (2008–2019); Subaru Forester · SH / SJ (2008–2018)**
+  - Head gasket leaks (2.5 EJ25)
+  - Oil consumption (early FB engines)
+  - CVT automatic: judder, whine or slipping
+  - DPF, crankshaft and DMF issues (boxer diesel)
+  - Wheel bearing wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **Subaru Impreza · GP/GJ (2011–2016); Subaru XV · GP (2012–2017); Subaru Crosstrek · GP (2013–2017)**
+  - Oil consumption (early FB engines)
+  - CVT automatic: judder, whine or slipping
+  - A/C condenser / compressor
+- **Chevrolet Aveo · T250/T300 (2006–2015); Chevrolet Kalos · T200 (2005–2008)**
+  - Timing belt replacement due
+  - Rust and cheap-trim wear
+  - Head gasket / valve issues on high mileage
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chevrolet Equinox · 2nd gen (2010–2017); GMC Terrain · 1st gen (2010–2017)**
+  - Oil consumption and timing chain stretch (2.4)
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Chevrolet Silverado 1500 · K2XX (2014–2018); GMC Sierra 1500 · K2XX (2014–2018)**
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - 8-speed torque converter shudder
+  - A/C condenser leaks
+- **Chevrolet Malibu · 8th/9th gen (2013–2025)**
+  - Start-stop battery / starter wear
+  - Harsh shifts (software)
+- **Jeep Renegade · BU (2014–2026); Jeep Compass · MP (2016–2025); Fiat 500X · 1st gen (2014–2024)**
+  - MultiAir valve actuator faults (1.4)
+  - 9-speed automatic rough shifts
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Oil consumption (2.4)
+- **Honda Civic · 11th gen (2021–2026)**
+  - Steering that sticks at steady speed (recall, 2022-2025 cars)
+- **Honda Accord · 10th gen (US) (2018–2022)**
+  - A/C condenser leaks
+  - Infotainment / Bluetooth glitches
+- **Hyundai Tucson · NX4 (2021–2026); Kia Sportage · NQ5 (2021–2026)**
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mazda Mazda3 · BP (4th gen) (2019–2026); Mazda CX-30 · 1st gen (2019–2026)**
+  - Emergency braking with nothing ahead (recall, 2019-2020 cars)
+  - Infotainment "ghost touch" / screen faults
+- **Mazda MX-5 · ND (2015–2026)**
+  - Manual gearbox noise or failure on early cars (2015-2017)
+- **Nissan Altima · L34 (6th gen) (2019–2026)**
+  - CVT automatic: judder, whine or slipping
+  - VC-Turbo engine bearing failure recall (knocking, loss of power)
+- **Toyota Hilux · 8th gen (AN120/130) (2015–2026)**
+  - DPF blocking with white exhaust smoke (2.8 diesel, 2015-2020)
+  - Leaf spring wear from overloading
+- **Toyota Tacoma · 3rd gen (2016–2023)**
+  - Automatic gearbox hunting between gears (V6)
+- **Jeep Grand Cherokee · WL (2022–2026)**
+  - Plug-in hybrid (4xe) battery fire recall
+  - Air suspension faults
+- **Jeep Wrangler · JL (2018–2026)**
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - Plug-in hybrid (4xe) battery fire recall
+  - Water leaks (roof panels, doors)
+- **Chevrolet Cruze · 2nd gen (J400) (2016–2019)**
+  - PCV / valve cover failure (1.4 Turbo)
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Chevrolet Silverado 1500 · T1 (2019–2026); GMC Sierra 1500 · T1 (2019–2026)**
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - 6.2 V8 (L87) engine failure recall: crankshaft and bearings
+  - 10-speed automatic harsh or erratic shifts
+- **Subaru Outback · BT (2020–2025); Subaru Legacy · BW (2020–2025)**
+  - Windshield cracks easily (EyeSight cameras behind it)
+  - Infotainment and touch controls freezing or rebooting
+- **Nissan X-Trail · T33 (2022–2026); Nissan Rogue · T33 (2021–2026)**
+  - VC-Turbo engine bearing failure recall (knocking, loss of power)
+  - CVT automatic: judder, whine or slipping
+- **Nissan Juke · F16 (2019–2026)**
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Nissan Sentra · B18 (2020–2026)**
+  - CVT automatic: judder, whine or slipping
+- **Hyundai Sonata · LF (2015–2019); Kia Optima · JF (2015–2020)**
+  - Engine bearing failure (2.0T/2.4 Theta II; extended warranty in the US)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mazda Mazda2 · DJ (2014–2024)**
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Subaru Forester · SK (5th gen) (2019–2024)**
+  - Windshield cracks easily (EyeSight cameras behind it)
+- **Hyundai Kona · OS (2017–2023); Hyundai Kona Electric · OS (2018–2023)**
+  - Kona Electric battery recall (fire risk, 2018-2020): battery replaced
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Toyota Prius+ · ZVW40 (Prius v) (2012–2021)**
+  - EGR cooler clogging leading to head gasket failure
+- **Honda Civic · 7th gen (2001–2005)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Rust (rear wheel arches and sills (salted roads))
+- **Ford Focus · Mk2 (2004–2011); Ford C-Max · 1st gen (2003–2010)**
+  - Timing belt replacement due
+  - Injector seal leaks and turbo oil-starvation failures (1.6 TDCi)
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Ignition coil and lock barrel faults
+  - Rust on rear wheel arches and sills (older cars)
+- **Ford Focus · Mk3 (2010–2018); Ford C-Max · 2nd gen (2010–2019); Ford Grand C-Max · 2nd gen (2010–2019)**
+  - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
+  - Overheating / coolant problems (1.6 EcoBoost; recall for fire risk)
+  - PowerShift dual-clutch automatic: shudder, slipping, control module failure
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+  - Timing belt replacement due
+  - Door latch failures (door will not latch; recall)
+- **Ford Mondeo · Mk4 (2007–2015); Ford S-Max · 1st gen (2006–2015); Ford Galaxy · 3rd gen (2006–2015)**
+  - Injector and fuel pump wear (1.8 TDCi)
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Timing belt replacement due
+  - PowerShift (wet clutch) gearbox: generally sound but needs oil changes
+  - Takata air bag recall: the air bag can explode in a crash
+- **Ford Mondeo · Mk5 (2013–2022); Ford Fusion · 2nd gen (US) (2013–2020)**
+  - Coolant leaking into the cylinders (1.5 EcoBoost)
+  - Rotary gear shifter / shift-to-park recall
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AdBlue (DEF) system faults
+  - 6-speed automatic harsh shifts
+  - Takata air bag recall: the air bag can explode in a crash
+- **Ford Kuga · Mk2 (2012–2019); Ford Escape · 3rd gen (2012–2019)**
+  - Overheating / coolant problems (1.5/1.6 EcoBoost; fire-risk recall)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+  - AWD rear drive / transfer unit (PTU) leaks
+- **BMW X1 · F48 (2015–2022); BMW 2 Series Active Tourer · F45 (2014–2021)**
+  - Engine mount and vibration complaints (B38 3-cylinder)
+  - 7-speed dual-clutch (DCT) jerky at low speed
+  - AdBlue (DEF) system faults
+  - Oil leaks (oil filter housing and valve cover gaskets)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mercedes-Benz A-Class · W169 (2004–2012); Mercedes-Benz B-Class · W245 (2005–2011)**
+  - Autotronic CVT failures
+  - Front suspension wear
+  - A/C condenser and compressor faults
+- **Mercedes-Benz A-Class · W176 (2012–2018); Mercedes-Benz B-Class · W246 (2011–2018); Mercedes-Benz CLA · C117 (2013–2019); Mercedes-Benz GLA · X156 (2013–2019)**
+  - 7G-DCT dual-clutch: jerky shifts, mechatronic
+  - Camshaft adjuster rattle at cold start (M270)
+  - Crankshaft bearing / EGR issues (1.5 dCi diesel)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mercedes-Benz M-Class · W164 (2005–2011); Mercedes-Benz GL · X164 (2006–2012)**
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - 7G-Tronic automatic: conductor plate / harsh shifts
+  - Airmatic leaks
+  - Rust (tailgate and around the rear number plate)
+- **Mercedes-Benz M-Class · W166 (2011–2015); Mercedes-Benz GLE · W166 (2015–2019); Mercedes-Benz GLE Coupe · C292 (2015–2019)**
+  - Injector faults and timing chain wear (OM651 2.1/2.2 CDI)
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - AdBlue (DEF) system faults
+  - Air suspension faults
+- **Mercedes-Benz GLC · X253 (2015–2022); Mercedes-Benz GLC Coupe · C253 (2016–2022)**
+  - AdBlue (DEF) system faults
+  - Injector faults and timing chain wear (OM651 2.1/2.2 CDI)
+  - 9G-Tronic harsh shifts (software)
+- **Fiat 500 · 312 (2007–2024); Fiat 500C · 312 (2009–2024); Ford Ka · Mk2 (2008–2016)**
+  - Electric power steering column (Dualdrive) failure
+  - Dualogic automated gearbox: pump/actuator failures
+  - Timing belt replacement due
+  - Timing chain stretch (1.3 Multijet)
+  - TwinAir: oil use, rough idle, MultiAir actuator faults
+  - Front suspension and top mount wear
+- **Volvo XC60 · 1st gen (2008–2017); Volvo S60 · 2nd gen (2010–2018); Volvo V60 · 1st gen (2010–2018)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Automatic gearbox harsh shifts (old fluid)
+  - EGR and intake swirl flap issues (2.4 D5)
+  - AWD (Haldex) coupling not serviced
+  - Crankcase breather (PCV) blockage (5-cyl petrol)
+- **Volvo XC90 · 2nd gen (2015–2026)**
+  - Infotainment (Sensus) freezes and electrical glitches
+  - Air suspension faults (if fitted)
+  - Hybrid charging / battery faults (T8)
+  - AdBlue (DEF) system faults
+- **BMW 1 Series · F40 (2019–2024)**
+  - 7-speed dual-clutch (DCT) jerky at low speed
+  - EGR valve and DPF clogging (diesel, short trips)
+- **BMW X5 · G05 (2018–2026)**
+  - Air suspension leaks and compressor failure
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz A-Class · W177 (2018–2026); Mercedes-Benz B-Class · W247 (2018–2026); Mercedes-Benz CLA · C118 (2019–2025); Mercedes-Benz GLA · H247 (2020–2026); Mercedes-Benz GLB · X247 (2019–2026)**
+  - 7G-DCT dual-clutch: jerky shifts, mechatronic
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz C-Class · W206 (2021–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Infotainment and touch controls freezing or rebooting
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz GLE · W167 (2019–2026); Mercedes-Benz GLE Coupe · C167 (2019–2026)**
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz Sprinter · VS30 (2018–2026)**
+  - AdBlue (DEF) system faults
+- **Ford Kuga · Mk3 (2019–2026); Ford Escape · 4th gen (2020–2025)**
+  - Plug-in hybrid battery recalls (fire risk, 2020-2024 cars)
+  - AdBlue (DEF) system faults
+  - 10-speed automatic harsh or erratic shifts
+- **Ford Explorer · 6th gen (2020–2026)**
+  - Rear axle bolt can break, so the car may roll in Park (recall)
+  - 10-speed automatic harsh or erratic shifts
+- **Ford F-150 · 14th gen (2021–2026)**
+  - 10-speed automatic harsh or erratic shifts
+  - Cam phaser rattle at cold start (EcoBoost)
+- **Ford Fiesta · Mk8 (2017–2023)**
+  - Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones
+- **Volvo XC60 · 2nd gen (2017–2026)**
+  - High oil consumption (2.0 petrol, early cars)
+  - Infotainment (Sensus) freezes and electrical glitches
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Ford Puma · 2nd gen (2019–2026)**
+  - Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones
+- **Ford S-Max · 2nd gen (2015–2023); Ford Galaxy · 4th gen (2015–2023)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AdBlue (DEF) system faults
+- **Volvo S60 · 3rd gen (2018–2026); Volvo V60 · 2nd gen (2018–2026)**
+  - High oil consumption (2.0 petrol, early cars)
+  - Infotainment (Sensus) freezes and electrical glitches
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mercedes-Benz GL · X166 (2012–2016); Mercedes-Benz GLS · X166 (2016–2019)**
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz GLS · X167 (2019–2026)**
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **BMW 3 Series · E46 (1998–2006)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Rear subframe mounts can crack the floor (saloon, coupé)
+  - Swirl flaps can break into the engine (older M47/M57 diesels)
+  - Window regulators and door lock modules failing
+- **BMW 5 Series · E39 (1995–2004)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Swirl flaps can break into the engine (older M47/M57 diesels)
+  - Worn front suspension arms (knocking)
+- **Ford Focus · Mk1 (1998–2004)**
+  - Coil springs breaking
+  - Rust on rear wheel arches and sills (older cars)
+  - Timing belt replacement due
+- **Ford Mondeo · Mk3 (2000–2007)**
+  - Rust (sills, arches)
+  - Dual-mass flywheel wear (manual)
+- **Ford Kuga · Mk1 (2008–2012)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+- **Mercedes-Benz E-Class · W210 (1995–2002)**
+  - Rust on older cars (sills, door bottoms, around the rear window)
+  - Injector seal leaks / injectors (CDI)
+  - Worn front suspension arms (knocking)
+- **Dacia Logan · 1st gen (2004–2012); Dacia Logan MCV · 1st gen (2006–2012); Dacia Sandero · 1st gen (2008–2012); Dacia Sandero Stepway · 1st gen (2009–2012)**
+  - Timing belt replacement due
+  - Ignition coil failures
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+  - Rust (sills, rear wheel arches and underbody) on older or salted-road cars
+  - Front suspension and steering wear (knocks, play)
+  - Heater fan / resistor faults
+- **Dacia Logan · 2nd gen (2012–2020); Dacia Sandero · 2nd gen (2012–2020); Dacia Logan MCV · 2nd gen (2013–2020); Dacia Sandero Stepway · 2nd gen (2012–2020)**
+  - Timing belt replacement due
+  - Timing chain and oil use issues (0.9 TCe, early)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+  - Easy-R automated gearbox jerky shifts
+  - Small electrical faults (central locking, windows)
+- **Dacia Sandero · 3rd gen (2020–2026); Dacia Logan · 3rd gen (2020–2026); Dacia Sandero Stepway · 3rd gen (2020–2026)**
+  - CVT automatic: drone and hesitation
+  - LPG system needs regular service (filters, valves)
+- **Dacia Lodgy · 1st gen (2012–2022); Dacia Dokker · 1st gen (2012–2021)**
+  - Timing belt replacement due
+  - High oil use and timing chain wear (1.2 TCe 115-130 hp)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+- **Renault Megane · 2nd gen (2002–2009); Renault Scenic · 2nd gen (2002–2009); Renault Grand Scenic · 2nd gen (2004–2009)**
+  - Timing belt replacement due
+  - Ignition coil failures
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+  - Diesel injector wear
+  - Turbo failures (1.9 dCi)
+  - Keycard reader and electrical faults
+  - Rear axle bearing wear
+- **Renault Megane · 3rd gen (2008–2016); Renault Scenic · 3rd gen (2009–2016); Renault Grand Scenic · 3rd gen (2009–2016); Renault Fluence · 1st gen (2010–2016)**
+  - Timing belt replacement due
+  - High oil use and timing chain wear (1.2 TCe 115-130 hp)
+  - Crankshaft bearing wear on 1.5 dCi if oil changes were stretched
+  - EGR valve and DPF clogging (diesel, short trips)
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - Keycard and electrical faults
+- **Renault Megane · 4th gen (2016–2024)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - EGR valve and DPF clogging (diesel, short trips)
+  - R-Link 2 infotainment glitches
+- **Peugeot 208 · 2nd gen (2019–2026); Peugeot e-208 · 2nd gen (2019–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Onboard charger / charging faults (electric)
+- **Peugeot 3008 · 1st gen (2009–2016); Peugeot 5008 · 1st gen (2009–2016)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+- **Peugeot 3008 · 2nd gen (2016–2024); Peugeot 5008 · 2nd gen (2017–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Timing chain wear (1.5 BlueHDi, early)
+  - Screen / electrical glitches
+- **Citroën C3 · 2nd gen (2009–2016); Citroën DS3 · 1st gen (2010–2016); DS DS 3 · 1st gen (2016–2019)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - Takata air bag recall: cars that weren't repaired must not be driven
+- **Citroën C3 · 3rd gen (2016–2024); Citroën C3 Aircross · 1st gen (2017–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+- **Citroën C4 · 1st gen (2004–2010); Citroën C4 Picasso · 1st gen (2006–2013)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - 4-speed automatic (AL4/DP0) failures
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - Timing belt replacement due
+- **Citroën C4 · 2nd gen (2010–2019); Citroën C4 Picasso · 2nd gen (2013–2018); Citroën C4 SpaceTourer · 2nd gen (2018–2022)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **Citroën Berlingo · 2nd gen (2008–2018); Peugeot Partner · 2nd gen (2008–2018)**
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+  - Particulate filter needs additive fluid top-up (Eolys)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - Heavy wear from work use
+- **Opel Corsa · F (2019–2026); Vauxhall Corsa · F (2019–2026); Opel Corsa Electric · F (2020–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Onboard charger / charging faults (electric)
+- **Opel Mokka · A (2012–2019); Vauxhall Mokka · A (2012–2019); Chevrolet Trax · 1st gen (2013–2022); Buick Encore · 1st gen (2013–2022)**
+  - PCV (breather) failure and coolant leaks (1.4 Turbo)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AWD coupling faults
+  - Takata air bag recall: the air bag can explode in a crash
+- **Opel Astra · L (2021–2026); Vauxhall Astra · L (2021–2026); Opel Astra Electric · L (2023–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Opel Mokka · B (2020–2026); Vauxhall Mokka · B (2020–2026); Opel Mokka Electric · B (2021–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Peugeot 2008 · 2nd gen (2019–2026); Peugeot e-2008 · 2nd gen (2020–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Peugeot 308 · 3rd gen (2021–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Peugeot 508 · 2nd gen (2018–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Citroën C4 · 3rd gen (2020–2026); Citroën C4 X · 3rd gen (2022–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Citroën Berlingo · 3rd gen (2018–2026); Peugeot Partner · 3rd gen (2018–2026); Peugeot Rifter · 1st gen (2018–2026); Opel Combo · E (2018–2026); Vauxhall Combo · E (2018–2026); Toyota Proace City · 1st gen (2019–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Renault Captur · 2nd gen (2019–2026)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - Infotainment / electrical glitches
+  - AdBlue (DEF) system faults
+- **Renault Kangoo · 3rd gen (2021–2026); Mercedes-Benz Citan · W420 (2021–2026); Nissan Townstar · 1st gen (2022–2026)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - AdBlue (DEF) system faults
+- **Opel / Vauxhall Zafira · C (Tourer) (2011–2019)**
+  - PCV (breather) diaphragm failure and coolant leaks (1.4 Turbo)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Opel / Vauxhall Grandland · X (1st gen) (2017–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Opel / Vauxhall Crossland · X (1st gen) (2017–2024)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Citroën C5 Aircross · 1st gen (2018–2025)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Screen / electrical glitches
+- **Renault Arkana · 1st gen (2021–2026)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - Infotainment / electrical glitches
+- **Renault Scenic · 4th gen (2016–2022); Renault Grand Scenic · 4th gen (2016–2022)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - AdBlue (DEF) system faults
+- **Opel / Vauxhall Astra · G (1998–2004)**
+  - Ignition coil failures
+  - Timing belt replacement due
+- **Opel / Vauxhall Corsa · C (2000–2006)**
+  - Timing chain stretch (1.0/1.2 Twinport petrol)
+  - Easytronic automated gearbox faults
+  - Ignition coil failures
+- **Renault Clio · 2nd gen (incl. Symbol/Thalia) (1998–2012)**
+  - Ignition coil failures
+  - Timing belt replacement due
+  - Injector and turbo failures (older 1.5/1.9/2.2 dCi)
+- **Renault Laguna · 2nd gen (2001–2007)**
+  - Injector and turbo failures (older 1.5/1.9/2.2 dCi)
+  - Keycard reader faults
+  - Dual-mass flywheel wear (manual)
+- **Volkswagen Golf · Mk4 (1997–2006); Volkswagen Golf Variant · Mk4 (1999–2006)**
+  - Ignition coil failures (1.8 T)
+  - Window regulators and door lock modules failing
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Instrument cluster faults (gauges or display stop working)
+  - Timing belt overdue (interference engines)
+- **Volkswagen Golf · Mk5 (2003–2009); Volkswagen Golf Variant · Mk5 (2007–2009)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - Cracked cylinder head / oil-pump drive failure (2.0 TDI PD 140 hp)
+  - High-pressure fuel pump cam follower wear (2.0 TFSI, older type)
+  - Carbon build-up on intake valves (direct injection)
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - Window regulators failing
+  - Dual-mass flywheel wear (manual gearbox)
+- **Volkswagen Golf · Mk6 (2008–2013); Volkswagen Golf Variant · Mk6 (2009–2013)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - 7-speed DSG (dry clutch) faults
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - Emissions software recall (EA189 diesels, "Dieselgate")
+  - Dual-mass flywheel wear (manual gearbox)
+  - Timing chain tensioner failure (early 1.8/2.0 TSI)
+  - Coolant leak from the plastic water pump / thermostat housing
+  - Injector or high-pressure pump issues on 2.0 TDI (US models)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Golf · Mk7 (2012–2020); Volkswagen Golf Variant · Mk7 (2013–2020); Volkswagen Golf Sportsvan · 1st gen (2014–2020)**
+  - 7-speed DSG (dry clutch) faults
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - Coolant leak from the plastic water pump / thermostat housing
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - Hesitation / "kangaroo" jerking when cold (1.5 TSI, early cars)
+  - Front radar/camera faults after windshield or bumper repairs
+  - Emissions software recall (EA189 diesels, "Dieselgate")
+- **Volkswagen Golf · Mk8 (2019–2026); Volkswagen Golf Variant · Mk8 (2020–2026)**
+  - Infotainment and touch controls freezing or rebooting
+  - 7-speed DSG (dry clutch) faults
+  - AdBlue (DEF) system faults
+- **Volkswagen Tiguan · 2nd gen (AD/BW) (2016–2024); Volkswagen Tiguan Allspace · 1st gen (2017–2024)**
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - 4x4 coupling (Haldex) pump or oil not serviced
+  - AdBlue (DEF) system faults
+- **Volkswagen up! · 1st gen (2011–2023); Volkswagen e-up! · 1st gen (2013–2023); Skoda Citigo · 1st gen (2011–2020); Seat Mii · 1st gen (2011–2021)**
+  - Automated manual gearbox (ASG) slow and jerky shifts
+  - Water leaks from door seals / rear lights
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen T-Roc · 1st gen (2017–2025)**
+  - 7-speed DSG (dry clutch) faults
+  - Hesitation when cold (1.5 TSI, early cars)
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Volkswagen Transporter · T5 / T5.1 (2003–2015); Volkswagen Caravelle · T5 / T5.1 (2003–2015); Volkswagen Multivan · T5 / T5.1 (2003–2015); Volkswagen California · T5 / T5.1 (2003–2015)**
+  - Camshaft wear and oil pump issues (2.5 TDI R5)
+  - Dual-mass flywheel wear (manual gearbox)
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - Rust on sills, wheel arches and sliding door runners
+  - Injector faults (2.0 BiTDI 180 hp)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Transporter · T6 / T6.1 (2015–2024); Volkswagen Caravelle · T6 / T6.1 (2015–2024); Volkswagen Multivan · T6 / T6.1 (2015–2021); Volkswagen California · T6 / T6.1 (2015–2024)**
+  - EGR cooler failure (2.0 TDI)
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - Dual-mass flywheel wear (manual gearbox)
+  - AdBlue (DEF) system faults
+- **Skoda Rapid · NH (2012–2019); Seat Toledo · 4th gen (2012–2019)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - 7-speed DSG (dry clutch) faults
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - Emissions software recall (EA189 diesels, "Dieselgate")
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi A4 · B8 / B8.5 (2007–2015); Audi A4 allroad · B8 / B8.5 (2009–2015)**
+  - High oil use (early 1.8/2.0 TSI)
+  - Timing chain tensioner failure (early 1.8/2.0 TSI)
+  - Multitronic CVT gearbox failures
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - Emissions software recall (EA189 diesels, "Dieselgate")
+  - Worn front suspension arms
+  - Timing chain wear (V6 TDI)
+- **Audi A4 · B9 (2015–2025); Audi A4 allroad · B9 (2016–2024)**
+  - Coolant leak from the plastic water pump / thermostat housing
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - S tronic gearbox jerky shifts / mechatronic
+  - AdBlue (DEF) system faults
+- **Audi A6 · C6 (2004–2011); Audi A6 allroad · C6 (2006–2011)**
+  - Oil pump drive failure (2.0 TDI PD "BRE")
+  - Timing chain wear (V6 TDI)
+  - Multitronic CVT gearbox failures
+  - Air suspension leaks (Allroad)
+  - MMI screen or controls failing
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi A6 · C7 (2011–2018); Audi A6 allroad · C7 (2012–2018)**
+  - High oil use (early 1.8/2.0 TSI)
+  - EGR valve and DPF (soot filter) clogging, worse with short trips
+  - Emissions software recall (EA189 diesels, "Dieselgate")
+  - Multitronic CVT gearbox failures
+  - Timing chain wear (3.0 V6 TDI)
+  - Water pump and thermostat leaks (3.0 TFSI)
+- **Audi A1 · 2nd gen (GB) (2018–2025)**
+  - 7-speed DSG (dry clutch) faults
+  - Hesitation / "kangaroo" jerking when cold (1.5 TSI, early cars)
+- **Audi A3 · 4th gen (8Y) (2020–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Infotainment and touch controls freezing or rebooting
+  - AdBlue (DEF) system faults
+- **Audi A6 · C8 (2018–2025); Audi A6 allroad · C8 (2019–2025)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - AdBlue (DEF) system faults
+  - Air suspension leaks and compressor failure
+- **Audi Q3 · 2nd gen (F3) (2018–2025)**
+  - Hesitation / "kangaroo" jerking when cold (1.5 TSI, early cars)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AdBlue (DEF) system faults
+- **Audi Q5 · 2nd gen (FY) (2017–2024)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - AdBlue (DEF) system faults
+  - Air suspension leaks and compressor failure
+- **Volkswagen Touareg · 3rd gen (CR) (2018–2026)**
+  - Air suspension leaks and compressor failure
+  - AdBlue (DEF) system faults
+- **Volkswagen Touran · 2nd gen (5T) (2015–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+  - EGR valve and DPF clogging (diesel, short trips)
+  - AdBlue (DEF) system faults
+- **Volkswagen Caddy · 5th gen (2020–2026)**
+  - Infotainment and touch controls freezing or rebooting
+  - AdBlue (DEF) system faults
+- **Seat Leon · 4th gen (KL) (2020–2026); Cupra Leon · KL (2020–2026)**
+  - Infotainment and touch controls freezing or rebooting
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - 7-speed DSG (dry clutch) faults
+  - AdBlue (DEF) system faults
+- **Skoda Fabia · 4th gen (PJ) (2021–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Volkswagen Jetta · Mk7 (2019–2026)**
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Skoda Kamiq · 1st gen (2019–2026); Skoda Scala · 1st gen (2019–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Volkswagen T-Cross · 1st gen (2019–2026); Volkswagen Taigo · 1st gen (2021–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Seat Arona · 1st gen (2017–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - Coolant leak from the plastic water pump / thermostat housing
+- **Audi A4 · B5 (1994–2001)**
+  - Ignition coil failures (1.8 T)
+  - Oil sludge in the 1.8 T if oil changes were skipped
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Timing belt overdue (interference engines)
+  - Worn front suspension arms (knocking)
+  - Rust on older cars (sills, door bottoms, around the rear window)
+- **Audi A4 · B6 (2000–2004)**
+  - Multitronic CVT automatic failure (judder, slipping, limp mode)
+  - Ignition coil failures (1.8 T)
+  - Oil sludge in the 1.8 T if oil changes were skipped
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Timing belt overdue (interference engines)
+  - Worn front suspension arms (knocking)
+- **Audi A6 · C5 (1997–2004); Audi A6 allroad · C5 (2000–2005)**
+  - Multitronic CVT automatic failure (judder, slipping, limp mode)
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Oil sludge in the 1.8 T if oil changes were skipped
+  - Timing belt overdue (interference engines)
+  - Worn front suspension arms (knocking)
+- **Audi A3 · 8L (1996–2003)**
+  - Ignition coil failures (1.8 T)
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+  - Instrument cluster faults (gauges or display stop working)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Skoda Fabia · 1st gen (6Y) (1999–2007)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+  - Rust on older cars (sills, wheel arches, tailgate)
+- **Volkswagen Polo · 9N / 9N3 (2001–2009)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+
+## Too new for known problems (no problems on purpose; check years and engines only)
+
+- Honda CR-V · 6th gen (2023–2026)
+- Honda Accord · 11th gen (US) (2023–2026)
+- Mazda CX-5 · 3rd gen (2025–2026)
+- Mitsubishi ASX · 2nd gen (2023–2026)
+- Mitsubishi Outlander · 4th gen (2022–2026); Mitsubishi Outlander PHEV · 4th gen (2022–2026)
+- Nissan Leaf · 3rd gen (2026–2026)
+- Toyota Camry · XV80 (2025–2026)
+- Toyota Tacoma · 4th gen (2024–2026)
+- Toyota Prius · XW60 (5th gen) (2023–2026)
+- Toyota RAV4 · XA60 (6th gen) (2026–2026)
+- Tesla Model 3 · Highland (2024–2026)
+- Tesla Model Y · Juniper (2025–2026)
+- Chevrolet Equinox · 4th gen (2025–2026)
+- Suzuki Swift · 5th gen (2024–2026)
+- Subaru Outback · 7th gen (2026–2026)
+- Subaru Forester · 6th gen (2025–2026)
+- Subaru Impreza · 6th gen (2023–2026); Subaru Crosstrek · 3rd gen (2023–2026)
+- Hyundai Santa Fe · MX5 (5th gen) (2024–2026)
+- Jeep Compass · 3rd gen (2025–2026)
+- Nissan Micra · 6th gen (2025–2026)
+- Mazda Mazda2 · Hybrid (2022–2026)
+- Hyundai Kona · SX2 (2023–2026); Hyundai Kona Electric · SX2 (2023–2026)
+- Toyota C-HR · 2nd gen (2023–2026)
+- BMW 1 Series · F70 (2024–2026)
+- BMW 5 Series · G60/G61 (2023–2026)
+- BMW X1 · U11 (2022–2026)
+- BMW X3 · G45 (2024–2026)
+- Mercedes-Benz E-Class · W214 (2023–2026)
+- Mercedes-Benz GLC · X254 (2022–2026); Mercedes-Benz GLC Coupe · C254 (2023–2026)
+- Ford Transit Custom · 2nd gen (2023–2026)
+- Mercedes-Benz CLA · C178 (2025–2026)
+- Fiat 500 · Hybrid (2025–2026)
+- BMW 2 Series Active Tourer · U06 (2022–2026)
+- Peugeot 3008 · 3rd gen (2024–2026); Peugeot 5008 · 3rd gen (2024–2026)
+- Citroën C3 · 4th gen (2024–2026); Citroën C3 Aircross · 2nd gen (2024–2026)
+- Renault Clio · 6th gen (2026–2026)
+- Dacia Duster · 3rd gen (2024–2026)
+- Opel / Vauxhall Grandland · 2nd gen (2024–2026)
+- Citroën C5 Aircross · 2nd gen (2025–2026)
+- Audi A6 · C9 (2025–2026)
+- Audi Q3 · 3rd gen (2025–2026)
+- Audi Q5 · 3rd gen (2024–2026)
+- Volkswagen Passat · B9 (2024–2026)
+- Volkswagen Tiguan · 3rd gen (2024–2026)
+- Volkswagen T-Roc · 2nd gen (2025–2026)
+- Volkswagen Transporter · T7 (2024–2026)
+- Skoda Kodiaq · 2nd gen (2024–2026)
+- Skoda Superb · 4th gen (2024–2026)
+
+## Problems not drafted yet (pickable by name, years and engines; check years and engines)
+
+- Nissan Qashqai · J12 (2021–2026)
+- Nissan Micra · K14 (2017–2024)
+- Nissan Micra · K13 (2010–2017)
+- Toyota Yaris · XP210 (4th gen) (2020–2026)
+- Honda Jazz · 4th gen (2020–2026)
+- Hyundai i20 · BC3 (3rd gen) (2020–2026)
+- Hyundai Elantra · AD (6th gen) (2016–2020)
+- Hyundai Elantra · CN7 (7th gen) (2021–2026)
+- Hyundai Santa Fe · TM (2018–2023); Kia Sorento · MQ4 (2020–2026)
+- Kia Rio · YB (2017–2023); Kia Picanto · JA (2017–2026)
+- Subaru Impreza · GK / GT (2017–2023); Subaru XV · GT (2017–2023); Subaru Crosstrek · GT (2018–2023)
+- Chevrolet Equinox · 3rd gen (2018–2024)
+- Tesla Model S · 2021 facelift (2021–2026)
+- Hyundai Sonata · DN8 (8th gen) (2020–2026)
+- Toyota C-HR · 1st gen (2016–2023)
+
+A page can cover sister cars that share its engines (`names` in the data, e.g. VW up! / Skoda Citigo / Seat Mii):
+please check that the problems fit each of them.
+
+Also: catalog names added in `data/catalog.json` (Tayron, C-HR+, Grand Highlander, Rogue Sport, Outlander Sport, TX, EV4, K4, Ioniq 9, Tourneo Courier, A6 e-tron, ES90, 6e, CX-70, N°8, Equinox EV, Blazer EV, Silverado EV, Optiq, Envista, #5)
+and end years (Audi A4 2025, Audi A1 2025, Subaru Legacy 2025, Chevrolet Aveo 2015, Renault Fluence 2016, Audi e-tron 2025, Ford Edge 2024, Ford Escape 2025, Toyota Venza 2024, Kia Rio 2023, Ford Fusion 2020, Kia Forte 2024).
+
+## Older generations (back to 1992)
+
+`data/models/classic.json`, written by `scripts/catalog/generations_classic.py`. Please check years, engines and problems.
+
+- **BMW 3 Series · E36 (1990–2000)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW 5 Series · E34 (1988–1996)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Worn front suspension arms (knocking)
+- **BMW X5 · E53 (1999–2006)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Swirl flaps can break into the engine (older M47/M57 diesels)
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW 7 Series · E38 (1994–2001)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Worn front suspension arms (knocking)
+- **BMW 7 Series · E65 (2001–2008)** (problems not drafted)
+- **Mercedes-Benz C-Class · W202 (1993–2001)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Injector seal leaks / injectors (CDI)
+- **Mercedes-Benz E-Class · W124 (1984–1997)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Engine wiring insulation breaking down (petrol engines, about 1992-1996)
+- **Mercedes-Benz 190 · W201 (1982–1993)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Mercedes-Benz A-Class · W168 (1997–2004); Mercedes-Benz Vaneo · W414 (2001–2005)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Front suspension wear
+- **Mercedes-Benz M-Class · W163 (1997–2005)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Injector seal leaks / injectors (CDI)
+- **Mercedes-Benz Sprinter · W901-W905 (1995–2006)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Injector seal leaks / injectors (CDI)
+- **Mercedes-Benz Vito · W638 (1996–2003); Mercedes-Benz V-Class · W638 (1996–2003)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Injector seal leaks / injectors (CDI)
+- **Mercedes-Benz Vito · W639 (2003–2014); Mercedes-Benz Viano · W639 (2003–2014)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Injector seal leaks / injectors (CDI)
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mercedes-Benz S-Class · W140 (1991–1998)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Engine wiring insulation breaking down (petrol engines, about 1992-1996)
+- **Mercedes-Benz S-Class · W220 (1998–2005)**
+  - Airmatic air suspension leaks
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Injector seal leaks / injectors (CDI)
+- **Audi 80 · B3 / B4 (1986–1996); Audi 90 · B3 / B4 (1987–1995); Audi Cabriolet · B4 (1991–2000); Audi Coupe · B3 / B4 (1988–1996)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi A6 · C4 (1994–1997); Audi 100 · C4 (1990–1994)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Audi A8 · D2 (1994–2002)**
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Worn front suspension arms (knocking)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi TT · 8N (1998–2006)**
+  - Ignition coil failures (1.8 T)
+  - Instrument cluster faults (gauges or display stop working)
+  - Timing belt overdue (interference engines)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Golf · Mk3 (1991–1999); Volkswagen Golf Variant · Mk3 (1993–1999); Volkswagen Vento · A3 (1991–1998); Volkswagen Jetta · Mk3 (1992–1999)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Volkswagen Bora · Mk4 (1998–2005); Volkswagen Jetta · Mk4 (1998–2005)**
+  - Timing belt overdue (interference engines)
+  - Ignition coil failures (1.8 T)
+  - Window regulators and door lock modules failing
+  - Instrument cluster faults (gauges or display stop working)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Volkswagen Jetta · Mk5 (2005–2010); Volkswagen Rabbit · Mk5 (2006–2009)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - Timing belt overdue (interference engines)
+- **Volkswagen Passat · B3 / B4 (1988–1997)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Volkswagen Polo · 86C (1981–1994)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Volkswagen Polo · 6N / 6N2 (1994–2002)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Volkswagen Lupo · 6X (1998–2005); Seat Arosa · 6H (1997–2004)**
+  - Timing belt replacement due
+  - Window regulators and door lock modules failing
+- **Volkswagen Sharan · 7M (1995–2010); Seat Alhambra · 7M (1996–2010); Ford Galaxy · Mk1 / Mk2 (1995–2006)**
+  - Timing belt overdue (interference engines)
+  - Window regulators failing
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Volkswagen Transporter · T4 (1990–2003); Volkswagen Caravelle · T4 (1990–2003); Volkswagen Multivan · T4 (1990–2003); Volkswagen California · T4 (1990–2003)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+- **Volkswagen Caddy · 9K (1995–2004); Seat Inca · 9K (1995–2003)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Volkswagen Beetle · New Beetle (9C) (1997–2011)**
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+  - Ignition coil failures (1.8 T)
+- **Seat Ibiza · 6K (1993–2002); Seat Cordoba · 6K (1993–2002)**
+  - Timing belt replacement due
+  - Window regulators failing
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Seat Ibiza · 6L (2002–2008); Seat Cordoba · 6L (2002–2009)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+- **Seat Leon · 1M (1999–2006); Seat Toledo · 1M (1998–2004)**
+  - Timing belt overdue (interference engines)
+  - Ignition coil failures (1.8 T)
+  - Window regulators and door lock modules failing
+  - Instrument cluster faults (gauges or display stop working)
+- **Seat Toledo · 1L (1991–1999)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Seat Altea · 5P (2004–2015); Seat Altea XL · 5P (2006–2015); Seat Toledo · 5P (2004–2009)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - Takata air bag recall: the air bag can explode in a crash
+- **Skoda Superb · 3U (2001–2008)**
+  - Timing belt overdue (interference engines)
+  - Camshaft and follower wear (2.5 V6 TDI)
+  - Worn front suspension arms (knocking)
+  - Oil sludge in the 1.8 T if oil changes were skipped
+- **Skoda Felicia · 6U (1994–2001)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Skoda Favorit · 781 (1987–1995); Skoda Forman · 785 (1990–1995)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Volkswagen Multivan · T7 (2021–2026); Volkswagen California · T7 (2024–2026)** (problems not drafted)
+- **Dacia 1310 ·  (1979–2004); Dacia 1300 ·  (1969–1979); Dacia 1304 · pick-up (1979–2006); Dacia 1410 ·  (1984–2004)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Dacia Nova · R523 (1995–2000); Dacia SupeRNova ·  (2000–2003); Dacia Solenza · X41 (2003–2005)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Daewoo Cielo ·  (1994–2008); Daewoo Nexia ·  (1995–2008)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Daewoo Matiz · M100 / M150 (1998–2010); Chevrolet Matiz · M200 (2005–2010); Chevrolet Spark · M200 (2005–2010)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Daewoo Tico ·  (1991–2001)**
+  - Rust (sills, arches)
+- **Daewoo Espero ·  (1990–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Daewoo Lanos · T100 (1997–2008)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Daewoo Nubira · J100 / J150 (1997–2003)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Daewoo Lacetti · J200 (2002–2009); Daewoo Nubira · J200 (2003–2005); Chevrolet Lacetti · J200 (2004–2011); Chevrolet Nubira · J200 (2004–2011)**
+  - Timing belt replacement due
+- **Lada 2107 ·  (1980–2012); Lada 2101 ·  (1970–2006)**
+  - Rust (sills, arches)
+- **Lada 110 ·  (1995–2014); Lada 111 · 2111 (1997–2014); Lada 112 · 2112 (1998–2014)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Oltcit Club ·  (1981–1996)**
+  - Rust (sills, arches)
+- **Opel / Vauxhall Astra · F (1991–1998)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Opel Corsa · B (1993–2000); Vauxhall Corsa · B (1993–2000); Opel Tigra · A (1994–2001); Vauxhall Tigra · A (1994–2001)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Opel / Vauxhall Vectra · A (1988–1995)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Opel / Vauxhall Vectra · B (1995–2002)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+  - Ignition coil failures
+- **Opel Vectra · C (2002–2008); Vauxhall Vectra · C (2002–2008); Opel Signum · C (2003–2008); Vauxhall Signum · C (2003–2008)**
+  - Swirl flaps, EGR and DPF issues (1.9 CDTI)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Opel / Vauxhall Omega · B (1994–2003)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Opel / Vauxhall Zafira · A (1999–2005)**
+  - Timing belt replacement due
+  - Ignition coil failures
+- **Opel / Vauxhall Meriva · A (2003–2010)**
+  - Easytronic automated gearbox faults
+  - Timing belt replacement due
+- **Opel / Vauxhall Combo · B / C (1994–2011)**
+  - Heavy wear from work use
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Opel Combo · D (2012–2018); Vauxhall Combo · D (2012–2018); Fiat Doblò · 263 (2010–2022)**
+  - Timing chain stretch (1.3 Multijet)
+  - Heavy wear from work use
+- **Opel / Vauxhall Calibra · A (1989–1997)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Ford Escort · Mk5 / Mk6 (1990–2000); Ford Orion · Mk3 (1990–1993)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Ford Fiesta · Mk3 (1989–1997)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Ford Fiesta · Mk4 / Mk5 (1995–2002); Ford Puma · 1st gen (1997–2002)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Ford Ka · Mk1 (1996–2008)**
+  - Rust (sills, arches)
+- **Ford Mondeo · Mk1 / Mk2 (1993–2000)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Ford Scorpio · Mk1 / Mk2 (1985–1998)**
+  - Rust (sills, arches)
+- **Ford Sierra ·  (1982–1993)**
+  - Rust (sills, arches)
+- **Ford Escape · 1st / 2nd gen (2000–2012); Ford Maverick · 2nd gen (2000–2007); Mazda Tribute · EP (2000–2011); Mercury Mariner ·  (2005–2011)**
+  - Rust (sills, arches)
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Ignition coil failures
+- **Ford Explorer · 1st / 2nd gen (1990–2001); Mercury Mountaineer · 1st gen (1997–2001); Mazda Navajo ·  (1991–1994)**
+  - Rust on cab corners, rocker panels and frame
+  - Timing chain guide wear (4.0 V6)
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford Explorer · 3rd / 4th gen (2002–2010); Mercury Mountaineer · 2nd / 3rd gen (2002–2010)**
+  - Timing chain guide wear (4.0 V6)
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford F-150 · 9th / 10th gen (1992–2003)**
+  - Rust on cab corners, rocker panels and frame
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford F-150 · 11th gen (2004–2008)**
+  - Cam phaser and timing chain noise (5.4 V8)
+  - Rust on cab corners, rocker panels and frame
+- **Renault Clio · 1st gen (1990–1998)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Renault 19 · X53 (1988–1997)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Renault Megane · 1st gen (1995–2002); Renault Scenic · 1st gen (1996–2003)**
+  - Timing belt replacement due
+  - Ignition coil failures
+  - 4-speed automatic (AL4/DP0) failures
+  - Window regulators failing
+- **Renault Laguna · 1st gen (1993–2001)**
+  - Timing belt replacement due
+  - 4-speed automatic (AL4/DP0) failures
+- **Renault Kangoo · 1st gen (1997–2008); Nissan Kubistar · X76 (2003–2009)**
+  - Timing belt replacement due
+  - Diesel injector wear
+  - Heavy wear from work use
+- **Renault Twingo · 1st gen (1992–2007)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Renault Espace · 3rd gen (1996–2003)**
+  - Timing belt replacement due
+  - 4-speed automatic (AL4/DP0) failures
+- **Renault Espace · 4th gen (2002–2014)**
+  - Diesel injector wear
+  - Dual-mass flywheel wear (manual)
+- **Renault Trafic · 2nd gen (2001–2014); Opel Vivaro · A (2001–2014); Vauxhall Vivaro · A (2001–2014); Nissan Primastar · X83 (2002–2014)**
+  - Diesel injector wear
+  - Dual-mass flywheel wear (manual)
+  - Heavy wear from work use
+- **Peugeot 106 ·  (1991–2003); Citroën Saxo ·  (1996–2004)**
+  - Rear axle bearings worn (rear wheels lean in)
+  - Timing belt replacement due
+- **Peugeot 205 ·  (1983–1998)**
+  - Rear axle bearings worn (rear wheels lean in)
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Peugeot 306 ·  (1993–2002); Citroën ZX ·  (1991–1998); Citroën Xsara · N1 (1997–2006)**
+  - Rear axle bearings worn (rear wheels lean in)
+  - Timing belt replacement due
+- **Peugeot 405 ·  (1987–1997)**
+  - Rear axle bearings worn (rear wheels lean in)
+  - Timing belt replacement due
+- **Peugeot 406 · D8 / D9 (1995–2004)**
+  - Timing belt replacement due
+  - Dual-mass flywheel wear (manual)
+  - 4-speed automatic (AL4/DP0) failures
+- **Peugeot 806 ·  (1994–2002); Citroën Evasion ·  (1994–2002); Fiat Ulysse · 220 (1994–2002)**
+  - Timing belt replacement due
+- **Peugeot Partner · M49 / M59 (1996–2008); Citroën Berlingo · M49 / M59 (1996–2008)**
+  - Rear axle bearings worn (rear wheels lean in)
+  - Timing belt replacement due
+  - Heavy wear from work use
+- **Peugeot 107 ·  (2005–2014); Citroën C1 · 1st gen (2005–2014); Toyota Aygo · AB10 (2005–2014)**
+  - Clutch and gearbox bearing wear
+- **Peugeot 108 ·  (2014–2021); Citroën C1 · 2nd gen (2014–2022); Toyota Aygo · AB40 (2014–2022)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+- **Peugeot 407 ·  (2004–2011)**
+  - Dual-mass flywheel wear (manual)
+  - Timing belt replacement due
+- **Citroën C3 · 1st gen (2002–2009); Citroën C2 ·  (2003–2009)**
+  - Timing belt replacement due
+  - Electrical glitches (BSI, sensors)
+- **Citroën C5 · 1st gen (2001–2008)**
+  - Hydractive suspension spheres and leaks
+  - 4-speed automatic (AL4/DP0) failures
+  - Timing belt replacement due
+- **Citroën Xantia ·  (1993–2001)**
+  - Hydractive suspension spheres and leaks
+  - Timing belt replacement due
+- **Fiat Panda · 141 (1980–2003)**
+  - Rust on older cars (sills, rear arches, floor)
+- **Fiat Punto · 176 (1993–1999)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Fiat Punto · 188 (1999–2010)**
+  - Electric power steering column (Dualdrive) failure
+  - Timing belt replacement due
+- **Fiat Uno · 146 (1983–1995)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Fiat Tipo · 160 (1988–1995); Fiat Tempra · 159 (1990–1996)**
+  - Timing belt replacement due
+- **Fiat Bravo · 182 (1995–2001); Fiat Brava · 182 (1995–2001); Fiat Marea · 185 (1996–2002)**
+  - Timing belt replacement due
+- **Fiat Stilo · 192 (2001–2007)**
+  - Timing belt replacement due
+  - Electric power steering column (Dualdrive) failure
+- **Alfa Romeo 156 · 932 (1997–2007); Alfa Romeo 147 · 937 (2000–2010); Alfa Romeo GT · 937 (2003–2010)**
+  - Timing belt replacement due
+  - Worn front suspension arms (knocking)
+- **Rover 25 ·  (1999–2005); Rover 200 · R3 (1995–1999); Rover 45 ·  (1999–2005); Rover 400 · HH-R (1995–1999); MG MG ZR ·  (2001–2005)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+  - Timing belt replacement due
+- **Honda Civic · 5th gen (1991–1995)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Honda Civic · 6th gen (1995–2001)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Accord · 5th / 6th gen (1993–2002)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Accord · 7th gen (2002–2008)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda CR-V · 1st gen (1995–2001)**
+  - Timing belt replacement due
+  - Rear differential groan on tight turns (fluid not changed)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda CR-V · 2nd gen (2001–2006)**
+  - A/C compressor failure
+  - Rear differential groan on tight turns (fluid not changed)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Jazz · 1st gen (2001–2008); Honda Fit · 1st gen (2001–2008)**
+  - Ignition coil failure
+  - CVT automatic: judder, whine or slipping
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Corolla · E100 / E110 (1991–2002)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Toyota Avensis · T220 (1997–2003)**
+  - Oil consumption (1.8 1ZZ, some years)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Carina · T190 (E) (1992–1997)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Toyota Camry · XV10 / XV20 (1991–2001)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Toyota Camry · XV30 (2001–2006)**
+  - Timing belt replacement due
+- **Toyota RAV4 · XA10 (1994–2000)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota RAV4 · XA20 (2000–2005)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Yaris · XP10 (1999–2005)**
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Hilux · 5th / 6th gen (1988–2005)**
+  - Frame and body rust
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Tacoma · 1st gen (1995–2004)**
+  - Frame rust (Tacoma frame replacement program)
+  - Timing belt replacement due
+- **Toyota Prius · XW10 (1997–2003)**
+  - Hybrid battery ageing (high mileage / older cars)
+- **Toyota Land Cruiser · J80 (1990–1997)**
+  - Frame and body rust
+- **Toyota Land Cruiser · J100 (1998–2007)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Mazda Mazda2 · DY (2002–2007)**
+  - Rust (sills, arches)
+- **Mazda Mazda6 · GG / GY (2002–2008)**
+  - Rust (sills, arches)
+  - Dual-mass flywheel wear (manual)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda MX-5 · NA (1989–1997)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+  - Soft-top drains blocking (wet carpets)
+- **Mazda MX-5 · NB (1998–2005)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+  - Soft-top drains blocking (wet carpets)
+- **Mazda 323 · BG / BA / BJ (1989–2003)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Mazda 626 · GE / GF (1991–2002)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Nissan Micra · K11 (1992–2002)**
+  - Rust (sills, arches)
+- **Nissan Primera · P10 / P11 (1990–2002); Infiniti G20 · P10 / P11 (1990–2002)**
+  - Rust (sills, arches)
+- **Nissan Almera · N15 / N16 (1995–2006); Nissan Sunny · N14 (1990–1995)**
+  - Rust (sills, arches)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan X-Trail · T30 (2001–2007)**
+  - Pre-catalyst breakdown and oil use (QR25)
+  - Dual-mass flywheel wear (manual)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Rogue · S35 (2008–2013)**
+  - CVT automatic: judder, whine or slipping
+- **Nissan Altima · U13 / L30 (1993–2001)** (problems not drafted)
+- **Nissan Altima · L31 (2002–2006)**
+  - Pre-catalyst breakdown and oil use (QR25)
+- **Nissan Sentra · B13 / B14 (1991–1999)** (problems not drafted)
+- **Nissan Sentra · B15 (2000–2006)**
+  - Pre-catalyst breakdown and oil use (QR25)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Sentra · B16 (2007–2012)**
+  - CVT automatic: judder, whine or slipping
+- **Mitsubishi Lancer · CB / CK / CS (1992–2007)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mitsubishi Outlander · 1st gen (2001–2007)**
+  - Timing belt replacement due
+- **Mitsubishi Outlander · 2nd gen (2006–2012); Peugeot 4007 ·  (2007–2012); Citroën C-Crosser ·  (2007–2012)**
+  - Dual-mass flywheel wear (manual)
+- **Mitsubishi Carisma · DA (1995–2004)**
+  - Timing belt replacement due
+- **Subaru Impreza · GC / GF (1992–2000)**
+  - Timing belt replacement due
+  - Head gasket leaks (2.5 EJ25)
+  - Rust (sills, arches)
+- **Subaru Impreza · GD / GG (2000–2007); Saab 9-2X ·  (2004–2006)**
+  - Timing belt replacement due
+  - Head gasket leaks (2.5 EJ25)
+  - Wheel bearing wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **Subaru Impreza · GH / GR (2007–2011)**
+  - Head gasket leaks (2.5 EJ25)
+  - Wheel bearing wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **Subaru Forester · SF / SG (1997–2008)**
+  - Timing belt replacement due
+  - Head gasket leaks (2.5 EJ25)
+  - Wheel bearing wear
+- **Subaru Legacy · BC-BH (1989–2003); Subaru Outback · BG / BH (1995–2003)**
+  - Timing belt replacement due
+  - Head gasket leaks (2.5 EJ25)
+- **Subaru Legacy · BL / BP (2003–2009); Subaru Outback · BL / BP (2003–2009)**
+  - Timing belt replacement due
+  - Head gasket leaks (2.5 EJ25)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Suzuki Swift · EA / MA (1989–2004)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Suzuki Swift · RS (2004–2010)**
+  - Rust on older cars (sills, arches)
+  - Timing chain stretch (1.3 Multijet)
+- **Suzuki Vitara · ET / TA (1988–1998)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Suzuki Grand Vitara · FT / GT (1998–2005); Suzuki XL-7 · 1st gen (1998–2006); Chevrolet Tracker · 2nd gen (1998–2004); Suzuki Vitara · 2nd gen (US) (1998–2004)**
+  - Frame and body rust
+  - Takata air bag recall: the air bag can explode in a crash
+- **Suzuki Grand Vitara · JT (2005–2015)**
+  - Rust (sills, arches)
+- **Hyundai Elantra · J1 / RD (1990–2000); Hyundai Lantra · J1 / RD (1990–2000)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Elantra · XD (2000–2006)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Elantra · HD (2006–2010)**
+  - Timing belt replacement due
+- **Hyundai Sonata · Y2-EF (1988–2004)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Sonata · NF (2004–2010)** (problems not drafted)
+- **Hyundai Santa Fe · SM (2000–2006)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Santa Fe · CM (2005–2012)**
+  - Dual-mass flywheel wear (manual)
+- **Hyundai Tucson · JM (2004–2010); Kia Sportage · KM (2004–2010)**
+  - Timing belt replacement due
+  - Dual-mass flywheel wear (manual)
+- **Kia Sportage · JA / K00 (1993–2003)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Kia Sorento · BL / JC (2002–2009)**
+  - Frame and body rust
+- **Kia Picanto · SA / BA (2004–2011)**
+  - Timing belt replacement due
+- **Kia Rio · DC (2000–2005)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Kia Rio · JB (2005–2011)**
+  - Timing belt replacement due
+- **Volvo S60 · 1st gen (2000–2009); Volvo V70 · 2nd gen (2000–2007); Volvo XC70 · 1st / 2nd gen (1997–2007); Volvo S80 · 1st gen (1998–2006)**
+  - Timing belt replacement due
+  - Crankcase breather (PCV) blockage (5-cyl petrol)
+  - Worn front suspension arms (knocking)
+  - AWD (Haldex) coupling not serviced
+- **Volvo V40 · 1st gen (1995–2004); Volvo S40 · 1st gen (1995–2004)**
+  - Timing belt replacement due
+- **Volvo S40 · 2nd gen (2004–2012); Volvo V50 ·  (2004–2012); Volvo C30 ·  (2006–2013); Volvo C70 · 2nd gen (2006–2013)**
+  - Turbo and injector issues (D2 1.6, PSA engine)
+  - Timing belt replacement due
+- **Volvo 850 ·  (1991–1997); Volvo S70 ·  (1996–2000); Volvo V70 · 1st gen (1996–2000)**
+  - Timing belt replacement due
+  - Crankcase breather (PCV) blockage (5-cyl petrol)
+- **Volvo XC90 · 1st gen (2002–2014)**
+  - AWD (Haldex) coupling not serviced
+  - Automatic gearbox harsh shifts (old fluid)
+  - Crankcase breather (PCV) blockage (5-cyl petrol)
+  - EGR and intake swirl flap issues (2.4 D5)
+- **Saab 9-3 · 1st gen (1998–2003); Saab 900 · NG (1993–1998)**
+  - Ignition coil failures
+  - Oil sludge in the 2.0/2.3 turbo (older cars, long oil change intervals)
+- **Saab 9-3 · 2nd gen (2002–2012)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Jeep Cherokee · XJ (1984–2001); Jeep Comanche · MJ (1985–1992)**
+  - Frame and body rust
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+- **Jeep Cherokee · KJ / KK (2001–2012); Jeep Liberty · KJ / KK (2001–2012)**
+  - Window regulators failing
+- **Jeep Grand Cherokee · ZJ (1992–1998)**
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - Rust (sills, arches)
+- **Jeep Grand Cherokee · WJ (1998–2004)**
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - Window regulators failing
+- **Jeep Grand Cherokee · WK / WH (2004–2010)**
+  - Oil cooler seal leaks (V6 3.0 CDI)
+- **Jeep Wrangler · YJ / TJ (1986–2006)**
+  - Frame and body rust
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - Water leaks (roof panels, doors)
+- **Jeep Compass · MK (2006–2016); Jeep Patriot · MK (2006–2017); Dodge Caliber · PM (2006–2012)**
+  - CVT automatic: judder, whine or slipping
+- **Chevrolet Equinox · 1st gen (2005–2009)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Chevrolet Malibu · 5th gen (1997–2003)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Chevrolet Malibu · 6th / 7th gen (2004–2012)** (problems not drafted)
+- **Chevrolet Silverado 1500 · GMT800 (1999–2006); GMC Sierra 1500 · GMT800 (1999–2006)**
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Silverado 1500 · GMT900 (2007–2013); GMC Sierra 1500 · GMT900 (2007–2013)**
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - Rust on cab corners, rocker panels and frame
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW 7 Series · F01 (2008–2015)**
+  - Oil burning, turbo and valve-stem seal failures (N63 V8)
+  - Rear air suspension leaks
+- **BMW X6 · E71 (2008–2014)**
+  - High-pressure fuel pump, injector and wastegate faults (335i N54)
+  - Oil burning, turbo and valve-stem seal failures (N63 V8)
+  - xDrive transfer case actuator / clutch wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW X4 · F26 (2014–2018)**
+  - Timing chain guide failure (N20 2.0 turbo petrol)
+  - xDrive transfer case actuator / clutch wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW 4 Series · F32 / F33 / F36 (2013–2020); BMW 3 Series GT · F34 (2013–2020)**
+  - Timing chain guide failure (N20 2.0 turbo petrol)
+  - Timing chain wear at the back of the engine (N47 2.0 diesel)
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW 2 Series · F22 / F23 (2014–2021)**
+  - Timing chain guide failure (N20 2.0 turbo petrol)
+  - Timing chain wear at the back of the engine (N47 2.0 diesel)
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW 5 Series GT · F07 (2009–2017)**
+  - Oil burning, turbo and valve-stem seal failures (N63 V8)
+  - Timing chain wear at the back of the engine (N47 2.0 diesel)
+  - Rear air suspension leaks
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW 6 Series · E63 / E64 (2003–2010)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **BMW 6 Series · F06 / F12 / F13 (2011–2018)**
+  - Oil burning, turbo and valve-stem seal failures (N63 V8)
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW Z3 · E36/7 (1995–2002)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Soft-top drains blocking (wet carpets)
+- **BMW Z4 · E85 / E86 (2002–2008)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Soft-top drains blocking (wet carpets)
+- **BMW Z4 · E89 (2009–2016)**
+  - Timing chain guide failure (N20 2.0 turbo petrol)
+  - High-pressure fuel pump, injector and wastegate faults (335i N54)
+- **Mini Cooper (Hatch) · R50 / R53 (2001–2006); Mini Cooper Convertible · R52 (2004–2008)**
+  - Electric power steering pump failure
+  - CVT automatic: judder, whine or slipping
+- **Mini Cooper (Hatch) · R56 (2006–2013); Mini Clubman · R55 (2007–2014); Mini Cooper Convertible · R57 (2009–2015); Mini Countryman · R60 (2010–2016); Mini Paceman · R61 (2013–2016); Mini Coupe · R58 (2011–2015); Mini Roadster · R59 (2012–2015)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+  - Timing chain wear at the back of the engine (N47 2.0 diesel)
+- **Audi TT · 8J (2006–2014)**
+  - High oil use (early 1.8/2.0 TSI)
+  - Timing chain tensioner failure (early 1.8/2.0 TSI)
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - 4x4 coupling (Haldex) pump or oil not serviced
+- **Audi A5 · 8T (2007–2016)**
+  - Timing chain tensioner failure (early 1.8/2.0 TSI)
+  - High oil use (early 1.8/2.0 TSI)
+  - Timing chain wear (V6 TDI)
+  - Worn front suspension arms
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi A5 · F5 (2016–2024)**
+  - S tronic gearbox jerky shifts / mechatronic
+  - AdBlue (DEF) system faults
+- **Audi A7 · 4G (2010–2018)**
+  - Timing chain wear (V6 TDI)
+  - S tronic gearbox jerky shifts / mechatronic
+  - Water pump and thermostat leaks (3.0 TFSI)
+- **Audi A8 · D3 (2002–2010)**
+  - Air suspension leaks and compressor failure
+  - Timing chain wear (V6 TDI)
+- **Audi A8 · D4 (2009–2017)**
+  - Air suspension leaks and compressor failure
+  - Timing chain wear (V6 TDI)
+- **Audi Q7 · 4L (2005–2015)**
+  - Air suspension leaks and compressor failure
+  - Timing chain wear (V6 TDI)
+  - Timing belt overdue (interference engines)
+- **Audi Q7 · 4M (2015–2026)**
+  - AdBlue (DEF) system faults
+  - Air suspension leaks and compressor failure
+- **Audi Q2 · GA (2016–2026)**
+  - 7-speed DSG (dry clutch) faults
+  - AdBlue (DEF) system faults
+- **Audi A2 · 8Z (1999–2005)**
+  - Timing belt overdue (interference engines)
+  - Window regulators and door lock modules failing
+- **Volkswagen Golf Plus · 5M (2005–2014)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - 7-speed DSG (dry clutch) faults
+  - Timing belt overdue (interference engines)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Beetle · A5 (2011–2019)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - 7-speed DSG (dry clutch) faults
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Scirocco · 3rd gen (2008–2017)**
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - Timing chain tensioner failure (early 1.8/2.0 TSI)
+  - 7-speed DSG (dry clutch) faults
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+- **Volkswagen Eos · 1F (2006–2015)**
+  - High-pressure fuel pump cam follower wear (2.0 TFSI, older type)
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - Soft-top drains blocking (wet carpets)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Passat CC · 3C (2008–2012); Volkswagen CC · 3C (2012–2017)**
+  - Timing chain tensioner failure (early 1.8/2.0 TSI)
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Phaeton · 3D (2002–2016)**
+  - Air suspension leaks and compressor failure
+  - Timing chain wear (V6 TDI)
+- **Volkswagen Amarok · 1st gen (2010–2022)**
+  - Timing belt overdue (interference engines)
+  - Heavy wear from work use
+  - EGR cooler failure (2.0 TDI)
+- **Volkswagen Crafter · 1st gen (2006–2016)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Dual-mass flywheel wear (manual)
+  - Timing belt overdue (interference engines)
+  - Heavy wear from work use
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Fox · 5Z (2005–2011)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing belt overdue (interference engines)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Corrado · 53i (1988–1995)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Volkswagen Arteon · 3H (2017–2024)**
+  - AdBlue (DEF) system faults
+- **Skoda Roomster · 5J (2006–2015)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Seat Exeo · 3R (2008–2013)**
+  - Timing chain tensioner failure (early 1.8/2.0 TSI)
+  - High oil use (early 1.8/2.0 TSI)
+  - Worn front suspension arms
+  - Timing belt overdue (interference engines)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Seat Tarraco · KN (2018–2025)**
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz S-Class · W221 (2005–2013)**
+  - Airmatic air suspension leaks
+  - Injector faults and timing chain wear (OM651 2.1/2.2 CDI)
+  - Oil cooler seal leaks (V6 3.0 CDI)
+- **Mercedes-Benz CLK · C208 (1997–2003)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Mercedes-Benz CLK · C209 (2002–2010)**
+  - Timing chain stretch (M271 Kompressor)
+  - Injector seal leaks / injectors (CDI)
+- **Mercedes-Benz CLS · C219 (2004–2010)**
+  - Airmatic air suspension leaks
+  - SBC electro-hydraulic brake unit failure (to ~2006)
+  - Oil cooler seal leaks (V6 3.0 CDI)
+- **Mercedes-Benz CLS · C218 (2011–2018)**
+  - Injector faults and timing chain wear (OM651 2.1/2.2 CDI)
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - Airmatic air suspension leaks
+- **Mercedes-Benz SLK · R170 (1996–2004)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Mercedes-Benz SLK · R171 (2004–2011)**
+  - Timing chain stretch (M271 Kompressor)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mercedes-Benz SL · R230 (2001–2011)**
+  - SBC electro-hydraulic brake unit failure (to ~2006)
+- **Mercedes-Benz GLK · X204 (2008–2015)**
+  - Injector faults and timing chain wear (OM651 2.1/2.2 CDI)
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mercedes-Benz R-Class · W251 (2005–2013)**
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - Airmatic air suspension leaks
+- **Mercedes-Benz Vito · W447 (2014–2026); Mercedes-Benz V-Class · W447 (2014–2026); Mercedes-Benz EQV · W447 (2020–2026); Mercedes-Benz eVito · W447 (2018–2026); Mercedes-Benz Metris · W447 (2015–2023)**
+  - AdBlue (DEF) system faults
+  - Heavy wear from work use
+- **Opel / Vauxhall Meriva · B (2010–2017)**
+  - PCV (breather) failure and coolant leaks (1.4 Turbo)
+  - DPF and EGR issues (1.3 CDTI)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Opel Agila · A (2000–2007); Suzuki Wagon R+ · 2nd gen (2000–2007)**
+  - Timing chain stretch (1.0/1.2 Twinport petrol)
+  - Timing chain stretch (1.3 Multijet)
+- **Opel Agila · B (2008–2014); Suzuki Splash ·  (2008–2014)**
+  - Timing chain stretch (1.3 Multijet)
+- **Opel Antara ·  (2006–2015); Chevrolet Captiva ·  (2006–2018)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Timing chain stretch
+- **Opel Frontera · A / B (1991–2004)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Opel / Vauxhall Adam ·  (2013–2019)**
+  - Timing chain stretch (1.0/1.2 Twinport petrol)
+- **Opel Tigra · B (2004–2009)**
+  - Timing chain stretch (1.0/1.2 Twinport petrol)
+  - Easytronic automated gearbox faults
+  - DPF and EGR issues (1.3 CDTI)
+- **Opel Vivaro · B (2014–2019); Vauxhall Vivaro · B (2014–2019); Renault Trafic · 3rd gen (2014–2026); Nissan Primastar · 2nd gen (2021–2026); Nissan NV300 ·  (2016–2021); Fiat Talento ·  (2016–2020)**
+  - AdBlue (DEF) system faults
+  - Dual-mass flywheel wear (manual)
+  - Heavy wear from work use
+- **Opel Vivaro · C (2019–2026); Vauxhall Vivaro · C (2019–2026); Peugeot Expert · 3rd gen (2016–2026); Peugeot Traveller · 1st gen (2016–2026); Citroën Jumpy · 3rd gen (2016–2026); Citroën SpaceTourer · 1st gen (2016–2026); Opel Zafira Life · 1st gen (2019–2026); Toyota Proace · 2nd gen (2016–2026); Fiat Scudo · 3rd gen (2021–2026); Fiat Ulysse · 3rd gen (2021–2026)**
+  - Timing chain wear (1.5 BlueHDi, early)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Heavy wear from work use
+- **Peugeot Expert · 2nd gen (2007–2016); Citroën Jumpy · 2nd gen (2007–2016); Fiat Scudo · 2nd gen (2007–2016); Toyota Proace · 1st gen (2013–2016)**
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+  - Dual-mass flywheel wear (manual)
+  - Heavy wear from work use
+- **Peugeot Expert · 1st gen (1995–2006); Citroën Jumpy · 1st gen (1995–2006); Fiat Scudo · 1st gen (1995–2006)**
+  - Timing belt replacement due
+  - Heavy wear from work use
+  - Rust (sills, arches)
+- **Fiat Ducato · 230 / 244 (1994–2006); Peugeot Boxer · 1st gen (1994–2006); Citroën Jumper · 1st gen (1994–2006)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+  - Heavy wear from work use
+- **Fiat Ducato · 250 (2006–2026); Peugeot Boxer · 2nd gen (2006–2026); Citroën Jumper · 2nd gen (2006–2026); Opel Movano · C (2021–2026); Vauxhall Movano · C (2021–2026)**
+  - Judder in reverse gear (early cars)
+  - Rust on sills, wheel arches and sliding door runners
+  - Heavy wear from work use
+- **Renault Master · 2nd gen (1997–2010); Opel Movano · A (1998–2010); Vauxhall Movano · A (1998–2010); Nissan Interstar · 1st gen (2002–2010)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Dual-mass flywheel wear (manual)
+  - Diesel injector wear
+  - Heavy wear from work use
+- **Renault Master · 3rd gen (2010–2024); Opel Movano · B (2010–2021); Vauxhall Movano · B (2010–2021); Nissan Interstar · 3rd gen (2011–2024); Nissan NV400 ·  (2011–2021)**
+  - AdBlue (DEF) system faults
+  - Dual-mass flywheel wear (manual)
+  - Heavy wear from work use
+- **Renault Twingo · 2nd gen (2007–2014)**
+  - Timing belt replacement due
+  - Diesel injector wear
+- **Renault Twingo · 3rd gen (2014–2024); Smart Forfour · W453 (2014–2021); Smart Fortwo · C453 (2014–2024)**
+  - Timing chain and oil use issues (0.9 TCe, early)
+- **Renault Modus ·  (2004–2012)**
+  - Timing belt replacement due
+  - Diesel injector wear
+- **Renault Symbol · 2nd gen (2008–2013)**
+  - Timing belt replacement due
+  - Diesel injector wear
+- **Renault Koleos · 1st gen (2008–2016)**
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Renault Espace · 5th gen (2015–2023); Renault Talisman ·  (2015–2022)**
+  - EDC dual-clutch automatic: jerky pull-away or clutch wear
+  - AdBlue (DEF) system faults
+- **Renault Zoe ·  (2012–2024)**
+  - Battery rented separately on many early cars
+  - Onboard charger or charging faults
+- **Citroën Xsara Picasso ·  (1999–2012)**
+  - Rear axle bearings worn (rear wheels lean in)
+  - Timing belt replacement due
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - Turbo failure from oil starvation (1.6 HDi)
+- **Citroën C8 ·  (2002–2014); Peugeot 807 ·  (2002–2014); Fiat Ulysse · 179 (2002–2010); Lancia Phedra ·  (2002–2010)**
+  - Timing belt replacement due
+  - Dual-mass flywheel wear (manual)
+  - Electric sliding door mechanism faults
+- **Citroën C3 Picasso ·  (2009–2017)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+- **Citroën C4 Cactus ·  (2014–2020)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - High oil consumption (1.2 PureTech)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+- **Citroën DS4 ·  (2011–2015); Citroën DS5 ·  (2011–2015); DS DS 4 · 1st gen (2015–2018); DS DS 5 ·  (2015–2018)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Citroën C6 ·  (2005–2012)**
+  - Hydractive suspension spheres and leaks
+- **Citroën XM ·  (1989–2000)**
+  - Hydractive suspension spheres and leaks
+  - Timing belt replacement due
+- **DS DS 3 Crossback ·  (2019–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - Timing chain wear (1.5 BlueHDi, early)
+  - Onboard charger or charging faults
+- **DS DS 7 · 1st gen (2018–2026)**
+  - Timing chain wear (1.5 BlueHDi, early)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+- **Peugeot 607 ·  (1999–2010)**
+  - Timing belt replacement due
+  - 4-speed automatic (AL4/DP0) failures
+- **Peugeot RCZ ·  (2010–2015)**
+  - Timing chain stretch (1.6 THP / VTi petrol)
+  - Carbon build-up and high oil use (1.6 THP)
+- **Peugeot Bipper ·  (2008–2017); Citroën Nemo ·  (2008–2017); Fiat Fiorino · 3rd gen (2008–2024); Fiat Qubo ·  (2008–2019)**
+  - Timing chain stretch (1.3 Multijet)
+  - Heavy wear from work use
+- **Fiat Bravo · 198 (2007–2014); Lancia Delta · 844 (2008–2014)**
+  - Timing belt replacement due
+  - MultiAir valve actuator faults (1.4)
+  - Dual-mass flywheel wear (manual)
+- **Fiat Doblò · 119 / 223 (2000–2009)**
+  - Timing chain stretch (1.3 Multijet)
+  - Timing belt replacement due
+  - Heavy wear from work use
+- **Fiat Croma · 194 (2005–2010)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Dual-mass flywheel wear (manual)
+- **Fiat Linea · 323 (2007–2015)**
+  - Timing chain stretch (1.3 Multijet)
+  - Timing belt replacement due
+- **Fiat Albea · 178 (2002–2012)**
+  - Timing belt replacement due
+  - Timing chain stretch (1.3 Multijet)
+  - Rust (sills, arches)
+- **Fiat Idea · 350 (2003–2012); Lancia Musa · 350 (2004–2012)**
+  - Timing chain stretch (1.3 Multijet)
+  - Electric power steering column (Dualdrive) failure
+  - Dualogic automated gearbox: pump/actuator failures
+- **Fiat Multipla · 186 (1998–2010)**
+  - Timing belt replacement due
+- **Fiat 500L · 330 (2012–2022)**
+  - TwinAir: oil use, rough idle, MultiAir actuator faults
+  - Timing chain stretch (1.3 Multijet)
+  - Dualogic automated gearbox: pump/actuator failures
+- **Fiat Seicento · 187 (1998–2010); Fiat Cinquecento · 170 (1991–1998)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Lancia Ypsilon · 843 (2003–2011)**
+  - Timing chain stretch (1.3 Multijet)
+  - Electric power steering column (Dualdrive) failure
+  - Dualogic automated gearbox: pump/actuator failures
+- **Alfa Romeo 159 · 939 (2005–2011); Alfa Romeo Brera · 939 (2005–2010); Alfa Romeo Spider · 939 (2006–2010)**
+  - Timing chain stretch
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Worn front suspension arms
+- **Alfa Romeo Giulietta · 940 (2010–2020)**
+  - MultiAir valve actuator faults (1.4)
+  - Timing belt replacement due
+- **Alfa Romeo MiTo · 955 (2008–2018)**
+  - MultiAir valve actuator faults (1.4)
+  - TwinAir: oil use, rough idle, MultiAir actuator faults
+  - Timing chain stretch (1.3 Multijet)
+- **Alfa Romeo 145 ·  (1994–2001); Alfa Romeo 146 ·  (1994–2001)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Alfa Romeo 166 · 936 (1998–2007)**
+  - Timing belt replacement due
+  - Worn front suspension arms
+- **Ford Transit · Mk4 / Mk5 (1990–2000)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Heavy wear from work use
+- **Ford Transit · Mk6 / Mk7 (2000–2013)**
+  - Injector failures (2.2 TDCi)
+  - Dual-mass flywheel wear (manual)
+  - Rust on sills, wheel arches and sliding door runners
+  - Heavy wear from work use
+- **Ford Transit · Mk8 (2014–2026)**
+  - Oil-bath timing belt and oil pump issues (2.0 EcoBlue)
+  - Injector failures (2.2 TDCi)
+  - AdBlue (DEF) system faults
+  - Heavy wear from work use
+- **Ford Tourneo Connect · 1st gen (2002–2013); Ford Transit Connect · 1st gen (2002–2013)**
+  - Injector and fuel pump wear (1.8 TDCi)
+  - Rust (sills, arches)
+  - Heavy wear from work use
+- **Ford Tourneo Connect · 2nd gen (2013–2022); Ford Transit Connect · 2nd gen (2013–2023)**
+  - Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones
+  - Heavy wear from work use
+- **Ford B-Max ·  (2012–2017)**
+  - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
+  - PowerShift dual-clutch automatic: shudder, slipping, control module failure
+- **Ford EcoSport ·  (2013–2023)**
+  - Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones
+- **Ford Edge · 1st gen (2006–2014)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+  - AWD transfer unit (PTU) overheating / leaks
+  - Takata air bag recall: the air bag can explode in a crash
+- **Ford Edge · 2nd gen (2015–2024)**
+  - Coolant leaking into the cylinders (2.0 EcoBoost)
+  - AWD transfer unit (PTU) overheating / leaks
+  - Takata air bag recall: the air bag can explode in a crash
+- **Ford Taurus · 6th gen (2008–2019)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+  - AWD transfer unit (PTU) overheating / leaks
+- **Ford Expedition · 2nd / 3rd gen (2003–2017)**
+  - Cam phaser and timing chain noise (5.4 V8)
+  - Rust on cab corners, rocker panels and frame
+- **Ford F-250 Super Duty · 1st / 2nd gen (1999–2007); Ford F-350 Super Duty · 1st / 2nd gen (1999–2007)**
+  - Head gasket, EGR cooler and injector failures (6.0 Power Stroke)
+  - Rust on cab corners, rocker panels and frame
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford Ranger · 1st gen (US) (1998–2011)**
+  - Timing chain guide wear (4.0 V6)
+  - Rust on cab corners, rocker panels and frame
+  - Cruise control switch recall: fire risk, also when parked
+  - Takata air bag recall: the air bag can explode in a crash
+- **Ford Ranger · T6 (2011–2022)**
+  - Injector failures (2.2 TDCi)
+  - Oil-bath timing belt and oil pump issues (2.0 EcoBlue)
+  - Heavy wear from work use
+- **Ford Mustang · 6th gen (S550) (2015–2023)**
+  - 10-speed automatic harsh or erratic shifts
+  - Oil consumption (some 5.0 V8)
+- **Land Rover Defender · L316 (1990–2016)**
+  - Frame and body rust
+- **Land Rover Discovery · 1 / 2 (1990–2004)**
+  - Frame and body rust
+  - Head gasket and coolant leaks (petrol V8)
+- **Land Rover Discovery · 3 / 4 (2004–2016); Land Rover Range Rover Sport · L320 (2005–2013); Land Rover LR3 ·  (2004–2009); Land Rover LR4 ·  (2009–2016)**
+  - Crankshaft and bearing failure (2.7/3.0 V6 diesel)
+  - Air suspension leaks and compressor failure
+- **Land Rover Freelander · 1st gen (1997–2006)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+  - Timing belt replacement due
+- **Land Rover Freelander · 2nd gen (2006–2015); Land Rover LR2 ·  (2006–2015)**
+  - 4x4 coupling (Haldex) pump or oil not serviced
+  - Timing belt replacement due
+- **Land Rover Range Rover Evoque · L538 (2011–2018); Land Rover Discovery Sport · L550 (2015–2019)**
+  - Timing chain wear and fuel getting into the oil (2.0 Ingenium diesel)
+  - 9-speed automatic rough or delayed shifts
+  - 4x4 coupling (Haldex) pump or oil not serviced
+- **Land Rover Range Rover · P38A (1994–2002)**
+  - Air suspension leaks and compressor failure
+  - Head gasket and coolant leaks (petrol V8)
+- **Land Rover Range Rover · L322 (2002–2012)**
+  - Air suspension leaks and compressor failure
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Land Rover Range Rover Velar · L560 (2017–2026); Jaguar F-Pace · X761 (2016–2026)**
+  - Timing chain wear and fuel getting into the oil (2.0 Ingenium diesel)
+  - AdBlue (DEF) system faults
+- **Jaguar XE · X760 (2015–2024); Jaguar XF · X260 (2015–2024)**
+  - Timing chain wear and fuel getting into the oil (2.0 Ingenium diesel)
+  - AdBlue (DEF) system faults
+- **Jaguar XF · X250 (2008–2015); Jaguar S-Type · X200 (1999–2008)**
+  - Crankshaft and bearing failure (2.7/3.0 V6 diesel)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Jaguar X-Type · X400 (2001–2009)**
+  - Rust (sills, arches)
+  - Dual-mass flywheel wear (manual)
+- **Rover 75 ·  (1999–2005); MG MG ZT ·  (2001–2005)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+  - Timing belt replacement due
+- **MG MG TF ·  (2002–2011)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+  - Timing belt replacement due
+- **Porsche Boxster · 986 / 987 (1996–2012); Porsche Cayman · 987 (2005–2012)**
+  - Intermediate shaft (IMS) bearing failure
+- **Porsche 911 · 996 / 997 (1997–2012)**
+  - Intermediate shaft (IMS) bearing failure
+- **Porsche Cayenne · 955 / 957 (2002–2010)**
+  - Plastic coolant pipes cracking under the intake (V8)
+  - Propshaft center bearing failure
+  - Air suspension leaks and compressor failure
+- **Saab 9-5 · 1st gen (1997–2010)**
+  - Oil sludge in the 2.0/2.3 turbo (older cars, long oil change intervals)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volvo V70 · 3rd gen (2007–2016); Volvo XC70 · 3rd gen (2007–2016); Volvo S80 · 2nd gen (2006–2016)**
+  - Automatic gearbox harsh shifts (old fluid)
+  - AWD (Haldex) coupling not serviced
+  - Turbo and injector issues (D2 1.6, PSA engine)
+  - Timing belt replacement due
+- **Volvo S90 ·  (2016–2026); Volvo V90 ·  (2016–2026)**
+  - Hybrid charging / battery faults (T8)
+  - Air suspension faults (if fitted)
+- **Volvo C70 · 1st gen (1997–2005)**
+  - Timing belt replacement due
+  - Crankcase breather (PCV) blockage (5-cyl petrol)
+- **Volvo 940 ·  (1990–1998); Volvo 740 ·  (1984–1992); Volvo 240 ·  (1974–1993)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Volvo 440 ·  (1987–1997); Volvo 460 ·  (1988–1997)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Smart Fortwo · C450 (1998–2007)**
+  - Engine wear on small turbo engines (oil use, low compression)
+  - Automated gearbox: slow, jerky shifts and clutch actuator faults
+- **Dacia Jogger ·  (2022–2026)**
+  - LPG system needs regular service (filters, valves)
+- **ARO 24 Series ·  (1972–2006); ARO 240 ·  (1972–2006); ARO 244 ·  (1980–2006); ARO 10 ·  (1980–2006)**
+  - Frame and body rust
+- **Lada Niva · 2121 / 21213 (1990–2026); Lada 4x4 ·  (2006–2020)**
+  - Frame and body rust
+- **Lada Samara ·  (1990–2013)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Daewoo Leganza · V100 (1997–2002); Daewoo Tacuma ·  (2000–2004); Daewoo Rezzo ·  (2000–2004); Chevrolet Rezzo ·  (2004–2008); Chevrolet Tacuma ·  (2004–2008)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Honda HR-V · GH (1999–2006)**
+  - Timing belt replacement due
+  - CVT automatic: judder, whine or slipping
+- **Honda HR-V · 2nd gen (2014–2022)**
+  - CVT automatic: judder, whine or slipping
+- **Honda HR-V · 3rd gen (US) (2023–2026)**
+  - Steering that sticks at steady speed (recall, 2022-2025 cars)
+- **Honda Odyssey · 2nd gen (US) (1999–2004); Honda Pilot · 1st gen (2003–2008); Acura MDX · 1st gen (2001–2006)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Odyssey · 3rd / 4th gen (US) (2005–2017); Honda Pilot · 2nd gen (2009–2015)**
+  - Timing belt replacement due
+  - Oil consumption (some 2.4 / V6 with cylinder deactivation)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Prelude · 4th / 5th gen (1991–2001); Honda Integra · DC2 (1993–2001); Acura Integra · DC2 (1994–2001)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Mazda Mazda5 · CR / CW (2005–2015)**
+  - Rust (sills, arches)
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mazda CX-7 ·  (2006–2012)**
+  - Timing chain stretch
+  - Oil pump strainer clogging leading to engine failure (2.2 MZR-CD)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda CX-9 · 1st gen (2007–2015)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda CX-3 ·  (2015–2026)**
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Mazda RX-8 ·  (2003–2012)**
+  - Low compression from worn rotor seals (rotary engine)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda Premacy · CP (1999–2005)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Mitsubishi Pajero · V20 (1990–1999); Mitsubishi Montero · V20 (1992–1999)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Mitsubishi Pajero · V60 / V80 (1999–2021); Mitsubishi Montero · V60 (2000–2006)**
+  - Frame and body rust
+  - Timing chain stretch
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mitsubishi L200 · 3rd gen (1996–2006); Mitsubishi Pajero Sport · 1st gen (1998–2008); Mitsubishi Montero Sport · 1st gen (1996–2004)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Mitsubishi L200 · 4th gen (2005–2015)**
+  - Frame and body rust
+  - Dual-mass flywheel wear (manual)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mitsubishi Galant · E50 / EA (1992–2004)**
+  - Timing belt replacement due
+  - Front ball joint recall (1995-2000 cars): it can come apart
+- **Mitsubishi Colt · CA / CJ (1992–2004); Mitsubishi Mirage · 4th / 5th gen (1992–2002); Dodge Colt · 8th gen (1992–1994); Plymouth Colt · 8th gen (1992–1994); Eagle Summit · 2nd gen (1992–1996)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+  - Crankshaft pulley recall (1997-2001 cars): the power steering can stop
+- **Mitsubishi Grandis ·  (2003–2011)**
+  - Timing belt replacement due
+  - Dual-mass flywheel wear (manual)
+- **Mitsubishi Space Star · 1st gen (1998–2005)**
+  - Timing belt replacement due
+- **Nissan Note · E11 (2005–2013)**
+  - Timing chain stretch (1.2/1.4)
+  - Crankshaft bearing wear if oil changes were stretched (1.5 dCi, Renault engine)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Navara · D22 (1997–2005); Nissan Frontier · D22 (1998–2004); Nissan NP300 · D22 (2008–2015); Nissan Pick-Up · D22 (1998–2008)**
+  - Frame and body rust
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Navara · D40 (2005–2015); Nissan Pathfinder · R51 (2005–2012)**
+  - Chassis rust: frames have cracked or broken
+  - Timing chain stretch
+  - Radiator leak that lets coolant into the automatic gearbox (V6)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Frontier · D40 (US) (2005–2021); Nissan Xterra · 2nd gen (2005–2015)**
+  - Radiator leak that lets coolant into the automatic gearbox (V6)
+  - Rust on cab corners, rocker panels and frame
+- **Nissan Pathfinder · R52 (2013–2020); Infiniti QX60 · 1st gen (2013–2020); Infiniti JX35 ·  (2012–2013)**
+  - CVT automatic: judder, whine or slipping
+- **Nissan Murano · Z50 / Z51 (2003–2014)**
+  - CVT automatic: judder, whine or slipping
+- **Nissan Maxima · 7th / 8th gen (2009–2023)**
+  - CVT automatic: judder, whine or slipping
+- **Nissan Versa · 1st / 2nd gen (US) (2007–2019); Nissan Tiida · C11 (2004–2012)**
+  - CVT automatic: judder, whine or slipping
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan NV200 ·  (2009–2021); Nissan e-NV200 ·  (2014–2021); Nissan Evalia ·  (2010–2018)**
+  - Crankshaft bearing wear if oil changes were stretched (1.5 dCi, Renault engine)
+  - Heavy wear from work use
+  - Battery capacity loss (no active battery cooling; worse in hot climates)
+- **Nissan Pulsar · C13 (2014–2018)**
+  - High oil use and timing chain wear (1.2 DIG-T, same as Renault 1.2 TCe)
+- **Nissan Terrano · WD21 / R20 (1987–2006)**
+  - Frame and body rust
+  - Piston failure (3.0 Di diesel, to about 2003)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Subaru BRZ · 1st gen (2012–2020); Toyota GT86 ·  (2012–2021); Scion FR-S ·  (2013–2016)**
+  - Engine valve spring recall (early cars)
+- **Subaru WRX · VA (2015–2021)**
+  - Head gasket leaks (2.5 EJ25)
+- **Subaru Ascent ·  (2019–2026)**
+  - Windshield cracks easily (EyeSight cameras behind it)
+- **Suzuki Jimny · 3rd gen (1998–2018)**
+  - Frame and body rust
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+- **Suzuki Samurai · SJ (1985–2004)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Suzuki Ignis · 1st / 2nd gen (2000–2008)**
+  - Rust (sills, arches)
+  - Timing chain stretch (1.3 Multijet)
+- **Suzuki Baleno · EG (1995–2002); Suzuki Esteem ·  (1995–2002)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Toyota Land Cruiser · J90 (1996–2002); Toyota Land Cruiser Prado · J90 (1996–2002)**
+  - Frame and body rust
+- **Toyota Land Cruiser · J120 (2002–2009); Toyota Land Cruiser Prado · J120 (2002–2009)**
+  - Frame and body rust
+  - Injector failures (D-4D)
+- **Toyota Land Cruiser · J150 (2009–2023); Toyota Land Cruiser Prado · J150 (2009–2023)**
+  - Frame and body rust
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Toyota Corolla Verso ·  (2002–2009)**
+  - Head gasket / oil consumption (2.0-2.2 D-4D "AD" diesel)
+  - MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear
+  - Dual-mass flywheel wear (manual)
+- **Toyota Avensis Verso ·  (2001–2009)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Verso ·  (2009–2018)**
+  - Oil consumption (1.8 Valvematic, some)
+  - Head gasket / oil consumption (2.0-2.2 D-4D "AD" diesel)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Toyota Celica · T230 (1999–2006)**
+  - Oil consumption (1.8 1ZZ, some years)
+- **Toyota MR2 · W30 (1999–2007)**
+  - Oil consumption (1.8 1ZZ, some years)
+- **Toyota Matrix · 1st gen (2003–2008); Pontiac Vibe · 1st gen (2003–2008)**
+  - Oil consumption (1.8 1ZZ, some years)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Previa · XR30 (2000–2006)**
+  - Timing belt replacement due
+- **Toyota Picnic · XM10 (1996–2001)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Toyota Starlet · P80 / P90 (1989–1999)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota HiAce · H100-H200 (1989–2012)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Heavy wear from work use
+- **Toyota 4Runner · 3rd / 4th gen (1995–2009)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Toyota Tundra · 1st gen (2000–2006); Toyota Sequoia · 1st gen (2001–2007)**
+  - Frame and body rust
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Highlander · 1st gen (2001–2007)**
+  - Timing belt replacement due
+  - Hybrid battery ageing (high mileage / older cars)
+- **Toyota Sienna · 1st / 2nd gen (1998–2010)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+  - Electric sliding door mechanism faults
+- **Toyota Avalon · 1st / 2nd gen (1994–2004); Toyota Solara · 1st / 2nd gen (1999–2008)**
+  - Timing belt replacement due
+- **Lexus IS · XE10 (1999–2005); Lexus GS · S160 (1997–2005)**
+  - Timing belt replacement due
+- **Lexus IS · XE20 (2005–2013)**
+  - Carbon build-up and oil use (direct-injection petrol)
+  - Head gasket / oil consumption (2.0-2.2 D-4D "AD" diesel)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Lexus RX · XU10 / XU30 (1998–2008); Lexus ES · XV10-XV30 (1992–2006)**
+  - Timing belt replacement due
+  - Hybrid battery ageing (high mileage / older cars)
+- **Lexus LS · XF10-XF30 (1990–2006); Lexus GX · J120 (2003–2009)**
+  - Timing belt replacement due
+- **Acura TL · 2nd / 3rd gen (1999–2008)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura MDX · 2nd gen (2007–2013)**
+  - Timing belt replacement due
+- **Hyundai i10 · PA / IA (2008–2019)**
+  - Timing belt replacement due
+  - Clutch and gearbox bearing wear
+- **Hyundai Getz · TB (2002–2011)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Accent · X3 / LC / MC (1994–2011)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Accent · RB (2011–2017)**
+  - Carbon build-up and oil use (direct-injection petrol)
+- **Hyundai Atos · MX (1997–2014)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Matrix · FC (2001–2010)**
+  - Timing belt replacement due
+- **Hyundai Coupe · RD / GK (1996–2009); Hyundai Tiburon · RD / GK (1996–2008)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai ix20 · JC (2010–2019); Kia Venga · YN (2010–2019)**
+  - Clutch and gearbox bearing wear
+- **Hyundai i40 · VF (2011–2019)**
+  - Carbon build-up and oil use (direct-injection petrol)
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+  - Dual-mass flywheel wear (manual)
+- **Hyundai H-1 · A1 / TQ (1997–2021)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Dual-mass flywheel wear (manual)
+  - Heavy wear from work use
+- **Hyundai Terracan · HP (2001–2007); Hyundai Galloper ·  (1991–2003)**
+  - Frame and body rust
+- **Hyundai Trajet · FO (1999–2008)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai Veloster · FS (2011–2017)**
+  - Carbon build-up and oil use (direct-injection petrol)
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Hyundai Ioniq 5 · NE (2021–2026); Hyundai Ioniq 6 · CE (2022–2026); Kia EV6 · CV (2021–2026); Genesis GV60 · JW (2022–2026)**
+  - Charging control unit (ICCU) recall: can lose drive power
+- **Kia Soul · AM / PS (2008–2019)**
+  - Carbon build-up and oil use (direct-injection petrol)
+- **Kia Carens · 2nd / 3rd gen (2002–2012)**
+  - Timing belt replacement due
+  - Dual-mass flywheel wear (manual)
+- **Kia Carnival · 1st gen (1998–2005); Kia Sedona · 1st gen (2002–2005)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Kia Cerato · LD (2004–2009); Kia Spectra · 2nd gen (2003–2009)**
+  - Timing belt replacement due
+- **Kia Magentis · 1st / 2nd gen (2001–2010); Kia Optima · 1st / 2nd gen (US) (2000–2010)**
+  - Timing belt replacement due
+- **Kia Pride ·  (1990–2000)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Chevrolet Tahoe · GMT800 (1999–2006); Chevrolet Suburban · GMT800 (2000–2006); GMC Yukon · GMT800 (2000–2006); Cadillac Escalade · GMT800 (2002–2006)**
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Tahoe · GMT900 (2007–2014); Chevrolet Suburban · GMT900 (2007–2014); GMC Yukon · GMT900 (2007–2014); Cadillac Escalade · GMT900 (2007–2014)**
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chevrolet Tahoe · K2UC (2015–2020); Chevrolet Suburban · K2UC (2015–2020); GMC Yukon · K2UC (2015–2020); Cadillac Escalade · K2XL (2015–2020)**
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - 8-speed torque converter shudder
+- **Chevrolet Tahoe · T1 (2021–2026); Chevrolet Suburban · T1 (2021–2026); GMC Yukon · T1 (2021–2026); Cadillac Escalade · T1 (2021–2026)**
+  - 6.2 V8 (L87) engine failure recall: crankshaft and bearings
+- **Chevrolet Traverse · 1st gen (2009–2017); GMC Acadia · 1st gen (2007–2016); Buick Enclave · 1st gen (2008–2017); Saturn Outlook ·  (2007–2010)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Chevrolet Impala · 8th / 9th gen (2000–2013); Chevrolet Monte Carlo · 6th gen (2000–2007)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - Oil leak recall (3.8 V6): engine fire risk
+- **Chevrolet Cobalt ·  (2005–2010); Chevrolet HHR ·  (2006–2011); Saturn Ion ·  (2003–2007); Pontiac G5 ·  (2006–2010)**
+  - Ignition switch recall: the engine can switch off while driving
+- **Chevrolet Camaro · 5th gen (2010–2015)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Chevrolet Colorado · 2nd gen (2015–2022); GMC Canyon · 2nd gen (2015–2022)**
+  - 8-speed torque converter shudder
+- **Chevrolet Sonic ·  (2012–2020)**
+  - Coolant leaks (water pump, thermostat housing, pipes)
+  - PCV / valve cover failure (1.4 Turbo)
+- **Chevrolet Orlando ·  (2011–2018)**
+  - Coolant leaks (water pump, thermostat housing, pipes)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chevrolet Bolt EV ·  (2017–2023); Chevrolet Bolt EUV ·  (2022–2023); Opel Ampera-e ·  (2017–2019)**
+  - High-voltage battery recall (fire risk)
+- **Chevrolet Venture ·  (1997–2005); Pontiac Montana ·  (1998–2009); Oldsmobile Silhouette ·  (1990–2004); Pontiac Trans Sport ·  (1989–1998); Chevrolet Lumina APV ·  (1989–1996)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Pontiac Grand Am · 5th gen (1999–2005); Oldsmobile Alero ·  (1999–2004)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Cadillac CTS · 2nd gen (2008–2014)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Chrysler Town & Country · 3rd / 4th gen (1996–2007); Chrysler Grand Voyager · 3rd / 4th gen (1996–2007); Chrysler Voyager · 3rd / 4th gen (1996–2007); Dodge Grand Caravan · 3rd / 4th gen (1996–2007); Plymouth Voyager · 3rd gen (1996–2000); Dodge Caravan · 3rd / 4th gen (1995–2007)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Rust (sills, arches)
+- **Chrysler Town & Country · 5th gen (2008–2016); Chrysler Grand Voyager · 5th gen (2008–2015); Dodge Grand Caravan · 5th gen (2008–2020); Lancia Voyager ·  (2011–2015)**
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+  - Window regulators failing
+- **Chrysler 300M ·  (1998–2004); Chrysler Concorde · 2nd gen (1998–2004); Dodge Intrepid · 2nd gen (1998–2004)**
+  - Oil sludge and engine failure (2.7 V6)
+- **Chrysler Sebring · 2nd / 3rd gen (2001–2010); Dodge Stratus · 2nd gen (2001–2006); Dodge Avenger · 2nd gen (2008–2014); Chrysler 200 · 1st gen (2011–2014)**
+  - Oil sludge and engine failure (2.7 V6)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+- **Chrysler 300 · 1st gen (2005–2010); Dodge Charger · 6th gen (2006–2010); Dodge Magnum ·  (2005–2008); Chrysler 300C · 1st gen (2004–2010)**
+  - Oil sludge and engine failure (2.7 V6)
+  - Worn lifters and camshaft (Hemi V8), often called the "Hemi tick"
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chrysler 300 · 2nd gen (2011–2023); Dodge Charger · 7th gen (2011–2023); Dodge Challenger · 3rd gen (2008–2023)**
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+  - Worn lifters and camshaft (Hemi V8), often called the "Hemi tick"
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chrysler 200 · 2nd gen (2015–2017); Dodge Dart ·  (2013–2016)**
+  - Oil consumption (2.4 Tigershark)
+  - 9-speed automatic rough or delayed shifts
+- **Chrysler PT Cruiser ·  (2000–2010)**
+  - Timing belt replacement due
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Chrysler Neon ·  (1994–2005); Dodge Neon ·  (1995–2005); Plymouth Neon ·  (1995–2001)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Dodge Ram 1500 · 4th gen (2009–2010); Ram 1500 · 4th gen (2011–2018); Ram 1500 Classic ·  (2019–2024)**
+  - Worn lifters and camshaft (Hemi V8), often called the "Hemi tick"
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+  - EGR cooler and camshaft wear (3.0 diesel)
+  - Rust on cab corners, rocker panels and frame
+- **Dodge Ram 1500 · 2nd / 3rd gen (1994–2008)**
+  - Rust on cab corners, rocker panels and frame
+  - Takata air bag recall: the air bag can explode in a crash
+- **Dodge Durango · 3rd gen (2011–2026)**
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+  - Worn lifters and camshaft (Hemi V8), often called the "Hemi tick"
+- **Dodge Journey ·  (2008–2020); Fiat Freemont ·  (2011–2016)**
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+- **Jeep Commander · XK (2006–2010)**
+  - Oil cooler seal leaks (V6 3.0 CDI)
+- **Jeep Gladiator · JT (2019–2026)**
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+- **Tesla Model X ·  (2015–2026)**
+  - Touchscreen (MCU) memory failure: screen goes dead (recall)
+  - Air suspension faults
+  - Battery degradation
+- **BMW 7 Series · E32 (1986–1994)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Worn front suspension arms (knocking)
+- **BMW 7 Series · G11 / G12 (2015–2022)**
+  - Oil burning, turbo and valve-stem seal failures (N63 V8)
+  - EGR cooler recall (diesel): leaking coolant can cause a fire
+  - Air suspension faults
+- **BMW 6 Series · G32 (GT) (2017–2023)**
+  - EGR cooler recall (diesel): leaking coolant can cause a fire
+  - Rear air suspension leaks
+- **BMW 4 Series · G22 / G23 / G26 (2020–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+- **BMW 2 Series Gran Coupe · F44 (2020–2024); BMW X2 · F39 (2018–2023)**
+  - Engine mount and vibration complaints (B38 3-cylinder)
+  - EGR cooler recall (diesel): leaking coolant can cause a fire
+- **BMW X4 · G02 (2018–2025)**
+  - EGR cooler recall (diesel): leaking coolant can cause a fire
+- **BMW X6 · F16 (2014–2019)**
+  - Oil burning, turbo and valve-stem seal failures (N63 V8)
+  - EGR cooler recall (diesel): leaking coolant can cause a fire
+  - xDrive transfer case actuator / clutch wear
+  - Oil leaks (oil filter housing and valve cover gaskets)
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW X6 · G06 (2019–2026); BMW X7 · G07 (2019–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **BMW Z4 · G29 (2018–2026); Toyota Supra · A90 (2019–2026)** (problems not drafted)
+- **BMW 8 Series · E31 (1989–1999)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Worn front suspension arms (knocking)
+- **BMW 8 Series · G14 / G15 / G16 (2018–2025)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+- **BMW i3 · I01 (2013–2022)**
+  - 12V battery failure
+  - Onboard charger or charging faults
+- **Mini Cooper (Hatch) · F56 / F55 (2014–2024); Mini Cooper Convertible · F57 (2016–2025); Mini Clubman · F54 (2015–2024)**
+  - Engine mount and vibration complaints (B38 3-cylinder)
+  - Oil leaks (oil filter housing and valve cover gaskets)
+  - EGR cooler recall (diesel): leaking coolant can cause a fire
+- **Mini Countryman · F60 (2017–2024)**
+  - Engine mount and vibration complaints (B38 3-cylinder)
+  - Oil leaks (oil filter housing and valve cover gaskets)
+  - EGR cooler recall (diesel): leaking coolant can cause a fire
+- **Mercedes-Benz CLS · C257 (2018–2023)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - AdBlue (DEF) system faults
+  - Air suspension faults
+- **Mercedes-Benz S-Class · W222 (2013–2020)**
+  - Airmatic air suspension leaks
+  - Active Body Control (ABC) suspension leaks, if fitted
+  - Oil cooler seal leaks (V6 3.0 CDI)
+  - AdBlue (DEF) system faults
+- **Mercedes-Benz S-Class · W223 (2020–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Air suspension faults
+- **Mercedes-Benz SL · R129 (1989–2001)**
+  - Engine wiring insulation breaking down (petrol engines, about 1992-1996)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Mercedes-Benz SL · R231 (2012–2020)**
+  - Active Body Control (ABC) suspension leaks, if fitted
+  - Soft-top drains blocking (wet carpets)
+- **Mercedes-Benz SLK · R172 (2011–2016); Mercedes-Benz SLC · R172 (2016–2020)**
+  - Timing chain stretch (M271 Kompressor)
+  - Injector faults and timing chain wear (OM651 2.1/2.2 CDI)
+- **Mercedes-Benz G-Class · W463 (1990–2018)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Oil cooler seal leaks (V6 3.0 CDI)
+- **Mercedes-Benz X-Class · W470 (2017–2020); Nissan Navara · D23 (2015–2026); Renault Alaskan ·  (2017–2020)**
+  - Dual-mass flywheel wear (manual)
+  - AdBlue (DEF) system faults
+  - Heavy wear from work use
+- **Mercedes-Benz AMG GT · C190 (2014–2022)** (problems not drafted)
+- **Audi A7 · 4K (2018–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - S tronic gearbox jerky shifts / mechatronic
+  - AdBlue (DEF) system faults
+- **Audi A8 · D5 (2017–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **Audi Q8 · 4M (2018–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+  - Air suspension faults
+  - AdBlue (DEF) system faults
+- **Audi TT · 8S (2014–2023)**
+  - Coolant leak from the plastic water pump / thermostat housing
+  - 4x4 coupling (Haldex) pump or oil not serviced
+  - 6-speed DSG (wet clutch) neglected oil service or mechatronic fault
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi e-tron · GE (2018–2025)**
+  - High-voltage battery recall (fire risk)
+  - Air suspension faults
+- **Audi R8 · 42 (2007–2015)**
+  - Takata air bag recall: the air bag can explode in a crash
+- **Volkswagen Crafter · 2nd gen (2016–2026); MAN TGE ·  (2017–2026)**
+  - AdBlue (DEF) system faults
+  - EGR cooler failure (2.0 TDI)
+  - Heavy wear from work use
+- **Volkswagen ID.3 · E11 (2020–2026); Volkswagen ID.4 · E21 (2020–2026); Volkswagen ID.5 · E39 (2022–2026); Skoda Enyaq · 5A (2020–2026); Audi Q4 e-tron · FZ (2021–2026); Cupra Born · K11 (2021–2026)**
+  - Infotainment and touch controls freezing or rebooting
+  - 12V battery failure
+- **Volkswagen LT · 2nd gen (1996–2006)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+  - Heavy wear from work use
+- **Cupra Formentor · KM7 (2020–2026)**
+  - Hesitation when cold (1.5 TSI, early cars)
+  - Infotainment and touch controls freezing or rebooting
+  - AdBlue (DEF) system faults
+- **Porsche 911 · 964 / 993 (1989–1998)**
+  - Oil leaks (air-cooled flat-six)
+- **Porsche 911 · 991 (2011–2019)**
+  - Water pump leaks
+- **Porsche 911 · 992 (2019–2026)** (problems not drafted)
+- **Porsche Boxster · 981 (2012–2016); Porsche Cayman · 981 (2012–2016)**
+  - Water pump leaks
+- **Porsche 718 Boxster · 982 (2016–2025); Porsche 718 Cayman · 982 (2016–2025)** (problems not drafted)
+- **Porsche Cayenne · 958 (2010–2018)**
+  - Transfer case wear (4x4)
+  - Air suspension faults
+  - Timing chain wear (V6 TDI)
+- **Porsche Cayenne · 9Y0 (2018–2026)** (problems not drafted)
+- **Porsche Macan · 95B (2014–2024)**
+  - Oil leak at the timing cover (V6)
+  - Transfer case wear (4x4)
+- **Porsche Panamera · 970 (2009–2016)**
+  - Air suspension faults
+  - Timing chain wear (V6 TDI)
+- **Porsche Taycan · J1 (2019–2026)**
+  - High-voltage battery recall (fire risk)
+- **Opel / Vauxhall Omega · A (1986–1994)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Opel Kadett · E (1984–1993); Pontiac LeMans · 6th gen (1988–1993)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Opel Sintra ·  (1996–1999)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Opel Campo · TF (1991–2001)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Opel GT ·  (2007–2009)**
+  - Soft-top drains blocking (wet carpets)
+- **Opel Karl ·  (2015–2019); Vauxhall Viva ·  (2015–2019)** (problems not drafted)
+- **Ford Probe · 2nd gen (1992–1997); Mazda MX-6 · 2nd gen (1991–1997)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Ford Cougar ·  (1998–2002); Mercury Cougar · 8th gen (1998–2002)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+  - Fuel pump filter recall: the engine can stall
+  - Alternator failure (2.5 V6)
+- **Ford Transit Courier · 1st gen (2014–2023); Ford Tourneo Courier · 1st gen (2014–2023)**
+  - Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones
+  - Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Ford Mustang Mach-E ·  (2020–2026)**
+  - High-voltage contactor recall: can lose drive power
+  - 12V battery failure
+- **Renault Espace · 1st / 2nd gen (1984–1996)**
+  - Timing belt replacement due
+- **Renault Koleos · 2nd gen (2016–2024)**
+  - CVT automatic: judder, whine or slipping
+  - AdBlue (DEF) system faults
+- **Renault Thalia · 2nd gen (2008–2013)**
+  - Timing belt replacement due
+  - Crankshaft bearing wear if oil changes were stretched (1.5 dCi, Renault engine)
+- **Renault Vel Satis ·  (2002–2009); Renault Avantime ·  (2001–2003)**
+  - Keycard reader and electrical faults
+  - Timing belt replacement due
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Renault Latitude ·  (2010–2015)**
+  - Dual-mass flywheel wear (manual)
+- **Renault 21 ·  (1986–1995)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Renault 25 ·  (1984–1992); Renault Safrane ·  (1992–2000)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Renault 5 · 2nd gen (1984–1996); Renault Express ·  (1985–2000)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Renault Wind ·  (2010–2013)**
+  - Timing belt replacement due
+- **Peugeot 605 ·  (1989–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Peugeot 309 ·  (1985–1993)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Peugeot 1007 ·  (2005–2009)**
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - Electric sliding door mechanism faults
+  - Timing belt replacement due
+- **Peugeot 4008 ·  (2012–2017); Citroën C4 Aircross ·  (2012–2017)**
+  - Dual-mass flywheel wear (manual)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Peugeot iOn ·  (2010–2020); Citroën C-Zero ·  (2010–2020); Mitsubishi i-MiEV ·  (2009–2020)**
+  - Battery degradation
+  - 12V battery failure
+  - Takata air bag recall: the air bag can explode in a crash
+- **Peugeot 301 ·  (2012–2020); Citroën C-Elysée ·  (2012–2020)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - Leaking injector seals ("black death" carbon around injectors, 1.6 HDi)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+- **Citroën AX ·  (1986–1998)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Citroën BX ·  (1982–1994)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Citroën C15 ·  (1984–2005)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Citroën C3 Pluriel ·  (2003–2010)**
+  - Soft-top drains blocking (wet carpets)
+  - Automated manual (ETG/EGS) slow, jerky shifts and clutch wear
+  - Timing belt replacement due
+- **Fiat 500e ·  (2020–2026); Abarth 500e ·  (2023–2026)**
+  - Infotainment and touch controls freezing or rebooting
+  - 12V battery failure
+- **Fiat Sedici ·  (2006–2014); Suzuki SX4 · 1st gen (2006–2014)**
+  - Clutch and gearbox bearing wear
+  - Rust (sills, arches)
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Fiat Coupe ·  (1993–2000)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Fiat Barchetta ·  (1995–2005)**
+  - Timing belt replacement due
+  - Soft-top drains blocking (wet carpets)
+- **Fiat Palio ·  (1996–2012); Fiat Siena ·  (1996–2012)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Fiat 124 Spider · 348 (2016–2020); Abarth 124 Spider · 348 (2016–2019)**
+  - MultiAir valve actuator faults (1.4)
+  - Soft-top drains blocking (wet carpets)
+- **Alfa Romeo 155 · 167 (1992–1998); Lancia Dedra · 835 (1989–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Alfa Romeo 164 ·  (1987–1998); Lancia Thema · 834 (1984–1994)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Alfa Romeo Spider · 916 (1995–2005); Alfa Romeo GTV · 916 (1995–2005)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Alfa Romeo 33 · 907 (1983–1995)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Alfa Romeo 75 · 162 (1985–1992)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Alfa Romeo Giulia · 952 (2016–2026)**
+  - Small electrical and infotainment faults
+  - AdBlue (DEF) system faults
+- **Alfa Romeo Stelvio · 949 (2016–2026)**
+  - Small electrical and infotainment faults
+  - AdBlue (DEF) system faults
+- **Alfa Romeo 4C · 960 (2013–2020)** (problems not drafted)
+- **Lancia Delta · 831 / 836 (1979–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Lancia Y · 840 (1995–2003)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Lancia Lybra · 839 (1999–2005)**
+  - Timing belt replacement due
+  - Worn front suspension arms (knocking)
+- **Lancia Thesis · 841 (2002–2009)**
+  - Timing belt replacement due
+  - Worn front suspension arms (knocking)
+- **Lancia Kappa · 838 (1994–2000)**
+  - Timing belt replacement due
+- **Lancia Zeta ·  (1994–2002)**
+  - Timing belt replacement due
+  - Electric sliding door mechanism faults
+- **DS DS 4 · 2nd gen (2021–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+  - Timing chain wear (1.5 BlueHDi, early)
+  - AdBlue (DEF) tank/pump failure (BlueHDi)
+- **Rover 200 · R8 (1989–1995); Rover 400 · R8 (1990–1995)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Rover 600 ·  (1993–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Rover 100 ·  (1990–1998)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Rover 800 ·  (1986–1999)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Rover Streetwise ·  (2003–2005)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+  - Timing belt replacement due
+- **Lotus Elise ·  (1996–2021)**
+  - Head gasket failure (1.4/1.6/1.8 K-series petrol)
+- **Saab 900 · Classic (1978–1993)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Saab 9000 ·  (1984–1998)**
+  - Rust (sills, arches)
+  - Ignition coil failures
+  - Timing belt replacement due
+- **Jaguar XJ · XJ40 / X300 / X308 (1986–2003)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing chain tensioner failure (early V8, to about 2001)
+- **Jaguar XJ · X350 (2003–2009)**
+  - Air suspension faults
+  - Crankshaft and bearing failure (2.7/3.0 V6 diesel)
+- **Jaguar XJ · X351 (2009–2019)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Crankshaft and bearing failure (2.7/3.0 V6 diesel)
+- **Jaguar XK · X100 (1996–2006)**
+  - Timing chain tensioner failure (early V8, to about 2001)
+  - Rust (sills, arches)
+- **Jaguar XK · X150 (2006–2014)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **Jaguar F-Type · X152 (2013–2024)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **Jaguar E-Pace · X540 (2017–2024)**
+  - Timing chain wear and fuel getting into the oil (2.0 Ingenium diesel)
+  - 9-speed automatic rough or delayed shifts
+- **Jaguar I-Pace · X590 (2018–2024)**
+  - High-voltage battery recall (fire risk)
+- **Land Rover Range Rover · Classic (1970–1996)**
+  - Frame and body rust
+  - Head gasket and coolant leaks (petrol V8)
+- **Land Rover Range Rover · L405 (2012–2021); Land Rover Range Rover Sport · L494 (2013–2022)**
+  - Door latch recall: a door can look closed but not be latched
+  - Crankshaft and bearing failure (2.7/3.0 V6 diesel)
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - Air suspension faults
+- **Land Rover Range Rover Evoque · L551 (2018–2026); Land Rover Discovery Sport · L550 (2019 update) (2019–2026)**
+  - Timing chain wear and fuel getting into the oil (2.0 Ingenium diesel)
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+- **Land Rover Discovery · 5 (L462) (2017–2026)**
+  - Timing chain wear and fuel getting into the oil (2.0 Ingenium diesel)
+  - Crankshaft and bearing failure (2.7/3.0 V6 diesel)
+  - Air suspension faults
+- **Land Rover Defender · L663 (2020–2026)**
+  - Air suspension faults
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+- **Volvo XC40 · 1st gen (2017–2026); Volvo C40 ·  (2021–2025); Volvo EX40 ·  (2024–2026); Volvo EC40 ·  (2024–2026)**
+  - Infotainment and touch controls freezing or rebooting
+- **Volvo 960 ·  (1990–1997)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Toyota 4Runner · 2nd gen (1989–1995)**
+  - Frame and body rust
+  - Head gasket failure (3.0 V6)
+- **Toyota 4Runner · 5th gen (2009–2024)**
+  - Frame and body rust
+  - Fuel pump recall: the engine can stall
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota FJ Cruiser ·  (2006–2014)**
+  - Frame and body rust
+- **Lexus ES · XV40 (2006–2012); Toyota Avalon · XX30 (2005–2012)**
+  - Oil line can burst (3.5 V6, to about 2010)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Lexus ES · XV60 (2012–2018); Toyota Avalon · XX40 (2012–2018)**
+  - Hybrid battery ageing (high mileage / older cars)
+- **Lexus ES · XZ10 (2018–2025); Toyota Avalon · XX50 (2018–2022)**
+  - Fuel pump recall: the engine can stall
+- **Lexus GS · S140 (1991–1997)**
+  - Timing belt replacement due
+- **Lexus GS · S190 (2005–2011)**
+  - Engine valve spring recall (early cars)
+  - Hybrid battery ageing (high mileage / older cars)
+- **Lexus GS · L10 (2011–2020)**
+  - Fuel pump recall: the engine can stall
+- **Lexus GX · J150 (2009–2023)**
+  - Secondary air pump failure (V8)
+  - Fuel pump recall: the engine can stall
+  - Takata air bag recall: the air bag can explode in a crash
+- **Lexus IS · XE30 (2013–2025); Lexus RC · XC10 (2014–2025)**
+  - Fuel pump recall: the engine can stall
+- **Lexus LS · XF40 (2006–2017)**
+  - Engine valve spring recall (early cars)
+  - Worn front suspension arms (knocking)
+  - Air suspension faults
+- **Lexus LS · XF50 (2017–2026)**
+  - Fuel pump recall: the engine can stall
+  - Air suspension faults
+- **Lexus RX · AL10 (2008–2015)**
+  - Oil line can burst (3.5 V6, to about 2010)
+  - Hybrid battery ageing (high mileage / older cars)
+- **Lexus RX · AL20 (2015–2022); Lexus NX · AZ10 (2014–2021)**
+  - Fuel pump recall: the engine can stall
+- **Lexus LX · J80 / J100 (1995–2007)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Lexus LX · J200 (2007–2021); Toyota Land Cruiser · J200 (2007–2021)**
+  - Secondary air pump failure (V8)
+  - Oil leaks from the cam towers (5.7 V8)
+  - Fuel pump recall: the engine can stall
+- **Lexus LX · J310 (2021–2026); Toyota Land Cruiser · J300 (2021–2026)**
+  - Engine recall: metal debris left inside (3.4 twin-turbo V6)
+- **Lexus GX · J250 (2023–2026)**
+  - Engine recall: metal debris left inside (3.4 twin-turbo V6)
+- **Toyota Highlander · 2nd gen (XU40) (2007–2013)**
+  - Oil line can burst (3.5 V6, to about 2010)
+  - Hybrid battery ageing (high mileage / older cars)
+- **Toyota Highlander · 3rd gen (XU50) (2013–2019)**
+  - Fuel pump recall: the engine can stall
+- **Toyota Highlander · 4th gen (XU70) (2019–2026)** (problems not drafted)
+- **Toyota Sienna · 3rd gen (2010–2020)**
+  - Power sliding door recall
+  - Fuel pump recall: the engine can stall
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Sienna · 4th gen (2020–2026)** (problems not drafted)
+- **Toyota Tundra · 2nd gen (2006–2021); Toyota Sequoia · 2nd gen (2007–2022)**
+  - Secondary air pump failure (V8)
+  - Oil leaks from the cam towers (5.7 V8)
+  - Rust on cab corners, rocker panels and frame
+  - Fuel pump recall: the engine can stall
+- **Toyota Tundra · 3rd gen (2021–2026)**
+  - Engine recall: metal debris left inside (3.4 twin-turbo V6)
+- **Toyota Matrix · 2nd gen (2008–2014); Pontiac Vibe · 2nd gen (2008–2010)**
+  - Oil consumption (2.4 2AZ)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Venza · 1st gen (2008–2015)**
+  - Water pump leaks
+- **Toyota Celica · T180 / T200 (1989–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota MR2 · W20 (1989–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Toyota Supra · A80 (1993–2002)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Toyota Previa · XR10 (1990–2000)**
+  - Rust (sills, arches)
+- **Toyota Paseo ·  (1991–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Scion tC · 1st gen (2004–2010); Scion xB · 2nd gen (2007–2015)**
+  - Oil consumption (2.4 2AZ)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Accord · 4th gen (CB) (1989–1993)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Honda Integra · DA (1989–1993); Acura Integra · DA (1990–1993)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Honda Integra · DC5 (2001–2006); Acura RSX · DC5 (2002–2006)**
+  - Rust (sills, arches)
+- **Honda Odyssey · 1st gen (US) (1994–1998); Isuzu Oasis ·  (1995–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Honda Odyssey · 5th gen (US) (2017–2026)**
+  - Engine recall: connecting rod bearings can fail (3.5 V6)
+  - Power sliding door recall
+  - 9-speed automatic rough or delayed shifts
+  - Timing belt replacement due
+- **Honda Pilot · 3rd gen (2015–2022)**
+  - Engine recall: connecting rod bearings can fail (3.5 V6)
+  - 9-speed automatic rough or delayed shifts
+  - Timing belt replacement due
+- **Honda Passport · 3rd gen (2019–2025)**
+  - 9-speed automatic rough or delayed shifts
+  - Timing belt replacement due
+- **Honda Ridgeline · 1st gen (2005–2014)**
+  - Frame and body rust
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Ridgeline · 2nd gen (2016–2026)**
+  - Engine recall: connecting rod bearings can fail (3.5 V6)
+  - 9-speed automatic rough or delayed shifts
+  - Timing belt replacement due
+- **Honda FR-V ·  (2004–2009); Honda Stream ·  (2001–2006)**
+  - Rust (sills, arches)
+  - A/C compressor failure
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Legend · 2nd / 3rd gen (1990–2004)**
+  - Timing belt replacement due
+- **Honda Legend · 4th gen (2004–2012)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Insight · 2nd gen (2009–2014); Honda CR-Z ·  (2010–2016)**
+  - Hybrid battery ageing (high mileage / older cars)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda Element ·  (2003–2011)**
+  - A/C compressor failure
+  - Rust (sills, arches)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda CRX ·  (1983–1998); Honda Concerto ·  (1988–1994)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Honda Shuttle ·  (1994–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Honda Logo ·  (1999–2001)**
+  - Timing belt replacement due
+- **Acura MDX · 3rd gen (2013–2020)**
+  - Engine recall: connecting rod bearings can fail (3.5 V6)
+  - 9-speed automatic rough or delayed shifts
+  - Timing belt replacement due
+- **Acura TL · 1st gen (1995–1998)**
+  - Timing belt replacement due
+- **Acura TL · 4th gen (2008–2014)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura TLX · 1st gen (2014–2020)**
+  - Engine recall: connecting rod bearings can fail (3.5 V6)
+  - 9-speed automatic rough or delayed shifts
+  - Timing belt replacement due
+- **Acura TSX ·  (2003–2014)**
+  - VTC actuator rattle at cold start (2.4 K24)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura RDX · 1st gen (2006–2012)**
+  - A/C compressor failure
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura RDX · 2nd gen (2012–2018)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Frontier · D41 (2021–2026)**
+  - Parking gear recall: it can roll away in Park
+- **Nissan Maxima · J30 / A32 / A33 (1988–2003); Nissan Maxima QX · A32 / A33 (1994–2004); Infiniti I30 · A32 / A33 (1995–2001); Infiniti I35 ·  (2001–2004)**
+  - Rust (sills, arches)
+  - Ignition coil failures
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Maxima · A34 (2003–2008)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - CVT automatic: judder, whine or slipping
+- **Nissan Murano · Z52 (2014–2024)**
+  - CVT automatic: judder, whine or slipping
+  - ABS unit recall: leaking brake fluid can cause a fire
+- **Nissan Note · E12 (2012–2020)**
+  - CVT automatic: judder, whine or slipping
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Nissan Versa · N18 (2019–2026)** (problems not drafted)
+- **Nissan Primera · P12 (2001–2008)**
+  - Timing chain stretch
+  - Small electrical and infotainment faults
+- **Nissan Xterra · 1st gen (1999–2004)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Nissan Pathfinder · R50 (1995–2004); Infiniti QX4 ·  (1997–2003)**
+  - Frame and body rust
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Pathfinder · WD21 (1986–1995)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Nissan Patrol · Y60 / Y61 (1988–2013)**
+  - Piston failure (3.0 Di diesel, to about 2003)
+  - Frame and body rust
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Armada · 1st gen (2003–2015); Nissan Titan · 1st gen (2003–2015); Infiniti QX56 · 1st gen (2004–2010)**
+  - Cracked exhaust manifolds / broken studs (V8)
+  - Rust on cab corners, rocker panels and frame
+- **Nissan Titan · 2nd gen (2015–2024)**
+  - Parking gear recall: it can roll away in Park
+- **Nissan 350Z · Z33 (2002–2009); Infiniti G35 · V35 (2002–2007)**
+  - High oil use (3.5 V6, some 2005-2007 cars)
+  - Clutch and gearbox bearing wear
+- **Nissan 370Z · Z34 (2008–2020); Infiniti G37 · V36 (2007–2013); Infiniti Q40 · V36 (2014–2015); Infiniti Q60 · V36 (2013–2015)**
+  - Oil gallery gasket failure: low oil pressure (3.5/3.7 V6)
+  - Clutch and gearbox bearing wear
+- **Infiniti FX · S50 / S51 (2002–2013); Infiniti EX · J50 (2007–2013)**
+  - Oil gallery gasket failure: low oil pressure (3.5/3.7 V6)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Infiniti Q50 · V37 (2013–2024); Infiniti Q60 · V37 (2016–2022)**
+  - Electric power steering faults
+  - AdBlue (DEF) system faults
+- **Infiniti QX50 · 2nd gen (2018–2025); Infiniti QX55 ·  (2021–2025)**
+  - VC-Turbo engine bearing failure recall (knocking, loss of power)
+  - CVT automatic: judder, whine or slipping
+- **Nissan Almera Tino · V10 (2000–2006)**
+  - Timing chain stretch
+  - Rust (sills, arches)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Nissan Serena · C23 (1991–2002)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Nissan 100NX ·  (1990–1996)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing chain stretch
+- **Nissan 200SX · S13 / S14 (1988–2002)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Nissan 300ZX · Z32 (1989–2000)**
+  - Timing belt replacement due
+- **Nissan Quest · V40 / V41 (1992–2002); Mercury Villager ·  (1992–2002)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Nissan Quest · V42 (2003–2009)**
+  - Electric sliding door mechanism faults
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Nissan Kicks · P15 (2016–2024)**
+  - CVT automatic: judder, whine or slipping
+- **Nissan Pixo ·  (2009–2013); Suzuki Alto · 7th gen (2009–2014)**
+  - Rust (sills, arches)
+  - Clutch and gearbox bearing wear
+- **Mazda CX-9 · 2nd gen (TC) (2016–2023)**
+  - Coolant leak from a cracked cylinder head (2.5 turbo)
+- **Mazda 121 · DB / JASM (1990–2002); Mazda Demio · DW (1998–2003)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Mazda MX-3 ·  (1991–1998)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Mazda Xedos 6 ·  (1992–1999); Mazda Xedos 9 ·  (1993–2002)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda MPV · 1st / 2nd gen (1988–2006)**
+  - Rust (sills, arches)
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda RX-7 · FC / FD (1985–2002)**
+  - Low compression from worn rotor seals (rotary engine)
+- **Mazda Protege ·  (1990–2003)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Mazda BT-50 · 1st gen (2006–2011)**
+  - Frame and body rust
+  - Diesel injector wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda BT-50 · 2nd gen (2011–2020)**
+  - Injector failures (2.2 TDCi)
+  - Frame and body rust
+- **Mitsubishi Colt · Z30 (2002–2013); Smart Forfour · W454 (2004–2006)**
+  - Rust (sills, arches)
+- **Mitsubishi Galant · 9th gen (US) (2003–2012)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Mitsubishi L200 · 2nd gen (1986–1996); Mitsubishi Mighty Max ·  (1986–1996); Dodge Ram 50 ·  (1986–1993)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Mitsubishi L200 · 5th / 6th gen (2015–2026); Mitsubishi Pajero Sport · 3rd gen (2015–2026); Fiat Fullback ·  (2016–2019)**
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Frame and body rust
+- **Mitsubishi Pajero Sport · 2nd gen (2008–2016)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Mitsubishi Space Star · 2nd gen (2012–2026); Mitsubishi Mirage · 6th gen (2012–2024)**
+  - CVT automatic: judder, whine or slipping
+  - Wheel bearing wear
+- **Mitsubishi Eclipse · 1st-3rd gen (1989–2005)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+  - Front ball joint recall (1995-2000 cars): it can come apart
+- **Mitsubishi Eclipse · 4th gen (2005–2012)**
+  - Timing belt replacement due
+  - Clutch and gearbox bearing wear
+- **Mitsubishi 3000GT ·  (1990–2000); Dodge Stealth ·  (1990–1996)**
+  - Timing belt replacement due
+  - Transfer case recall (all-wheel drive): it can lose oil and lock up
+- **Mitsubishi Space Runner ·  (1991–2002); Mitsubishi Space Wagon ·  (1991–2004); Mitsubishi Expo ·  (1991–1995)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Mitsubishi Eclipse Cross ·  (2017–2026)**
+  - AdBlue (DEF) system faults
+- **Hyundai Accent · HC (2017–2023)** (problems not drafted)
+- **Hyundai i10 · AC3 (2019–2026)** (problems not drafted)
+- **Hyundai Veloster · JS (2018–2022)**
+  - Engine recall: piston rings can damage the engine (2.0 petrol)
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Hyundai Ioniq · AE (2016–2022); Kia Niro · DE (2016–2022)**
+  - Clutch actuator recall (hybrid): fire risk
+  - Steering column coupler clicking
+- **Hyundai Pony · X2 (1985–1994)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Timing belt replacement due
+- **Hyundai XG ·  (1998–2005); Kia Opirus ·  (2003–2011); Hyundai Grandeur · XG (1998–2005); Kia Amanti ·  (2003–2009)**
+  - Timing belt replacement due
+  - Worn front suspension arms (knocking)
+- **Hyundai Azera · TG (2005–2011); Hyundai Grandeur · TG (2005–2011)**
+  - Worn front suspension arms (knocking)
+- **Kia Carens · 1st gen (1999–2002)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Kia Carens · RP (2013–2019); Kia Rondo · RP (2013–2019)**
+  - Carbon build-up and oil use (direct-injection petrol)
+  - Dual-mass flywheel wear (manual)
+- **Kia Carnival · 2nd gen (2005–2014); Kia Sedona · 2nd gen (2005–2014)**
+  - Electric sliding door mechanism faults
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Kia Carnival · 3rd gen (YP) (2014–2020); Kia Sedona · 3rd gen (YP) (2014–2021)**
+  - Power sliding door recall
+- **Kia Carnival · 4th gen (KA4) (2020–2026)**
+  - Power sliding door recall
+- **Kia Cerato · TD / YD (2008–2018); Kia Forte · TD / YD (2009–2018)**
+  - Piston slap / knocking (1.8 Nu)
+  - Steering column coupler clicking
+- **Kia Soul · SK3 (2019–2026)**
+  - Engine recall: piston rings can damage the engine (2.0 petrol)
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+- **Kia Sephia ·  (1992–2003); Kia Shuma ·  (1997–2004)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Kia Clarus ·  (1996–2001)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Kia Rondo · UN (2006–2012)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Suzuki Baleno · 2nd gen (2016–2019)** (problems not drafted)
+- **Suzuki Ignis · 3rd gen (2016–2026)** (problems not drafted)
+- **Suzuki Jimny · 4th gen (2018–2026)** (problems not drafted)
+- **Suzuki Wagon R+ · 1st gen (1997–2000)**
+  - Rust (sills, arches)
+- **Suzuki Alto · 5th / 6th gen (1994–2008)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Suzuki Liana ·  (2001–2008); Suzuki Aerio ·  (2001–2007)**
+  - Rust (sills, arches)
+- **Suzuki Celerio ·  (2014–2020)** (problems not drafted)
+- **Subaru Tribeca ·  (2005–2014)**
+  - Wheel bearing wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **Subaru Levorg · VM (2015–2020)**
+  - Windshield cracks easily (EyeSight cameras behind it)
+- **Subaru Justy ·  (1984–2011)**
+  - Rust (sills, arches)
+- **Daihatsu Cuore ·  (1990–2012)**
+  - Rust (sills, arches)
+- **Daihatsu Sirion ·  (1998–2013); Daihatsu YRV ·  (2000–2005); Daihatsu Materia ·  (2006–2012)**
+  - Rust (sills, arches)
+- **Daihatsu Terios ·  (1997–2016); Daihatsu Feroza ·  (1989–1999)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Daihatsu Charade ·  (1987–2000); Daihatsu Applause ·  (1989–2000); Daihatsu Move ·  (1995–2002)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Isuzu Trooper · 2nd gen (1991–2002); Opel Monterey ·  (1992–1999); Vauxhall Monterey ·  (1994–1999); Acura SLX ·  (1995–1999)**
+  - Frame and body rust
+  - Diesel injector wear
+  - Timing belt replacement due
+- **Isuzu D-Max · 1st gen (2002–2011)**
+  - Frame and body rust
+- **Isuzu D-Max · 2nd gen (2011–2020)**
+  - Frame and body rust
+- **Iveco Daily · 2nd / 3rd gen (1990–2006)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Heavy wear from work use
+  - Timing belt replacement due
+- **Iveco Daily · 4th-6th gen (2006–2026)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Heavy wear from work use
+  - AdBlue (DEF) system faults
+- **Dacia Pick-Up ·  (1975–2006)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Lada Granta ·  (2011–2026); Lada Kalina ·  (2004–2018); Lada Priora ·  (2007–2018); Lada 2110 ·  (1995–2007)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Chevrolet Tahoe · GMT400 (1994–1999); Chevrolet Suburban · GMT400 (1991–1999); GMC Yukon · GMT400 (1991–1999); Cadillac Escalade · 1st gen (1998–2001); GMC Suburban · GMT400 (1991–1999)**
+  - Rust on cab corners, rocker panels and frame
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Chevrolet Camaro · 3rd / 4th gen (1982–2002); Pontiac Firebird · 3rd / 4th gen (1982–2002)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Ignition distributor failure (5.7 LT1 V8)
+- **Chevrolet Camaro · 6th gen (2015–2024)**
+  - 8-speed torque converter shudder
+  - 10-speed automatic recall: the wheels can lock while driving
+- **Chevrolet Colorado · 1st gen (2003–2012); GMC Canyon · 1st gen (2003–2012)**
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Impala · 7th gen (SS) (1994–1996)**
+  - Ignition distributor failure (5.7 LT1 V8)
+- **Chevrolet Impala · 10th gen (2013–2020)** (problems not drafted)
+- **Chevrolet Monte Carlo · 5th gen (1994–1999)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Steering rack bearing recall (1996-1998 cars)
+  - Oil leak recall (3.8 V6): engine fire risk
+- **Chevrolet Spark · M300 / M400 (2009–2022)**
+  - CVT automatic: judder, whine or slipping
+- **Chevrolet Traverse · 2nd gen (2017–2023); Buick Enclave · 2nd gen (2017–2024); GMC Acadia · 2nd gen (2016–2023)**
+  - "Shift to Park" message although it is in Park
+- **Chevrolet Blazer ·  (2018–2025)**
+  - "Shift to Park" message although it is in Park
+- **Chevrolet Trailblazer · 1st gen (2001–2009); GMC Envoy · 2nd gen (2001–2009); Buick Rainier ·  (2003–2007); Oldsmobile Bravada · 3rd gen (2001–2004); Isuzu Ascender ·  (2002–2008); Saab 9-7X ·  (2004–2009)**
+  - Rust on cab corners, rocker panels and frame
+  - Window regulators failing
+  - Driver's door switch recall (2005-2007 cars): fire risk, also when parked
+- **Chevrolet Corvette · C4 (1983–1996)**
+  - Ignition distributor failure (5.7 LT1 V8)
+- **Chevrolet Corvette · C5 / C6 (1996–2013)** (problems not drafted)
+- **Chevrolet Corvette · C7 (2013–2019)**
+  - 8-speed torque converter shudder
+- **Chevrolet Cavalier · 2nd / 3rd gen (1987–2005); Pontiac Sunfire ·  (1995–2005)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Rust (sills, arches)
+- **Chevrolet S-10 · 1st / 2nd gen (1982–2004); GMC Sonoma · 1st / 2nd gen (1990–2004)**
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Astro ·  (1985–2005); GMC Safari ·  (1985–2005)**
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Uplander ·  (2004–2009); Buick Terraza ·  (2004–2007); Saturn Relay ·  (2004–2007); Pontiac Montana SV6 ·  (2004–2009)**
+  - Electric sliding door mechanism faults
+- **Chevrolet Avalanche · 1st gen (2001–2006)**
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Avalanche · 2nd gen (2006–2013)**
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chevrolet Silverado 2500HD · 1st gen (2000–2007); GMC Sierra 2500HD · 1st gen (2000–2007); Chevrolet Silverado 3500 · 1st gen (2000–2007); GMC Sierra 3500 · 1st gen (2000–2007)**
+  - Rust on cab corners, rocker panels and frame
+  - Diesel injector wear
+- **Chevrolet Silverado 2500HD · 2nd / 3rd gen (2007–2019); GMC Sierra 2500HD · 2nd / 3rd gen (2007–2019); Chevrolet Silverado 3500HD · 2nd / 3rd gen (2007–2019); GMC Sierra 3500HD · 2nd / 3rd gen (2007–2019)**
+  - Rust on cab corners, rocker panels and frame
+  - High-pressure fuel pump failure (diesel): metal in the whole fuel system
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chevrolet Express ·  (1996–2026); GMC Savana ·  (1996–2026)**
+  - Heavy wear from work use
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Epica · V250 (2006–2011)**
+  - EGR valve and DPF clogging (diesel, short trips)
+- **Cadillac CTS · 1st gen (2002–2007)**
+  - Ignition switch recall: the engine can switch off while driving
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Cadillac CTS · 3rd gen (2013–2019)**
+  - 8-speed torque converter shudder
+- **Cadillac ATS ·  (2012–2019)**
+  - 8-speed torque converter shudder
+- **Cadillac SRX · 1st gen (2003–2009)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Cadillac SRX · 2nd gen (2009–2016)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Buick LaCrosse · 1st gen (2004–2009)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Buick LaCrosse · 2nd gen (2009–2016); Buick Regal · 5th gen (2010–2017)**
+  - Oil consumption and timing chain stretch (2.4)
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Buick Verano ·  (2011–2017)**
+  - Oil consumption and timing chain stretch (2.4)
+- **Buick Lucerne ·  (2005–2011); Pontiac Bonneville ·  (1991–2005)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Heated washer fluid recall (2006-2009 cars): fire risk
+- **Pontiac Grand Am · 4th gen (1991–1998)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Rust (sills, arches)
+- **Pontiac Grand Prix ·  (1996–2008)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Oil leak recall (3.8 V6): engine fire risk
+- **Pontiac G6 ·  (2004–2010); Saturn Aura ·  (2006–2010)**
+  - Electric power steering faults
+- **Saturn Vue · 1st gen (2001–2007)**
+  - CVT automatic: judder, whine or slipping
+- **Saturn S-Series ·  (1990–2002)** (problems not drafted)
+- **Chrysler Town & Country · 1st / 2nd gen (1989–1995); Chrysler Voyager · 1st / 2nd gen (1984–1995); Chrysler Grand Voyager · 1st / 2nd gen (1987–1995); Dodge Grand Caravan · 1st / 2nd gen (1987–1995); Plymouth Voyager · 1st / 2nd gen (1984–1995); Dodge Caravan · 1st / 2nd gen (1984–1995)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Chrysler Concorde · 1st gen (1992–1997); Dodge Intrepid · 1st gen (1992–1997)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Chrysler Stratus · JA (1995–2001); Dodge Stratus · 1st gen (1995–2000); Chrysler Sebring · 1st gen (1995–2000); Plymouth Breeze ·  (1996–2000)**
+  - Timing belt replacement due
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Chrysler Pacifica · 2nd gen (2016–2026); Chrysler Voyager · US (RU) (2019–2026)**
+  - 9-speed automatic rough or delayed shifts
+  - High-voltage battery recall (fire risk)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+- **Chrysler Crossfire ·  (2003–2008)**
+  - Takata air bag recall: the air bag can explode in a crash
+- **Dodge Durango · 1st / 2nd gen (1997–2009)**
+  - Rust on cab corners, rocker panels and frame
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Dodge Dakota · 1st-3rd gen (1987–2011)**
+  - Rust on cab corners, rocker panels and frame
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Dodge Nitro ·  (2006–2012)**
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Window regulators failing
+- **Ram 1500 · 5th gen (DT) (2018–2026)**
+  - Worn lifters and camshaft (Hemi V8), often called the "Hemi tick"
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+  - Air suspension faults
+- **Ram 2500 · 4th gen (2010–2018); Ram 3500 · 4th gen (2010–2018)**
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Worn lifters and camshaft (Hemi V8), often called the "Hemi tick"
+- **Ram ProMaster ·  (2013–2026)**
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+  - Heavy wear from work use
+- **Ram ProMaster City ·  (2014–2022)**
+  - 9-speed automatic rough or delayed shifts
+  - Heavy wear from work use
+- **Jeep Wagoneer · WS (2021–2025); Jeep Grand Wagoneer · WS (2021–2025)** (problems not drafted)
+- **Ford Expedition · 1st gen (1996–2002); Lincoln Navigator · 1st gen (1997–2002); Lincoln Blackwood ·  (2001–2003)**
+  - Spark plugs can blow out or break off (4.6/5.4 V8)
+  - Rust on cab corners, rocker panels and frame
+  - Cruise control switch recall: fire risk, also when parked
+- **Lincoln Navigator · 2nd / 3rd gen (2002–2017)**
+  - Cam phaser and timing chain noise (5.4 V8)
+  - Air suspension faults
+- **Ford Expedition · 4th gen (2017–2024); Lincoln Navigator · 4th gen (2017–2024)**
+  - Cam phaser rattle at cold start (EcoBoost)
+  - 10-speed automatic harsh or erratic shifts
+- **Ford F-250 Super Duty · 3rd gen (2007–2016); Ford F-350 Super Duty · 3rd gen (2007–2016)**
+  - Radiator, fuel system and particulate filter failures (6.4 Power Stroke)
+  - High-pressure fuel pump failure (diesel): metal in the whole fuel system
+  - Cracked exhaust manifolds / broken studs (V8)
+- **Ford F-250 Super Duty · 4th / 5th gen (2016–2026); Ford F-350 Super Duty · 4th / 5th gen (2016–2026)**
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - High-pressure fuel pump failure (diesel): metal in the whole fuel system
+- **Ford Maverick ·  (2021–2026)**
+  - Engine recall (2.5 hybrid): leaking oil can catch fire if the engine fails
+- **Ford Mustang · 3rd gen (Fox) (1978–1993)**
+  - Rust (sills, arches)
+- **Ford Mustang · 4th gen (SN95) (1993–2004)**
+  - Plastic intake manifold can crack (4.6 V8): coolant leak
+  - Rust (sills, arches)
+- **Ford Mustang · 5th gen (S197) (2004–2014)**
+  - Aluminium panel corrosion around steel fasteners
+  - Takata air bag recall: the air bag can explode in a crash
+- **Ford Taurus · 2nd-4th gen (1991–2007); Mercury Sable · 2nd-4th gen (1991–2005)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Coil springs breaking
+- **Ford Crown Victoria ·  (1991–2011); Mercury Grand Marquis ·  (1991–2011)**
+  - Plastic intake manifold can crack (4.6 V8): coolant leak
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford Contour ·  (1994–2000); Mercury Mystique ·  (1994–2000)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Ford Windstar ·  (1994–2003)**
+  - Rear axle recall: it can crack from rust
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford Bronco · 6th gen (2020–2026)**
+  - Engine valve recall (2.7/3.0 EcoBoost)
+  - 10-speed automatic harsh or erratic shifts
+- **Ford Bronco Sport ·  (2020–2026)**
+  - Fuel injector recall (1.5 EcoBoost): fire risk
+- **Lincoln MKZ ·  (2006–2020)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+  - Coolant leaking into the cylinders (2.0 EcoBoost)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Lincoln MKC ·  (2014–2019)**
+  - Coolant leaking into the cylinders (2.0 EcoBoost)
+- **Lincoln MKX ·  (2006–2018)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+  - Takata air bag recall: the air bag can explode in a crash
+- **Lincoln Corsair ·  (2019–2026)**
+  - Engine recall (2.5 hybrid): leaking oil can catch fire if the engine fails
+- **Ford Fusion · 1st gen (US) (2005–2012); Mercury Milan ·  (2005–2011)**
+  - Power steering assist can cut out (part of the 2011-2012 cars were recalled)
+  - Throttle body failure: the engine drops to low power (2010-2011)
+  - ABS recall: the brake pedal can sink further than normal
+  - Takata air bag recall: the air bag can explode in a crash
+- **Smart Fortwo · C451 (2007–2014)**
+  - Automated gearbox: slow, jerky shifts and clutch actuator faults
+- **Saab 9-5 · 2nd gen (2010–2011)** (problems not drafted)
+- **Acura TLX · 2nd gen (2020–2025)** (problems not drafted)
+- **Acura RDX · 3rd gen (2018–2026)** (problems not drafted)
+- **Audi R8 · 4S (2015–2024)**
+  - Takata air bag recall: the air bag can explode in a crash
+- **Buick LaCrosse · 3rd gen (2016–2019); Buick Regal · 6th gen (2017–2020)** (problems not drafted)
+- **Chevrolet Corvette · C8 (2019–2026)** (problems not drafted)
+- **Chevrolet Trailblazer · 2nd gen (US) (2020–2026); Buick Encore GX ·  (2020–2026)** (problems not drafted)
+- **Chevrolet Silverado 2500HD · 4th gen (2019–2026); GMC Sierra 2500HD · 4th gen (2019–2026); Chevrolet Silverado 3500HD · 4th gen (2019–2026); GMC Sierra 3500HD · 4th gen (2019–2026)** (problems not drafted)
+- **Ram 2500 · 5th gen (2018–2026); Ram 3500 · 5th gen (2018–2026)**
+  - High-pressure fuel pump failure (diesel): metal in the whole fuel system
+- **Daihatsu Charade ·  (2011–2013)** (problems not drafted)
+- **Fiat Ducato · 1st gen (1981–1994); Peugeot J5 ·  (1981–1994); Citroën C25 ·  (1981–1994)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+  - Heavy wear from work use
+- **Renault Trafic · 1st gen (1980–2001); Opel Arena ·  (1997–2001)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+  - Heavy wear from work use
+- **Honda Insight · 1st gen (1999–2006)**
+  - Hybrid battery ageing (high mileage / older cars)
+- **Honda Insight · 3rd gen (2018–2022)** (problems not drafted)
+- **Hyundai Azera · HG (2011–2017)**
+  - Steering column coupler clicking
+- **Infiniti QX50 · 1st gen (J50) (2013–2017)** (problems not drafted)
+- **Infiniti QX70 · S51 (2013–2017)** (problems not drafted)
+- **Isuzu D-Max · 3rd gen (2019–2026); Mazda BT-50 · 3rd gen (2020–2026)** (problems not drafted)
+- **Kia Forte · BD (2018–2024)**
+  - 7-speed dual-clutch (DCT) judder or jerky shifts
+  - Steering column coupler clicking
+- **Mercedes-Benz G-Class · W463 (2018 update) (2018–2026)**
+  - 48 V mild-hybrid system faults (warnings, stalling or no-start)
+- **Mercury Sable · 5th gen (2007–2009)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+- **Mini Cooper Electric · F56 (2020–2024)** (problems not drafted)
+- **Nissan Armada · 2nd gen (Y62) (2016–2024); Nissan Patrol · Y62 (2010–2024); Infiniti QX80 · Z62 (2013–2024); Infiniti QX56 · 2nd gen (2010–2013)** (problems not drafted)
+- **Nissan Quest · E52 (2010–2017)**
+  - CVT automatic: judder, whine or slipping
+  - Electric sliding door mechanism faults
+- **Pontiac Grand Prix · 5th gen (1987–1996)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Porsche Panamera · 971 (2016–2023)** (problems not drafted)
+- **Saturn Vue · 2nd gen (2007–2010)**
+  - Oil consumption and timing chain stretch (2.4)
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Scion tC · 2nd gen (2010–2016)** (problems not drafted)
+- **Scion xB · 1st gen (2003–2006); Scion xD ·  (2007–2014); Scion xA ·  (2003–2006)**
+  - Water pump leaks
+  - Rust (sills, arches)
+- **Subaru Levorg · VN (2020–2026)** (problems not drafted)
+- **Toyota Venza · 2nd gen (2020–2024)** (problems not drafted)
+- **Hyundai Palisade · 1st gen (LX2) (2018–2025)**
+  - Windshield wiper recall (2020-2023 cars)
+  - Seat belt buckle recall: a belt may not latch
+  - Engine valve spring recall (3.8 V6, some 2024 cars)
+- **Kia Telluride · 1st gen (2019–2026)**
+  - Driveshaft recall: the car can roll away while in Park
+  - Power front seat recall: fire risk
+  - Engine valve spring recall (3.8 V6, some 2024 cars)
+- **Kia Seltos · SP2 (2019–2026)**
+  - Engine recall: piston rings can damage the engine (2.0 petrol)
+- **Kia Stinger · CK (2017–2023)**
+  - Turbo oil pipe recall (3.3 turbo V6): fire risk
+  - High-pressure fuel pump recall (2018-2021 cars): sudden loss of power
+- **Kia K5 · DL3 (2020–2026)**
+  - Fuel tank recall (2021-2024 cars): fire risk
+  - 8-speed dual-clutch recall (2.5 turbo): can lose drive power
+- **Kia Stonic · YB (2017–2026)** (problems not drafted)
+- **Kia Cadenza ·  (2010–2020)** (problems not drafted)
+- **Kia K900 · 1st gen (2014–2018)** (problems not drafted)
+- **Kia K900 · 2nd gen (2018–2020)**
+  - Turbo oil pipe recall (3.3 turbo V6): fire risk
+- **Kia Mohave · HM (2008–2019); Kia Borrego ·  (2008–2011)**
+  - ABS unit recall: fire risk, park outside until it is done
+- **Kia Spectra · 1st gen (2000–2004)**
+  - Timing belt replacement due
+- **Kia Pregio ·  (1995–2006)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+- **Kia Joice ·  (2000–2003)**
+  - Timing belt replacement due
+- **Kia Retona ·  (1998–2003)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Hyundai Genesis · 1st gen (BH) (2008–2014)**
+  - Brake fluid recall: the ABS unit can corrode (2009-2012 cars)
+- **Hyundai Genesis · 2nd gen (DH) (2014–2016); Genesis G80 · 1st gen (2016–2020)**
+  - ABS unit recall: fire risk, also when parked
+  - Starter recall: fire risk, also when parked
+  - Turbo oil pipe recall (3.3 turbo V6): fire risk
+- **Hyundai Genesis Coupe ·  (2008–2016)**
+  - ABS unit recall: fire risk, park outside until it is done
+- **Hyundai Equus · 2nd gen (2009–2016)** (problems not drafted)
+- **Hyundai Veracruz ·  (2006–2012); Hyundai ix55 ·  (2008–2012)**
+  - Oil leak onto the alternator (recall, 3.8 V6): the engine can stall
+  - ABS unit recall: fire risk, park outside until it is done
+- **Hyundai Santa Cruz ·  (2021–2026)**
+  - 8-speed dual-clutch recall (2.5 turbo): can lose drive power
+- **Hyundai Venue ·  (2019–2026)** (problems not drafted)
+- **Hyundai i30 N · PD (2017–2024)** (problems not drafted)
+- **Hyundai Entourage ·  (2006–2009)** (problems not drafted)
+- **Hyundai Excel ·  (1989–1994); Hyundai S-Coupe ·  (1990–1995); Mitsubishi Precis ·  (1989–1994)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Hyundai H100 ·  (1993–2009)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+- **Hyundai H350 ·  (2015–2021)** (problems not drafted)
+- **Genesis G70 · IK (2017–2026)**
+  - Turbo oil pipe recall (3.3 turbo V6): fire risk
+  - Starter recall: fire risk, also when parked
+  - ABS unit recall: fire risk, also when parked
+  - Fuel pump recall: can lose drive power
+- **Genesis G80 · 2nd gen (RG3) (2020–2026)**
+  - Fuel pump recall: can lose drive power
+  - Fuel pipe recall: fire risk
+- **Genesis G90 · 1st gen (2016–2022)**
+  - Starter recall: fire risk, also when parked
+  - Turbo oil pipe recall (3.3 turbo V6): fire risk
+- **Genesis G90 · 2nd gen (2022–2026)**
+  - Fuel pump recall: can lose drive power
+  - Fuel pipe recall: fire risk
+- **Genesis GV80 · JX1 (2020–2026)**
+  - Fuel pump recall: can lose drive power
+  - Fuel pipe recall: fire risk
+- **Genesis GV70 · JK1 (2021–2026)**
+  - Fuel pump recall: can lose drive power
+  - Fuel pipe recall: fire risk
+- **Volkswagen Atlas · CA1 (2017–2026); Volkswagen Atlas Cross Sport ·  (2020–2026)**
+  - Front door wiring recall (2019-2023 cars): a side air bag can open too late
+  - Engine recall: connecting rod bearings can fail (2.0 petrol, some 2022-2024 cars)
+- **Volkswagen Taos ·  (2021–2026)**
+  - Recalls: the engine can stall (2022 cars)
+- **Volkswagen e-Golf ·  (2014–2020)** (problems not drafted)
+- **Volkswagen Cabrio ·  (1994–2002)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Volkswagen Eurovan · T4 (1992–2003)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+- **Volkswagen Routan ·  (2008–2014)**
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Rocker arm tick / oil cooler leaks (3.6 Pentastar)
+- **Audi S3 · 8L (1999–2003)**
+  - Timing belt overdue (interference engines)
+  - Ignition coil failures (1.8 T)
+- **Audi S3 · 8P (2006–2013)**
+  - High-pressure fuel pump cam follower wear (2.0 TFSI, older type)
+  - 4x4 coupling (Haldex) pump or oil not serviced
+- **Audi S3 · 8V (2013–2020); Audi RS3 · 8V (2015–2020)**
+  - 4x4 coupling (Haldex) pump or oil not serviced
+- **Audi S3 · 8Y (2020–2026); Audi RS3 · 8Y (2021–2026)** (problems not drafted)
+- **Audi S4 · B5 (1997–2001); Audi RS4 · B5 (1999–2001)**
+  - Turbo failure (2.7 twin-turbo)
+  - Worn front suspension arms (knocking)
+  - Timing belt overdue (interference engines)
+- **Audi S4 · B6 / B7 (2003–2008)**
+  - Timing chain and guide wear at the back of the engine (4.2 V8)
+  - Worn front suspension arms (knocking)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi S4 · B8 (2008–2015); Audi S5 · 8T (2007–2016)**
+  - Water pump and thermostat leaks (3.0 TFSI)
+  - Timing chain and guide wear at the back of the engine (4.2 V8)
+- **Audi S4 · B9 (2016–2024); Audi S5 · F5 (2016–2024)** (problems not drafted)
+- **Audi RS4 · B7 (2005–2008); Audi RS4 · B8 (2012–2015); Audi RS5 · 8T (2010–2015)**
+  - Carbon build-up on the intake valves (4.2/5.2 FSI): loss of power
+  - Leaking adaptive dampers (DRC)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi RS4 · B9 (2017–2024); Audi RS5 · F5 (2017–2024)** (problems not drafted)
+- **Audi S6 · C5 (1999–2004); Audi RS6 · C5 (2002–2004)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Leaking adaptive dampers (DRC)
+  - Timing belt overdue (interference engines)
+- **Audi S6 · C6 (2006–2011); Audi RS6 · C6 (2008–2010)**
+  - Carbon build-up on the intake valves (4.2/5.2 FSI): loss of power
+  - Leaking adaptive dampers (DRC)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Audi S6 · C7 (2012–2018); Audi S7 · C7 (2012–2018); Audi RS6 · C7 (2013–2018); Audi RS7 · C7 (2013–2018)**
+  - Turbo failure from a clogged oil strainer (4.0 V8, to about 2017)
+- **Audi S6 · C8 (2019–2025); Audi S7 · C8 (2019–2025); Audi RS6 · C8 (2019–2025); Audi RS7 · C8 (2019–2025)** (problems not drafted)
+- **Audi V8 · D11 (1988–1994)**
+  - Timing belt replacement due
+- **Audi e-tron GT ·  (2020–2026)**
+  - Battery recall (2022-2024 cars): fire risk
+  - Front brake hose recall (2022-2024 cars)
+- **BMW M3 · E36 (1992–1999)**
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+- **BMW M3 · E46 (2000–2006)**
+  - Rod bearing wear: replace them in time or the engine fails
+  - Rear subframe mounts can crack the floor (saloon, coupé)
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - SMG automated gearbox: hydraulic pump failure
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW M3 · E90 / E92 / E93 (2007–2013)**
+  - Rod bearing wear: replace them in time or the engine fails
+  - Throttle actuator failure
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW M3 · F80 (2014–2018); BMW M4 · F82 / F83 (2014–2020)**
+  - Crank hub can slip on tuned engines
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW M3 · G80 / G81 (2020–2026); BMW M4 · G82 / G83 (2020–2026)** (problems not drafted)
+- **BMW M2 · F87 (2015–2021)**
+  - Crank hub can slip on tuned engines
+  - Takata air bag recall: the air bag can explode in a crash
+- **BMW M5 · E34 (1988–1995)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **BMW M5 · E39 (1998–2003)**
+  - VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **BMW M5 · E60 / E61 (2005–2010); BMW M6 · E63 / E64 (2005–2010)**
+  - Rod bearing wear: replace them in time or the engine fails
+  - Throttle actuator failure
+  - SMG automated gearbox: hydraulic pump failure
+- **BMW M5 · F10 (2011–2017); BMW M6 · F06 / F12 / F13 (2012–2018)** (problems not drafted)
+- **BMW M5 · F90 (2017–2023); BMW M8 · F91 / F92 / F93 (2019–2025)** (problems not drafted)
+- **BMW i4 · G26 (2021–2026); BMW iX · I20 (2021–2026)**
+  - Battery and drive software recalls: can lose drive power
+- **BMW iX3 · G08 (2020–2025)** (problems not drafted)
+- **BMW i8 · I12 / I15 (2014–2020)** (problems not drafted)
+- **Mercedes-Benz EQA · H243 (2021–2026); Mercedes-Benz EQB · X243 (2021–2026)**
+  - Battery recall (cars built 2021-2024): fire risk
+- **Mercedes-Benz EQC · N293 (2019–2023)** (problems not drafted)
+- **Mercedes-Benz CL · W215 (1999–2006)**
+  - Active Body Control (ABC) suspension leaks, if fitted
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Mercedes-Benz CL · W216 (2006–2014)**
+  - Active Body Control (ABC) suspension leaks, if fitted
+- **Mercedes-Benz CLC · CL203 (2008–2011)**
+  - Timing chain stretch (M271 Kompressor)
+- **Mercedes-Benz SLS AMG · C197 (2010–2014)**
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mercedes-Benz MB 100 ·  (1981–1995)**
+  - Rust on sills, wheel arches and sliding door runners
+- **Porsche 924 ·  (1976–1988); Porsche 944 ·  (1982–1991); Porsche 968 ·  (1991–1995)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Porsche 928 ·  (1977–1995)**
+  - Timing belt replacement due
+- **Polestar Polestar 2 ·  (2020–2026)**
+  - Rearview camera recalls: no picture in reverse
+  - Battery control recall (2021-2022 cars): can lose drive power
+- **Smart Roadster · 452 (2003–2005)**
+  - Engine wear on small turbo engines (oil use, low compression)
+  - Automated gearbox: slow, jerky shifts and clutch actuator faults
+- **Cadillac DeVille · 6th-8th gen (1985–2005); Cadillac Seville · 3rd-5th gen (1986–2004); Cadillac Eldorado · 11th / 12th gen (1986–2002)**
+  - Head gasket failure: the head bolts pull out (Northstar V8)
+- **Cadillac DTS ·  (2005–2011)**
+  - Heated washer fluid recall (2006-2009 cars): fire risk
+- **Cadillac STS ·  (2004–2011)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Cadillac CT6 ·  (2016–2020)**
+  - 10-speed automatic recall: the wheels can lock while driving
+- **Cadillac CT4 ·  (2019–2026)**
+  - 10-speed automatic recall: the wheels can lock while driving
+- **Cadillac CT5 ·  (2019–2026)**
+  - 10-speed automatic recall: the wheels can lock while driving
+- **Cadillac XTS ·  (2012–2019)**
+  - Parking brake recall (2013-2015 cars): the rear brakes can drag and overheat
+- **Cadillac XT4 ·  (2018–2026)**
+  - Rearview camera recall (cars with the surround view camera)
+- **Cadillac XT5 ·  (2016–2026); Cadillac XT6 ·  (2019–2025)**
+  - Rearview camera recall (cars with the surround view camera)
+- **Cadillac Catera ·  (1996–2001)**
+  - Timing belt replacement due
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **Cadillac XLR ·  (2003–2009)** (problems not drafted)
+- **Cadillac ELR ·  (2013–2016)** (problems not drafted)
+- **Buick Roadmaster ·  (1991–1996); Cadillac Fleetwood ·  (1993–1996); Chevrolet Caprice · 4th gen (1990–1996)**
+  - Ignition distributor failure (5.7 LT1 V8)
+- **Buick LeSabre · 6th-8th gen (1986–2005); Buick Park Avenue ·  (1990–2005); Buick Riviera ·  (1995–1999); Oldsmobile 88 ·  (1986–1999); Oldsmobile 98 ·  (1985–1996)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Buick Century · 6th gen (1996–2005)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Buick Century · 5th gen (1981–1996); Oldsmobile Cutlass Ciera ·  (1981–1996)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Buick Skylark · 6th gen (1991–1998); Oldsmobile Achieva ·  (1991–1998)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Buick Rendezvous ·  (2001–2007); Pontiac Aztek ·  (2000–2005)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+- **Opel Cascada ·  (2013–2019); Vauxhall Cascada ·  (2013–2018); Buick Cascada ·  (2015–2019)**
+  - PCV (breather) failure and coolant leaks (1.4 Turbo)
+  - EGR valve and DPF clogging (diesel, short trips)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Buick Envision · 1st gen (2015–2020)**
+  - Brake line recall (2016 cars)
+- **Buick Envision · 2nd gen (2020–2026)** (problems not drafted)
+- **Chevrolet Volt · 1st gen (2010–2015); Opel Ampera ·  (2011–2015); Vauxhall Ampera ·  (2012–2015)**
+  - Software recall (2013 cars): can lose drive power
+- **Chevrolet Volt · 2nd gen (2015–2019)**
+  - Battery control module failure: the car limits its power
+  - "Shift to Park" message although it is in Park
+- **Chevrolet C/K · GMT400 (1988–2000); GMC C/K · GMT400 (1988–2000)**
+  - Rust on cab corners, rocker panels and frame
+- **Chevrolet Beretta ·  (1987–1996); Chevrolet Corsica ·  (1987–1996)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Chevrolet City Express ·  (2014–2018)**
+  - CVT automatic: judder, whine or slipping
+- **GMC Hummer EV ·  (2021–2026)** (problems not drafted)
+- **Chevrolet Blazer · S-10 (1982–2005); GMC Jimmy · S-15 (1982–2001); Oldsmobile Bravada · 1st / 2nd gen (1990–2001); GMC Envoy · 1st gen (1998–2000)**
+  - Rust on cab corners, rocker panels and frame
+  - Transfer case wear (4x4)
+- **Pontiac GTO ·  (2003–2006)** (problems not drafted)
+- **Pontiac G8 ·  (2007–2009)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+  - Lifter failure / oil consumption (cylinder deactivation, AFM)
+- **Pontiac Solstice ·  (2005–2009); Saturn Sky ·  (2006–2009); Opel GT ·  (2007–2010)**
+  - Ignition switch recall: the engine can switch off while driving
+- **Pontiac Torrent ·  (2005–2009)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Pontiac Sunbird · 2nd / 3rd gen (1982–1994)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Pontiac G3 ·  (2009–2009)**
+  - Timing belt replacement due
+- **Oldsmobile Custom Cruiser ·  (1991–1992)** (problems not drafted)
+- **Oldsmobile Aurora · 1st gen (1994–1999)**
+  - Head gasket failure: the head bolts pull out (Northstar V8)
+- **Oldsmobile Aurora · 2nd gen (2000–2003)**
+  - Head gasket failure: the head bolts pull out (Northstar V8)
+- **Oldsmobile Intrigue ·  (1997–2002)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Oil leak recall (3.8 V6): engine fire risk
+  - Ignition switch recall: the engine can switch off while driving
+  - Steering rack bearing recall (1996-1998 cars)
+- **Oldsmobile Cutlass · N-body (1996–1999)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Steering rack bearing recall (1996-1998 cars)
+- **Oldsmobile Cutlass Supreme · 5th gen (1987–1997)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Steering rack bearing recall (1996-1998 cars)
+- **Chevrolet Lumina · 1st / 2nd gen (1989–2001)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Steering rack bearing recall (1996-1998 cars)
+  - Oil leak recall (3.8 V6): engine fire risk
+- **Chevrolet SSR ·  (2003–2006)** (problems not drafted)
+- **Saturn L-Series ·  (1999–2005)**
+  - Timing belt replacement due
+- **Hummer H1 ·  (1992–2006)** (problems not drafted)
+- **Hummer H2 ·  (2002–2009)**
+  - Heated washer fluid recall (2006-2009 cars): fire risk
+- **Hummer H3 ·  (2005–2010)**
+  - Heater fan recall: fire risk
+  - Worn valve seats (3.5 five-cylinder, to about 2007)
+- **Geo Metro ·  (1989–2001); Chevrolet Metro ·  (1998–2001)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Geo Prizm ·  (1989–1997)**
+  - Timing belt replacement due
+- **Chevrolet Prizm ·  (1997–2002)**
+  - Oil consumption (1.8 1ZZ, some years)
+- **Geo Storm ·  (1989–1993); Isuzu Impulse · 2nd gen (1990–1992); Isuzu Stylus ·  (1990–1993)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Geo Tracker ·  (1989–1997); Chevrolet Tracker · 1st gen (1998–1998); Suzuki Sidekick ·  (1989–1998)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Ford Econoline (E-Series) · 3rd / 4th gen (1991–2014); Ford E-150 · 3rd / 4th gen (1991–2014); Ford E-250 · 3rd / 4th gen (1991–2014); Ford E-350 · 3rd / 4th gen (1991–2014)**
+  - Spark plugs can blow out or break off (4.6/5.4 V8)
+  - Head gasket, EGR cooler and injector failures (6.0 Power Stroke)
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford Excursion ·  (1999–2005)**
+  - Spark plugs can blow out or break off (4.6/5.4 V8)
+  - Head gasket, EGR cooler and injector failures (6.0 Power Stroke)
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford Explorer Sport ·  (1990–2003); Ford Explorer Sport Trac ·  (2000–2010)**
+  - Timing chain guide wear (4.0 V6)
+  - Rust on cab corners, rocker panels and frame
+  - Cruise control switch recall: fire risk, also when parked
+- **Ford Escort · 2nd / 3rd gen (US) (1990–2003); Mercury Tracer · 2nd / 3rd gen (1990–1999)**
+  - Timing belt replacement due
+- **Ford Aspire ·  (1993–1997)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Ford Thunderbird · 10th gen (1988–1997); Mercury Cougar · 7th gen (1988–1997)**
+  - Head gasket failure (3.8 V6, to about 1995)
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Ford Thunderbird · 11th gen (2001–2005)**
+  - Ignition coil failures
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **Ford Aerostar ·  (1985–1997)**
+  - Wiring recalls (1992-1997 cars): fire risk
+  - All-wheel-drive gearbox recall: the driveshaft can come loose
+- **Ford Ka+ ·  (2016–2021)** (problems not drafted)
+- **Ford StreetKa ·  (2003–2005)**
+  - Rust (sills, arches)
+- **Lincoln Town Car · 2nd gen (1989–1997)**
+  - Air springs leak: the car sits low at the back
+  - Plastic intake manifold can crack (4.6 V8): coolant leak
+  - Cruise control switch recall: fire risk, also when parked
+- **Lincoln Town Car · 3rd gen (1997–2011)**
+  - Air springs leak: the car sits low at the back
+  - Plastic intake manifold can crack (4.6 V8): coolant leak
+  - Cruise control switch recall: fire risk, also when parked
+- **Lincoln LS ·  (1999–2006)**
+  - Ignition coil failures
+  - Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk
+- **Lincoln Mark VIII ·  (1992–1998)**
+  - Air springs leak: the car sits low at the back
+  - Cruise control switch recall: fire risk, also when parked
+- **Lincoln Mark LT ·  (2005–2008)**
+  - Cam phaser and timing chain noise (5.4 V8)
+  - Spark plugs can blow out or break off (4.6/5.4 V8)
+- **Lincoln MKS ·  (2008–2016); Lincoln MKT ·  (2009–2019)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+  - AWD transfer unit (PTU) overheating / leaks
+- **Lincoln Zephyr ·  (2005–2006)**
+  - ABS recall: the brake pedal can sink further than normal
+  - Takata air bag recall: the air bag can explode in a crash
+- **Lincoln Aviator · 1st gen (2002–2005)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Rust on cab corners, rocker panels and frame
+- **Lincoln Aviator · 2nd gen (2019–2026)**
+  - Engine mount recall (2020-2021 cars): can lose drive power
+  - Plug-in hybrid battery recall: fire risk
+  - Engine valve recall (2.7/3.0 EcoBoost)
+  - 10-speed automatic harsh or erratic shifts
+  - Rearview camera recalls (360-degree camera)
+- **Lincoln Nautilus · 1st gen (2018–2023)**
+  - Recall: the instrument panel can go blank (2019 cars)
+  - Engine valve recall (2.7/3.0 EcoBoost)
+- **Lincoln Continental · 8th gen (1987–1994)**
+  - Head gasket failure (3.8 V6, to about 1995)
+  - Air springs leak: the car sits low at the back
+- **Lincoln Continental · 9th gen (1994–2002)**
+  - Air springs leak: the car sits low at the back
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Lincoln Continental · 10th gen (2016–2020)**
+  - Door latch recall (2017-2019 cars): a door can open while driving
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+- **Ford Five Hundred ·  (2004–2007); Ford Freestyle ·  (2004–2007); Mercury Montego ·  (2004–2007)**
+  - CVT automatic: judder, whine or slipping
+- **Ford Taurus X ·  (2007–2009); Ford Flex ·  (2008–2019)**
+  - Water pump inside the engine (3.5/3.7 V6): a leak can mix coolant with the oil
+  - AWD transfer unit (PTU) overheating / leaks
+- **Ford Freestar ·  (2003–2007); Mercury Monterey ·  (2003–2007)**
+  - Automatic gearbox failure (4.2 V6): can lose drive power
+- **Ford Tempo · 2nd gen (1987–1994); Mercury Topaz · 2nd gen (1987–1994)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Ford F-250 · 8th / 9th gen (1987–1998); Ford F-350 · 8th / 9th gen (1987–1998)**
+  - Rust on cab corners, rocker panels and frame
+  - Cruise control switch recall: fire risk, also when parked
+- **Mercury Marauder ·  (2002–2004)** (problems not drafted)
+- **Chrysler Aspen ·  (2006–2009)**
+  - Worn lifters and camshaft (Hemi V8), often called the "Hemi tick"
+  - TIPM power module faults (fuel pump relay, random electrics)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Chrysler Cirrus ·  (1994–2000)**
+  - Timing belt replacement due
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Chrysler LHS ·  (1993–2001); Chrysler New Yorker ·  (1993–1996); Chrysler Vision ·  (1993–1997); Eagle Vision ·  (1992–1997)**
+  - Timing belt replacement due
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Chrysler LeBaron · 2nd / 3rd gen (1986–1995)**
+  - Timing belt replacement due
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Chrysler Prowler ·  (2001–2002); Plymouth Prowler ·  (1997–2001)**
+  - Timing belt replacement due
+- **Dodge Viper ·  (1991–2017)** (problems not drafted)
+- **Dodge Ram Van (B-Series) ·  (1979–2003)**
+  - Rust on cab corners, rocker panels and frame
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Dodge Ram 2500 · 2nd / 3rd gen (1994–2009); Dodge Ram 3500 · 2nd / 3rd gen (1994–2009)**
+  - Rust on cab corners, rocker panels and frame
+  - "Death wobble": violent steering shake after bumps (worn steering/suspension)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Dodge Sprinter ·  (2003–2009)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Injector seal leaks / injectors (CDI)
+- **Plymouth Acclaim ·  (1988–1995); Dodge Spirit ·  (1988–1995)**
+  - Timing belt replacement due
+  - Automatic gearbox failure (slipping, harsh shifts)
+- **Plymouth Sundance ·  (1986–1994); Dodge Shadow ·  (1986–1994)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Eagle Talon ·  (1989–1998); Plymouth Laser ·  (1989–1994)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+  - Front ball joint recall (1995-2000 cars): it can come apart
+- **Isuzu Rodeo · 1st gen (1990–1997); Honda Passport · 1st gen (1993–1997)**
+  - Timing belt replacement due
+  - Frame and body rust
+- **Isuzu Rodeo · 2nd gen (1997–2004); Honda Passport · 2nd gen (1997–2002); Isuzu Rodeo Sport ·  (2001–2003); Isuzu Amigo · 2nd gen (1998–2000); Isuzu Axiom ·  (2001–2004)**
+  - Rust at the rear suspension mounts (recall, 1998-2002 cars)
+  - Timing belt replacement due
+- **Isuzu Amigo · 1st gen (1989–1994)**
+  - Timing belt replacement due
+  - Frame and body rust
+- **Isuzu i-Series ·  (2005–2008)**
+  - Worn valve seats (3.5 five-cylinder, to about 2007)
+  - Rust on cab corners, rocker panels and frame
+- **Isuzu Hombre ·  (1995–2000)**
+  - Rust on cab corners, rocker panels and frame
+- **Acura Legend ·  (1985–1995); Honda Legend ·  (1985–1995)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Acura RL · 1st gen (1995–2004)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura RL · 2nd gen (2004–2012)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura CL · 1st gen (1996–1999)**
+  - Timing belt replacement due
+- **Acura CL · 2nd gen (2000–2003)**
+  - Automatic gearbox failure (V6, to about 2003)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura Vigor ·  (1991–1994)**
+  - Timing belt replacement due
+- **Acura ILX ·  (2012–2022)**
+  - Brake master cylinder recall (2016-2020 cars)
+  - Hybrid battery ageing (high mileage / older cars)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura RLX ·  (2013–2020)**
+  - Rear suspension bolt recall (2014 cars)
+  - Timing belt replacement due
+- **Acura ZDX · 1st gen (2009–2013)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Acura NSX · 1st gen (1990–2005); Honda NSX · 1st gen (1990–2005)**
+  - Timing belt replacement due
+- **Acura NSX · 2nd gen (2016–2022); Honda NSX · 2nd gen (2016–2022)** (problems not drafted)
+- **Honda Crosstour ·  (2009–2015)**
+  - VTC actuator rattle at cold start (2.4 K24)
+  - Oil consumption (some 2.4 / V6 with cylinder deactivation)
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Honda S2000 · AP1 / AP2 (1999–2009)**
+  - Timing chain tensioner rattle
+  - High oil use: easy to run low at high revs
+  - Brake booster recall (2006-2007 cars)
+- **Honda City · 3rd gen (1996–2002)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Honda City · 4th gen (2002–2008)**
+  - Ignition coil failure
+- **Honda City · 5th / 6th gen (2008–2020)** (problems not drafted)
+- **Honda City · 7th gen (2019–2026)** (problems not drafted)
+- **Honda Civic Type R · EP3 (2001–2005)**
+  - Timing chain tensioner rattle
+- **Honda Civic Type R · FN2 (2006–2011)**
+  - VTC actuator rattle at cold start (2.4 K24)
+- **Honda Civic Type R · FK2 (2015–2017)** (problems not drafted)
+- **Honda Civic Type R · FK8 (2017–2021)** (problems not drafted)
+- **Honda e ·  (2020–2024)** (problems not drafted)
+- **Honda CR-X del Sol ·  (1992–1998)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Honda Clarity ·  (2016–2021)** (problems not drafted)
+- **Toyota iQ ·  (2008–2015); Scion iQ ·  (2011–2015)** (problems not drafted)
+- **Toyota Verso-S ·  (2010–2016); Subaru Trezia ·  (2010–2015)** (problems not drafted)
+- **Toyota Urban Cruiser · 1st gen (2009–2014)** (problems not drafted)
+- **Toyota 86 ·  (2016–2020)** (problems not drafted)
+- **Toyota GR Yaris ·  (2020–2026)** (problems not drafted)
+- **Toyota Yaris Verso ·  (1999–2005)** (problems not drafted)
+- **Toyota Echo ·  (1999–2005)** (problems not drafted)
+- **Toyota Tercel · 3rd-5th gen (1987–1999); Toyota Paseo ·  (1991–1999)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Toyota T100 ·  (1992–1998)**
+  - Frame and body rust
+  - Head gasket failure (3.0 V6)
+  - Timing belt replacement due
+- **Toyota Pickup · 5th gen (US) (1988–1995)**
+  - Frame and body rust
+  - Timing chain stretch
+  - Head gasket failure (3.0 V6)
+  - Timing belt replacement due
+- **Toyota Prius c ·  (2011–2019)**
+  - Hybrid battery ageing (high mileage / older cars)
+- **Scion iA ·  (2015–2016); Toyota Yaris iA ·  (2016–2020)** (problems not drafted)
+- **Scion iM ·  (2015–2016); Toyota Corolla iM ·  (2016–2018)** (problems not drafted)
+- **Suzuki Forenza ·  (2003–2008); Suzuki Reno ·  (2004–2008)**
+  - Timing belt replacement due
+- **Suzuki XL7 · 2nd gen (2006–2009)**
+  - Timing chain stretch (3.6 V6, P0008 code)
+- **Daewoo Evanda ·  (2002–2004); Chevrolet Evanda ·  (2004–2006); Suzuki Verona ·  (2003–2006)** (problems not drafted)
+- **Lexus UX ·  (2018–2026)** (problems not drafted)
+- **Lexus LC ·  (2017–2026)**
+  - Fuel pump recall: the engine can stall
+- **Lexus HS ·  (2009–2012)**
+  - Hybrid battery ageing (high mileage / older cars)
+- **Lexus SC · 1st gen (Z30) (1991–2000)**
+  - Timing belt replacement due
+- **Lexus SC · 2nd gen (Z40) (2001–2010)**
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Subaru Baja ·  (2002–2006)**
+  - Head gasket leaks (2.5 EJ25)
+  - Wheel bearing wear
+  - Takata air bag recall: the air bag can explode in a crash
+- **Subaru SVX ·  (1991–1996)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Wheel bearing wear
+- **Subaru Libero ·  (1983–1998)**
+  - Rust (sills, arches)
+- **Suzuki Kizashi ·  (2009–2014)**
+  - Gear selector recall: it can leave Park without the brake pedal
+- **Suzuki X-90 ·  (1995–1998)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Suzuki Carry ·  (1979–2005)**
+  - Rust (sills, arches)
+- **Suzuki Equator ·  (2008–2012)**
+  - Radiator leak that lets coolant into the automatic gearbox (V6)
+- **Daihatsu Copen ·  (2002–2012)** (problems not drafted)
+- **Daihatsu Gran Move ·  (1996–2002)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Daihatsu Trevis ·  (2006–2010)** (problems not drafted)
+- **Infiniti Q70 · Y51 (2013–2019); Infiniti M · Y51 (2010–2013)**
+  - Driveshaft recall (rear-wheel drive): it can break
+  - Oil gallery gasket failure: low oil pressure (3.5/3.7 V6)
+- **Infiniti M · Y50 (2004–2010)**
+  - Takata air bag recall: the air bag can explode in a crash
+- **Infiniti Q45 · 1st-3rd gen (1989–2006)** (problems not drafted)
+- **Infiniti G25 ·  (2010–2012)** (problems not drafted)
+- **Infiniti J30 ·  (1992–1997)**
+  - Timing belt replacement due
+- **Nissan Cube · Z12 (2008–2014)**
+  - CVT automatic: judder, whine or slipping
+  - Driver's air bag recall (2009-2010 cars)
+- **Nissan GT-R · R35 (2007–2024)** (problems not drafted)
+- **Nissan Ariya ·  (2022–2026)**
+  - Recalls: can lose drive power (2023 cars)
+- **Nissan NV ·  (2011–2021)** (problems not drafted)
+- **Nissan Skyline · R32-R34 (1989–2002)** (problems not drafted)
+- **Nissan 240SX · S13 / S14 (1988–1998)**
+  - Rust (sills, arches)
+- **Nissan Pickup (Hardbody) · D21 (1985–1997)**
+  - Frame and body rust
+  - Timing belt replacement due
+- **Nissan Cabstar · F23 / F24 (1992–2013)**
+  - Rust on sills, wheel arches and sliding door runners
+- **Nissan Vanette · C23 (1991–2002)**
+  - Rust on sills, wheel arches and sliding door runners
+- **Mazda B-Series · US (Ford Ranger) (1993–2009)**
+  - Rust on cab corners, rocker panels and frame
+  - Timing chain guide wear (4.0 V6)
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda B-Series · Europe (1985–2006)**
+  - Frame and body rust
+  - Timing belt replacement due
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mazda Millenia ·  (1994–2002)**
+  - Timing belt replacement due
+- **Mazda 929 · 3rd / 4th gen (1986–1995)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Mazda MX-30 ·  (2020–2025)** (problems not drafted)
+- **Mitsubishi Diamante ·  (1991–2004); Mitsubishi Sigma ·  (1990–1996)**
+  - Timing belt replacement due
+- **Mitsubishi Endeavor ·  (2003–2011)**
+  - Timing belt replacement due
+- **Mitsubishi Raider ·  (2005–2009)**
+  - Rust on cab corners, rocker panels and frame
+  - Takata air bag recall: the air bag can explode in a crash
+- **Mitsubishi L300 ·  (1986–2013); Mitsubishi Space Gear ·  (1994–2007)**
+  - Rust on sills, wheel arches and sliding door runners
+  - Timing belt replacement due
+- **Mitsubishi Pajero Pinin ·  (1998–2007)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Jaguar XJS ·  (1975–1996)**
+  - Rust (sills, arches)
+- **Opel Senator · B (1987–1993)**
+  - Rust (sills, arches)
+- **Opel Speedster ·  (2000–2005); Vauxhall VX220 ·  (2000–2005)** (problems not drafted)
+- **Renault Twizy ·  (2012–2023)**
+  - Battery rented separately on many early cars
+- **Fiat Strada · 1st gen (1998–2020)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+  - Timing chain stretch (1.3 Multijet)
+- **Fiat 126 ·  (1972–2000)**
+  - Rust (sills, arches)
+- **Lancia Flavia ·  (2012–2014)** (problems not drafted)
+- **Lancia Y10 ·  (1985–1996)**
+  - Rust (sills, arches)
+- **Citroën C5 X ·  (2021–2026)**
+  - Oil-bath timing belt breaking down (1.0/1.2 PureTech), clogging the oil pump
+- **Citroën Ami ·  (2020–2026)** (problems not drafted)
+- **DS DS 9 ·  (2020–2025)** (problems not drafted)
+- **Peugeot 206+ ·  (2009–2013)**
+  - Timing belt replacement due
+  - Rear axle bearings worn (rear wheels lean in)
+- **Seat Marbella ·  (1986–1998)**
+  - Rust (sills, arches)
+- **Skoda 120 ·  (1976–1990)**
+  - Rust (sills, arches)
+- **Skoda Praktik ·  (2007–2015)**
+  - Timing chain wear on the 1.2 three-cylinder (60-70 hp)
+  - Timing chain stretch (1.2/1.4 TSI petrol, older type)
+  - Timing belt overdue (interference engines)
+- **Volvo 340 ·  (1976–1991); Volvo 360 ·  (1982–1989)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Volvo 480 ·  (1986–1995)**
+  - Timing belt replacement due
+- **Volvo 760 ·  (1982–1990); Volvo 780 ·  (1986–1990)**
+  - Rust (sills, arches)
+  - Timing belt replacement due
+- **Alpine A110 ·  (2017–2026)** (problems not drafted)
+- **Lada Vesta ·  (2015–2026)**
+  - Timing belt replacement due
+  - High oil use (1.8)
+  - Automated gearbox: slow, jerky shifts and clutch actuator faults
+- **Lada XRAY ·  (2015–2022)**
+  - Timing belt replacement due
+  - High oil use (1.8)
+  - Automated gearbox: slow, jerky shifts and clutch actuator faults
+- **Lada Largus ·  (2012–2026)**
+  - Timing belt replacement due
+  - Front suspension and steering wear (knocks, play)
+- **Lada Niva Legend ·  (2021–2026)**
+  - Rust (sills, arches)
+- **Lada Niva Travel ·  (2021–2026); Chevrolet Niva ·  (2002–2020)**
+  - Rust (sills, arches)
+- **MG MG ZS · 1st gen (2017–2024)** (problems not drafted)
+- **MG MG ZS EV ·  (2019–2024)** (problems not drafted)
+- **MG MG HS · 1st gen (2018–2024)** (problems not drafted)
+- **MG MG3 · 2nd gen (2011–2024)** (problems not drafted)
+- **MG MG5 ·  (2020–2026)** (problems not drafted)
+- **SsangYong Musso · 1st gen (FJ) (1993–2005); SsangYong Korando · 2nd gen (KJ) (1996–2006)**
+  - Frame and body rust
+  - Transfer case wear (4x4)
+- **SsangYong Rexton · 1st / 2nd gen (2001–2017)**
+  - Injector and fuel pump wear (Delphi system)
+  - Frame and body rust
+- **SsangYong Kyron ·  (2005–2014); SsangYong Actyon · 1st gen (2005–2017)**
+  - Injector and fuel pump wear (Delphi system)
+- **SsangYong Rodius · 1st gen (2004–2013)**
+  - Injector and fuel pump wear (Delphi system)
+- **SsangYong Rodius · 2nd gen (2013–2019)** (problems not drafted)
+- **SsangYong Korando · 3rd gen (C200) (2010–2019)** (problems not drafted)
+- **SsangYong Korando · 4th gen (C300) (2019–2023); KGM Korando · 4th gen (C300) (2023–2026)** (problems not drafted)
+- **SsangYong Tivoli ·  (2015–2023); KGM Tivoli ·  (2023–2026); SsangYong XLV ·  (2016–2020)** (problems not drafted)
+- **SsangYong Rexton · 3rd gen (Y400) (2017–2023); KGM Rexton · 3rd gen (Y400) (2023–2026); SsangYong Musso · 2nd gen (2018–2023); KGM Musso · 2nd gen (2023–2026)** (problems not drafted)
+- **Great Wall Hover ·  (2006–2016)** (problems not drafted)
+- **Great Wall Steed ·  (2009–2018); Great Wall Wingle ·  (2006–2018)** (problems not drafted)
+- **Maserati Quattroporte · 5th gen (M139) (2003–2012)**
+  - Automated DuoSelect gearbox: fast clutch wear (to about 2007)
+- **Maserati Quattroporte · 6th gen (M156) (2013–2024); Maserati Ghibli · M157 (2013–2024)**
+  - Front seat wiring recall (2014-2017 cars): fire risk
+  - Rear suspension bolt recall (2014-2016 cars)
+- **Maserati Levante ·  (2016–2024)**
+  - Front seat wiring recall (2014-2017 cars): fire risk
+- **Maserati GranTurismo · 1st gen (2007–2019); Maserati GranCabrio · 1st gen (2010–2019)** (problems not drafted)
+- **Rivian R1T ·  (2021–2026); Rivian R1S ·  (2022–2026)**
+  - Suspension bolt recalls: loss of control
+- **Fisker Ocean ·  (2023–2024)**
+  - The maker went bankrupt in 2024: parts, software and recall repairs are hard to get
+  - Recalls: can lose drive power or roll away
+- **Ford Bronco · 5th gen (1992–1996)**
+  - Cruise control switch recall: fire risk, also when parked
+  - Rust on cab corners, rocker panels and frame
+- **Ford GT ·  (2004–2006)** (problems not drafted)
+- **Ford GT · 2nd gen (2016–2022)** (problems not drafted)
+- **Ford Festiva ·  (1987–1993)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Ford Ranger · US (1992–1997)**
+  - Cruise control switch recall: fire risk, also when parked
+  - Rust on cab corners, rocker panels and frame
+- **Mercury Capri · 2nd gen (1991–1994)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Buick Regal · 3rd gen (1988–1996)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Steering rack bearing recall (1996-1998 cars)
+- **Buick Regal · 4th gen (1997–2004)**
+  - Intake manifold gasket leaks (3.1/3.4/3.8 V6): coolant can get into the oil
+  - Oil leak recall (3.8 V6): engine fire risk
+  - Steering rack bearing recall (1996-1998 cars)
+- **Buick Riviera · 7th gen (1986–1993); Oldsmobile Toronado · 4th gen (1986–1992)** (problems not drafted)
+- **Cadillac Allante ·  (1987–1993)**
+  - Head gasket failure: the head bolts pull out (Northstar V8)
+- **Chevrolet SS ·  (2013–2017)**
+  - Power steering recall: the steering can suddenly go heavy
+- **Chevrolet G-Series · 3rd gen (1971–1996); GMC Vandura · 3rd gen (1971–1996); GMC Rally · 3rd gen (1971–1996)**
+  - Rust on cab corners, rocker panels and frame
+- **Chrysler Pacifica · 1st gen (CS) (2003–2008)**
+  - Engine cradle rusts through (cars from salty roads)
+  - Recalls: the engine can stall while driving (2004-2006 cars)
+- **Dodge Dynasty ·  (1988–1993); Chrysler Imperial · 7th gen (1990–1993)**
+  - Automatic gearbox failure (slipping, harsh shifts)
+  - Rust (sills, arches)
+- **Dodge Daytona ·  (1984–1993)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Dodge D-Series · 1st gen Ram (1981–1993); Dodge Ramcharger · 2nd gen (1981–1993)**
+  - Rust on cab corners, rocker panels and frame
+- **Dodge Avenger · 1st gen (1994–2000)**
+  - Front ball joint recall (1995-2000 cars): it can come apart
+  - Timing belt replacement due
+- **Infiniti M45 · Y34 (2002–2004)**
+  - Fuel gauge recall: it can show fuel when the tank is empty
+- **Infiniti M30 ·  (1990–1992)** (problems not drafted)
+- **Isuzu Pickup ·  (1988–1995)**
+  - Timing belt replacement due
+  - Frame and body rust
+- **Isuzu VehiCROSS ·  (1997–2001)** (problems not drafted)
+- **Lexus LFA ·  (2010–2012)** (problems not drafted)
+- **Maserati Coupe · M138 (2001–2007); Maserati Spyder · M138 (2001–2007)** (problems not drafted)
+- **Mercedes-Benz SLR McLaren · C199 (2003–2010)** (problems not drafted)
+- **Nissan Stanza ·  (1986–1992)**
+  - Rust (sills, arches)
+- **Saab 9-4X ·  (2010–2011)** (problems not drafted)
+- **Subaru Leone · 3rd gen (1984–1994); Subaru Loyale ·  (1989–1994)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Tesla Roadster · 1st gen (2008–2012)** (problems not drafted)
+- **Toyota Cressida · X80 (1988–1992)** (problems not drafted)
+- **Toyota Supra · A70 (1986–1993)** (problems not drafted)
+- **Volkswagen Cabriolet · Mk1 (1979–1993)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Volkswagen Fox · 1st gen (US) (1987–1993)**
+  - Timing belt replacement due
+  - Rust (sills, arches)
+- **Alfa Romeo Spider · Series 4 (1990–1993)**
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Audi S6 · C4 (1994–1997); Audi S4 · C4 (1991–1994)**
+  - Timing belt replacement due
+  - Rust on sills, wheel arches and around the tailgate on older cars
+- **Chevrolet Trax · 2nd gen (2023–2026)** (too new)
+- **GMC Terrain · 3rd gen (2025–2026)** (too new)
+- **BMW 7 Series · G70 (2022–2026); BMW i7 · G70 (2022–2026)** (too new)
+- **BMW 2 Series · G42 (2021–2026)** (too new)
+- **Mini Cooper (Hatch) · F66 (2024–2026); Mini Cooper Convertible · F67 (2024–2026); Mini Cooper Electric · J01 (2024–2026); Mini Aceman · J05 (2024–2026)** (too new)
+- **Mini Countryman · U25 (2023–2026)** (too new)
+- **Mercedes-Benz SL · R232 (2021–2026)** (too new)
+- **Audi A5 · B10 (2024–2026)** (too new)
+- **Volkswagen Amarok · 2nd gen (2022–2026); Ford Ranger · P703 (2022–2026)** (too new)
+- **Acura MDX · 4th gen (2021–2026)** (too new)
+- **Honda Pilot · 4th gen (2022–2026)** (too new)
+- **Nissan Pathfinder · R53 (2021–2026); Infiniti QX60 · 2nd gen (2021–2026)** (too new)
+- **Nissan Murano · Z53 (2025–2026)** (too new)
+- **Subaru BRZ · ZD8 (2021–2026); Toyota GR86 · ZN8 (2021–2026)** (too new)
+- **Subaru WRX · VB (2021–2026)** (too new)
+- **Toyota 4Runner · 6th gen (2024–2026); Toyota Land Cruiser · J250 (2023–2026); Toyota Land Cruiser Prado · J250 (2023–2026)** (too new)
+- **Lexus RX · AL30 (2022–2026)** (too new)
+- **Lexus NX · AZ20 (2021–2026)** (too new)
+- **Lexus ES · 8th gen (2025–2026)** (too new)
+- **Mitsubishi Colt · 7th gen (2023–2026)** (too new)
+- **Land Rover Range Rover · L460 (2021–2026); Land Rover Range Rover Sport · L461 (2022–2026)** (too new)
+- **Lancia Ypsilon · 4th gen (2024–2026)** (too new)
+- **Opel / Vauxhall Frontera · 2nd gen (2024–2026)** (too new)
+- **Renault Twingo · 4th gen (2025–2026)** (too new)
+- **Renault Espace · 6th gen (2023–2026); Renault Austral ·  (2022–2026); Renault Rafale ·  (2024–2026)** (too new)
+- **Renault Master · 4th gen (2024–2026); Nissan Interstar · 4th gen (2024–2026)** (too new)
+- **Chevrolet Colorado · 3rd gen (2023–2026); GMC Canyon · 3rd gen (2023–2026)** (too new)
+- **Chevrolet Traverse · 3rd gen (2024–2026); GMC Acadia · 3rd gen (2024–2026); Buick Enclave · 3rd gen (2025–2026)** (too new)
+- **Dodge Charger · 8th gen (2024–2026)** (too new)
+- **Ford Expedition · 5th gen (2025–2026); Lincoln Navigator · 5th gen (2025–2026)** (too new)
+- **Ford Mustang · 7th gen (S650) (2023–2026)** (too new)
+- **Cadillac Lyriq ·  (2022–2026)** (too new)
+- **Kia EV9 ·  (2023–2026)** (too new)
+- **Kia EV3 ·  (2024–2026)** (too new)
+- **Volkswagen Tayron ·  (2024–2026)** (too new)
+- **Volkswagen ID.7 ·  (2023–2026)** (too new)
+- **Volkswagen ID. Buzz ·  (2022–2026)** (too new)
+- **Skoda Elroq ·  (2024–2026)** (too new)
+- **Dacia Bigster ·  (2025–2026)** (too new)
+- **Alfa Romeo Tonale ·  (2022–2026); Dodge Hornet ·  (2023–2025)** (too new)
+- **Alfa Romeo Junior ·  (2024–2026); Jeep Avenger ·  (2022–2026); Fiat 600 ·  (2023–2026)** (too new)
+- **Renault 5 E-Tech ·  (2024–2026); Renault 4 E-Tech ·  (2025–2026)** (too new)
+- **Renault Megane E-Tech ·  (2022–2026); Renault Scenic E-Tech ·  (2024–2026)** (too new)
+- **Fiat Grande Panda ·  (2024–2026)** (too new)
+- **Mazda CX-60 ·  (2022–2026); Mazda CX-80 ·  (2024–2026)** (too new)
+- **Peugeot 408 ·  (2022–2026)** (too new)
+- **Volvo EX30 ·  (2023–2026)** (too new)
+- **Honda ZR-V ·  (2023–2026)** (too new)
+- **Toyota bZ4X ·  (2022–2026); Subaru Solterra ·  (2022–2026)** (too new)
+- **Toyota Sequoia · 3rd gen (2022–2026)** (too new)
+- **BMW X2 · U10 (2023–2026); BMW 2 Series Gran Coupe · F74 (2024–2026)** (too new)
+- **Ford Transit Courier · 2nd gen (2023–2026); Ford Tourneo Courier · 2nd gen (2023–2026)** (too new)
+- **Honda Passport · 4th gen (2025–2026)** (too new)
+- **Acura Integra · 5th gen (2022–2026)** (too new)
+- **Kia Niro · SG2 (2022–2026)** (too new)
+- **Mercedes-Benz AMG GT · C192 (2023–2026)** (too new)
+- **Nissan Armada · 3rd gen (Y63) (2024–2026); Nissan Patrol · Y63 (2024–2026); Infiniti QX80 · Z63 (2024–2026)** (too new)
+- **Nissan Kicks · P16 (2024–2026)** (too new)
+- **Porsche Macan · 2nd gen (Electric) (2024–2026)** (too new)
+- **Porsche Panamera · 972 (2023–2026)** (too new)
+- **Hyundai Palisade · 2nd gen (LX3) (2025–2026)** (too new)
+- **Hyundai Bayon ·  (2021–2026)** (too new)
+- **Hyundai Staria ·  (2021–2026)** (too new)
+- **Hyundai Inster ·  (2024–2026)** (too new)
+- **Hyundai Ioniq 9 ·  (2025–2026)** (too new)
+- **Kia EV4 ·  (2025–2026)** (too new)
+- **Kia EV5 ·  (2025–2026)** (too new)
+- **Kia PV5 ·  (2025–2026)** (too new)
+- **Kia K4 ·  (2024–2026)** (too new)
+- **Audi Q6 e-tron ·  (2024–2026); Audi A6 e-tron ·  (2024–2026)** (too new)
+- **Cupra Tavascan ·  (2024–2026)** (too new)
+- **Cupra Terramar ·  (2024–2026)** (too new)
+- **BMW iX3 · NA5 (2025–2026)** (too new)
+- **BMW XM ·  (2022–2026)** (too new)
+- **BMW M2 · G87 (2022–2026)** (too new)
+- **BMW M5 · G90 / G99 (2024–2026)** (too new)
+- **Mercedes-Benz EQE · V295 (2022–2026); Mercedes-Benz EQE SUV · X294 (2022–2026)** (too new)
+- **Mercedes-Benz EQS · V297 (2021–2026); Mercedes-Benz EQS SUV · X296 (2022–2026)** (too new)
+- **Mercedes-Benz CLE · C236 / A236 (2023–2026)** (too new)
+- **Mercedes-Benz T-Class · W420 (2022–2026); Mercedes-Benz EQT · W420 (2023–2026)** (too new)
+- **Polestar Polestar 3 ·  (2024–2026)** (too new)
+- **Polestar Polestar 4 ·  (2024–2026)** (too new)
+- **Smart #1 ·  (2022–2026); Smart #3 ·  (2023–2026)** (too new)
+- **Smart #5 ·  (2025–2026)** (too new)
+- **Volvo EX90 ·  (2024–2026)** (too new)
+- **Volvo ES90 ·  (2025–2026)** (too new)
+- **Buick Envista ·  (2023–2026)** (too new)
+- **Cadillac Optiq ·  (2024–2026)** (too new)
+- **Chevrolet Blazer EV ·  (2023–2026)** (too new)
+- **Chevrolet Equinox EV ·  (2024–2026)** (too new)
+- **Chevrolet Silverado EV ·  (2023–2026)** (too new)
+- **Honda Prologue ·  (2024–2026); Acura ZDX · 2nd gen (2024–2025)** (too new)
+- **Honda Civic Type R · FL5 (2022–2026)** (too new)
+- **Honda e:Ny1 ·  (2023–2026)** (too new)
+- **Lincoln Nautilus · 2nd gen (2023–2026)** (too new)
+- **Ford F-150 Lightning ·  (2022–2025)** (too new)
+- **Ford Explorer EV ·  (2024–2026); Ford Capri ·  (2024–2026)** (too new)
+- **Nissan Z · RZ34 (2022–2026)** (too new)
+- **Toyota Yaris Cross ·  (2021–2026)** (too new)
+- **Toyota Corolla Cross ·  (2021–2026)** (too new)
+- **Toyota Aygo X ·  (2022–2026)** (too new)
+- **Toyota Crown ·  (2022–2026)** (too new)
+- **Toyota Grand Highlander ·  (2023–2026)** (too new)
+- **Toyota GR Corolla ·  (2022–2026)** (too new)
+- **Toyota C-HR+ ·  (2025–2026)** (too new)
+- **Toyota Proace Max ·  (2024–2026)** (too new)
+- **Suzuki eVitara ·  (2025–2026); Toyota Urban Cruiser · 2nd gen (2025–2026)** (too new)
+- **Lexus LBX ·  (2023–2026)** (too new)
+- **Lexus RZ ·  (2022–2026)** (too new)
+- **Lexus TX ·  (2023–2026)** (too new)
+- **Mazda CX-50 ·  (2022–2026)** (too new)
+- **Mazda CX-90 ·  (2023–2026); Mazda CX-70 ·  (2024–2026)** (too new)
+- **Mazda 6e ·  (2025–2026)** (too new)
+- **Renault Symbioz ·  (2024–2026)** (too new)
+- **Renault 4 · E-Tech (2025–2026)** (too new)
+- **Alpine A290 ·  (2024–2026)** (too new)
+- **Abarth 600e ·  (2024–2026)** (too new)
+- **DS N°8 ·  (2025–2026)** (too new)
+- **MG MG ZS · 2nd gen (2024–2026)** (too new)
+- **MG MG HS · 2nd gen (2024–2026)** (too new)
+- **MG MG3 · 3rd gen (2024–2026)** (too new)
+- **MG MG4 ·  (2022–2026)** (too new)
+- **MG MG S5 ·  (2025–2026)** (too new)
+- **MG MG Cyberster ·  (2024–2026)** (too new)
+- **MG MG Marvel R ·  (2021–2024)** (too new)
+- **KGM Torres ·  (2023–2026); SsangYong Torres ·  (2022–2023)** (too new)
+- **KGM Actyon · 2nd gen (2024–2026)** (too new)
+- **BYD Atto 3 ·  (2022–2026)** (too new)
+- **BYD Atto 2 ·  (2025–2026)** (too new)
+- **BYD Dolphin ·  (2023–2026)** (too new)
+- **BYD Dolphin Surf ·  (2025–2026)** (too new)
+- **BYD Seal ·  (2023–2026)** (too new)
+- **BYD Seal U ·  (2023–2026)** (too new)
+- **BYD Sealion 7 ·  (2024–2026)** (too new)
+- **BYD Han ·  (2022–2026); BYD Tang ·  (2022–2026)** (too new)
+- **Omoda Omoda 5 ·  (2023–2026); Omoda Omoda E5 ·  (2024–2026)** (too new)
+- **Omoda Omoda 9 ·  (2025–2026)** (too new)
+- **Jaecoo J7 ·  (2024–2026)** (too new)
+- **Leapmotor T03 ·  (2022–2026)** (too new)
+- **Leapmotor C10 ·  (2024–2026); Leapmotor B10 ·  (2025–2026)** (too new)
+- **Great Wall Ora 03 ·  (2022–2026)** (too new)
+- **Xpeng G6 ·  (2024–2026); Xpeng G9 ·  (2023–2026)** (too new)
+- **Xpeng P7 ·  (2023–2026)** (too new)
+- **NIO ET5 ·  (2022–2026); NIO ET7 ·  (2022–2026); NIO EL6 ·  (2023–2026); NIO EL7 ·  (2022–2026)** (too new)
+- **Zeekr 001 ·  (2023–2026); Zeekr X ·  (2024–2026); Zeekr 7X ·  (2024–2026)** (too new)
+- **Lucid Air ·  (2021–2026); Lucid Gravity ·  (2025–2026)** (too new)
+- **Tesla Cybertruck ·  (2023–2026)** (too new)
+- **Maserati GranTurismo · 2nd gen (2022–2026); Maserati GranCabrio · 2nd gen (2023–2026)** (too new)
+- **Maserati Grecale ·  (2022–2026)** (too new)
+- **Acura ADX · 1st gen (2025–2026)** (too new)
+- **Audi S5 · B10 (2024–2026)** (too new)
+
+## Cars that share a page: engines each one had
+
+- Toyota Corolla 2006–2013: 1.33/1.6 Dual VVT-i; 1.8 (2ZR); 1.4 D-4D; 2.0/2.2 D-4D
+- Toyota Corolla 2012–2019: 1.33/1.6/1.8 petrol; 1.4/1.6 D-4D
+- Toyota Hilux 2005–2015: 2.5/3.0 D-4D; 2.7/4.0 petrol
+- Toyota Tacoma 2005–2015: 2.7/4.0 petrol
+- Nissan Qashqai 2013–2021: 1.2 DIG-T (115 hp); 1.3 DIG-T (140-160 hp); 1.5 dCi (110-115 hp); 1.6 dCi (130 hp)
+- Nissan Rogue Sport 2017–2022: 2.0 (US, 141 hp)
+- Nissan X-Trail 2013–2021: 1.3/1.6 DIG-T; 1.6/1.7 dCi
+- Nissan Rogue 2013–2020: 2.5 petrol (US)
+- Nissan X-Trail 2022–2026: 1.5 VC-Turbo (163-201 hp); 1.5 e-Power (204-213 hp)
+- Nissan Rogue 2021–2026: 1.5 VC-Turbo (163-201 hp); 2.5 (US, 181 hp)
+- Hyundai Sonata 2010–2015: 2.4 GDI / 2.0 turbo (Theta II); 2.4 hybrid
+- Hyundai Sonata 2015–2019: 2.0/2.4 (150-185 hp); 1.6 turbo (178-180 hp); 2.0 turbo (245 hp); 2.0 hybrid / plug-in hybrid
+- Kia Picanto 2011–2017: 1.0/1.25/1.4 petrol
+- Kia Rio 2017–2023: 1.2 MPI (84 hp); 1.4/1.6 MPI (100-130 hp); 1.0 T-GDi (100-120 hp); 1.4 CRDi (77-90 hp)
+- Kia Picanto 2017–2026: 1.0 MPI (67 hp); 1.2 MPI (84 hp); 1.0 T-GDi (100-120 hp)
+- Mitsubishi Outlander Sport 2011–2024: 1.6/1.8/2.0 petrol
+- Subaru Crosstrek 2013–2017: 1.6/2.0 boxer
+- Subaru Impreza 2017–2023: 1.6 boxer (114 hp); 2.0 boxer (152 hp); 2.0 e-Boxer mild hybrid (150 hp)
+- Subaru XV 2017–2023: 1.6 boxer (114 hp); 2.0 boxer (152 hp); 2.0 e-Boxer mild hybrid (150 hp)
+- Subaru Crosstrek 2018–2023: 2.0 boxer (152 hp); 2.5 boxer (US, 182 hp); 2.0 plug-in hybrid (US, 148 hp)
+- Chevrolet Kalos 2005–2008: 1.2/1.4/1.6 petrol
+- Daewoo Kalos 2002–2004: 1.2/1.4/1.6 petrol
+- Fiat 500X 2014–2024: 1.4 MultiAir / 1.3 turbo; 2.4 Tigershark (US); 1.6/2.0 MultiJet
+- Ford C-Max 2003–2010: 1.4/1.6 Ti-VCT petrol (80-115 hp); 1.8/2.0 Duratec (125-145 hp); 1.6 TDCi (90-109 hp); 1.8 TDCi (115 hp); 2.0 TDCi (136 hp)
+- Ford Focus 2010–2018: 1.0 EcoBoost (100-125 hp); 1.5/1.6 EcoBoost (150-182 hp); 1.6 Ti-VCT (85-125 hp); 2.0 GDI (US, 160 hp); 1.5/1.6 TDCi (95-120 hp); 2.0 TDCi (115-185 hp); Focus Electric
+- Ford C-Max 2010–2019: 1.0 EcoBoost (100-125 hp); 1.5/1.6 EcoBoost (150-182 hp); 1.6 Ti-VCT (85-125 hp); 1.5/1.6 TDCi (95-120 hp); 2.0 TDCi (115-185 hp); 2.0 hybrid / Energi plug-in (US, 188 hp)
+- Ford Grand C-Max 2010–2019: 1.0 EcoBoost (100-125 hp); 1.5/1.6 EcoBoost (150-182 hp); 1.6 Ti-VCT (85-125 hp); 1.5/1.6 TDCi (95-120 hp); 2.0 TDCi (115-185 hp)
+- Ford Mondeo 2013–2022: 1.5/1.6 EcoBoost (150-180 hp); 2.0 EcoBoost (240 hp); 2.0 TDCi/EcoBlue; Hybrid / Energi plug-in
+- Ford Fusion 2013–2020: 1.5/1.6 EcoBoost (150-180 hp); 2.0 EcoBoost (240 hp); 2.5 (US, 175 hp); Hybrid / Energi plug-in
+- Ford Kuga 2012–2019: 1.5/1.6 EcoBoost (150-182 hp); 2.0 TDCi (120-180 hp)
+- Ford Escape 2012–2019: 1.5/1.6 EcoBoost (150-182 hp); 2.0 EcoBoost (US); 2.5 (US)
+- Ford Kuga 2019–2026: 1.5 EcoBoost (120-150 hp); 1.5/2.0 EcoBlue (120-190 hp); 2.5 hybrid (190 hp); 2.5 plug-in hybrid (225-243 hp)
+- Ford Escape 2020–2025: 1.5 EcoBoost (120-150 hp); 2.0 EcoBoost (US, 250 hp); 2.5 hybrid (190 hp); 2.5 plug-in hybrid (225-243 hp)
+- BMW X1 2015–2022: 16i/18i (B38 3-cyl); 20i/25i (B48); 16d-25d (B37/B47); 25e plug-in
+- BMW 2 Series Active Tourer 2014–2021: 16i/18i (B38 3-cyl); 20i/25i (B48); 16d-25d (B37/B47); 225xe plug-in hybrid (224 hp)
+- BMW 2 Series Gran Tourer 2015–2021: 16i/18i (B38 3-cyl); 20i/25i (B48); 16d-25d (B37/B47)
+- Mercedes-Benz GLB 2019–2026: 160/180/200 1.3 (109-163 hp); 220/250 2.0 (190-224 hp); 180 d 1.5 (116 hp); 200 d/220 d 2.0 (150-190 hp)
+- Mercedes-Benz GL 2006–2012: 280/320/350 CDI V6; 450/500/550 V8
+- Ford Ka 2008–2016: 1.2 8v (69 hp); 1.3 Multijet (75-95 hp)
+- Lancia Ypsilon 2011–2024: 1.2 8v (69 hp); 0.9 TwinAir (80-105 hp); 1.0 mild hybrid (70 hp); 1.3 Multijet (75-95 hp)
+- Abarth 500 2008–2024: 1.4 16v / Abarth 1.4 T-Jet
+- Abarth 595 2012–2024: 1.4 16v / Abarth 1.4 T-Jet
+- Abarth 695 2010–2024: 1.4 16v / Abarth 1.4 T-Jet
+- Volvo XC60 2008–2017: D3/D4/D5 2.4 five-cylinder diesel; D3/D4 2.0 Drive-E diesel (2014+); T5/T6 petrol
+- Volvo S60 2018–2026: T4/T5/B4/B5 2.0 petrol (190-250 hp); T6/T8 plug-in hybrid (340-455 hp)
+- Renault Fluence 2010–2016: 1.6 16v (110 hp); 1.5 dCi (86-110 hp); 1.6 dCi (130 hp)
+- Mercedes-Benz Citan 2012–2021: 1.5 dCi (70-110 hp); 1.2 TCe (114 hp)
+- Nissan NV250 2019–2021: 1.5 dCi (70-110 hp)
+- Nissan Townstar 2022–2026: 1.3 TCe (100-130 hp); E-Tech electric
+- Peugeot 5008 2017–2024: 1.2 PureTech (130 hp); 1.6 PureTech/THP (180-225 hp); 1.5/2.0 BlueHDi
+- Citroën C3 2009–2016: 1.4/1.6 VTi; 1.0/1.2 PureTech; 1.4/1.6 HDi
+- DS DS 3 2016–2019: 1.0/1.2 PureTech; 1.6 THP; 1.4/1.6 HDi
+- Citroën C4 SpaceTourer 2018–2022: 1.2 PureTech; 1.6 HDi / 1.6-2.0 BlueHDi
+- Buick Encore 2013–2022: 1.4 Turbo (140 hp)
+- Volkswagen Golf Variant 2007–2009: 1.6 FSI (115 hp); 1.6 MPI (102 hp); 1.4 TSI twincharger (140-170 hp); 1.9 TDI (105 hp); 2.0 TDI PD (140 hp)
+- Volkswagen GTI 2006–2009: 2.0 TFSI GTI (200 hp)
+- Volkswagen Golf Variant 2009–2013: 1.2 TSI (105 hp); 1.4 TSI (122-160 hp); 1.6 MPI (102 hp); 1.6 TDI (90-105 hp); 2.0 TDI (110-170 hp)
+- Volkswagen GTI 2009–2014: 2.0 TSI GTI (210 hp)
+- Volkswagen Golf Variant 2013–2020: 1.0 TSI (110-115 hp); 1.2 TSI (85-110 hp); 1.4/1.5 TSI (122-150 hp); 1.8 TSI (US, 170 hp); 2.0 TSI GTI/R (220-310 hp); 1.6 TDI (90-115 hp); 2.0 TDI (150-184 hp)
+- Volkswagen Golf Sportsvan 2014–2020: 1.0 TSI (110-115 hp); 1.2 TSI (85-110 hp); 1.4/1.5 TSI (122-150 hp); 1.6 TDI (90-115 hp); 2.0 TDI (150-184 hp)
+- Volkswagen GTI 2014–2021: 2.0 TSI GTI/R (220-310 hp)
+- Volkswagen Golf Variant 2020–2026: 1.0 TSI / eTSI; 1.5 TSI / eTSI; 2.0 TSI GTI/R; 2.0 TDI
+- Volkswagen GTI 2021–2026: 2.0 TSI GTI/R
+- Volkswagen Tiguan Allspace 2017–2024: 1.4/1.5 TSI (125-150 hp); 2.0 TSI (180-320 hp); 2.0 TDI (115-240 hp)
+- Volkswagen up! 2011–2023: 1.0 MPI (60-75 hp); 1.0 TSI (90-115 hp); e-up! (electric)
+- Volkswagen e-up! 2013–2023: e-up! (electric)
+- Skoda Citigo 2011–2020: 1.0 MPI (60-75 hp); Electric (83 hp)
+- Seat Mii 2011–2021: 1.0 MPI (60-75 hp); Electric (83 hp)
+- Volkswagen Taigo 2021–2026: 1.0 TSI (95-116 hp); 1.5 TSI (150 hp)
+- Audi A4 allroad 2009–2015: 2.0 TFSI (180-225 hp); 2.0 TDI (120-190 hp); 2.7/3.0 V6 TDI; 3.2 FSI / 3.0 TFSI
+- Audi A6 allroad 2000–2005: 2.7 biturbo V6 (230-250 hp); 2.5 V6 TDI (150-180 hp)
+- Audi A6 allroad 2006–2011: 2.7/3.0 V6 TDI (180-240 hp); 2.4/2.8/3.2 V6, 3.0 TFSI
+- Audi A6 allroad 2012–2018: 3.0 V6 TDI (204-326 hp); 3.0 TFSI supercharged
+- Audi A6 allroad 2019–2025: 2.0 TFSI (190-265 hp); 3.0 TFSI (340 hp); 2.0 TDI (163-204 hp); 3.0 TDI (231-344 hp)
+- Cupra Leon 2020–2026: 1.5 TSI / eTSI (130-150 hp); 2.0 TSI (190-310 hp); 2.0 TDI (115-150 hp); 1.4/1.5 eHybrid plug-in hybrid (204-272 hp)
+- Lexus ES 1992–2006: 3.0/3.3 V6 (185-233 hp)

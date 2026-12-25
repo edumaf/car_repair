@@ -1,21 +1,25 @@
 // "No VIN yet?": pick year → make → model → powertrain (CLAUDE.md §6.2). Lists come from NHTSA via vehicleClient.
+// With for=look nothing is added: the pick opens as a model page (/look).
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
-import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { vehicleClient } from '@/core/api/clients';
+import { searchMakes } from '@/core/models/searchCars';
 import type { Powertrain } from '@/core/types';
 import { displayMake, displayModel } from '@/core/vehicle/normalize';
 import { orderMakes } from '@/core/vehicle/popularMakes';
+import { errorText } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { ErrorState, LoadingState } from '@/design/components/States';
+import { SearchBox } from '@/design/components/SearchBox';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
-import { type } from '@/design/typography';
 import { tr } from '@/core/i18n/i18n';
+import { router } from '@/navigation';
 
 const THIS_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: THIS_YEAR + 1 - 1990 + 1 }, (_, i) => THIS_YEAR + 1 - i);
@@ -45,28 +49,13 @@ function ListRow({ label, onPress }: { label: string; onPress: () => void }) {
   );
 }
 
-function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
-  const t = useTheme();
-  return (
-    <View style={[styles.search, { backgroundColor: t.surface, borderColor: t.border }]}>
-      <Ionicons name="search" size={18} color={t.muted} />
-      <TextInput
-        returnKeyType="search"
-        submitBehavior="blurAndSubmit"
-        value={value}
-        onChangeText={onChange}
-        placeholder={tr(placeholder)}
-        placeholderTextColor={t.faint}
-        autoCorrect={false}
-        accessibilityLabel={tr(placeholder)}
-        style={[type.body, { flex: 1, color: t.ink, paddingVertical: space.sm }]}
-      />
-    </View>
-  );
-}
-
 export default function PickYmm() {
   const t = useTheme();
+  const forLook = useLocalSearchParams<{ for?: string }>().for === 'look';
+  const nav = useNavigation();
+  useEffect(() => {
+    if (forLook) nav.setOptions({ title: tr('Look up a model') });
+  }, [forLook, nav]);
   const [step, setStep] = useState<Step>('year');
   const [year, setYear] = useState<number | null>(null);
   const [make, setMake] = useState<string | null>(null);
@@ -87,14 +76,16 @@ export default function PickYmm() {
     staleTime: 86_400_000,
   });
 
-  const s = search.trim().toUpperCase();
+  // "f150" finds "F-150", "crv" finds "CR-V".
+  const bare = (x: string) => x.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const s = bare(search);
   const makeRows = useMemo(() => {
     const all = makes.data ?? [];
-    if (s) return all.filter((m) => m.toUpperCase().includes(s));
+    if (search.trim()) return searchMakes(search, all);
     const { popular, others } = orderMakes(all);
     return [...popular, ...others];
-  }, [makes.data, s]);
-  const modelRows = useMemo(() => (models.data ?? []).filter((m) => !s || m.toUpperCase().includes(s)), [models.data, s]);
+  }, [makes.data, search]);
+  const modelRows = useMemo(() => (models.data ?? []).filter((m) => bare(m).includes(s)), [models.data, s]);
 
   const go = (next: Step) => {
     setSearch('');
@@ -105,7 +96,7 @@ export default function PickYmm() {
   const header = (
     <View style={styles.header}>
       <AppText variant="overline" tone="muted">
-        {{ year: 'Step 1 of 4', make: 'Step 2 of 4', model: 'Step 3 of 4', powertrain: 'Step 4 of 4' }[step]}
+        {tr('Step {n} of {total}', { n: { year: 1, make: 2, model: 3, powertrain: 4 }[step], total: 4 })}
       </AppText>
       <AppText variant="title">
         {{ year: 'Which year?', make: 'Which make?', model: 'Which model?', powertrain: 'What powers it?' }[step]}
@@ -154,13 +145,20 @@ export default function PickYmm() {
         {header}
         <ChoiceChips choices={POWERTRAIN_CHOICES} value={powertrain} onChange={setPowertrain} />
         <AppText variant="caption" tone="muted">
-          This decides which checks you’ll see (for example, no oil checks on an electric car). Not sure? Choose Gas.
+          {forLook
+            ? 'Problems differ between them. Not sure? Choose Gas.'
+            : 'This decides which checks you’ll see (for example, no oil checks on an electric car). Not sure? Choose Gas.'}
         </AppText>
         <Button
           label="Look it up"
           icon="search"
           onPress={() =>
-            router.push({ pathname: '/add/confirm', params: { year: String(year), make: make!, model: model!, powertrain, method: 'ymm' } })
+            forLook
+              ? router.push({ pathname: '/look', params: { year: String(year), make: make!, model: model!, powertrain } })
+              : router.push({
+                  pathname: '/add/confirm',
+                  params: { year: String(year), make: make!, model: model!, powertrain, method: 'ymm' },
+                })
           }
         />
       </View>
@@ -175,7 +173,7 @@ export default function PickYmm() {
       style={{ backgroundColor: t.bg }}
       contentContainerStyle={styles.list}
       keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
+      keyboardDismissMode="on-drag"
       ListHeaderComponent={
         <View style={{ gap: space.md }}>
           {header}
@@ -190,9 +188,14 @@ export default function PickYmm() {
           <LoadingState label={step === 'make' ? 'Loading makes from NHTSA…' : 'Loading models from NHTSA…'} />
         ) : q.isError ? (
           <View>
-            <ErrorState title="Couldn’t load the list" message={(q.error as Error).message} onRetry={() => q.refetch()} />
+            <ErrorState title="Couldn’t load the list" message={errorText(q.error)} onRetry={() => q.refetch()} />
             {/* NHTSA's list needs the internet; ours doesn't. */}
-            <Button label="Pick make and model instead" kind="ghost" icon="list-outline" onPress={() => router.replace('/add/model')} />
+            <Button
+              label="Pick make and model instead"
+              kind="ghost"
+              icon="list-outline"
+              onPress={() => router.replace({ pathname: '/add/model', params: forLook ? { for: 'look' } : {} })}
+            />
           </View>
         ) : (
           <AppText tone="muted" align="center" style={{ padding: space.xl }}>
@@ -231,19 +234,13 @@ const styles = StyleSheet.create({
   },
   yearCell: {
     flex: 1,
+    // A short last row keeps the same cell width as the rows above.
+    maxWidth: '32%',
     minHeight: minTouch + 8,
     borderRadius: radius.md,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: space.sm,
-  },
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    paddingHorizontal: space.md,
   },
 });

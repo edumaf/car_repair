@@ -6,6 +6,9 @@
 // The 30-day pass is a NON-RENEWING purchase. RevenueCat reports entitlements unlocked by non-renewing purchases
 // with no expiry (like a lifetime unlock), so the pass's end is computed here from its purchase dates: each pass
 // adds 30 days, starting when it was bought or when the previous pass ends, whichever is later (no lost days).
+// That "no expiry" also hides a yearly plan bought after the pass (the entitlement keeps naming the pass), so the
+// subscriptions are read from their own list. A refunded pass leaves non_subscriptions, but only when Apple's server
+// notifications are switched on in RevenueCat (README, "Purchases").
 import type { PremiumCheck, PremiumInfo } from './quota.ts';
 
 const CACHE_MS = 5 * 60_000;
@@ -19,8 +22,10 @@ type Entitlement = {
   product_identifier?: string;
 };
 type Purchase = { purchase_date?: string };
+type Subscription = { expires_date?: string | null; grace_period_expires_date?: string | null; refunded_at?: string | null };
 export type Subscriber = {
   entitlements?: Record<string, Entitlement>;
+  subscriptions?: Record<string, Subscription>;
   non_subscriptions?: Record<string, Purchase[]>;
 };
 
@@ -40,11 +45,13 @@ export function premiumFromSubscriber(s: Subscriber | undefined, entitlement: st
   const passEnd = passExpiresAt(s?.non_subscriptions?.[passProduct]);
   const e = s?.entitlements?.[entitlement];
   const passActive = passEnd !== null && passEnd > now;
-  if (!e) return { active: passActive, passExpiresAt: passEnd };
-  if (e.product_identifier === passProduct && !e.expires_date) return { active: passActive, passExpiresAt: passEnd };
-  // Subscription (annual): RevenueCat's own expiry. No expiry and not the pass: a lifetime/promotional grant.
-  const subActive = !e.expires_date || [e.expires_date, e.grace_period_expires_date].some((d) => !!d && Date.parse(d) > now);
-  return { active: subActive || passActive, passExpiresAt: passEnd };
+  const later = (...dates: (string | null | undefined)[]) => dates.some((d) => !!d && Date.parse(d) > now);
+  // The yearly plan: RevenueCat's own expiry, with Apple's extra days when a renewal couldn't be charged.
+  const subActive = Object.values(s?.subscriptions ?? {}).some((x) => !x.refunded_at && later(x.expires_date, x.grace_period_expires_date));
+  // No expiry and not the pass: a lifetime/promotional grant.
+  const granted =
+    !!e && !(e.product_identifier === passProduct && !e.expires_date) && (!e.expires_date || later(e.expires_date, e.grace_period_expires_date));
+  return { active: passActive || subActive || granted, passExpiresAt: passEnd };
 }
 
 export function makeRevenueCatCheck(opts: {

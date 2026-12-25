@@ -11,15 +11,21 @@ import { Card } from '@/design/components/Card';
 import { usd } from '@/design/components/CostRangeBar';
 import { Divider } from '@/design/components/Row';
 import { radius, space, useTheme, type SignalColor } from '@/design/tokens';
+import { fonts } from '@/design/typography';
 import { useRegion } from '@/hooks/useRegion';
 import { tr } from '@/core/i18n/i18n';
 import { SectionHead } from '@/design/components/SectionHead';
 
-type Urgency = 'stop_now' | 'soon' | 'monitor' | 'ok' | 'caution' | 'stop';
+type Urgency = 'stop_now' | 'not_starting' | 'soon' | 'monitor' | 'ok' | 'caution' | 'stop';
 
 const URGENCY: Record<
   Urgency,
-  { color: SignalColor; icon: 'warning' | 'time-outline' | 'eye-outline' | 'checkmark-circle-outline'; title: string; text: string }
+  {
+    color: SignalColor;
+    icon: 'warning' | 'key-outline' | 'time-outline' | 'eye-outline' | 'checkmark-circle-outline';
+    title: string;
+    text: string;
+  }
 > = {
   stop_now: {
     color: 'stop',
@@ -32,6 +38,12 @@ const URGENCY: Record<
     icon: 'warning',
     title: 'Don’t drive',
     text: 'Driving could cause more damage or be unsafe. Have it checked or towed.',
+  },
+  not_starting: {
+    color: 'warn',
+    icon: 'key-outline',
+    title: 'Try the checks below first',
+    text: 'If it still won’t start, call a mechanic or roadside assistance.',
   },
   soon: {
     color: 'warn',
@@ -59,10 +71,11 @@ const URGENCY: Record<
   },
 };
 
-export function UrgencyBanner({ urgency }: { urgency: Urgency }) {
+/** `advice`: what to do, where the usual line of this urgency doesn't fit (data: `advice`). */
+export function UrgencyBanner({ urgency, advice }: { urgency: Urgency; advice?: string }) {
   const t = useTheme();
-  const u = URGENCY[urgency];
-  const fg = u.color === 'caution' && t.scheme === 'light' ? '#B45309' : t[u.color];
+  const u = { ...URGENCY[urgency], ...(advice ? { text: advice } : {}) };
+  const fg = t.text[u.color];
   return (
     <View
       style={[styles.banner, { backgroundColor: t.tint[u.color], borderColor: fg }]}
@@ -75,6 +88,26 @@ export function UrgencyBanner({ urgency }: { urgency: Urgency }) {
           {u.title}
         </AppText>
         <AppText variant="label">{u.text}</AppText>
+      </View>
+    </View>
+  );
+}
+
+/** What means "stop at once" although the car can still be driven now. */
+export function StopIf({ signs }: { signs: readonly string[] }) {
+  const t = useTheme();
+  return (
+    <View style={[styles.banner, { backgroundColor: t.tint.stop, borderColor: t.text.stop }]}>
+      <Ionicons name="hand-left-outline" size={24} color={t.text.stop} />
+      <View style={{ flex: 1, gap: 2 }}>
+        <AppText variant="bodyStrong" style={{ color: t.text.stop }}>
+          Stop at once if
+        </AppText>
+        {signs.map((x) => (
+          <AppText key={x} variant="label">
+            {x}
+          </AppText>
+        ))}
       </View>
     </View>
   );
@@ -120,9 +153,16 @@ export function CauseList({ causes, title = 'Likely causes' }: { causes: readonl
               <LikelyMeter likelihood={c.likelihood} />
               <AppText variant="bodyStrong">{c.text}</AppText>
               {c.diy_check ? (
-                <AppText variant="label" tone="brand">
-                  Try yourself: {c.diy_check}
-                </AppText>
+                // Plain ink with a small tool, not link-blue (it isn't tappable).
+                <View style={styles.diy}>
+                  <Ionicons name="build-outline" size={15} color={t.muted} style={{ marginTop: 2 }} />
+                  <AppText variant="label" style={{ flex: 1 }}>
+                    <AppText variant="label" style={{ fontFamily: fonts.sansBold }}>
+                      What you can check:
+                    </AppText>{' '}
+                    {c.diy_check}
+                  </AppText>
+                </View>
               ) : null}
               {costs && cost ? (
                 <AppText variant="caption" tone="muted">
@@ -138,9 +178,10 @@ export function CauseList({ causes, title = 'Likely causes' }: { causes: readonl
 }
 
 export const DIAGNOSE_DISCLAIMER =
-  'Likely causes from general automotive knowledge, not a diagnosis of your car. Only check things you’re comfortable with, with the engine off and cool. Brakes, steering, airbags, fuel leaks and hybrid/EV high-voltage parts are always a job for a mechanic.';
+  'Likely causes, not a diagnosis. Check only with the engine off and cool. Brakes, steering, airbags, fuel leaks and high voltage: always a mechanic.';
 
 const styles = StyleSheet.create({
+  diy: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   section: { gap: space.md },
   meter: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   segments: { flexDirection: 'row', gap: 2 },

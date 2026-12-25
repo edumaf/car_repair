@@ -3,7 +3,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Fuel } from '@/core/data/catalog';
-import { tr } from '@/core/i18n/i18n';
+import { tr, trGen } from '@/core/i18n/i18n';
 import { AppText } from '@/design/components/AppText';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { Tag } from '@/design/components/Tag';
@@ -54,14 +54,14 @@ export function EngineChoice({
                 key={e.name}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
-                accessibilityLabel={`${e.name}, ${tr(FUEL_LABEL[e.fuel])}`}
+                accessibilityLabel={`${trGen(e.name)}, ${tr(FUEL_LABEL[e.fuel])}`}
                 onPress={() => onChange({ engine: on ? null : e.name, fuel: e.fuel, size: null, unsure: false })}
                 style={({ pressed }) => [
                   styles.row,
                   { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : pressed ? t.sunken : t.surface },
                 ]}>
-                <AppText variant="bodyStrong" style={{ flex: 1, color: on ? t.brand : t.ink }}>
-                  {e.name}
+                <AppText variant="bodyStrong" style={{ flex: 1, color: on ? t.text.brand : t.ink }}>
+                  {trGen(e.name)}
                 </AppText>
                 <Tag label={FUEL_LABEL[e.fuel]} color={e.fuel === 'ev' ? 'go' : e.fuel === 'hybrid' ? 'brand' : 'slate'} />
               </Pressable>
@@ -75,7 +75,7 @@ export function EngineChoice({
               styles.row,
               { borderColor: notSure ? t.brand : t.border, backgroundColor: notSure ? t.tint.brand : pressed ? t.sunken : t.surface },
             ]}>
-            <AppText variant="bodyStrong" style={{ flex: 1, color: notSure ? t.brand : t.ink }}>
+            <AppText variant="bodyStrong" style={{ flex: 1, color: notSure ? t.text.brand : t.ink }}>
               Not sure
             </AppText>
           </Pressable>
@@ -83,7 +83,12 @@ export function EngineChoice({
       ) : null}
       {!listed || notSure ? (
         <>
-          <ChoiceChips label="Fuel" choices={FUEL_CHOICES} value={value.fuel} onChange={(fuel) => onChange({ ...value, engine: null, fuel })} />
+          <ChoiceChips
+            label="Fuel"
+            choices={FUEL_CHOICES}
+            value={value.fuel}
+            onChange={(fuel) => onChange({ ...value, engine: null, fuel })}
+          />
           {value.fuel !== 'ev' ? (
             <ChoiceChips
               label="Engine size (litres, optional)"

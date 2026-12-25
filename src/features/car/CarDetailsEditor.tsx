@@ -4,23 +4,31 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { isMine, priceWanted } from '@/core/deal/deal';
 import { tr } from '@/core/i18n/i18n';
 import { formatNumber, money } from '@/core/region';
 import type { CarRecord } from '@/db/carsRepository';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
-import { parseNumber } from '@/design/components/TextField';
+import { parseNumber, parsePrice } from '@/core/parseNumber';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
-import { CarDetailsForm, type CarDetails } from '@/features/add/CarDetailsForm';
+import { CarDetailsForm, sellerValues, type CarDetails } from '@/features/add/CarDetailsForm';
 import { useUpdateCar } from '@/hooks/useCars';
 
-const SELLER_LABELS = { private: 'Private seller', dealer: 'Dealer', unknown: 'Seller not set' } as const;
+const SELLER_LABELS = { private: 'Private seller', dealer: 'Dealer', unknown: 'Seller not set', me: 'I’m selling it' } as const;
+const sellerOf = (car: CarRecord): CarDetails['seller'] => (car.purpose === 'sell' ? 'me' : car.sellerType);
+
+/** A car they bought: its seller and what that seller asked are history; the price that matters now is theirs. */
+const isBought = (car: CarRecord) => isMine(car) && car.purpose === 'buy';
+const priceOf = (car: CarRecord) => (isBought(car) ? priceWanted(car) : car.askingPrice);
 
 const fromCar = (car: CarRecord): CarDetails => ({
-  price: car.askingPrice != null ? String(car.askingPrice) : '',
+  price: priceOf(car) != null ? String(priceOf(car)) : '',
   mileage: car.mileage != null ? String(car.mileage) : '',
-  seller: car.sellerType,
+  unit: car.mileageUnit,
+  seller: sellerOf(car),
 });
 
 /** One fact as a chip: dashed "+ Asking price" while it's missing, the value once it's set. Tapping edits. */
@@ -50,33 +58,29 @@ function DetailChip({ value, empty, onPress }: { value: string | null; empty: st
 /** `hint` explains why the details matter here (e.g. the price check needs both). `variant="chips"`: the car report's
  *  compact row of chips under the dashboard instead of a card. */
 export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarRecord; hint?: string; variant?: 'card' | 'chips' }) {
-  const t = useTheme();
   const update = useUpdateCar(car.id);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<CarDetails>(() => fromCar(car));
-  const missing = car.askingPrice == null || car.mileage == null;
+  const seller = sellerOf(car);
+  const bought = isBought(car);
+  const price = priceOf(car);
+  const missing = price == null || car.mileage == null;
   const edit = () => {
     setForm(fromCar(car));
     setEditing(true);
   };
 
   if (!editing && variant === 'chips') {
-    const anySet = car.askingPrice != null || car.mileage != null || car.sellerType !== 'unknown';
+    // Each chip opens the form, filled in or not.
     return (
       <View style={styles.chips}>
-        <DetailChip value={car.askingPrice != null ? money(car.askingPrice) : null} empty="Asking price" onPress={edit} />
+        <DetailChip
+          value={price != null ? money(price) : null}
+          empty={bought || seller === 'me' ? 'Your price' : 'Asking price'}
+          onPress={edit}
+        />
         <DetailChip value={car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : null} empty="Mileage" onPress={edit} />
-        <DetailChip value={car.sellerType !== 'unknown' ? tr(SELLER_LABELS[car.sellerType]) : null} empty="Seller" onPress={edit} />
-        {anySet ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr('Edit price and mileage')}
-            onPress={edit}
-            style={styles.pencil}
-            hitSlop={6}>
-            <Ionicons name="create-outline" size={18} color={t.brand} />
-          </Pressable>
-        ) : null}
+        {bought ? null : <DetailChip value={seller !== 'unknown' ? tr(SELLER_LABELS[seller]) : null} empty="Seller" onPress={edit} />}
       </View>
     );
   }
@@ -85,13 +89,18 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
     return (
       <Card>
         <View style={styles.row}>
-          <AppText variant="label" tone="muted" style={{ flex: 1 }}>
-            {[
-              car.askingPrice != null ? tr('Asking {price}', { price: money(car.askingPrice) }) : tr('No asking price'),
+          <InfoLine
+            style={{ flex: 1 }}
+            variant="label"
+            tone="muted"
+            parts={[
+              price != null
+                ? tr(bought || seller === 'me' ? 'I’m asking {price}' : 'Asking {price}', { price: money(price) })
+                : tr('No asking price'),
               car.mileage != null ? `${formatNumber(car.mileage)} ${car.mileageUnit}` : tr('No mileage'),
-              tr(SELLER_LABELS[car.sellerType]),
-            ].join(' · ')}
-          </AppText>
+              bought ? null : tr(SELLER_LABELS[seller]),
+            ]}
+          />
         </View>
         {missing && hint ? <AppText variant="label">{hint}</AppText> : null}
         <Button
@@ -106,14 +115,21 @@ export function CarDetailsEditor({ car, hint, variant = 'card' }: { car: CarReco
 
   return (
     <Card>
-      <CarDetailsForm value={form} onChange={setForm} heading={null} unit={car.mileageUnit} />
+      <CarDetailsForm value={form} onChange={setForm} heading={null} bought={bought} />
       <Button
         label="Save"
         icon="checkmark"
         loading={update.isPending}
         onPress={() =>
           update.mutate(
-            { askingPrice: parseNumber(form.price), mileage: parseNumber(form.mileage), sellerType: form.seller },
+            bought
+              ? { targetPrice: parsePrice(form.price), mileage: parseNumber(form.mileage), mileageUnit: form.unit }
+              : {
+                  askingPrice: parsePrice(form.price),
+                  mileage: parseNumber(form.mileage),
+                  mileageUnit: form.unit,
+                  ...sellerValues(form.seller),
+                },
             { onSuccess: () => setEditing(false) },
           )
         }
@@ -130,10 +146,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    minHeight: 40,
+    minHeight: minTouch,
     paddingHorizontal: space.md,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  pencil: { minHeight: minTouch, minWidth: minTouch, alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": 1,
-  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model."
+  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model. Pages marked `review` were added or changed in the 2026-12 sweep (newer cars up to 2026); `too_new` pages list no problems on purpose."
  },
  "models": [
   {
@@ -40,7 +40,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Cheap to run"
    ],
    "problems": [
@@ -95,10 +95,27 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
-    "One of the safest older used buys if not rusty"
+    "Simple and well liked at this age: rust decides"
    ],
    "vin": {
     "wmi": [
@@ -129,8 +146,8 @@
   {
    "id": "toyota_corolla_e150",
    "make": "Toyota",
-   "model": "Corolla / Auris",
-   "generation": "E150 (Auris 1st gen, US Corolla 2009-2013)",
+   "model": "Corolla",
+   "generation": "E150",
    "years": [
     2006,
     2013
@@ -166,7 +183,7 @@
     },
     {
      "id": "hybrid",
-     "name": "1.8 hybrid (Auris, 2010+)",
+     "name": "1.8 hybrid (136 hp)",
      "fuel": "hybrid",
      "years": [
       2010,
@@ -206,7 +223,10 @@
      "id": "mmt_gearbox",
      "title": "MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear",
      "engines": [
-      "all"
+      "vvti16",
+      "zr18",
+      "d4d14",
+      "d4d20"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -256,10 +276,31 @@
      ],
      "complaint_group": "hybrid_ev",
      "repair_cost_id": "hybrid_battery"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2006,
+      2013
+     ]
     }
    ],
    "buying_tips": [
-    "Avoid the 2.0/2.2 D-4D unless it had the engine repair; petrol or hybrid is the safe choice"
+    "Avoid the 2.0/2.2 D-4D unless it had the engine repair; petrol or hybrid has fewer known faults"
    ],
    "vin": {
     "wmi": [
@@ -285,13 +326,40 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "generation": "E150",
+     "years": [
+      2006,
+      2013
+     ],
+     "engines": [
+      "vvti16",
+      "zr18",
+      "d4d14",
+      "d4d20"
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Auris",
+     "generation": "E150",
+     "years": [
+      2006,
+      2012
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "toyota_corolla_e170",
    "make": "Toyota",
-   "model": "Corolla / Auris",
-   "generation": "E170/E180 (Auris 2nd gen, US Corolla 2014-2019)",
+   "model": "Corolla",
+   "generation": "E170/E180",
    "years": [
     2012,
     2019
@@ -332,7 +400,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Hybrid is cheap to run"
    ],
    "problems": [
@@ -340,9 +408,10 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "vvti16",
+      "t12"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Judder pulling away",
@@ -379,7 +448,9 @@
      "id": "auris_water_pump",
      "title": "Water pump leaks",
      "engines": [
-      "all"
+      "vvti16",
+      "t12",
+      "d4d14"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -420,7 +491,32 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "generation": "E170/E180",
+     "years": [
+      2012,
+      2019
+     ],
+     "engines": [
+      "vvti16",
+      "d4d14"
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Auris",
+     "generation": "E180",
+     "years": [
+      2012,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "toyota_corolla_e210",
@@ -453,7 +549,7 @@
     }
    ],
    "strengths": [
-    "Excellent reliability",
+    "Good reliability reputation",
     "Low running costs"
    ],
    "problems": [
@@ -517,7 +613,30 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "generation": "E210",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "Swace",
+     "generation": "",
+     "years": [
+      2020,
+      2026
+     ],
+     "engines": [
+      "hybrid"
+     ]
+    }
+   ]
   },
   {
    "id": "toyota_yaris_xp90",
@@ -603,6 +722,23 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -636,7 +772,7 @@
    "id": "toyota_yaris_xp130",
    "make": "Toyota",
    "model": "Yaris",
-   "generation": "XP130 (incl. Hybrid)",
+   "generation": "XP130",
    "years": [
     2011,
     2020
@@ -669,7 +805,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Hybrid great in the city"
    ],
    "problems": [
@@ -677,9 +813,9 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "vvti10"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Judder pulling away",
@@ -716,7 +852,8 @@
      "id": "yaris_water_pump",
      "title": "Water pump leaks",
      "engines": [
-      "all"
+      "vvti10",
+      "d4d14"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -902,7 +1039,12 @@
    "engines": [
     {
      "id": "petrol",
-     "name": "2.0/2.5 petrol",
+     "name": "2.0 petrol (146-151 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "us25",
+     "name": "2.5 (US, 176 hp)",
      "fuel": "gas"
     },
     {
@@ -966,7 +1108,9 @@
      "id": "rav4_awd",
      "title": "AWD coupling/rear diff whine",
      "engines": [
-      "all"
+      "petrol",
+      "us25",
+      "d4d"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -982,9 +1126,9 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "petrol"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Judder pulling away",
@@ -997,6 +1141,28 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_replacement"
+    },
+    {
+     "id": "rav4_12v",
+     "title": "12V battery recall (US): the battery can move and start a fire",
+     "engines": [
+      "petrol",
+      "us25"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "A loose 12V battery"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2013,
+      2018
+     ]
     }
    ],
    "buying_tips": [],
@@ -1055,7 +1221,7 @@
     }
    ],
    "strengths": [
-    "Excellent reliability",
+    "Good reliability reputation",
     "Efficient hybrid"
    ],
    "problems": [
@@ -1073,7 +1239,10 @@
      "what_to_check": [
       "Ask if the tank was replaced"
      ],
-     "complaint_group": "fuel"
+     "complaint_group": "fuel",
+     "cars": [
+      "RAV4"
+     ]
     },
     {
      "id": "rav4_hv_cable",
@@ -1135,7 +1304,30 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "RAV4",
+     "generation": "XA50",
+     "years": [
+      2018,
+      2025
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "Across",
+     "generation": "",
+     "years": [
+      2020,
+      2026
+     ],
+     "engines": [
+      "hybrid"
+     ]
+    }
+   ]
   },
   {
    "id": "toyota_prius_xw20",
@@ -1234,6 +1426,23 @@
      ],
      "complaint_group": "lighting_visibility",
      "repair_cost_id": "headlight_restore"
+    },
+    {
+     "id": "cat_theft_prius",
+     "title": "Catalytic converter theft target",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Very loud exhaust after parking"
+     ],
+     "what_to_check": [
+      "Listen to the exhaust"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "catalytic_converter"
     }
    ],
    "buying_tips": [],
@@ -1267,7 +1476,7 @@
    "id": "toyota_prius_xw30",
    "make": "Toyota",
    "model": "Prius",
-   "generation": "XW30 (3rd gen, incl. Prius+)",
+   "generation": "XW30 (3rd gen)",
    "years": [
     2009,
     2015
@@ -1345,6 +1554,26 @@
      ],
      "complaint_group": "hybrid_ev",
      "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "id": "cat_theft_prius",
+     "title": "Catalytic converter theft target",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Very loud exhaust after parking"
+     ],
+     "what_to_check": [
+      "Listen to the exhaust"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "catalytic_converter",
+     "cars": [
+      "Prius"
+     ]
     }
    ],
    "buying_tips": [],
@@ -1372,13 +1601,34 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Prius",
+     "generation": "XW30 (3rd gen)",
+     "years": [
+      2009,
+      2015
+     ]
+    },
+    {
+     "make": "Lexus",
+     "model": "CT",
+     "generation": "ZWA10",
+     "years": [
+      2011,
+      2022
+     ]
+    }
+   ]
   },
   {
    "id": "toyota_prius_xw50",
    "make": "Toyota",
    "model": "Prius",
-   "generation": "XW50 (4th gen, incl. Prime)",
+   "generation": "XW50 (4th gen)",
    "years": [
     2015,
     2022
@@ -1398,7 +1648,7 @@
     }
    ],
    "strengths": [
-    "Excellent reliability",
+    "Good reliability reputation",
     "Very economical"
    ],
    "problems": [
@@ -1619,14 +1869,15 @@
     }
    ],
    "strengths": [
-    "Very reliable"
+    "Good reliability reputation"
    ],
    "problems": [
     {
      "id": "camry_torque_converter",
      "title": "Torque converter shudder at low speed",
      "engines": [
-      "all"
+      "ar25",
+      "v6"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1727,7 +1978,8 @@
      "id": "camry8_shift",
      "title": "8-speed automatic hesitant shifts (software)",
      "engines": [
-      "all"
+      "ar25",
+      "v6"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1881,6 +2133,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2003,
+      2007
+     ]
     }
    ],
    "buying_tips": [],
@@ -1913,8 +2186,8 @@
   {
    "id": "toyota_hilux_7",
    "make": "Toyota",
-   "model": "Hilux / Tacoma",
-   "generation": "7th gen Hilux / 2nd gen Tacoma",
+   "model": "Hilux",
+   "generation": "7th gen",
    "years": [
     2005,
     2015
@@ -1934,7 +2207,12 @@
     },
     {
      "id": "petrol",
-     "name": "2.7/4.0 petrol (Tacoma)",
+     "name": "2.7/4.0 petrol",
+     "fuel": "gas"
+    },
+    {
+     "id": "petrol_hilux",
+     "name": "2.7/4.0 petrol",
      "fuel": "gas"
     }
    ],
@@ -1954,10 +2232,13 @@
       "Flaking frame, holes"
      ],
      "what_to_check": [
-      "Inspect the frame with a flashlight; tap it with a screwdriver handle"
+      "Look at the frame from the side with a flashlight, don’t go under it. Have a mechanic check it on a lift"
      ],
      "complaint_group": "structure",
-     "repair_cost_id": "frame_damage"
+     "repair_cost_id": "frame_damage",
+     "cars": [
+      "Tacoma"
+     ]
     },
     {
      "id": "d4d_injectors_hilux",
@@ -1991,7 +2272,34 @@
       "Look at the rear ride height"
      ],
      "complaint_group": "suspension",
-     "repair_cost_id": "shocks_struts_pair"
+     "repair_cost_id": "shocks_struts_pair",
+     "cars": [
+      "Hilux"
+     ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2005,
+      2015
+     ],
+     "cars": [
+      "Hilux"
+     ]
     }
    ],
    "buying_tips": [],
@@ -2019,7 +2327,35 @@
      "MR0",
      "AHT"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Hilux",
+     "generation": "7th gen",
+     "years": [
+      2005,
+      2015
+     ],
+     "engines": [
+      "d4d",
+      "petrol_hilux"
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Tacoma",
+     "generation": "2nd gen",
+     "years": [
+      2005,
+      2015
+     ],
+     "engines": [
+      "petrol"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "honda_civic_8",
@@ -2091,7 +2427,9 @@
      "id": "mmt_gearbox",
      "title": "MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear",
      "engines": [
-      "all"
+      "r18",
+      "l14",
+      "ctdi22"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -2157,6 +2495,23 @@
      ],
      "complaint_group": "hybrid_ev",
      "repair_cost_id": "hybrid_battery"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -2262,6 +2617,27 @@
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -2366,7 +2742,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "t10",
+      "n20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2404,7 +2781,7 @@
    "id": "honda_accord_8",
    "make": "Honda",
    "model": "Accord",
-   "generation": "8th gen (EU 2008-2015, US 2008-2012)",
+   "generation": "8th gen",
    "years": [
     2008,
     2015
@@ -2509,6 +2886,40 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "oil_consumption_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "v6"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [],
@@ -2573,7 +2984,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "k24"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2622,6 +3033,44 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "cam_phasers"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2015
+     ]
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "v6"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [],
@@ -2740,6 +3189,23 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -2848,7 +3314,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "k24"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2862,7 +3328,32 @@
       "Ask for CVT fluid changes and any CVT replacement"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_replacement"
+     "repair_cost_id": "transmission_replacement",
+     "years": [
+      2015,
+      2017
+     ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -2905,6 +3396,15 @@
      "fuel": "gas"
     },
     {
+     "id": "k24us",
+     "name": "2.4 (US LX, 184 hp)",
+     "fuel": "gas",
+     "years": [
+      2017,
+      2019
+     ]
+    },
+    {
      "id": "hybrid",
      "name": "2.0 hybrid",
      "fuel": "hybrid",
@@ -2943,7 +3443,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "t15",
+      "k24us"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2997,7 +3498,7 @@
   {
    "id": "honda_jazz_2_3",
    "make": "Honda",
-   "model": "Jazz / Fit",
+   "model": "Jazz",
    "generation": "2nd and 3rd gen",
    "years": [
     2008,
@@ -3027,7 +3528,7 @@
     }
    ],
    "strengths": [
-    "Very reliable",
+    "Good reliability reputation",
     "Huge interior for its size"
    ],
    "problems": [
@@ -3035,7 +3536,7 @@
      "id": "mmt_gearbox",
      "title": "MMT / i-SHIFT automated manual: jerky shifts, clutch actuator wear",
      "engines": [
-      "all"
+      "l13"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -3085,6 +3586,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2008,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -3102,13 +3624,34 @@
      "7FA",
      "JHL"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Honda",
+     "model": "Jazz",
+     "generation": "2nd and 3rd gen",
+     "years": [
+      2008,
+      2020
+     ]
+    },
+    {
+     "make": "Honda",
+     "model": "Fit",
+     "generation": "2nd and 3rd gen",
+     "years": [
+      2008,
+      2020
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "nissan_qashqai_j10",
    "make": "Nissan",
    "model": "Qashqai",
-   "generation": "J10 (incl. +2)",
+   "generation": "J10",
    "years": [
     2007,
     2014
@@ -3134,6 +3677,15 @@
      "id": "dci15",
      "name": "1.5 dCi",
      "fuel": "diesel"
+    },
+    {
+     "id": "dci16",
+     "name": "1.6 dCi (130 hp)",
+     "fuel": "diesel",
+     "years": [
+      2011,
+      2014
+     ]
     },
     {
      "id": "dci20",
@@ -3168,6 +3720,7 @@
      "title": "EGR valve and DPF clogging (diesel, short trips)",
      "engines": [
       "dci15",
+      "dci16",
       "dci20"
      ],
      "frequency": "common",
@@ -3205,7 +3758,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "hr16",
+      "mr20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3252,13 +3806,33 @@
      "5N1",
      "JN3"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Nissan",
+     "model": "Qashqai",
+     "generation": "J10",
+     "years": [
+      2007,
+      2014
+     ]
+    },
+    {
+     "make": "Nissan",
+     "model": "Qashqai+2",
+     "generation": "J10",
+     "years": [
+      2008,
+      2013
+     ]
+    }
+   ]
   },
   {
    "id": "nissan_qashqai_j11",
    "make": "Nissan",
    "model": "Qashqai",
-   "generation": "J11 (incl. Rogue Sport)",
+   "generation": "J11",
    "years": [
     2013,
     2021
@@ -3302,6 +3876,11 @@
       2014,
       2018
      ]
+    },
+    {
+     "id": "mr20us",
+     "name": "2.0 (US, 141 hp)",
+     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -3325,7 +3904,7 @@
      ],
      "years": [
       2013,
-      2018
+      2016
      ],
      "complaint_group": "engine",
      "repair_cost_id": "oil_consumption_repair"
@@ -3354,7 +3933,9 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "digt12",
+      "dci16",
+      "mr20us"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3401,7 +3982,37 @@
      "5N1",
      "JN3"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Nissan",
+     "model": "Qashqai",
+     "generation": "J11",
+     "years": [
+      2013,
+      2021
+     ],
+     "engines": [
+      "digt12",
+      "digt13",
+      "dci15",
+      "dci16"
+     ]
+    },
+    {
+     "make": "Nissan",
+     "model": "Rogue Sport",
+     "generation": "J11",
+     "years": [
+      2017,
+      2022
+     ],
+     "engines": [
+      "mr20us"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "nissan_juke_f15",
@@ -3470,7 +4081,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "hr16",
+      "digt16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3519,7 +4131,11 @@
       "Check oil use"
      ],
      "complaint_group": "engine",
-     "repair_cost_id": "oil_consumption_repair"
+     "repair_cost_id": "oil_consumption_repair",
+     "years": [
+      2012,
+      2016
+     ]
     }
    ],
    "buying_tips": [],
@@ -3591,7 +4207,7 @@
      "id": "micra_k12_ignition",
      "title": "Ignition coil / starter faults",
      "engines": [
-      "all"
+      "cr12"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -3708,7 +4324,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "mr20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3740,6 +4356,27 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2007,
+      2012
+     ]
     }
    ],
    "buying_tips": [],
@@ -3760,7 +4397,7 @@
   {
    "id": "nissan_rogue_t32",
    "make": "Nissan",
-   "model": "X-Trail / Rogue",
+   "model": "X-Trail",
    "generation": "T32",
    "years": [
     2013,
@@ -3798,7 +4435,8 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "qr25",
+      "dci16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3848,7 +4486,34 @@
       "Ask about updates"
      ],
      "complaint_group": "driver_assist",
-     "repair_cost_id": "adas_sensor"
+     "repair_cost_id": "adas_sensor",
+     "cars": [
+      "Rogue"
+     ]
+    },
+    {
+     "id": "rogue_wiring",
+     "title": "Wiring recall (US Rogue): water in a plug under the dashboard, fire risk",
+     "engines": [
+      "qr25"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Windows or seats that stop working, a burning smell"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2014,
+      2016
+     ],
+     "cars": [
+      "Rogue"
+     ]
     }
    ],
    "buying_tips": [
@@ -3866,7 +4531,35 @@
      "5N1",
      "JN3"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Nissan",
+     "model": "X-Trail",
+     "generation": "T32",
+     "years": [
+      2013,
+      2021
+     ],
+     "engines": [
+      "digt",
+      "dci16"
+     ]
+    },
+    {
+     "make": "Nissan",
+     "model": "Rogue",
+     "generation": "T32",
+     "years": [
+      2013,
+      2020
+     ],
+     "engines": [
+      "qr25"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "nissan_altima_l32",
@@ -4037,6 +4730,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_replacement"
+    },
+    {
+     "id": "altima_hood",
+     "title": "Hood latch recall: the hood can open while driving",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Rust or stiff movement at the hood latch"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "structure",
+     "years": [
+      2013,
+      2018
+     ]
     }
    ],
    "buying_tips": [],
@@ -4149,7 +4863,7 @@
    "generation": "ZE0 / ZE1",
    "years": [
     2010,
-    2024
+    2025
    ],
    "markets": [
     "eu",
@@ -4205,6 +4919,27 @@
      ],
      "complaint_group": "hybrid_ev",
      "repair_cost_id": "ev_charger_port"
+    },
+    {
+     "id": "leaf_quick_charge",
+     "title": "Battery recall (US): fire risk when fast charging, use normal charging until fixed",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None before it happens"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "hybrid_ev",
+     "years": [
+      2019,
+      2022
+     ]
     }
    ],
    "buying_tips": [],
@@ -4221,7 +4956,8 @@
      "JN3",
      "SJN"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mazda_3_bk_bl",
@@ -4515,6 +5251,23 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -4535,7 +5288,7 @@
    "generation": "GJ/GL (3rd gen)",
    "years": [
     2012,
-    2023
+    2024
    ],
    "markets": [
     "eu",
@@ -4608,7 +5361,8 @@
      "3MZ",
      "JM3"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mazda_cx5_ke",
@@ -4839,6 +5593,23 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -4945,8 +5716,8 @@
   {
    "id": "hyundai_i30_fd",
    "make": "Hyundai / Kia",
-   "model": "i30 / Ceed",
-   "generation": "i30 FD / Ceed ED",
+   "model": "i30",
+   "generation": "FD",
    "years": [
     2007,
     2012
@@ -5063,13 +5834,34 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "i30",
+     "generation": "FD",
+     "years": [
+      2007,
+      2012
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Ceed",
+     "generation": "ED",
+     "years": [
+      2006,
+      2012
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_i30_gd",
    "make": "Hyundai / Kia",
-   "model": "i30 / Ceed",
-   "generation": "i30 GD / Ceed JD (incl. Elantra GT)",
+   "model": "i30",
+   "generation": "GD",
    "years": [
     2012,
     2018
@@ -5188,13 +5980,34 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "i30",
+     "generation": "GD",
+     "years": [
+      2012,
+      2017
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Ceed",
+     "generation": "JD",
+     "years": [
+      2012,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_i30_pd",
    "make": "Hyundai / Kia",
-   "model": "i30 / Ceed",
-   "generation": "i30 PD / Ceed CD",
+   "model": "i30",
+   "generation": "PD",
    "years": [
     2017,
     2026
@@ -5294,7 +6107,46 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "i30",
+     "generation": "PD",
+     "years": [
+      2017,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Ceed",
+     "generation": "CD",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "ProCeed",
+     "generation": "CD",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "XCeed",
+     "generation": "CD",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_i20",
@@ -5389,8 +6241,8 @@
   {
    "id": "hyundai_tucson_lm",
    "make": "Hyundai / Kia",
-   "model": "ix35/Tucson / Sportage",
-   "generation": "LM / SL",
+   "model": "ix35",
+   "generation": "LM",
    "years": [
     2009,
     2015
@@ -5498,6 +6350,54 @@
       "Check warnings"
      ],
      "complaint_group": "transmission"
+    },
+    {
+     "id": "hk_abs_fire",
+     "title": "Brake unit (ABS) recall (US): fire risk even when parked, park it outside until fixed",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "ABS warning light"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "brakes",
+     "years": [
+      2010,
+      2015
+     ],
+     "cars": [
+      "Tucson"
+     ]
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2011,
+      2015
+     ],
+     "cars": [
+      "Tucson"
+     ]
     }
    ],
    "buying_tips": [],
@@ -5518,13 +6418,43 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "ix35",
+     "generation": "LM",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "generation": "LM",
+     "years": [
+      2009,
+      2015
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage",
+     "generation": "SL",
+     "years": [
+      2009,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_tucson_tl",
    "make": "Hyundai / Kia",
-   "model": "Tucson / Sportage",
-   "generation": "TL / QL",
+   "model": "Tucson",
+   "generation": "TL",
    "years": [
     2015,
     2021
@@ -5543,9 +6473,18 @@
      "fuel": "gas"
     },
     {
-     "id": "theta",
-     "name": "2.0/2.4 GDI (US)",
+     "id": "nu20",
+     "name": "2.0 GDI (US Tucson, 164 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "theta",
+     "name": "2.4 GDI / 2.0 T-GDI (US, Theta II)",
+     "fuel": "gas",
+     "years": [
+      2016,
+      2021
+     ]
     },
     {
      "id": "crdi",
@@ -5575,7 +6514,7 @@
       "Listen for knocking when warm"
      ],
      "years": [
-      2015,
+      2016,
       2019
      ],
      "complaint_group": "engine",
@@ -5634,6 +6573,54 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "intake_carbon_cleaning"
+    },
+    {
+     "id": "hk_abs_fire",
+     "title": "Brake unit (ABS) recall (US): fire risk even when parked, park it outside until fixed",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "ABS warning light"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "brakes",
+     "years": [
+      2016,
+      2021
+     ],
+     "cars": [
+      "Tucson"
+     ]
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2015,
+      2021
+     ],
+     "cars": [
+      "Tucson"
+     ]
     }
    ],
    "buying_tips": [],
@@ -5654,7 +6641,28 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "generation": "TL",
+     "years": [
+      2015,
+      2021
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage",
+     "generation": "QL",
+     "years": [
+      2015,
+      2021
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_elantra_md",
@@ -5717,6 +6725,27 @@
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends"
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2011,
+      2016
+     ]
     }
    ],
    "buying_tips": [],
@@ -5735,8 +6764,8 @@
   {
    "id": "hyundai_sonata_yf",
    "make": "Hyundai / Kia",
-   "model": "Sonata / Optima",
-   "generation": "YF / TF",
+   "model": "Sonata",
+   "generation": "YF",
    "years": [
     2010,
     2015
@@ -5765,7 +6794,7 @@
     },
     {
      "id": "crdi",
-     "name": "1.7 CRDi (EU)",
+     "name": "1.7 CRDi",
      "fuel": "diesel"
     }
    ],
@@ -5852,16 +6881,41 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Sonata",
+     "generation": "YF",
+     "years": [
+      2010,
+      2015
+     ],
+     "engines": [
+      "theta",
+      "hybrid"
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Optima",
+     "generation": "TF",
+     "years": [
+      2010,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "hyundai_santa_fe_dm",
    "make": "Hyundai / Kia",
-   "model": "Santa Fe / Sorento",
-   "generation": "DM / XM-UM",
+   "model": "Santa Fe",
+   "generation": "DM",
    "years": [
     2009,
-    2018
+    2020
    ],
    "markets": [
     "eu",
@@ -5967,6 +7021,31 @@
       "Check warnings"
      ],
      "complaint_group": "transmission"
+    },
+    {
+     "id": "hk_abs_fire",
+     "title": "Brake unit (ABS) recall (US): fire risk even when parked, park it outside until fixed",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "ABS warning light"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "brakes",
+     "years": [
+      2011,
+      2018
+     ],
+     "cars": [
+      "Santa Fe",
+      "Sorento"
+     ]
     }
    ],
    "buying_tips": [],
@@ -5987,13 +7066,34 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe",
+     "generation": "DM",
+     "years": [
+      2012,
+      2018
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sorento",
+     "generation": "XM / UM",
+     "years": [
+      2009,
+      2020
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "kia_rio_picanto",
    "make": "Kia",
-   "model": "Rio / Picanto",
-   "generation": "Rio UB / Picanto TA",
+   "model": "Rio",
+   "generation": "UB",
    "years": [
     2011,
     2017
@@ -6070,13 +7170,37 @@
      "KND",
      "3KP"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Kia",
+     "model": "Rio",
+     "generation": "UB",
+     "years": [
+      2011,
+      2017
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Picanto",
+     "generation": "TA",
+     "years": [
+      2011,
+      2017
+     ],
+     "engines": [
+      "kappa"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mitsubishi_outlander_3",
    "make": "Mitsubishi",
    "model": "Outlander",
-   "generation": "3rd gen (incl. PHEV)",
+   "generation": "3rd gen",
    "years": [
     2012,
     2021
@@ -6135,7 +7259,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "petrol"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6197,13 +7321,37 @@
      "JA3",
      "MMB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander",
+     "generation": "3rd gen",
+     "years": [
+      2012,
+      2021
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander PHEV",
+     "generation": "3rd gen",
+     "years": [
+      2013,
+      2021
+     ],
+     "engines": [
+      "phev"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mitsubishi_asx_lancer",
    "make": "Mitsubishi",
-   "model": "ASX / Lancer",
-   "generation": "ASX 1st gen / Lancer X",
+   "model": "ASX",
+   "generation": "1st gen",
    "years": [
     2007,
     2023
@@ -6237,7 +7385,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "petrol"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6299,7 +7447,40 @@
      "JA3",
      "MMB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "ASX",
+     "generation": "1st gen",
+     "years": [
+      2010,
+      2023
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander Sport",
+     "generation": "1st gen (US)",
+     "years": [
+      2011,
+      2024
+     ],
+     "engines": [
+      "petrol"
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Lancer",
+     "generation": "X",
+     "years": [
+      2007,
+      2017
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "suzuki_swift",
@@ -6333,7 +7514,7 @@
     }
    ],
    "strengths": [
-    "Very reliable, light and cheap"
+    "Good reliability reputation, light and cheap"
    ],
    "problems": [
     {
@@ -6384,11 +7565,11 @@
   {
    "id": "suzuki_vitara_ly",
    "make": "Suzuki",
-   "model": "Vitara / S-Cross",
-   "generation": "LY / JY",
+   "model": "Vitara",
+   "generation": "LY",
    "years": [
     2013,
-    2024
+    2026
    ],
    "markets": [
     "eu"
@@ -6469,13 +7650,43 @@
      "JS2",
      "MA3"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Suzuki",
+     "model": "Vitara",
+     "generation": "LY",
+     "years": [
+      2013,
+      2026
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "SX4 S-Cross",
+     "generation": "JY",
+     "years": [
+      2013,
+      2021
+     ]
+    },
+    {
+     "make": "Suzuki",
+     "model": "S-Cross",
+     "generation": "2nd gen",
+     "years": [
+      2022,
+      2026
+     ]
+    }
+   ]
   },
   {
    "id": "subaru_outback_forester",
    "make": "Subaru",
-   "model": "Outback / Forester / Legacy",
-   "generation": "2009-2019 (BR/BS, SH/SJ)",
+   "model": "Outback",
+   "generation": "BR / BS",
    "years": [
     2008,
     2019
@@ -6515,7 +7726,7 @@
     }
    ],
    "strengths": [
-    "Excellent AWD, safe"
+    "Excellent all-wheel drive"
    ],
    "problems": [
     {
@@ -6609,6 +7820,27 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "wheel_bearing"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2008,
+      2014
+     ]
     }
    ],
    "buying_tips": [],
@@ -6619,12 +7851,42 @@
      "4S3",
      "4S4"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "generation": "BR / BS",
+     "years": [
+      2008,
+      2019
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Legacy",
+     "generation": "BM / BN",
+     "years": [
+      2008,
+      2019
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Forester",
+     "generation": "SH / SJ",
+     "years": [
+      2008,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "subaru_impreza_gp",
    "make": "Subaru",
-   "model": "Impreza / XV (Crosstrek)",
+   "model": "Impreza",
    "generation": "GP/GJ",
    "years": [
     2011,
@@ -6652,7 +7914,7 @@
     }
    ],
    "strengths": [
-    "AWD, safe"
+    "All-wheel drive"
    ],
    "problems": [
     {
@@ -6676,7 +7938,7 @@
      "id": "cvt_judder",
      "title": "CVT automatic: judder, whine or slipping",
      "engines": [
-      "all"
+      "fb20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6718,7 +7980,40 @@
      "4S3",
      "4S4"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "generation": "GP/GJ",
+     "years": [
+      2011,
+      2016
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "XV",
+     "generation": "GP",
+     "years": [
+      2012,
+      2017
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "generation": "GP",
+     "years": [
+      2013,
+      2017
+     ],
+     "engines": [
+      "fb20"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_cruze_1",
@@ -6833,6 +8128,23 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -6854,7 +8166,7 @@
   {
    "id": "chevrolet_aveo",
    "make": "Chevrolet",
-   "model": "Aveo / Kalos",
+   "model": "Aveo",
    "generation": "T250/T300",
    "years": [
     2006,
@@ -6934,6 +8246,30 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "head_gasket"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2015
+     ],
+     "cars": [
+      "Aveo"
+     ]
     }
    ],
    "buying_tips": [],
@@ -6950,12 +8286,48 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Aveo",
+     "generation": "T250/T300",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
+     "make": "Chevrolet",
+     "model": "Kalos",
+     "generation": "T200",
+     "years": [
+      2005,
+      2008
+     ],
+     "engines": [
+      "petrol"
+     ]
+    },
+    {
+     "make": "Daewoo",
+     "model": "Kalos",
+     "generation": "T200",
+     "years": [
+      2002,
+      2004
+     ],
+     "engines": [
+      "petrol"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_equinox_2",
    "make": "Chevrolet",
-   "model": "Equinox / GMC Terrain",
+   "model": "Equinox",
    "generation": "2nd gen",
    "years": [
     2010,
@@ -7036,12 +8408,33 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Equinox",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2017
+     ]
+    },
+    {
+     "make": "GMC",
+     "model": "Terrain",
+     "generation": "1st gen",
+     "years": [
+      2010,
+      2017
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_silverado_3",
    "make": "Chevrolet",
-   "model": "Silverado / GMC Sierra",
+   "model": "Silverado 1500",
    "generation": "K2XX",
    "years": [
     2014,
@@ -7097,7 +8490,8 @@
      "id": "8l90_shudder",
      "title": "8-speed torque converter shudder",
      "engines": [
-      "all"
+      "v8_53",
+      "v8_62"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -7130,6 +8524,27 @@
      ],
      "complaint_group": "climate",
      "repair_cost_id": "ac_condenser"
+    },
+    {
+     "id": "gm_brake_assist",
+     "title": "Brake assist pump recall: the pedal can get hard and braking takes longer",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Hard brake pedal"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "brakes",
+     "years": [
+      2014,
+      2018
+     ]
     }
    ],
    "buying_tips": [],
@@ -7146,7 +8561,28 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Silverado 1500",
+     "generation": "K2XX",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
+     "make": "GMC",
+     "model": "Sierra 1500",
+     "generation": "K2XX",
+     "years": [
+      2014,
+      2018
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "chevrolet_malibu_8",
@@ -7155,7 +8591,7 @@
    "generation": "8th/9th gen",
    "years": [
     2013,
-    2024
+    2025
    ],
    "markets": [
     "us"
@@ -7200,7 +8636,7 @@
      "id": "malibu_shift",
      "title": "Harsh shifts (software)",
      "engines": [
-      "all"
+      "t15"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -7228,7 +8664,8 @@
      "KL7",
      "KL8"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "jeep_grand_cherokee_wk2",
@@ -7338,6 +8775,28 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "egr_valve"
+    },
+    {
+     "id": "wk2_shifter",
+     "title": "Gear lever recall: it can roll away because it isn't really in Park",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "The lever says Park but the gearbox isn't in Park"
+     ],
+     "what_to_check": [
+      "Use the parking brake every time",
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "transmission",
+     "years": [
+      2014,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -7510,7 +8969,8 @@
       "Violent shaking at speed after a bump"
      ],
      "what_to_check": [
-      "Check steering parts for play; test drive at 70-100 km/h"
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
      ],
      "complaint_group": "steering",
      "repair_cost_id": "tie_rod_ends"
@@ -7547,6 +9007,69 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2007,
+      2016
+     ]
+    },
+    {
+     "id": "jk38_oil",
+     "title": "High oil use (3.8 V6)",
+     "engines": [
+      "v6_38"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Oil level drops between services"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair",
+     "years": [
+      2007,
+      2011
+     ]
+    },
+    {
+     "id": "jk36_head",
+     "title": "Left cylinder head fault (early 3.6 V6)",
+     "engines": [
+      "v6"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Ticking and a misfire"
+     ],
+     "what_to_check": [
+      "Ask if the left cylinder head was replaced"
+     ],
+     "complaint_group": "engine",
+     "years": [
+      2012,
+      2013
+     ]
     }
    ],
    "buying_tips": [
@@ -7565,8 +9088,8 @@
   {
    "id": "jeep_renegade_compass",
    "make": "Jeep",
-   "model": "Renegade / Compass",
-   "generation": "BU / MP (incl. Fiat 500X)",
+   "model": "Renegade",
+   "generation": "BU",
    "years": [
     2014,
     2026
@@ -7629,7 +9152,9 @@
      "id": "renegade_9speed",
      "title": "9-speed automatic rough shifts",
      "engines": [
-      "all"
+      "multiair",
+      "tigershark",
+      "mj"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -7688,7 +9213,42 @@
      "ZAC",
      "3C4"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Jeep",
+     "model": "Renegade",
+     "generation": "BU",
+     "years": [
+      2014,
+      2026
+     ]
+    },
+    {
+     "make": "Jeep",
+     "model": "Compass",
+     "generation": "MP",
+     "years": [
+      2016,
+      2025
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "500X",
+     "generation": "1st gen",
+     "years": [
+      2014,
+      2024
+     ],
+     "engines": [
+      "multiair",
+      "tigershark",
+      "mj"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "tesla_model_3",
@@ -7899,6 +9459,27 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2016
+     ]
     }
    ],
    "buying_tips": [],
@@ -7950,7 +9531,7 @@
       "Uneven gaps, damp carpet"
      ],
      "what_to_check": [
-      "Check gaps and the boot floor for water"
+      "Check the panel gaps, and the boot floor for water"
      ],
      "complaint_group": "structure",
      "repair_cost_id": "paint_panel"
@@ -8003,6 +9584,3622 @@
      "XP7"
     ]
    }
+  },
+  {
+   "id": "honda_civic_11",
+   "make": "Honda",
+   "model": "Civic",
+   "generation": "11th gen",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (158 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t15",
+     "name": "1.5 turbo (180-200 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ehev",
+     "name": "2.0 e:HEV hybrid (184 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "typer",
+     "name": "Type R 2.0 turbo (315-329 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Good reliability reputation",
+    "Great to drive"
+   ],
+   "problems": [
+    {
+     "id": "sticky_steering",
+     "title": "Steering that sticks at steady speed (recall, 2022-2025 cars)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Small corrections need extra force, then the wheel moves too far"
+     ],
+     "what_to_check": [
+      "On the test drive, make small steering corrections on a straight road",
+      "Ask for proof the steering recall was done"
+     ],
+     "complaint_group": "steering",
+     "repair_cost_id": "power_steering",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2022,
+      2025
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Sporty versions are often driven hard: check clutch, tires and brakes"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_crv_6",
+   "make": "Honda",
+   "model": "CR-V",
+   "generation": "6th gen",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (190 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ehev",
+     "name": "2.0 e:HEV hybrid (204 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 e:PHEV plug-in hybrid (184 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_accord_10",
+   "make": "Honda",
+   "model": "Accord",
+   "generation": "10th gen (US)",
+   "years": [
+    2018,
+    2022
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (192 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t20",
+     "name": "2.0 turbo (252 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (212 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Good reliability reputation",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "accord10_ac",
+     "title": "A/C condenser leaks",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "A/C not cold"
+     ],
+     "what_to_check": [
+      "Test A/C"
+     ],
+     "complaint_group": "climate",
+     "repair_cost_id": "ac_condenser"
+    },
+    {
+     "id": "accord10_infotainment",
+     "title": "Infotainment / Bluetooth glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Freezes"
+     ],
+     "what_to_check": [
+      "Test the screen"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Check both keys and all driver-assist features work"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_accord_11",
+   "make": "Honda",
+   "model": "Accord",
+   "generation": "11th gen (US)",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (192 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (204 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_tucson_nx4",
+   "make": "Hyundai / Kia",
+   "model": "Tucson",
+   "generation": "NX4",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tgdi",
+     "name": "1.6 T-GDi (150-180 hp, also mild hybrid)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 T-GDi hybrid (230 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 T-GDi plug-in hybrid (265 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "crdi",
+     "name": "1.6 CRDi (115-136 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "i25",
+     "name": "2.5 (US, 187 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Modern safety equipment",
+    "Good value"
+   ],
+   "problems": [
+    {
+     "id": "dct7",
+     "title": "7-speed dual-clutch (DCT) judder or jerky shifts",
+     "engines": [
+      "tgdi"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Jerky low-speed shifts"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "crdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "generation": "NX4",
+     "years": [
+      2021,
+      2026
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage",
+     "generation": "NQ5",
+     "years": [
+      2021,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mazda_3_bp",
+   "make": "Mazda",
+   "model": "Mazda3",
+   "generation": "BP (4th gen)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "g20",
+     "name": "2.0 Skyactiv-G (122-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "g25",
+     "name": "2.5 / 2.5 turbo (US, 186-250 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "x20",
+     "name": "2.0 Skyactiv-X (180-186 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d18",
+     "name": "1.8 Skyactiv-D (116 hp)",
+     "fuel": "diesel",
+     "years": [
+      2019,
+      2021
+     ]
+    }
+   ],
+   "strengths": [
+    "Great to drive",
+    "Premium feel"
+   ],
+   "problems": [
+    {
+     "id": "aeb_false_braking",
+     "title": "Emergency braking with nothing ahead (recall, 2019-2020 cars)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Sudden braking with nothing in front"
+     ],
+     "what_to_check": [
+      "Ask whether the recall software update was done"
+     ],
+     "complaint_group": "driver_assist",
+     "repair_cost_id": "adas_sensor",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2019,
+      2020
+     ]
+    },
+    {
+     "id": "mazda3_infotainment",
+     "title": "Infotainment \"ghost touch\" / screen faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Screen acts by itself"
+     ],
+     "what_to_check": [
+      "Test the screen"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "Check both keys and all driver-assist features work"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mazda",
+     "model": "Mazda3",
+     "generation": "BP (4th gen)",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Mazda",
+     "model": "CX-30",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mazda_mx5_nd",
+   "make": "Mazda",
+   "model": "MX-5",
+   "generation": "ND",
+   "years": [
+    2015,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "convertible"
+   ],
+   "engines": [
+    {
+     "id": "g15",
+     "name": "1.5 Skyactiv-G (131-132 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "g20",
+     "name": "2.0 Skyactiv-G (160-184 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Fun rear-wheel drive",
+    "Good reliability reputation"
+   ],
+   "problems": [
+    {
+     "id": "mx5_gearbox",
+     "title": "Manual gearbox noise or failure on early cars (2015-2017)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Whine or grinding, gears hard to select"
+     ],
+     "what_to_check": [
+      "Shift through every gear on the test drive, also when warm"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_repair",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2015,
+      2017
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Sporty versions are often driven hard: check clutch, tires and brakes"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mazda_cx5_3",
+   "make": "Mazda",
+   "model": "CX-5",
+   "generation": "3rd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "g25",
+     "name": "2.5 e-Skyactiv G (141-187 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mitsubishi_asx_2",
+   "make": "Mitsubishi",
+   "model": "ASX",
+   "generation": "2nd gen",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t10",
+     "name": "1.0 MPI-T (91 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t13",
+     "name": "1.3 DI-T mild hybrid (140-158 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 HEV full hybrid (143 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mitsubishi_outlander_4",
+   "make": "Mitsubishi",
+   "model": "Outlander",
+   "generation": "4th gen",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "g25",
+     "name": "2.5 (US, 181 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "phev",
+     "name": "2.4 plug-in hybrid (248-302 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander",
+     "generation": "4th gen",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "Mitsubishi",
+     "model": "Outlander PHEV",
+     "generation": "4th gen",
+     "years": [
+      2022,
+      2026
+     ],
+     "engines": [
+      "phev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nissan_altima_l34",
+   "make": "Nissan",
+   "model": "Altima",
+   "generation": "L34 (6th gen)",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i25",
+     "name": "2.5 (188 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "vc20",
+     "name": "2.0 VC-Turbo (236-248 hp)",
+     "fuel": "gas",
+     "years": [
+      2019,
+      2022
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Efficient"
+   ],
+   "problems": [
+    {
+     "id": "cvt_judder",
+     "title": "CVT automatic: judder, whine or slipping",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Whining",
+      "Loss of power uphill"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for CVT fluid changes and any CVT replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement"
+    },
+    {
+     "id": "vc_turbo_recall",
+     "title": "VC-Turbo engine bearing failure recall (knocking, loss of power)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking from the engine",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask for proof the engine recall inspection or repair was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "vc20"
+     ],
+     "years": [
+      2019,
+      2020
+     ]
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_leaf_3",
+   "make": "Nissan",
+   "model": "Leaf",
+   "generation": "3rd gen",
+   "years": [
+    2026,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "ev",
+     "name": "Electric (52-75 kWh)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_camry_xv80",
+   "make": "Toyota",
+   "model": "Camry",
+   "generation": "XV80",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "2.5 hybrid (225-232 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_hilux_8",
+   "make": "Toyota",
+   "model": "Hilux",
+   "generation": "8th gen (AN120/130)",
+   "years": [
+    2015,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "gd24",
+     "name": "2.4 D-4D (150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "gd28",
+     "name": "2.8 D-4D (177-204 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Tough and capable"
+   ],
+   "problems": [
+    {
+     "id": "hilux_dpf",
+     "title": "DPF blocking with white exhaust smoke (2.8 diesel, 2015-2020)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "White smoke from the exhaust",
+      "DPF warning light"
+     ],
+     "what_to_check": [
+      "Ask whether Toyota's DPF fix was done",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean",
+     "engines": [
+      "gd28"
+     ],
+     "years": [
+      2015,
+      2020
+     ]
+    },
+    {
+     "id": "hilux_leaf",
+     "title": "Leaf spring wear from overloading",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Sagging rear"
+     ],
+     "what_to_check": [
+      "Look at the rear ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "4x4 versions often worked hard off-road: check underneath"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_tacoma_3",
+   "make": "Toyota",
+   "model": "Tacoma",
+   "generation": "3rd gen",
+   "years": [
+    2016,
+    2023
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "i27",
+     "name": "2.7 (159 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6_35",
+     "name": "3.5 V6 (278 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Tough and capable",
+    "Strong resale value"
+   ],
+   "problems": [
+    {
+     "id": "auto_hunting",
+     "title": "Automatic gearbox hunting between gears (V6)",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Frequent, slow downshifts on hills"
+     ],
+     "what_to_check": [
+      "Test drive up a hill and at motorway speed"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_service",
+     "engines": [
+      "v6_35"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "4x4 versions often worked hard off-road: check underneath"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_tacoma_4",
+   "make": "Toyota",
+   "model": "Tacoma",
+   "generation": "4th gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "t24",
+     "name": "2.4 turbo (228-278 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.4 i-Force Max hybrid (326 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_prius_xw60",
+   "make": "Toyota",
+   "model": "Prius",
+   "generation": "XW60 (5th gen)",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (196 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 plug-in hybrid (Prius Prime, 223 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_rav4_xa60",
+   "make": "Toyota",
+   "model": "RAV4",
+   "generation": "XA60 (6th gen)",
+   "years": [
+    2026,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "2.5 hybrid",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.5 plug-in hybrid",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "tesla_model3_highland",
+   "make": "Tesla",
+   "model": "Model 3",
+   "generation": "Highland",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "rwd",
+     "name": "Rear-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "lr",
+     "name": "Long Range all-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "perf",
+     "name": "Performance",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "tesla_modely_juniper",
+   "make": "Tesla",
+   "model": "Model Y",
+   "generation": "Juniper",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "rwd",
+     "name": "Rear-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "lr",
+     "name": "Long Range all-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "perf",
+     "name": "Performance",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "jeep_grand_cherokee_wl",
+   "make": "Jeep",
+   "model": "Grand Cherokee",
+   "generation": "WL",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "v6_36",
+     "name": "3.6 V6 (293 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8_57",
+     "name": "5.7 V8 (US, 357 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 4xe plug-in hybrid (375-380 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Capable 4x4, comfortable"
+   ],
+   "problems": [
+    {
+     "id": "jeep_4xe_recall",
+     "title": "Plug-in hybrid (4xe) battery fire recall",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Owners were told to park outside and not charge until the fix"
+     ],
+     "what_to_check": [
+      "Ask for proof the battery recall was done"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "hybrid_battery",
+     "engines": [
+      "phev"
+     ]
+    },
+    {
+     "id": "wl_air_susp",
+     "title": "Air suspension faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Sits low"
+     ],
+     "what_to_check": [
+      "Check ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "jeep_wrangler_jl",
+   "make": "Jeep",
+   "model": "Wrangler",
+   "generation": "JL",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t20",
+     "name": "2.0 turbo (270 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6_36",
+     "name": "3.6 V6 (285 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "crd22",
+     "name": "2.2 diesel (EU, 200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 4xe plug-in hybrid (375-380 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2021,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Capable 4x4",
+    "Strong resale value"
+   ],
+   "problems": [
+    {
+     "id": "death_wobble",
+     "title": "\"Death wobble\": violent steering shake after bumps (worn steering/suspension)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Violent shaking at speed after a bump"
+     ],
+     "what_to_check": [
+      "Ask the owner if the steering ever shook hard after a bump",
+      "Have a mechanic check the steering and front suspension for play before you drive it fast"
+     ],
+     "complaint_group": "steering",
+     "repair_cost_id": "tie_rod_ends"
+    },
+    {
+     "id": "jeep_4xe_recall",
+     "title": "Plug-in hybrid (4xe) battery fire recall",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Owners were told to park outside and not charge until the fix"
+     ],
+     "what_to_check": [
+      "Ask for proof the battery recall was done"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "hybrid_battery",
+     "engines": [
+      "phev"
+     ]
+    },
+    {
+     "id": "jk_leaks",
+     "title": "Water leaks (roof panels, doors)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Wet carpets"
+     ],
+     "what_to_check": [
+      "Check carpets"
+     ],
+     "complaint_group": "structure"
+    }
+   ],
+   "buying_tips": [
+    "Lifted or modified Jeeps need extra checks of steering and suspension"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "chevrolet_cruze_2",
+   "make": "Chevrolet",
+   "model": "Cruze",
+   "generation": "2nd gen (J400)",
+   "years": [
+    2016,
+    2019
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "t14",
+     "name": "1.4 turbo (153 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d16",
+     "name": "1.6 diesel (137 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2019
+     ]
+    }
+   ],
+   "strengths": [
+    "Efficient",
+    "Cheap to buy and run"
+   ],
+   "problems": [
+    {
+     "id": "cruze_pcv",
+     "title": "PCV / valve cover failure (1.4 Turbo)",
+     "engines": [
+      "t14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Whistle, oil leak"
+     ],
+     "what_to_check": [
+      "Listen for whistling at idle"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "pcv_valve"
+    },
+    {
+     "id": "cruze2_coolant",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "t14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "Check both keys and all driver-assist features work"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "chevrolet_silverado_t1",
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "generation": "T1",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "v8_53",
+     "name": "5.3 V8",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8_62",
+     "name": "6.2 V8 (L87)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t27",
+     "name": "2.7 turbo 4-cyl",
+     "fuel": "gas"
+    },
+    {
+     "id": "d30",
+     "name": "3.0 Duramax diesel",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Tough and capable",
+    "Huge parts supply"
+   ],
+   "problems": [
+    {
+     "id": "afm_lifters",
+     "title": "Lifter failure / oil consumption (cylinder deactivation, AFM)",
+     "engines": [
+      "v8_53",
+      "v8_62"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking, misfire, oil use"
+     ],
+     "what_to_check": [
+      "Listen for ticking; check oil use"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "cam_phasers"
+    },
+    {
+     "id": "gm_l87_recall",
+     "title": "6.2 V8 (L87) engine failure recall: crankshaft and bearings",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking from the engine",
+      "Engine stalls or won't start"
+     ],
+     "what_to_check": [
+      "Ask for proof the engine recall inspection or repair was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "v8_62"
+     ],
+     "years": [
+      2021,
+      2024
+     ]
+    },
+    {
+     "id": "t1_10speed",
+     "title": "10-speed automatic harsh or erratic shifts",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Harsh 2-3 shift, clunks"
+     ],
+     "what_to_check": [
+      "Test drive; ask for software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_service"
+    }
+   ],
+   "buying_tips": [
+    "Check how hard it worked: clutch, suspension and rust"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Silverado 1500",
+     "generation": "T1",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "GMC",
+     "model": "Sierra 1500",
+     "generation": "T1",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chevrolet_equinox_4",
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "generation": "4th gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (175 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_outback_bt",
+   "make": "Subaru",
+   "model": "Outback",
+   "generation": "BT",
+   "years": [
+    2020,
+    2025
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "estate",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (182 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fa24",
+     "name": "2.4 turbo boxer (260 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Comfortable",
+    "Spacious and capable"
+   ],
+   "problems": [
+    {
+     "id": "eyesight_windshield",
+     "title": "Windshield cracks easily (EyeSight cameras behind it)",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Cracks without an obvious stone chip"
+     ],
+     "what_to_check": [
+      "Check the windshield for cracks",
+      "A new windshield needs the EyeSight cameras calibrated"
+     ],
+     "complaint_group": "lighting_visibility",
+     "repair_cost_id": "windshield",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2020,
+      2022
+     ]
+    },
+    {
+     "id": "outback_infotainment",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "generation": "BT",
+     "years": [
+      2020,
+      2025
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Legacy",
+     "generation": "BW",
+     "years": [
+      2020,
+      2025
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suzuki_swift_5",
+   "make": "Suzuki",
+   "model": "Swift",
+   "generation": "5th gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "z12",
+     "name": "1.2 mild hybrid (83 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_qashqai_j12",
+   "make": "Nissan",
+   "model": "Qashqai",
+   "generation": "J12",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "dig13",
+     "name": "1.3 DIG-T mild hybrid (140-158 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "epower",
+     "name": "1.5 e-Power (190 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
+      2026
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_xtrail_t33",
+   "make": "Nissan",
+   "model": "X-Trail",
+   "generation": "T33",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "vc15",
+     "name": "1.5 VC-Turbo (163-201 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "epower",
+     "name": "1.5 e-Power (204-213 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "id": "qr25",
+     "name": "2.5 (US, 181 hp)",
+     "fuel": "gas",
+     "years": [
+      2021,
+      2022
+     ]
+    }
+   ],
+   "strengths": [
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "vc_turbo_recall",
+     "title": "VC-Turbo engine bearing failure recall (knocking, loss of power)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking from the engine",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask for proof the engine recall inspection or repair was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "vc15"
+     ],
+     "years": [
+      2021,
+      2025
+     ]
+    },
+    {
+     "id": "cvt_judder",
+     "title": "CVT automatic: judder, whine or slipping",
+     "engines": [
+      "vc15",
+      "qr25"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Whining",
+      "Loss of power uphill"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for CVT fluid changes and any CVT replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement"
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Nissan",
+     "model": "X-Trail",
+     "generation": "T33",
+     "years": [
+      2022,
+      2026
+     ],
+     "engines": [
+      "vc15",
+      "epower"
+     ]
+    },
+    {
+     "make": "Nissan",
+     "model": "Rogue",
+     "generation": "T33",
+     "years": [
+      2021,
+      2026
+     ],
+     "engines": [
+      "vc15",
+      "qr25"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nissan_juke_f16",
+   "make": "Nissan",
+   "model": "Juke",
+   "generation": "F16",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "dig10",
+     "name": "1.0 DIG-T (114 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 Hybrid (143 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Modern safety equipment"
+   ],
+   "problems": [
+    {
+     "id": "dct7",
+     "title": "7-speed dual-clutch (DCT) judder or jerky shifts",
+     "engines": [
+      "dig10"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Jerky low-speed shifts"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_micra_k14",
+   "make": "Nissan",
+   "model": "Micra",
+   "generation": "K14",
+   "years": [
+    2017,
+    2024
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "ig",
+     "name": "0.9/1.0 IG-T (90-117 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i10",
+     "name": "1.0 (71 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "dci15",
+     "name": "1.5 dCi (90 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2019
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_micra_k13",
+   "make": "Nissan",
+   "model": "Micra",
+   "generation": "K13",
+   "years": [
+    2010,
+    2017
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "i12",
+     "name": "1.2 (80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "digs",
+     "name": "1.2 DIG-S (98 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_sentra_b18",
+   "make": "Nissan",
+   "model": "Sentra",
+   "generation": "B18",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (149 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Efficient",
+    "Cheap to buy and run"
+   ],
+   "problems": [
+    {
+     "id": "cvt_judder",
+     "title": "CVT automatic: judder, whine or slipping",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Whining",
+      "Loss of power uphill"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for CVT fluid changes and any CVT replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement"
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_yaris_xp210",
+   "make": "Toyota",
+   "model": "Yaris",
+   "generation": "XP210 (4th gen)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "i10",
+     "name": "1.0 (72 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i15",
+     "name": "1.5 (125 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.5 Hybrid (116-130 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "honda_jazz_4",
+   "make": "Honda",
+   "model": "Jazz",
+   "generation": "4th gen",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "ehev",
+     "name": "1.5 e:HEV hybrid (109-122 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Honda",
+     "model": "Jazz",
+     "generation": "4th gen",
+     "years": [
+      2020,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyundai_i20_bc3",
+   "make": "Hyundai",
+   "model": "i20",
+   "generation": "BC3 (3rd gen)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "mpi12",
+     "name": "1.2 MPI (79-84 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi10",
+     "name": "1.0 T-GDi (100-120 hp, also mild hybrid)",
+     "fuel": "gas"
+    },
+    {
+     "id": "n16",
+     "name": "i20 N 1.6 T-GDi (204 hp)",
+     "fuel": "gas",
+     "years": [
+      2021,
+      2024
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_elantra_ad",
+   "make": "Hyundai",
+   "model": "Elantra",
+   "generation": "AD (6th gen)",
+   "years": [
+    2016,
+    2020
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (147 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i16",
+     "name": "1.6 (128 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t16",
+     "name": "1.6 turbo (201 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t14",
+     "name": "1.4 turbo (128 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_elantra_cn7",
+   "make": "Hyundai",
+   "model": "Elantra",
+   "generation": "CN7 (7th gen)",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i20",
+     "name": "2.0 (147 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 hybrid (139 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "n20",
+     "name": "Elantra N 2.0 turbo (276 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_santafe_tm",
+   "make": "Hyundai / Kia",
+   "model": "Santa Fe",
+   "generation": "TM",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t16",
+     "name": "1.6 T-GDi hybrid / plug-in hybrid (230-265 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "crdi22",
+     "name": "2.2 CRDi (200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "i25",
+     "name": "2.4/2.5 (US, 185-191 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t25",
+     "name": "2.0/2.5 turbo (US, 235-281 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe",
+     "generation": "TM",
+     "years": [
+      2018,
+      2023
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Sorento",
+     "generation": "MQ4",
+     "years": [
+      2020,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyundai_sonata_lf",
+   "make": "Hyundai / Kia",
+   "model": "Sonata",
+   "generation": "LF",
+   "years": [
+    2015,
+    2020
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "i24",
+     "name": "2.0/2.4 (150-185 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t16",
+     "name": "1.6 turbo (178-180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t20",
+     "name": "2.0 turbo (245 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "crdi",
+     "name": "1.7 CRDi (141 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid / plug-in hybrid",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Roomy and comfortable",
+    "Good value"
+   ],
+   "problems": [
+    {
+     "id": "theta2_late",
+     "title": "Engine bearing failure (2.0T/2.4 Theta II; extended warranty in the US)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking that gets louder",
+      "Engine stalls"
+     ],
+     "what_to_check": [
+      "Listen for knocking when warm",
+      "Ask whether the knock-sensor update was done"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "i24",
+      "t20"
+     ],
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "crdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "hk_theft",
+     "title": "Easy to steal: US cars that start with a metal key",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Damaged steering column cover or lock"
+     ],
+     "what_to_check": [
+      "Ask for proof of the free anti-theft software update",
+      "Get an insurance quote before you buy"
+     ],
+     "complaint_group": "electrical",
+     "years": [
+      2015,
+      2019
+     ],
+     "cars": [
+      "Sonata"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Sonata",
+     "generation": "LF",
+     "years": [
+      2015,
+      2019
+     ],
+     "engines": [
+      "i24",
+      "t16",
+      "t20",
+      "hev"
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Optima",
+     "generation": "JF",
+     "years": [
+      2015,
+      2020
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kia_rio_picanto_2017",
+   "make": "Kia",
+   "model": "Rio",
+   "generation": "YB",
+   "years": [
+    2017,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "mpi10",
+     "name": "1.0 MPI (67 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi12",
+     "name": "1.2 MPI (84 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.4/1.6 MPI (100-130 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi",
+     "name": "1.0 T-GDi (100-120 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "crdi",
+     "name": "1.4 CRDi (77-90 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2020
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Kia",
+     "model": "Rio",
+     "generation": "YB",
+     "years": [
+      2017,
+      2023
+     ],
+     "engines": [
+      "mpi12",
+      "mpi16",
+      "tgdi",
+      "crdi"
+     ]
+    },
+    {
+     "make": "Kia",
+     "model": "Picanto",
+     "generation": "JA",
+     "years": [
+      2017,
+      2026
+     ],
+     "engines": [
+      "mpi10",
+      "mpi12",
+      "tgdi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mazda_2_dj",
+   "make": "Mazda",
+   "model": "Mazda2",
+   "generation": "DJ",
+   "years": [
+    2014,
+    2024
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "g15",
+     "name": "1.5 Skyactiv-G (75-115 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d15",
+     "name": "1.5 Skyactiv-D (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2018
+     ]
+    }
+   ],
+   "strengths": [
+    "Fun to drive",
+    "Good reliability reputation"
+   ],
+   "problems": [
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "d15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "For lots of city driving, choose petrol over diesel"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_forester_sk",
+   "make": "Subaru",
+   "model": "Forester",
+   "generation": "SK (5th gen)",
+   "years": [
+    2019,
+    2024
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (182 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ebox",
+     "name": "2.0 e-Boxer mild hybrid (150 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable",
+    "Capable 4x4"
+   ],
+   "problems": [
+    {
+     "id": "eyesight_windshield",
+     "title": "Windshield cracks easily (EyeSight cameras behind it)",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Cracks without an obvious stone chip"
+     ],
+     "what_to_check": [
+      "Check the windshield for cracks",
+      "A new windshield needs the EyeSight cameras calibrated"
+     ],
+     "complaint_group": "lighting_visibility",
+     "repair_cost_id": "windshield",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2019,
+      2022
+     ]
+    }
+   ],
+   "buying_tips": [
+    "CVT failures are the main risk: get fluid-change records"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_impreza_gt",
+   "make": "Subaru",
+   "model": "Impreza",
+   "generation": "GK / GT",
+   "years": [
+    2017,
+    2023
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb16",
+     "name": "1.6 boxer (114 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fb20",
+     "name": "2.0 boxer (152 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (US, 182 hp)",
+     "fuel": "gas",
+     "years": [
+      2021,
+      2023
+     ]
+    },
+    {
+     "id": "ebox",
+     "name": "2.0 e-Boxer mild hybrid (150 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 plug-in hybrid (US, 148 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2023
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "generation": "GK / GT",
+     "years": [
+      2017,
+      2023
+     ],
+     "engines": [
+      "fb16",
+      "fb20",
+      "ebox"
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "XV",
+     "generation": "GT",
+     "years": [
+      2017,
+      2023
+     ],
+     "engines": [
+      "fb16",
+      "fb20",
+      "ebox"
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "generation": "GT",
+     "years": [
+      2018,
+      2023
+     ],
+     "engines": [
+      "fb20",
+      "fb25",
+      "phev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subaru_outback_7",
+   "make": "Subaru",
+   "model": "Outback",
+   "generation": "7th gen",
+   "years": [
+    2026,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fa24",
+     "name": "2.4 turbo boxer (260 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "chevrolet_equinox_3",
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "generation": "3rd gen",
+   "years": [
+    2018,
+    2024
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t15",
+     "name": "1.5 turbo (170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t20",
+     "name": "2.0 turbo (252 hp)",
+     "fuel": "gas",
+     "years": [
+      2018,
+      2020
+     ]
+    },
+    {
+     "id": "d16",
+     "name": "1.6 diesel (137 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2019
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Chevrolet",
+     "model": "Equinox",
+     "generation": "3rd gen",
+     "years": [
+      2018,
+      2024
+     ]
+    },
+    {
+     "make": "GMC",
+     "model": "Terrain",
+     "generation": "2nd gen",
+     "years": [
+      2018,
+      2024
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tesla_model_s_2021",
+   "make": "Tesla",
+   "model": "Model S",
+   "generation": "2021 facelift",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "lr",
+     "name": "Long Range all-wheel drive",
+     "fuel": "ev"
+    },
+    {
+     "id": "plaid",
+     "name": "Plaid",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_forester_6",
+   "make": "Subaru",
+   "model": "Forester",
+   "generation": "6th gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.5 hybrid (194 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "subaru_impreza_6",
+   "make": "Subaru",
+   "model": "Impreza",
+   "generation": "6th gen",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "fb20",
+     "name": "2.0 boxer (152 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ebox",
+     "name": "2.0 e-Boxer mild hybrid (136 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "fb25",
+     "name": "2.5 boxer (US, 182 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "generation": "6th gen",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "generation": "3rd gen",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyundai_santafe_mx5",
+   "make": "Hyundai",
+   "model": "Santa Fe",
+   "generation": "MX5 (5th gen)",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "1.6 T-GDi hybrid (215-231 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 T-GDi plug-in hybrid (253 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "t25",
+     "name": "2.5 turbo (US, 277 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "jeep_compass_3",
+   "make": "Jeep",
+   "model": "Compass",
+   "generation": "3rd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hybrid48",
+     "name": "1.2 Hybrid (145 hp, 48 V)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "1.6 plug-in hybrid (195-225 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "Electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_sonata_dn8",
+   "make": "Hyundai",
+   "model": "Sonata",
+   "generation": "DN8 (8th gen)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "i25",
+     "name": "2.5 (191 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t16",
+     "name": "1.6 turbo (180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "2.0 hybrid (192 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "nissan_micra_6",
+   "make": "Nissan",
+   "model": "Micra",
+   "generation": "6th gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "ev",
+     "name": "Electric (40-52 kWh)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mazda_2_hybrid",
+   "make": "Mazda",
+   "model": "Mazda2",
+   "generation": "Hybrid",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "1.5 hybrid (116-130 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "hyundai_kona_os",
+   "make": "Hyundai",
+   "model": "Kona",
+   "generation": "OS",
+   "years": [
+    2017,
+    2023
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tgdi10",
+     "name": "1.0 T-GDi (120 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi16",
+     "name": "1.6 T-GDi (177-198 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i20",
+     "name": "2.0 (147 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 hybrid (141 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2023
+     ]
+    },
+    {
+     "id": "crdi",
+     "name": "1.6 CRDi (115-136 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2021
+     ]
+    },
+    {
+     "id": "ev",
+     "name": "Kona Electric (39-64 kWh)",
+     "fuel": "ev",
+     "years": [
+      2018,
+      2023
+     ]
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Electric version available"
+   ],
+   "problems": [
+    {
+     "id": "kona_ev_recall",
+     "title": "Kona Electric battery recall (fire risk, 2018-2020): battery replaced",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Charging was limited to 90% until the fix"
+     ],
+     "what_to_check": [
+      "Ask for proof the battery recall was done"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "ev_battery",
+     "engines": [
+      "ev"
+     ],
+     "years": [
+      2018,
+      2020
+     ]
+    },
+    {
+     "id": "dct7",
+     "title": "7-speed dual-clutch (DCT) judder or jerky shifts",
+     "engines": [
+      "tgdi16",
+      "hev"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Jerky low-speed shifts"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Kona",
+     "generation": "OS",
+     "years": [
+      2017,
+      2023
+     ]
+    },
+    {
+     "make": "Hyundai",
+     "model": "Kona Electric",
+     "generation": "OS",
+     "years": [
+      2018,
+      2023
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyundai_kona_sx2",
+   "make": "Hyundai",
+   "model": "Kona",
+   "generation": "SX2",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tgdi10",
+     "name": "1.0 T-GDi (120 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tgdi16",
+     "name": "1.6 T-GDi (138-198 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "1.6 hybrid (141 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "Kona Electric (48-65 kWh)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Hyundai",
+     "model": "Kona",
+     "generation": "SX2",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "Hyundai",
+     "model": "Kona Electric",
+     "generation": "SX2",
+     "years": [
+      2023,
+      2026
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toyota_chr_1",
+   "make": "Toyota",
+   "model": "C-HR",
+   "generation": "1st gen",
+   "years": [
+    2016,
+    2023
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t12",
+     "name": "1.2 turbo (116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i20",
+     "name": "2.0 (144 hp, US)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev18",
+     "name": "1.8 hybrid (122 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "hev20",
+     "name": "2.0 hybrid (184 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2019,
+      2023
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [],
+   "not_listed": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_chr_2",
+   "make": "Toyota",
+   "model": "C-HR",
+   "generation": "2nd gen",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "hev18",
+     "name": "1.8 hybrid (140 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "hev20",
+     "name": "2.0 hybrid (197 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.0 plug-in hybrid (223 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "toyota_prius_plus",
+   "make": "Toyota",
+   "model": "Prius+",
+   "generation": "ZVW40 (Prius v)",
+   "years": [
+    2012,
+    2021
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "hev",
+     "name": "1.8 hybrid (136 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Hybrids are very economical"
+   ],
+   "problems": [
+    {
+     "id": "xw30_egr",
+     "title": "EGR cooler clogging leading to head gasket failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Knocking at start, misfires, coolant loss"
+     ],
+     "what_to_check": [
+      "Ask if the EGR system was cleaned",
+      "Check for coolant loss"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "head_gasket"
+    }
+   ],
+   "buying_tips": [
+    "Many hybrids were taxis: check real mileage"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Toyota",
+     "model": "Prius+",
+     "generation": "ZVW40 (Prius v)",
+     "years": [
+      2012,
+      2021
+     ]
+    },
+    {
+     "make": "Toyota",
+     "model": "Prius v",
+     "generation": "ZVW41",
+     "years": [
+      2011,
+      2017
+     ]
+    }
+   ]
+  },
+  {
+   "id": "honda_civic_7",
+   "make": "Honda",
+   "model": "Civic",
+   "generation": "7th gen",
+   "years": [
+    2001,
+    2005
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "coupe"
+   ],
+   "engines": [
+    {
+     "id": "i14",
+     "name": "1.4/1.6 (75-110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i17",
+     "name": "1.7 (US, 115-127 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ctdi",
+     "name": "1.7 CTDi (100 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "typer",
+     "name": "Type R 2.0 (200 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Good reliability reputation",
+    "Cheap to run"
+   ],
+   "problems": [
+    {
+     "id": "auto_slipping",
+     "title": "Automatic gearbox failure (slipping, harsh shifts)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Slipping or flaring between gears"
+     ],
+     "what_to_check": [
+      "Test drive; ask for gearbox fluid changes or a replacement"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_replacement",
+     "engines": [
+      "i17"
+     ]
+    },
+    {
+     "id": "rust",
+     "title": "Rust (rear wheel arches and sills (salted roads))",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check the rear wheel arches and sills (salted roads)"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]
 }

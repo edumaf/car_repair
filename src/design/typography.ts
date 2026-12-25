@@ -26,7 +26,8 @@ export const fonts = {
 } as const;
 
 export const type = {
-  hero: { fontFamily: fonts.display, fontSize: 44, lineHeight: 46, letterSpacing: -0.2, textTransform: 'uppercase' },
+  // Sentence case everywhere: only the welcome screen shouts ("DON'T BUY A LEMON."), with its own style (owner, 2026-12-21).
+  hero: { fontFamily: fonts.display, fontSize: 40, lineHeight: 42, letterSpacing: -0.2 },
   display: { fontFamily: fonts.display, fontSize: 32, lineHeight: 36 },
   title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 30 },
   heading: { fontFamily: fonts.displaySemi, fontSize: 20, lineHeight: 24 },
@@ -34,7 +35,10 @@ export const type = {
   bodyStrong: { fontFamily: fonts.sansBold, fontSize: 16, lineHeight: 23 },
   label: { fontFamily: fonts.sansMedium, fontSize: 14, lineHeight: 19 },
   caption: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 18 },
-  overline: { fontFamily: fonts.sansBold, fontSize: 11, lineHeight: 14, letterSpacing: 1.2, textTransform: 'uppercase' },
+  /** A small label above content, in sentence case (the old shouted capitals read as a template). */
+  overline: { fontFamily: fonts.sansBold, fontSize: 13, lineHeight: 17 },
+  /** Spaced capitals: kept only where the owner wants them unchanged (share card, until the app name exists). */
+  caps: { fontFamily: fonts.sansBold, fontSize: 11, lineHeight: 14, letterSpacing: 1.2, textTransform: 'uppercase' },
   mono: { fontFamily: fonts.mono, fontSize: 17, lineHeight: 22, letterSpacing: 0.5 },
   number: { fontFamily: fonts.display, fontSize: 28, lineHeight: 30, fontVariant: ['tabular-nums'] },
 } satisfies Record<string, TextStyle>;

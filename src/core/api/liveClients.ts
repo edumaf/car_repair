@@ -3,13 +3,18 @@
 import { File } from 'expo-file-system';
 import { z } from 'zod';
 
-import { callFunction, localDay } from './callFunction';
+import { getLang } from '../i18n/i18n';
+import { AI_RETRY, callFunction, localDay } from './callFunction';
 import type { ListingClient, PhotoCheckClient, QuotaClient, VehicleClient } from './types';
 import type { PhotoCheckResult } from '../photoCheck/types';
-import type { VehicleReport } from '../vehicle/types';
+import { COMPLAINTS_TIMEOUT_MS } from '../vehicle/nhtsa';
+import type { ComplaintSummary, VehicleReport } from '../vehicle/types';
 
 const VEHICLE_TIMEOUT_MS = 30_000; // NHTSA calls are 10 s each server-side, several in parallel.
-const AI_TIMEOUT_MS = 25_000;
+const COMPLAINTS_WAIT_MS = COMPLAINTS_TIMEOUT_MS + 5_000;
+// The server answers within 45 s even when it has to ask the AI twice. Giving up earlier would charge the check and
+// lose the answer.
+const AI_TIMEOUT_MS = 50_000;
 
 // Server output is already validated there; here we check the shape enough to not crash on a bad deploy.
 const vehicleReportSchema = z
@@ -22,6 +27,9 @@ const vehicleReportSchema = z
   })
   .passthrough()
   .transform((r) => r as unknown as VehicleReport);
+const complaintsSchema = z
+  .object({ complaints: z.object({ total: z.number(), groups: z.array(z.unknown()) }).passthrough() })
+  .transform((r) => r.complaints as unknown as ComplaintSummary);
 const makesSchema = z.object({ makes: z.array(z.string()) });
 const modelsSchema = z.object({ models: z.array(z.string()) });
 
@@ -68,6 +76,8 @@ export const liveVehicleClient: VehicleClient = {
       vehicleReportSchema,
       VEHICLE_TIMEOUT_MS,
     ),
+  // Not asked twice by itself: NHTSA had its time, and the page offers to try again.
+  getComplaints: (ask) => callFunction('vehicle', { action: 'complaints', ...ask }, complaintsSchema, COMPLAINTS_WAIT_MS, ['network']),
   listMakes: async (year) => (await callFunction('vehicle', { action: 'makes', year }, makesSchema, VEHICLE_TIMEOUT_MS)).makes,
   listModels: async (year, make) =>
     (await callFunction('vehicle', { action: 'models', year, make }, modelsSchema, VEHICLE_TIMEOUT_MS)).models,
@@ -77,9 +87,10 @@ export const livePhotoCheckClient: PhotoCheckClient = {
   check: async (req) =>
     callFunction(
       'photo-check',
-      { image: await readBase64(req.imageUri), photo_type: req.photoType, car: req.car, local_day: localDay() },
+      { image: await readBase64(req.imageUri), photo_type: req.photoType, car: req.car, local_day: localDay(), lang: getLang() },
       photoResultSchema,
       AI_TIMEOUT_MS,
+      AI_RETRY,
     ),
 };
 
@@ -90,9 +101,16 @@ export const liveListingClient: ListingClient = {
       { mode: 'listing', images: await Promise.all(uris.map(readBase64)), local_day: localDay() },
       listingSchema,
       AI_TIMEOUT_MS,
+      AI_RETRY,
     ),
   readVin: async (uri) =>
-    callFunction('listing-check', { mode: 'vin_ocr', images: [await readBase64(uri)], local_day: localDay() }, vinSchema, AI_TIMEOUT_MS),
+    callFunction(
+      'listing-check',
+      { mode: 'vin_ocr', images: [await readBase64(uri)], local_day: localDay() },
+      vinSchema,
+      AI_TIMEOUT_MS,
+      AI_RETRY,
+    ),
 };
 
 export const liveQuotaClient: QuotaClient = {

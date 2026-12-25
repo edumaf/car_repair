@@ -3,7 +3,7 @@
 // POST { action: "delete_data" }         → 200 { deleted: true }  (usage rows + the anonymous account)
 import { z } from 'zod';
 
-import { allowAllQuota, resolveDay, type Quota } from '../_shared/quota.ts';
+import { resolveDay, type Quota } from '../_shared/quota.ts';
 
 const bodySchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('status'), local_day: z.string().max(10).optional() }),
@@ -12,7 +12,8 @@ const bodySchema = z.discriminatedUnion('action', [
 
 export type QuotaDeps = {
   authenticate: (req: Request) => Promise<string | null>;
-  quota?: Quota;
+  /** Null: the function can't reach the database. */
+  quota: Quota | null;
   now?: () => Date;
   log?: (fields: Record<string, unknown>) => void;
 };
@@ -35,7 +36,8 @@ export async function handleQuota(req: Request, deps: QuotaDeps): Promise<Respon
   }
   const parsed = bodySchema.safeParse(body);
   if (!parsed.success) return json(400, { error: 'bad_request' });
-  const quota = deps.quota ?? allowAllQuota;
+  const { quota } = deps;
+  if (!quota) return json(500, { error: 'server_not_configured' });
 
   if (parsed.data.action === 'status') {
     return json(200, await quota.status(userId, resolveDay(parsed.data.local_day, deps.now?.() ?? new Date())));

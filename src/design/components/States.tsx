@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import type { ComponentProps } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { space, useTheme } from '../tokens';
@@ -18,12 +19,28 @@ export function LoadingState({ label }: { label: string }) {
   );
 }
 
-export function ErrorState({ title, message, onRetry }: { title: string; message: string; onRetry?: () => void }) {
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+export function ErrorState({
+  title,
+  message,
+  icon,
+  onRetry,
+  action,
+}: {
+  title: string;
+  message: string;
+  icon?: IconName;
+  onRetry?: () => void;
+  /** Where to go when trying again makes no sense ("Go to the garage"). */
+  action?: { label: string; icon: IconName; onPress: () => void };
+}) {
   const t = useTheme();
   return (
     <View style={styles.center}>
-      <Ionicons name="cloud-offline-outline" size={40} color={t.muted} />
-      <AppText variant="title" align="center">
+      {/* A connection problem can be tried again; anything else ("Car not found") isn't about the network. */}
+      <Ionicons name={icon ?? (onRetry ? 'cloud-offline-outline' : 'help-circle-outline')} size={40} color={t.muted} />
+      <AppText variant="title" align="center" accessibilityRole="header">
         {title}
       </AppText>
       <AppText tone="muted" align="center">
@@ -32,6 +49,11 @@ export function ErrorState({ title, message, onRetry }: { title: string; message
       {onRetry ? (
         <View style={styles.retry}>
           <Button label="Try again" kind="secondary" icon="refresh" onPress={onRetry} />
+        </View>
+      ) : null}
+      {action ? (
+        <View style={styles.retry}>
+          <Button label={action.label} kind="secondary" icon={action.icon} onPress={action.onPress} />
         </View>
       ) : null}
     </View>

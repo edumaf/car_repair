@@ -12,13 +12,32 @@ export const sectionSchema = z.object({
   order: z.number().int().positive(),
 });
 
+const texts = z.array(z.string().min(1)).min(1);
+const byFuel = z
+  .object({ title: z.string().min(1), how_to_check: texts, bad_signs: texts, ask_seller: z.string().min(1), repair_cost_id: id.nullable() })
+  .partial()
+  .strict();
+
 export const checklistItemSchema = z.object({
   id,
   section: id,
   powertrain: z.array(z.enum(['all', 'gas', 'diesel', 'hybrid', 'ev'])).min(1),
   title: z.string().min(1),
+  /** What was found when it's marked as a problem ("worn tires"): reads well alone and after "The inspection showed". */
+  problem: z.string().regex(/^[a-z0-9A-Z].*[^.:]$/),
   how_to_check: z.array(z.string().min(1)).min(1),
   bad_signs: z.array(z.string().min(1)).min(1),
+  /** The same check on your own car, before you sell it: there is no seller to ask. Only what differs. */
+  own_car: z
+    .object({ how_to_check: z.array(z.string().min(1)).min(1).optional(), bad_signs: z.array(z.string().min(1)).min(1).optional() })
+    .optional(),
+  /**
+   * What differs on a car with this fuel: a diesel has no spark plugs, an electric car no oil. `powertrain` still says
+   * which cars get the check at all.
+   */
+  by_fuel: z.object({ gas: byFuel, diesel: byFuel, hybrid: byFuel, ev: byFuel }).partial().optional(),
+  /** What to ask the seller when this check is marked as a problem: a full sentence that never accuses them. */
+  ask_seller: z.string().min(1),
   severity: z.enum(SEVERITIES),
   complaint_group: id.nullable(),
   repair_cost_id: id.nullable(),
@@ -58,6 +77,10 @@ export const repairCostsFileSchema = z.object({
 export const listingFlagSchema = z.object({
   id,
   match: z.array(z.string().min(1)).min(1),
+  /** The same words when they mean something else: "no title issues", "tax write off". */
+  unless: z.array(z.string().min(1)).optional(),
+  /** "No accidents as far as I know": the "no" doesn't take this one away. */
+  even_if_denied: z.boolean().optional(),
   severity: z.enum(FLAG_SEVERITIES),
   explanation: z.string().min(1),
   ask_seller: z.string().min(1),
@@ -126,15 +149,16 @@ export function validateSeed(raw: { checklist: unknown; repairCosts: unknown; li
   for (const d of duplicates(c.sections.map((s) => String(s.order)))) problems.push(`duplicate section order: ${d}`);
   for (const d of duplicates(c.items.map((i) => i.id))) problems.push(`duplicate checklist item id: ${d}`);
   for (const d of duplicates(costs.data.costs.map((x) => x.id))) problems.push(`duplicate repair cost id: ${d}`);
-  for (const d of duplicates([...flags.data.flags, ...flags.data.field_flags].map((f) => f.id))) problems.push(`duplicate listing flag id: ${d}`);
+  for (const d of duplicates([...flags.data.flags, ...flags.data.field_flags].map((f) => f.id)))
+    problems.push(`duplicate listing flag id: ${d}`);
 
   for (const item of c.items) {
     if (!sectionIds.has(item.section)) problems.push(`item ${item.id}: unknown section "${item.section}"`);
     if (item.complaint_group !== null && !groups.has(item.complaint_group)) {
       problems.push(`item ${item.id}: complaint_group "${item.complaint_group}" is not in _meta.complaint_keyword_groups`);
     }
-    if (item.repair_cost_id !== null && !costIds.has(item.repair_cost_id)) {
-      problems.push(`item ${item.id}: repair_cost_id "${item.repair_cost_id}" is missing from repair_costs.json`);
+    for (const cost of [item.repair_cost_id, ...Object.values(item.by_fuel ?? {}).map((v) => v.repair_cost_id)]) {
+      if (cost && !costIds.has(cost)) problems.push(`item ${item.id}: repair_cost_id "${cost}" is missing from repair_costs.json`);
     }
     if (item.powertrain.includes('all') && item.powertrain.length > 1) {
       problems.push(`item ${item.id}: powertrain "all" must not be combined with others`);

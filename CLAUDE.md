@@ -71,7 +71,7 @@ Read this before §0. Where it conflicts with older text below, **this section w
 
 Used Car Check helps people **avoid buying a bad used car**. You add the car you're looking at (scan the VIN barcode on the door jamb, photograph the VIN, type it, or pick year/make/model). The app pulls **official US government data** (NHTSA: VIN decode, safety recalls, owner complaints by component, crash-test ratings) and builds a **model-aware inspection checklist** that puts the model's known problem areas first. You walk around the car with your phone: answer simple checks, take photos of tires, rust, paint, the dashboard at startup, and the app's AI points out what it sees. At the end you get a clear verdict — **Looks good so far / Negotiate / Get a mechanic inspection / Walk away** — with an estimated repair-cost range, the exact questions to ask the seller, and a negotiation script. Before you even go, paste or screenshot the listing to catch scams and red flags, and check whether the price is fair against comparable listings.
 
-**Positioning:** *"Don't buy a lemon. Check any used car in 15 minutes."* An honest second pair of eyes for the buyer — we don't sell cars, financing or warranties, so we have no reason to push you into a deal.
+**Positioning:** *"Don't buy a lemon. Check any used car, step by step."* (Owner, 2026-12-25: no "in 15 minutes".) An honest second pair of eyes for the buyer — we don't sell cars, financing or warranties, so we have no reason to push you into a deal.
 
 **Primary user:** US adults buying a used car from a private seller or small dealer, often first-time or non-car-savvy buyers, budget $5k–$30k. Secondary: people who flip cars (heavy users → annual plan).
 
@@ -353,7 +353,8 @@ RevenueCat: verify how it reports expiry for **non-renewing** purchases. If it d
 **Free (server-enforced where it costs money):**
 - Unlimited vehicle reports (decode, recalls, complaint problem areas, ratings) — this is the hook and ASO value.
 - Pasted-text listing check (offline).
-- **1 full inspection** (checklist + up to 10 photo checks + verdict + script) — lifetime, for the first car.
+- **1 full inspection every month** (checklist + up to 10 photo checks + verdict + script), and 10 VIN photos a month. A car
+  that had its free check stays free. (Owner, 2026-12-24; it was one car, once.)
 - Learn guides.
 
 **Premium:** unlimited inspections and photo checks (fair-use cap 60/day), screenshot listing checks, price check with comps, compare, share card without the "Free check" watermark.
@@ -363,7 +364,7 @@ RevenueCat: verify how it reports expiry for **non-renewing** purchases. If it d
 - Benefit rows; **pass pre-selected** with "One payment, no subscription" badge; annual option second.
 - Trust line: *"No subscription on the pass. It simply ends after 30 days."*
 - Clear price/terms, restore, Terms + Privacy links, visible close button.
-- Placements: after the first vehicle report → when starting a second inspection, when the free photo checks run out, when tapping a Premium feature.
+- Placements: after the first vehicle report → when starting a second inspection in the same month, when the free photo checks run out, when tapping a Premium feature.
 - Local notification 2 days before the pass expires (if allowed): "Still shopping? Your pass ends in 2 days."
 
 In Expo Go purchases are mocked; add a dev-only "simulate premium" toggle.
@@ -376,6 +377,10 @@ Supabase anonymous sign-in on first launch (session in expo-secure-store). Reven
 ---
 
 ## 11. Onboarding (5 screens + first car)
+
+> **Changed 2026-12-22 (owner decision): no questions at the start.** The welcome is one screen, then the Garage. A **Buying /
+> Selling** switch sits on top of the Garage and the Check tab instead. The list below is the old plan, kept for history.
+
 1. **Welcome:** bold headline "Don't buy a lemon." + subline "Check any used car in 15 minutes." Get started.
 2. **Where are you in the process?** Just browsing · Found a car I like · Seeing a car today.
 3. **Who's selling?** Private seller · Dealer · Not sure yet.

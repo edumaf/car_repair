@@ -26,6 +26,7 @@ const NIGHT_SIGNAL: Record<SignalColor, string> = {
 /**
  * `theme` forces a palette (the share card is always light), otherwise it follows the phone.
  * `night`: drawn for the dark night panel (verdict screen), with no card of its own.
+ * `fixed`: for a picture (the share card): no card around it, and the texts don't follow the phone's text size.
  * `reveal`: the lamps light one after another, top to bottom, then the verdict's lamp stays on and the headline
  * appears (a second at most; skipped with Reduce Motion).
  */
@@ -35,12 +36,14 @@ export function VerdictSignal({
   theme,
   reveal = false,
   night = false,
+  fixed = false,
 }: {
   verdict: Verdict;
   possibleScam?: boolean;
   theme?: Theme;
   reveal?: boolean;
   night?: boolean;
+  fixed?: boolean;
 }) {
   const current = useTheme();
   const t = theme ?? current;
@@ -54,12 +57,13 @@ export function VerdictSignal({
     const timers = [1, 2, 3, 4].map((i) => setTimeout(() => setStep(i < 4 ? i : null), i * 140));
     return () => timers.forEach(clearTimeout);
   }, [animate]);
+  const maxScale = fixed ? 1 : undefined;
   const revealing = animate && step !== null;
   const lit = (c: SignalColor) => (night ? NIGHT_SIGNAL[c] : t[c]);
   const headline = verdict === 'WALK_AWAY' && possibleScam ? POSSIBLE_SCAM_HEADLINE : VERDICT_HEADLINE[verdict];
   return (
     <View
-      style={night ? styles.bare : [styles.card, { backgroundColor: t.surface, borderColor: t.border }]}
+      style={night || fixed ? styles.bare : [styles.card, { backgroundColor: t.surface, borderColor: t.border }]}
       accessible
       accessibilityRole="summary"
       accessibilityLabel={
@@ -81,16 +85,14 @@ export function VerdictSignal({
         })}
       </View>
       <View style={[styles.text, { opacity: revealing ? 0 : 1 }]}>
-        <AppText variant="overline" style={{ color: night ? t.lane : t.muted }}>
+        <AppText variant="overline" maxFontSizeMultiplier={maxScale} style={{ color: night ? t.lane : t.muted }}>
           Verdict
         </AppText>
-        <AppText
-          variant="display"
-          style={{ color: night ? lit(active) : active === 'caution' && t.scheme === 'light' ? '#B45309' : t[active] }}>
+        <AppText variant="display" maxFontSizeMultiplier={maxScale} style={{ color: night ? lit(active) : t.text[active] }}>
           {headline}
         </AppText>
         {verdict === 'LOOKS_GOOD_SO_FAR' ? (
-          <AppText variant="label" style={{ color: night ? t.onNightMuted : t.muted }}>
+          <AppText variant="label" maxFontSizeMultiplier={maxScale} style={{ color: night ? t.onNightMuted : t.muted }}>
             {PPI_REMINDER}
           </AppText>
         ) : null}

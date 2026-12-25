@@ -4,7 +4,16 @@
 import checklistJson from '../../../data/inspection_checklist.json';
 import listingFlagsJson from '../../../data/listing_red_flags.json';
 import repairCostsJson from '../../../data/repair_costs.json';
-import type { ChecklistFile, ChecklistItem, FieldFlag, ListingFlag, ListingFlagsFile, RepairCost, RepairCostsFile, Section } from './seedSchema';
+import type {
+  ChecklistFile,
+  ChecklistItem,
+  FieldFlag,
+  ListingFlag,
+  ListingFlagsFile,
+  RepairCost,
+  RepairCostsFile,
+  Section,
+} from './seedSchema';
 
 export const rawSeed = {
   checklist: checklistJson as unknown,

@@ -44,7 +44,16 @@ export const mockVehicleClient: VehicleClient = {
     if (!report) {
       throw new ApiError('not_found', 'Mock mode only knows the sample cars. Try one of their VINs, or turn mocks off.');
     }
-    return { ...report, fetchedAt: Date.now() };
+    // Like NHTSA: the complaints come on their own, later.
+    const { year, make, model } = report.decode;
+    return { ...report, complaints: null, complaintsAsk: { year: year!, make: make!, names: [model!] }, fetchedAt: Date.now() };
+  },
+  async getComplaints(ask) {
+    await latency();
+    await latency();
+    const complaints = findFixture({ year: ask.year, make: ask.make, model: ask.names[0] })?.complaints;
+    if (!complaints) throw new ApiError('not_found', 'No record found for this car.');
+    return complaints;
   },
   async listMakes(year) {
     await latency();

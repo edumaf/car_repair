@@ -33,7 +33,10 @@ export const VIN_LENGTH = 17;
 
 /** Uppercases and removes spaces, dashes and dots that people type or OCR picks up. */
 export function normalizeVin(input: string): string {
-  return input.toUpperCase().replace(/[\s\-.]/g, '');
+  return input
+    .toUpperCase()
+    .replace(/^\s*(?:VIN|FIN|SERIE(?: SASIU| ȘASIU)?|CHASSIS)(?: ?(?:NO|NR|NUMBER))?\s*[:.#-]*\s+(?=\S)|^\s*(?:VIN|FIN)\s*[:#]/, '')
+    .replace(/[\s\-.]/g, '');
 }
 
 /** The expected check digit ('0'–'9' or 'X') for a 17-character VIN, or null if it has invalid characters. */
@@ -50,7 +53,7 @@ export function computeCheckDigit(vin: string): string | null {
   return rem === 10 ? 'X' : String(rem);
 }
 
-export type VinProblem = 'empty' | 'too_short' | 'too_long' | 'forbidden_letters' | 'invalid_characters';
+export type VinProblem = 'empty' | 'unread_characters' | 'too_short' | 'too_long' | 'forbidden_letters' | 'invalid_characters';
 
 export interface VinCheck {
   /** The cleaned-up VIN (uppercase, no separators). */
@@ -65,6 +68,7 @@ export function checkVin(input: string): VinCheck {
   const vin = normalizeVin(input);
   const result = (problem: VinProblem | null, checkDigitOk = false): VinCheck => ({ vin, problem, checkDigitOk });
   if (vin.length === 0) return result('empty');
+  if (vin.includes('?')) return result('unread_characters');
   if (/[IOQ]/.test(vin)) return result('forbidden_letters');
   if (/[^A-HJ-NPR-Z0-9]/.test(vin)) return result('invalid_characters');
   if (vin.length < VIN_LENGTH) return result('too_short');
@@ -77,6 +81,8 @@ export function vinProblemMessage(check: VinCheck): string | null {
   switch (check.problem) {
     case 'empty':
       return null;
+    case 'unread_characters':
+      return tr('Replace each ? with the character on the sticker.');
     case 'too_short':
     case 'too_long':
       return tr('A VIN has 17 characters. This one has {n}.', { n: check.vin.length });
@@ -96,15 +102,38 @@ export function groupVin(vin: string): [string, string, string] {
   return [vin.slice(0, 3), vin.slice(3, 9), vin.slice(9)];
 }
 
+/** A VIN written somewhere in an ad's text. Without the check digit (European VINs) it needs letters and at least 5 digits. */
+export function vinIn(text: string): string | null {
+  const found = text.toUpperCase().match(/(?<![A-Z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Z0-9])/g) ?? [];
+  const passes = (v: string) => computeCheckDigit(v) === v[8] && /[A-Z]/.test(v);
+  return found.find(passes) ?? found.find((v) => /[A-Z]/.test(v) && (v.match(/\d/g) ?? []).length >= 5) ?? null;
+}
+
 /** Hides the serial part of a VIN, keeping make/model info: "1HGCM8263A••••••". */
 export function maskVin(vin: string): string {
   return vin.length <= 11 ? vin : vin.slice(0, 11) + '•'.repeat(vin.length - 11);
 }
 
-/** Recognizes a VIN inside barcode text (door-jamb barcodes sometimes add a leading "I" or extra data). */
+/** Could a VIN read from a photo ("?" where a character wasn't clear) be this VIN? */
+export function sameVin(read: string, vin: string): boolean {
+  const [a, b] = [normalizeVin(read), normalizeVin(vin)];
+  return a.length === b.length && [...a].every((ch, i) => ch === '?' || ch === b[i]);
+}
+
+/**
+ * Recognizes a VIN inside barcode text. Door-jamb barcodes sometimes add a letter in front or more data after it, so
+ * every 17 characters in a row are tried against the check digit. Without a check digit (European VINs) the barcode
+ * must hold nothing but the VIN: a long web address in a QR code has 17 characters in a row too.
+ */
 export function vinFromBarcode(data: string): string | null {
   const cleaned = normalizeVin(data);
-  const candidates = cleaned.match(/[A-HJ-NPR-Z0-9]{17}/g) ?? [];
-  // Prefer a candidate that passes the check digit; otherwise the first 17-character run.
-  return candidates.find((c) => computeCheckDigit(c) === c[8]) ?? candidates[0] ?? null;
+  const isLink = /^(HTTPS?|WWW)/.test(cleaned);
+  for (const run of cleaned.match(/[A-HJ-NPR-Z0-9]{17,}/g) ?? []) {
+    if (isLink && run.length > VIN_LENGTH) continue; // a random address part passes the check 1 time in 11
+    for (let i = 0; i + VIN_LENGTH <= run.length; i++) {
+      const vin = run.slice(i, i + VIN_LENGTH);
+      if (computeCheckDigit(vin) === vin[8]) return vin;
+    }
+  }
+  return cleaned.match(/^[I*]?([A-HJ-NPR-Z0-9]{17})\*?$/)?.[1] ?? null;
 }

@@ -13,12 +13,14 @@ interface RowProps {
   title: string;
   subtitle?: string;
   right?: ReactNode;
+  /** What `right` shows, for VoiceOver ("+$1,200"): inside a button only the label is read. */
+  value?: string;
   onPress?: () => void;
   disabled?: boolean;
 }
 
 /** A list row inside a Card: icon tile, title, subtitle, optional trailing element or chevron. */
-export function Row({ icon, title, subtitle, right, onPress, disabled }: RowProps) {
+export function Row({ icon, title, subtitle, right, value, onPress, disabled }: RowProps) {
   const t = useTheme();
   const content = (
     <View style={[styles.row, disabled && { opacity: 0.55 }]}>
@@ -39,6 +41,8 @@ export function Row({ icon, title, subtitle, right, onPress, disabled }: RowProp
       {right ?? (onPress && !disabled ? <Ionicons name="chevron-forward" size={18} color={t.faint} /> : null)}
     </View>
   );
+  // A switch must stay reachable: a group would hide it from VoiceOver. It carries the row's name itself.
+  if (!onPress && right) return content;
   if (!onPress || disabled)
     return (
       <View
@@ -53,8 +57,8 @@ export function Row({ icon, title, subtitle, right, onPress, disabled }: RowProp
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={typeof title === 'string' ? tr(title) : undefined}
-      accessibilityHint={subtitle}
+      accessibilityLabel={[tr(title), value].filter(Boolean).join(', ')}
+      accessibilityHint={subtitle ? tr(subtitle) : undefined}
       onPress={onPress}
       style={({ pressed }) => pressed && { opacity: 0.7 }}>
       {content}

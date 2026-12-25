@@ -50,6 +50,10 @@ export const findingLabel = (code: string): string => FINDING_LABEL[code] ?? cod
 /** Codes that are information, not problems (e.g. "tire date code visible"). */
 export const INFO_FINDINGS = new Set(['dot_code_visible']);
 
+/** The check a confirmed finding belongs to: a bulge can burst, so it isn't just "old tires", whichever tire photo shows it. */
+export const checkOfFinding = (code: string, photographed: string): string =>
+  code === 'sidewall_bulge' ? 'tire_wheel_danger' : photographed;
+
 export function sanitizePhotoResult(result: PhotoCheckResult, photoType: PhotoCheckType): PhotoCheckResult {
   const allowed = new Set(ALLOWED_FINDINGS[photoType]);
   const lights = new Set<string>(ALLOWED_LIGHTS);

@@ -37,7 +37,7 @@ function provider(outputs: (string | Error)[]): VisionProvider & { calls: Vision
   };
 }
 
-function countingQuota(allowed = true, reason: 'paywall' | 'daily_limit' = 'paywall'): Quota & { refunds: number } {
+function countingQuota(allowed = true, reason: 'paywall' | 'daily_limit' | 'busy' = 'paywall'): Quota & { refunds: number } {
   const q = {
     ...allowAllQuota,
     refunds: 0,
@@ -62,6 +62,15 @@ Deno.test('valid photo → filtered findings, no lights for a tire photo, DOT co
   assertEquals(body.transcriptions.dot_code, '4519');
   assert(p.calls[0].userText.includes('ALLOWED_FINDINGS: tread_low'));
   assert(p.calls[0].system.includes('Never estimate repair costs'));
+});
+
+Deno.test('answers in the app’s language', async () => {
+  const p = provider([JSON.stringify(good), JSON.stringify(good)]);
+  const deps = { provider: p, authenticate: auth, log: quiet };
+  await handlePhotoCheck(post({ ...req('tire'), lang: 'ro' }), deps);
+  await handlePhotoCheck(post(req('tire')), deps);
+  assert(p.calls[0].userText.includes('in Romanian'));
+  assert(p.calls[1].userText.includes('in English'));
 });
 
 Deno.test('retries once with validation errors, then 502 and refunds', async () => {

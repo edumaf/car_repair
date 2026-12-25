@@ -1,6 +1,5 @@
 // Learn (CLAUDE.md §6.9): short offline guides.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -14,6 +13,8 @@ import { Screen } from '@/design/components/Screen';
 import { CarArt } from '@/design/components/CarArt';
 import { space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
+import { openLookUp } from '@/features/model/openLookUp';
+import { router } from '@/navigation';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -26,14 +27,14 @@ export default function LearnScreen() {
           <CarArt kind="coupe" width={130} color={t.onNight} />
           <View style={[styles.lane, { backgroundColor: t.lane }]} />
         </View>
-        <AppText variant="overline" tone="lane">
-          Learn
-        </AppText>
         <AppText variant="hero" tone="onNight" accessibilityRole="header">
-          Buy smarter
+          Guides for buyers
         </AppText>
         <AppText tone="onNightMuted">Short guides you can read before you go. They work offline.</AppText>
       </NightPanel>
+      <Card>
+        <Row icon="book-outline" title="Look up a model" subtitle="Known problems and recalls, without adding a car" onPress={openLookUp} />
+      </Card>
       <Card>
         {GUIDES.map((g, i) => (
           <Fragment key={g.id}>

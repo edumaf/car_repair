@@ -1,20 +1,23 @@
 // Building blocks of the parts guide: car hero, gearbox question, category tiles, brand cards, tier meter, notes.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { PartBrand, PartFitting } from '@/core/data/partsSchema';
-import { plural, tr } from '@/core/i18n/i18n';
+import { plural, tr, trGen } from '@/core/i18n/i18n';
 import { TIER_LEVEL, type Gearbox, type PartsCar, type ShownCategory } from '@/core/parts/parts';
 import { partsCarTitle } from '@/core/parts/parts';
 import { bodyKind } from '@/core/vehicle/bodyKind';
-import { powertrainLabel } from '@/core/vehicle/labels';
+import { fuelLabel } from '@/core/vehicle/labels';
+import { useRegion } from '@/hooks/useRegion';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { CarArt } from '@/design/components/CarArt';
 import { ChoiceChips } from '@/design/components/ChoiceChips';
 import { NightPanel } from '@/design/components/NightPanel';
 import { PartLamp } from '@/design/components/PartLamp';
 import { minTouch, radius, space, useTheme, type SignalColor } from '@/design/tokens';
+import { fonts } from '@/design/typography';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -27,26 +30,24 @@ const PT_ICON = { gas: 'flame', diesel: 'water', hybrid: 'leaf', ev: 'flash' } a
 /** Night panel with the car drawing: whose parts these are, with a way to pick another car. */
 export function PartsHero({ car, onChangeCar }: { car: PartsCar; onChangeCar?: () => void }) {
   const t = useTheme();
-  const details = [car.generation, car.engine].filter(Boolean).join(' · ');
+  const region = useRegion();
+  const small = useWindowDimensions().width < 400;
   return (
     <NightPanel style={styles.hero}>
       <View style={styles.heroTop}>
         <View style={{ flex: 1, gap: space.xs }}>
-          <AppText variant="overline" tone="lane">
-            Your car
-          </AppText>
-          <AppText variant="display" tone="onNight" accessibilityRole="header">
+          <AppText variant={small ? 'title' : 'display'} tone="onNight" accessibilityRole="header">
             {partsCarTitle(car)}
           </AppText>
-          {details ? <AppText tone="onNightMuted">{details}</AppText> : null}
+          <InfoLine parts={[car.generation ? trGen(car.generation) : null, car.engine ? trGen(car.engine) : null]} tone="onNightMuted" />
         </View>
-        <CarArt kind={bodyKind(car.body)} width={110} color={t.onNight} style={{ marginTop: space.sm }} />
+        <CarArt kind={bodyKind(car.body)} width={small ? 84 : 110} color={t.onNight} style={{ marginTop: space.sm }} />
       </View>
       <View style={styles.heroBottom}>
         <View style={[styles.pill, { backgroundColor: t.nightRaised }]}>
           <Ionicons name={PT_ICON[car.powertrain]} size={13} color={t.lane} />
           <AppText variant="overline" tone="lane">
-            {powertrainLabel(car.powertrain)}
+            {fuelLabel(car.powertrain, region)}
           </AppText>
         </View>
         {onChangeCar ? (
@@ -85,24 +86,13 @@ export function GearboxChips({
   allowUnsure?: boolean;
 }) {
   const choices = allowUnsure ? GEARBOX_CHOICES : GEARBOX_CHOICES.filter((c) => c.value !== 'unsure');
-  return (
-    <ChoiceChips
-      label="Gearbox"
-      choices={choices}
-      value={value ?? 'unsure'}
-      onChange={(v) => onChange(v === 'unsure' ? null : v)}
-    />
-  );
+  return <ChoiceChips label="Gearbox" choices={choices} value={value ?? 'unsure'} onChange={(v) => onChange(v === 'unsure' ? null : v)} />;
 }
 
 /** The tile line: the category blurb, or only the types that apply when some were left out, without their
  *  "(…)" details so they fit ("Standard · EFB · AGM", "Cabin filter"). */
 export const categoryBlurb = (c: ShownCategory): string =>
-  c.partial
-    ? c.purposes
-        .map((p) => tr(p.title).replace(/\s*\(.*?\)/g, ''))
-        .join(' · ')
-    : tr(c.blurb);
+  c.partial ? c.purposes.map((p) => tr(p.title).replace(/\s*\(.*?\)/g, '')).join(' · ') : tr(c.blurb);
 
 const FITTING_TAG: Record<PartFitting, { label: string; icon: IconName; color: SignalColor } | null> = {
   mechanic: { label: 'Mechanic fits', icon: 'construct', color: 'warn' },
@@ -133,7 +123,7 @@ export function CategoryTile({ category, onPress }: { category: ShownCategory; o
           {plural(n, '1 type', '{n} types')}
         </AppText>
       </View>
-      <AppText variant="heading" numberOfLines={2}>
+      <AppText variant="heading" numberOfLines={3}>
         {category.title}
       </AppText>
       <AppText variant="caption" tone="muted" numberOfLines={2} style={{ flexGrow: 1 }}>
@@ -150,11 +140,11 @@ export function CategoryTile({ category, onPress }: { category: ShownCategory; o
 
 function MiniTag({ label, icon, color }: { label: string; icon: IconName; color: SignalColor }) {
   const t = useTheme();
-  const fg = color === 'caution' && t.scheme === 'light' ? '#B45309' : t[color];
+  const fg = t.text[color];
   return (
     <View style={[styles.miniTag, { backgroundColor: t.tint[color] }]}>
       <Ionicons name={icon} size={11} color={fg} />
-      <AppText variant="overline" style={{ color: fg, fontSize: 10, flexShrink: 1 }}>
+      <AppText variant="caption" style={{ color: fg, fontSize: 11, lineHeight: 14, fontFamily: fonts.sansBold, flexShrink: 1 }}>
         {label}
       </AppText>
     </View>
@@ -214,7 +204,7 @@ export function BrandCard({ brand, symbol }: { brand: PartBrand; symbol: string 
 /** A tinted note box (RAR approval, "have it fitted by a mechanic", "only if"…). */
 export function NoteBox({ text, color, icon, strong }: { text: string; color: SignalColor; icon: IconName; strong?: string }) {
   const t = useTheme();
-  const fg = color === 'caution' && t.scheme === 'light' ? '#B45309' : t[color];
+  const fg = t.text[color];
   return (
     <View style={[styles.note, { backgroundColor: t.tint[color], borderColor: fg }]} accessible>
       <Ionicons name={icon} size={20} color={fg} style={{ marginTop: 1 }} />

@@ -71,7 +71,9 @@
     "sync-functions": "tsx scripts/sync-functions.ts",
     "test:functions": "deno test --allow-env --allow-read --no-check=remote supabase/functions",
     "i18n": "tsx scripts/i18n-extract.ts --where",
-    "eval:vehicle": "tsx scripts/eval-vehicle.ts"
+    "eval:vehicle": "tsx scripts/eval-vehicle.ts",
+    "release-check": "node scripts/release-check.mjs",
+    "eas-build-post-install": "node scripts/release-check.mjs"
   },
   "private": true
 }

@@ -13,7 +13,7 @@
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "mechanic",
    "notes": [
-    {"text": "Change pads and discs on both sides of the same axle together."},
+    {"text": "Have pads and discs changed on both sides of the axle."},
     {"text": "Hybrids and EVs brake mostly with the motor, so discs often rust from little use before they wear out.", "fuels": ["hybrid", "ev"]}
    ],
    "purposes": [
@@ -58,8 +58,8 @@
    "fuels": ["gas", "diesel", "hybrid", "ev"],
    "fitting": "mechanic",
    "notes": [
-    {"text": "Change shocks in pairs (both sides of an axle) and get a wheel alignment afterwards."},
-    {"text": "Top mounts and bump stops are cheap: change them with the shocks."}
+    {"text": "Have shocks changed in pairs, then a wheel alignment."},
+    {"text": "Top mounts and bump stops are cheap: have them changed with the shocks."}
    ],
    "purposes": [
     {
@@ -96,7 +96,7 @@
     {
      "id": "coilovers",
      "title": "Coilovers (adjustable height)",
-     "summary": "Set the ride height yourself, and on some the firmness too. For enthusiasts; usually a firm ride.",
+     "summary": "The ride height can be adjusted, on some the firmness too. For enthusiasts; usually a firm ride.",
      "notes": [
       {"text": "Romania: lowering springs, coilovers or any change to the ride height need RAR approval (omologare). Without it the car can fail the ITP. Ask RAR before you buy.", "regions": ["ro"]},
       {"text": "In much of Europe, lowering springs and coilovers need approval papers (e.g. TÜV/ABE in Germany). Check your country's rules.", "regions": ["eu"]},
@@ -380,7 +380,7 @@
       {"name": "Gates", "line": "PowerGrip", "known_for": "Belt specialist; kits with all the parts for the job.", "tier": "mid", "markets": "global"},
       {"name": "ContiTech", "line": null, "known_for": "Continental's belt brand and an original supplier.", "tier": "mid", "markets": "global"},
       {"name": "INA", "line": null, "known_for": "Schaeffler brand; original supplier of tensioners and pulleys.", "tier": "mid", "markets": "global"},
-      {"name": "Dayco", "line": null, "known_for": "Italian belt maker with complete kits.", "tier": "mid", "markets": "global"},
+      {"name": "Dayco", "line": null, "known_for": "American belt maker with complete kits.", "tier": "mid", "markets": "global"},
       {"name": "SKF", "line": "VKMA", "known_for": "Bearing maker; complete belt kits.", "tier": "mid", "markets": "global"},
       {"name": "Aisin", "line": null, "known_for": "Toyota-group original supplier; common for Japanese cars.", "tier": "mid", "markets": "global"}
      ]
@@ -656,7 +656,7 @@
      "summary": "Only for cars that came with xenon headlights. Change them in pairs.",
      "fitting": "pro",
      "notes": [
-      {"text": "Xenon lights run on high voltage: switch them off and let them cool. A garage is the safer choice."}
+      {"text": "Xenon lights run on high voltage: have a garage change the bulbs."}
      ],
      "brands": [
       {"name": "Philips", "line": "Xenon Vision / X-tremeVision", "known_for": "Original xenon supplier with brighter upgrade lines.", "tier": "premium", "markets": "global"},

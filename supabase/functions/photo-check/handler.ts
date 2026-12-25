@@ -1,6 +1,6 @@
 // /photo-check request handling (CLAUDE.md §7.2), separated from Deno.serve so it can be unit-tested with fakes.
 // POST { image: base64 JPEG (1280 px, EXIF-free), photo_type, car: {year, make, model, powertrain}, local_day? }
-//   200 PhotoCheckResult | 402 { error: "quota", paywall: true } | 429 { error: "daily_limit" } | 502/504
+//   200 PhotoCheckResult | 402 { error: "quota", paywall: true } | 429 { error: "daily_limit" } | 503 { error: "busy" } | 502/504
 import {
   buildPhotoUserPrompt,
   parsePhotoText,
@@ -10,7 +10,7 @@ import {
   postProcessPhoto,
 } from '../_shared/photoContract.ts';
 import { allowAllQuota, resolveDay, type Quota } from '../_shared/quota.ts';
-import { VisionError, type VisionProvider, type VisionUsage } from '../_shared/vision.ts';
+import { CORRECTION_BEFORE_MS, VisionError, type VisionProvider, type VisionUsage } from '../_shared/vision.ts';
 
 const MAX_IMAGE_BASE64_CHARS = 4_000_000;
 
@@ -56,6 +56,7 @@ export async function handlePhotoCheck(req: Request, deps: PhotoDeps): Promise<R
   const gate = await (deps.quota ?? allowAllQuota).beginPhotoCheck(userId, resolveDay(r.local_day, deps.now?.() ?? new Date()));
   if (!gate.allowed) {
     log({ photo_type: r.photo_type, error: gate.reason });
+    if (gate.reason === 'busy') return json(503, { error: 'busy' });
     return gate.reason === 'paywall' ? json(402, { error: 'quota', paywall: true }) : json(429, { error: 'daily_limit' });
   }
 
@@ -77,7 +78,7 @@ export async function handlePhotoCheck(req: Request, deps: PhotoDeps): Promise<R
     let result = await provider.generate(base);
     let out = parsePhotoText(result.text);
     add(result.usage);
-    if (!out.ok) {
+    if (!out.ok && Date.now() - started < CORRECTION_BEFORE_MS) {
       attempts = 2;
       result = await provider.generate({ ...base, retry: { previousText: result.text, errors: out.errors } });
       out = parsePhotoText(result.text);

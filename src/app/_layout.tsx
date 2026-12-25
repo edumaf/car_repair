@@ -1,11 +1,12 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { isRunningInExpoGo } from 'expo';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { LogBox, ScrollView, StyleSheet } from 'react-native';
 
 import { rawSeed } from '@/core/data/seed';
 import { rawParts } from '@/core/data/parts';
@@ -17,11 +18,19 @@ import { space, useTheme } from '@/design/tokens';
 import { fontAssets, fonts } from '@/design/typography';
 import { tr } from '@/core/i18n/i18n';
 import { useLang } from '@/hooks/useLang';
+import { tellNotSaved } from '@/hooks/notSaved';
 
 SplashScreen.preventAutoHideAsync();
-SplashScreen.setOptions({ fade: true, duration: 300 });
+// Expo Go shows its own splash screen and only warns about ours.
+if (!isRunningInExpoGo()) SplashScreen.setOptions({ fade: true, duration: 300 });
+// The "Done" bar over number keyboards still needs it; the notice would only cover the screen while testing.
+LogBox.ignoreLogs([/^InputAccessoryView is deprecated/]);
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: Infinity, retry: false } },
+  // Every mutation writes to this phone. One that fails must say so: the form is already closed by then.
+  mutationCache: new MutationCache({ onError: (_error, _input, _context, mutation) => tellNotSaved(mutation.meta) }),
+});
 
 // CLAUDE.md §3: seed data is validated with zod at startup in dev builds.
 const seedProblems = __DEV__ ? [...validateSeed(rawSeed), ...validateParts(rawParts).map((x) => `parts.json: ${x}`)] : [];
@@ -79,7 +88,7 @@ export default function RootLayout() {
   const pushedHeader = {
     headerShown: true,
     headerBackTitle: tr('Back'),
-    headerTintColor: t.brand,
+    headerTintColor: t.text.brand,
     headerShadowVisible: false,
     headerStyle: { backgroundColor: t.bg },
     headerTitleStyle: { fontFamily: fonts.sansBold, color: t.ink },
@@ -110,6 +119,10 @@ export default function RootLayout() {
           <Stack.Screen name="car/[id]/inspect" options={{ ...pushedHeader, title: tr('Inspection'), headerBackTitle: tr('Report') }} />
           <Stack.Screen name="car/[id]/verdict" options={{ ...pushedHeader, title: tr('Verdict') }} />
           <Stack.Screen name="car/[id]/price" options={{ ...pushedHeader, title: tr('Price check') }} />
+          <Stack.Screen name="car/[id]/money" options={{ ...pushedHeader, title: tr('Money') }} />
+          <Stack.Screen name="car/[id]/sell" options={{ ...pushedHeader, title: tr('Selling plan') }} />
+          <Stack.Screen name="listing" options={{ ...pushedHeader, title: tr('Check an ad') }} />
+          <Stack.Screen name="look" options={{ ...pushedHeader, title: '' }} />
           <Stack.Screen name="compare" options={{ ...pushedHeader, title: tr('Compare') }} />
           <Stack.Screen name="car/[id]/share" options={{ ...pushedHeader, title: tr('Share') }} />
           <Stack.Screen name="learn/[id]" options={{ ...pushedHeader, title: tr('Learn') }} />

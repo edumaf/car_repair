@@ -1,4 +1,5 @@
-import { CHECKLIST_ITEMS, DATA_VERSION, LISTING_FLAGS, REPAIR_COSTS, SECTIONS, rawSeed } from './seed';
+import { tr } from '../i18n/i18n';
+import { CHECKLIST_ITEMS, DATA_VERSION, FIELD_FLAGS, LISTING_FLAGS, REPAIR_COSTS, SECTIONS, rawSeed } from './seed';
 import { validateSeed } from './seedSchema';
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -6,6 +7,11 @@ const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 describe('bundled seed data', () => {
   it('is valid, including cross-file references', () => {
     expect(validateSeed(rawSeed)).toEqual([]);
+  });
+
+  it('asks the seller questions, never statements, in both languages', () => {
+    const asks = [...LISTING_FLAGS, ...FIELD_FLAGS, ...CHECKLIST_ITEMS].map((x) => x.ask_seller);
+    expect(asks.filter((q) => !q.endsWith('?') || !tr(q, undefined, 'ro').endsWith('?'))).toEqual([]);
   });
 
   it('has the expected rough sizes', () => {

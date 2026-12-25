@@ -5,10 +5,11 @@ import type { SqlDb } from '../sqlDb';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (path: string) => any };
 
-export function createTestDb(): SqlDb & { close(): void } {
+/** `migrated: false` gives an empty file, as on a phone where the app was just installed. */
+export function createTestDb({ migrated = true } = {}): SqlDb & { close(): void } {
   const db = new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys = ON;');
-  for (const m of MIGRATIONS) db.exec(m);
+  if (migrated) for (const m of MIGRATIONS) db.exec(m);
   const params = (p: unknown[]) => p.map((v) => (v === undefined ? null : v));
   return {
     async getAllAsync<T>(sql: string, ...p: (string | number | null)[]) {

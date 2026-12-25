@@ -1,13 +1,14 @@
 import type { PriceCheckResult } from '../price/priceCheck';
 import { FAR_BELOW_SHARE, listingFlagsForCar, mentionsMileage, priceFarBelowSimilar } from './fieldFlags';
 
-const fit = (predicted: number): PriceCheckResult => ({
-  position: 'within',
+const fit = (predicted: number, position: PriceCheckResult['position'] = 'below'): PriceCheckResult => ({
+  position,
   predicted,
   fairRange: { low: predicted * 0.9, high: predicted * 1.1 },
   stats: { min: predicted * 0.8, median: predicted, max: predicted * 1.2, count: 4 },
   note: 'ok',
   compsUsed: 4,
+  leftOut: [],
 });
 const statsOnly = (median: number, count: number): PriceCheckResult => ({
   position: 'unknown',
@@ -16,11 +17,13 @@ const statsOnly = (median: number, count: number): PriceCheckResult => ({
   stats: { min: median, median, max: median, count },
   note: 'need_more_comps',
   compsUsed: count,
+  leftOut: [],
 });
 
 describe('priceFarBelowSimilar', () => {
   it.each([
     [7000, fit(10000), true],
+    [7000, fit(10000, 'within'), false], // never "far below" and "in line with similar cars" together
     [7500, fit(10000), false], // exactly 75% is not "far below"
     [9000, fit(10000), false],
     [6000, statsOnly(10000, 2), true],
@@ -41,10 +44,13 @@ describe('mentionsMileage', () => {
     'Golf 6, 180.000 km reali',
     'Rulaj 210000, carte service',
     'kilometraj: 145000',
+    'Accord din SUA, 60.000 mile',
+    'Logan, 180 mii km',
+    'Passat B8, 150 tkm',
+    'Laufleistung ca. 180000',
   ])('finds it in "%s"', (text) => expect(mentionsMileage(text)).toBe(true));
-  it.each(['Runs great, cold AC, new tires. $4,900 OBO', 'Vând Logan 2012, stare foarte bună, acte la zi'])(
-    'finds none in "%s"',
-    (text) => expect(mentionsMileage(text)).toBe(false),
+  it.each(['Runs great, cold AC, new tires. $4,900 OBO', 'Vând Logan 2012, stare foarte bună, acte la zi'])('finds none in "%s"', (text) =>
+    expect(mentionsMileage(text)).toBe(false),
   );
 });
 
@@ -52,7 +58,9 @@ describe('listingFlagsForCar', () => {
   const ids = (m: { flag: { id: string } }[]) => m.map((x) => x.flag.id);
 
   it('adds the price flag even without listing text', () => {
-    expect(ids(listingFlagsForCar({ listingText: null, askingPrice: 5000, mileage: 100000 }, fit(10000)))).toEqual(['price_far_below_similar']);
+    expect(ids(listingFlagsForCar({ listingText: null, askingPrice: 5000, mileage: 100000 }, fit(10000)))).toEqual([
+      'price_far_below_similar',
+    ]);
   });
 
   it('flags missing mileage only with listing text and no mileage entered', () => {

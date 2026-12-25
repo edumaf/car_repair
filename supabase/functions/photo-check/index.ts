@@ -6,4 +6,4 @@ import { handlePhotoCheck } from './handler.ts';
 const provider = makeProvider();
 const quota = makeQuotaFromEnv((f) => console.log(JSON.stringify({ fn: 'photo-check', ...f })));
 
-Deno.serve((req) => handlePhotoCheck(req, { provider, authenticate, quota }));
+Deno.serve((req) => handlePhotoCheck(req, { provider: quota ? provider : null, authenticate, quota: quota ?? undefined }));

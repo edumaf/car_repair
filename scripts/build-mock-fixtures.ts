@@ -10,7 +10,7 @@ import { join } from 'node:path';
 
 import { COMPLAINT_KEYWORD_GROUPS } from '../src/core/data/seed';
 import type { Powertrain } from '../src/core/types';
-import { decodeVin, fetchComplaintRows, getVehicleReport, makeHttpGet } from '../src/core/vehicle/nhtsa';
+import { decodeVin, fetchComplaintRows, getFullReport, makeHttpGet } from '../src/core/vehicle/nhtsa';
 import { computeCheckDigit } from '../src/core/vin/vin';
 
 interface FixtureSpec {
@@ -59,7 +59,7 @@ function withSerial(prefix: string): string {
 async function pickVin(spec: FixtureSpec): Promise<string> {
   if (spec.prefix) return withSerial(spec.prefix);
   const counts = new Map<string, number>();
-  for (const c of await fetchComplaintRows(http, spec.year, spec.make, spec.model)) {
+  for (const c of (await fetchComplaintRows(http, spec.year, spec.make, [spec.model])).rows) {
     if (typeof c.vin === 'string' && c.vin.length === 11) counts.set(c.vin, (counts.get(c.vin) ?? 0) + 1);
   }
   const candidates = [...counts.entries()]
@@ -78,7 +78,7 @@ async function main() {
   const index: { id: string; vin: string; year: number; make: string; model: string; powertrain: Powertrain }[] = [];
   for (const spec of SPECS) {
     const vin = await pickVin(spec);
-    const report = await getVehicleReport(http, { vin }, COMPLAINT_KEYWORD_GROUPS);
+    const report = await getFullReport(http, { vin }, COMPLAINT_KEYWORD_GROUPS);
     if (report.decode.powertrain !== spec.powertrain) throw new Error(`${spec.id}: decoded as ${report.decode.powertrain}`);
     writeFileSync(join(OUT_DIR, `${spec.id}.json`), JSON.stringify(report, null, 2) + '\n');
     const d = report.decode;

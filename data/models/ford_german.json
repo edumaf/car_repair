@@ -1,14 +1,14 @@
 {
  "_meta": {
   "version": 1,
-  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model."
+  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model. Pages marked `review` were added or changed in the 2026-12 sweep (newer cars up to 2026); `too_new` pages list no problems on purpose."
  },
  "models": [
   {
    "id": "ford_focus_2",
    "make": "Ford",
    "model": "Focus",
-   "generation": "Mk2 (incl. C-Max)",
+   "generation": "Mk2",
    "years": [
     2004,
     2011
@@ -35,6 +35,15 @@
      "fuel": "gas"
     },
     {
+     "id": "st25",
+     "name": "2.5 turbo ST/RS",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2011
+     ]
+    },
+    {
      "id": "tdci16",
      "name": "1.6 TDCi (90-109 hp)",
      "fuel": "diesel"
@@ -46,17 +55,8 @@
     },
     {
      "id": "tdci20",
-     "name": "2.0 TDCi (136 hp)",
+     "name": "2.0 TDCi (110-136 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "st25",
-     "name": "2.5 turbo ST/RS",
-     "fuel": "gas",
-     "years": [
-      2005,
-      2011
-     ]
     }
    ],
    "strengths": [
@@ -70,6 +70,7 @@
      "title": "Timing belt replacement due",
      "engines": [
       "tivct16",
+      "st25",
       "tdci16",
       "tdci18",
       "tdci20"
@@ -149,9 +150,11 @@
     },
     {
      "id": "focus2_ignition",
-     "title": "Ignition coil and lock barrel faults",
+     "title": "Ignition coil faults",
      "engines": [
-      "all"
+      "tivct16",
+      "duratec18",
+      "st25"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -181,6 +184,22 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "focus2_ignition_lock",
+     "title": "Ignition lock barrel faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "The key is hard to turn"
+     ],
+     "what_to_check": [
+      "Turn the key several times and start the engine twice"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [
@@ -191,16 +210,44 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Focus",
+     "generation": "Mk2",
+     "years": [
+      2004,
+      2011
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "C-Max",
+     "generation": "1st gen",
+     "years": [
+      2003,
+      2010
+     ],
+     "engines": [
+      "tivct16",
+      "duratec18",
+      "tdci16",
+      "tdci18",
+      "tdci20"
+     ]
+    }
+   ]
   },
   {
    "id": "ford_focus_3",
    "make": "Ford",
    "model": "Focus",
-   "generation": "Mk3 (incl. C-Max, US Focus)",
+   "generation": "Mk3",
    "years": [
     2010,
-    2018
+    2019
    ],
    "markets": [
     "eu",
@@ -238,6 +285,15 @@
      "fuel": "gas"
     },
     {
+     "id": "st20",
+     "name": "2.0 EcoBoost ST / 2.3 RS (250-350 hp)",
+     "fuel": "gas",
+     "years": [
+      2012,
+      2018
+     ]
+    },
+    {
      "id": "tdci15",
      "name": "1.5/1.6 TDCi (95-120 hp)",
      "fuel": "diesel"
@@ -246,6 +302,15 @@
      "id": "tdci20",
      "name": "2.0 TDCi (115-185 hp)",
      "fuel": "diesel"
+    },
+    {
+     "id": "cmax_hybrid",
+     "name": "2.0 hybrid / Energi plug-in (US, 188 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2012,
+      2018
+     ]
     },
     {
      "id": "ev",
@@ -311,7 +376,12 @@
      "id": "powershift_dct",
      "title": "PowerShift dual-clutch automatic: shudder, slipping, control module failure",
      "engines": [
-      "all"
+      "eb10",
+      "eb16",
+      "tivct16",
+      "gdi20",
+      "tdci15",
+      "tdci20"
      ],
      "frequency": "common",
      "severity": "major",
@@ -370,8 +440,10 @@
      "id": "timing_belt_due",
      "title": "Timing belt replacement due",
      "engines": [
+      "eb16",
       "tivct16",
-      "tdci15"
+      "tdci15",
+      "tdci20"
      ],
      "frequency": "common",
      "severity": "critical",
@@ -399,12 +471,16 @@
       "Open and close every door firmly"
      ],
      "complaint_group": "structure",
-     "repair_cost_id": "door_lock_actuator"
+     "repair_cost_id": "door_lock_actuator",
+     "years": [
+      2012,
+      2015
+     ]
     }
    ],
    "buying_tips": [
     "Avoid PowerShift automatics without proof of clutch/module repairs",
-    "Manual 1.6/2.0 petrol is the safest"
+    "The manual 1.6/2.0 petrol avoids the PowerShift gearbox"
    ],
    "vin": {
     "wmi": [
@@ -417,7 +493,62 @@
      "2FM",
      "1FD"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Focus",
+     "generation": "Mk3",
+     "years": [
+      2010,
+      2018
+     ],
+     "engines": [
+      "eb10",
+      "eb16",
+      "tivct16",
+      "gdi20",
+      "st20",
+      "tdci15",
+      "tdci20",
+      "ev"
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "C-Max",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2019
+     ],
+     "engines": [
+      "eb10",
+      "eb16",
+      "tivct16",
+      "tdci15",
+      "tdci20",
+      "cmax_hybrid"
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Grand C-Max",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2019
+     ],
+     "engines": [
+      "eb10",
+      "eb16",
+      "tivct16",
+      "tdci15",
+      "tdci20"
+     ]
+    }
+   ]
   },
   {
    "id": "ford_focus_4",
@@ -445,6 +576,15 @@
      "id": "eb15",
      "name": "1.5 EcoBoost (150-182 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "st23",
+     "name": "2.3 EcoBoost ST (280 hp)",
+     "fuel": "gas",
+     "years": [
+      2019,
+      2025
+     ]
     },
     {
      "id": "ecoblue",
@@ -483,7 +623,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "ecoblue"
      ],
@@ -514,6 +654,23 @@
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [
@@ -546,6 +703,20 @@
      "id": "zetec",
      "name": "1.25/1.4/1.6 petrol",
      "fuel": "gas"
+    },
+    {
+     "id": "rocam13",
+     "name": "1.3 (60-70 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "st20",
+     "name": "2.0 ST (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2008
+     ]
     },
     {
      "id": "tdci14",
@@ -633,13 +804,38 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Fiesta",
+     "generation": "Mk6",
+     "years": [
+      2002,
+      2008
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Fusion",
+     "generation": "1st gen (EU)",
+     "years": [
+      2002,
+      2012
+     ],
+     "engines": [
+      "zetec",
+      "rocam13",
+      "tdci14"
+     ]
+    }
+   ]
   },
   {
    "id": "ford_fiesta_7",
    "make": "Ford",
    "model": "Fiesta",
-   "generation": "Mk7 (incl. US Fiesta)",
+   "generation": "Mk7",
    "years": [
     2008,
     2017
@@ -804,7 +1000,7 @@
    "id": "ford_mondeo_4",
    "make": "Ford",
    "model": "Mondeo",
-   "generation": "Mk4 (incl. S-Max/Galaxy)",
+   "generation": "Mk4",
    "years": [
     2007,
     2015
@@ -825,11 +1021,38 @@
      "fuel": "gas"
     },
     {
+     "id": "eb16",
+     "name": "1.6 EcoBoost (160 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
      "id": "eb20",
      "name": "2.0 EcoBoost (203-240 hp)",
      "fuel": "gas",
      "years": [
       2010,
+      2015
+     ]
+    },
+    {
+     "id": "t25",
+     "name": "2.5 five-cylinder turbo (220 hp)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
+     "id": "tdci16",
+     "name": "1.6 TDCi (115 hp)",
+     "fuel": "diesel",
+     "years": [
+      2011,
       2015
      ]
     },
@@ -908,7 +1131,9 @@
      "id": "timing_belt_due",
      "title": "Timing belt replacement due",
      "engines": [
-      "duratec",
+      "t25",
+      "eb16",
+      "tdci16",
       "tdci18",
       "tdci20"
      ],
@@ -939,6 +1164,44 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_service"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
+     "id": "timing_belt_some",
+     "title": "Timing belt replacement due (only the 1.6; the 2.0 and 2.3 have a chain)",
+     "engines": [
+      "duratec"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
     }
    ],
    "buying_tips": [],
@@ -947,13 +1210,51 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Mondeo",
+     "generation": "Mk4",
+     "years": [
+      2007,
+      2015
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "S-Max",
+     "generation": "1st gen",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Galaxy",
+     "generation": "3rd gen",
+     "years": [
+      2006,
+      2015
+     ],
+     "engines": [
+      "duratec",
+      "eb16",
+      "eb20",
+      "tdci16",
+      "tdci18",
+      "tdci20"
+     ]
+    }
+   ]
   },
   {
    "id": "ford_mondeo_5",
    "make": "Ford",
-   "model": "Mondeo / Fusion",
-   "generation": "Mk5 (US: Fusion 2013-2020)",
+   "model": "Mondeo",
+   "generation": "Mk5",
    "years": [
     2013,
     2022
@@ -969,6 +1270,15 @@
    ],
    "engines": [
     {
+     "id": "eb10",
+     "name": "1.0 EcoBoost (125 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
      "id": "eb15",
      "name": "1.5/1.6 EcoBoost (150-180 hp)",
      "fuel": "gas"
@@ -982,6 +1292,11 @@
      "id": "gas25",
      "name": "2.5 (US, 175 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "tdci15",
+     "name": "1.5/1.6 TDCi (115-120 hp)",
+     "fuel": "diesel"
     },
     {
      "id": "tdci20",
@@ -1022,23 +1337,27 @@
     },
     {
      "id": "fusion_shifter",
-     "title": "Rotary gear shifter / shift-to-park recall",
+     "title": "Gear shift cable recall (US): it can roll away although the lever says Park",
      "engines": [
       "all"
      ],
      "frequency": "occasional",
-     "severity": "major",
+     "severity": "critical",
      "symptoms": [
-      "Car rolls when \"in Park\""
+      "The lever says Park but the gearbox isn't in Park"
      ],
      "what_to_check": [
-      "Ask if the recall was done"
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
      ],
+     "complaint_group": "transmission",
      "years": [
-      2016,
-      2020
+      2013,
+      2016
      ],
-     "complaint_group": "transmission"
+     "cars": [
+      "Fusion"
+     ]
     },
     {
      "id": "egr_dpf",
@@ -1061,7 +1380,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdci20"
      ],
@@ -1080,7 +1399,10 @@
      "id": "fusion_6f35",
      "title": "6-speed automatic harsh shifts",
      "engines": [
-      "all"
+      "eb15",
+      "eb20",
+      "gas25",
+      "tdci20"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -1091,7 +1413,98 @@
       "Test drive"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_service"
+     "repair_cost_id": "transmission_service",
+     "cars": [
+      "Fusion"
+     ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2013,
+      2017
+     ],
+     "cars": [
+      "Mondeo"
+     ]
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "eb15",
+      "tdci15",
+      "tdci20"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "tdci20"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt",
+     "years": [
+      2018,
+      2022
+     ]
+    },
+    {
+     "id": "ecoboost10_coolant",
+     "title": "Coolant loss and overheating (1.0 EcoBoost); later engines: oil-bath timing belt wear",
+     "engines": [
+      "eb10"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Overheating warning",
+      "Low oil pressure warning (belt debris)"
+     ],
+     "what_to_check": [
+      "Check the coolant level and for leaks",
+      "Ask for coolant hose / belt replacement records"
+     ],
+     "years": [
+      2014,
+      2018
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "head_gasket"
     }
    ],
    "buying_tips": [],
@@ -1106,13 +1519,48 @@
      "2FM",
      "1FD"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Mondeo",
+     "generation": "Mk5",
+     "years": [
+      2013,
+      2022
+     ],
+     "engines": [
+      "eb10",
+      "eb15",
+      "eb20",
+      "tdci15",
+      "tdci20",
+      "hybrid"
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Fusion",
+     "generation": "2nd gen (US)",
+     "years": [
+      2013,
+      2020
+     ],
+     "engines": [
+      "eb15",
+      "eb20",
+      "gas25",
+      "hybrid"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "ford_kuga_2",
    "make": "Ford",
-   "model": "Kuga / Escape",
-   "generation": "Mk2 (US: Escape 2013-2019)",
+   "model": "Kuga",
+   "generation": "Mk2",
    "years": [
     2012,
     2019
@@ -1225,6 +1673,48 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_repair"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "eb15",
+      "tdci20"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "escape_shifter",
+     "title": "Gear shift cable recall (US): it can roll away although the lever says Park",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "The lever says Park but the gearbox isn't in Park"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "transmission",
+     "years": [
+      2013,
+      2019
+     ],
+     "cars": [
+      "Escape"
+     ]
     }
    ],
    "buying_tips": [],
@@ -1239,7 +1729,37 @@
      "2FM",
      "1FD"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Kuga",
+     "generation": "Mk2",
+     "years": [
+      2012,
+      2019
+     ],
+     "engines": [
+      "eb15",
+      "tdci20"
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Escape",
+     "generation": "3rd gen",
+     "years": [
+      2012,
+      2019
+     ],
+     "engines": [
+      "eb15",
+      "eb20",
+      "gas25"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "ford_transit_custom",
@@ -1337,7 +1857,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "ecoblue"
      ],
@@ -1379,7 +1899,27 @@
      "WF0",
      "WF1"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Transit Custom",
+     "generation": "1st gen",
+     "years": [
+      2012,
+      2023
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Tourneo Custom",
+     "generation": "1st gen",
+     "years": [
+      2012,
+      2023
+     ]
+    }
+   ]
   },
   {
    "id": "ford_f150_12",
@@ -1400,6 +1940,15 @@
     {
      "id": "v8_54",
      "name": "5.4 V8 (310 hp)",
+     "fuel": "gas",
+     "years": [
+      2009,
+      2010
+     ]
+    },
+    {
+     "id": "v8_46",
+     "name": "4.6 V8 (248-292 hp)",
      "fuel": "gas",
      "years": [
       2009,
@@ -1517,6 +2066,27 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "exhaust_leak"
+    },
+    {
+     "id": "f150_downshift",
+     "title": "Gearbox recall: it can drop into first gear at speed",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "A sudden hard slow-down while driving"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "transmission",
+     "years": [
+      2011,
+      2014
+     ]
     }
    ],
    "buying_tips": [],
@@ -1535,7 +2105,7 @@
    "id": "ford_f150_13",
    "make": "Ford",
    "model": "F-150",
-   "generation": "13th gen (aluminium body)",
+   "generation": "13th gen",
    "years": [
     2015,
     2020
@@ -1586,7 +2156,6 @@
      "id": "eb_cam_phaser",
      "title": "Cam phaser rattle at cold start (EcoBoost)",
      "engines": [
-      "eb27",
       "eb35"
      ],
      "frequency": "common",
@@ -1784,10 +2353,11 @@
    "generation": "E81/E87/E88",
    "years": [
     2004,
-    2011
+    2013
    ],
    "markets": [
-    "eu"
+    "eu",
+    "us"
    ],
    "body": [
     "hatchback",
@@ -1801,12 +2371,21 @@
      "fuel": "gas"
     },
     {
+     "id": "n52",
+     "name": "125i/128i/130i/135i six-cylinder (218-326 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2013
+     ]
+    },
+    {
      "id": "n47",
      "name": "118d/120d/123d (N47)",
      "fuel": "diesel",
      "years": [
       2007,
-      2011
+      2013
      ]
     },
     {
@@ -1923,6 +2502,23 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
@@ -1936,7 +2532,27 @@
      "5UX",
      "5YM"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "BMW",
+     "model": "1 Series",
+     "generation": "E81/E87",
+     "years": [
+      2004,
+      2011
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "1 Series",
+     "generation": "E82/E88 coupé, cabrio",
+     "years": [
+      2007,
+      2013
+     ]
+    }
+   ]
   },
   {
    "id": "bmw_1_f20",
@@ -1978,6 +2594,15 @@
      "fuel": "gas"
     },
     {
+     "id": "n55",
+     "name": "M135i/M140i six-cylinder (320-340 hp)",
+     "fuel": "gas",
+     "years": [
+      2012,
+      2019
+     ]
+    },
+    {
      "id": "n47",
      "name": "116d-125d (N47, to 2015)",
      "fuel": "diesel",
@@ -2007,7 +2632,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -2039,7 +2664,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -2101,6 +2726,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2017
+     ]
     }
    ],
    "buying_tips": [],
@@ -2136,7 +2782,7 @@
    "engines": [
     {
      "id": "n46",
-     "name": "318i/320i (N43/N46)",
+     "name": "316i/318i/320i (N43/N45/N46)",
      "fuel": "gas"
     },
     {
@@ -2151,7 +2797,7 @@
     },
     {
      "id": "n47",
-     "name": "318d/320d (N47, 2007+)",
+     "name": "316d/318d/320d (N47, 2007+)",
      "fuel": "diesel",
      "years": [
       2007,
@@ -2160,7 +2806,7 @@
     },
     {
      "id": "m47",
-     "name": "320d (M47, to 2007)",
+     "name": "318d/320d (M47, to 2007)",
      "fuel": "diesel",
      "years": [
       2005,
@@ -2314,6 +2960,23 @@
      ],
      "complaint_group": "tires_wheels",
      "repair_cost_id": "tires_set"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
@@ -2382,6 +3045,15 @@
      "fuel": "gas"
     },
     {
+     "id": "b38",
+     "name": "318i (B38 3-cyl, 136 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
      "id": "n47",
      "name": "316d-320d (N47, to 2015)",
      "fuel": "diesel",
@@ -2425,7 +3097,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -2457,7 +3129,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -2543,6 +3215,48 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "transmission_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2017
+     ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n47",
+      "b47",
+      "n57"
+     ]
     }
    ],
    "buying_tips": [
@@ -2630,7 +3344,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47",
       "b57"
@@ -2699,6 +3413,29 @@
      "fuel": "gas"
     },
     {
+     "id": "v8",
+     "name": "540i/545i/550i V8",
+     "fuel": "gas"
+    },
+    {
+     "id": "m54",
+     "name": "520i/525i/530i (M54, to 2005)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2005
+     ]
+    },
+    {
+     "id": "n46",
+     "name": "520i (N43/N46 four, 2007+)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
      "id": "m57",
      "name": "525d/530d/535d (M57)",
      "fuel": "diesel"
@@ -2720,11 +3457,6 @@
       2003,
       2007
      ]
-    },
-    {
-     "id": "v8",
-     "name": "540i/545i/550i V8",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -2866,6 +3598,45 @@
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2003,
+      2006
+     ]
+    },
+    {
+     "id": "n62_seals",
+     "title": "Worn valve seals (blue smoke) and oil leak at the alternator bracket (N62 V8)",
+     "engines": [
+      "v8"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Blue smoke when you pull away after idling"
+     ],
+     "what_to_check": [
+      "Let it idle ten minutes, then watch the exhaust as it pulls away",
+      "Ask how much oil it uses"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
     }
    ],
    "buying_tips": [],
@@ -2908,6 +3679,20 @@
      "fuel": "gas"
     },
     {
+     "id": "n63",
+     "name": "550i V8 (N63)",
+     "fuel": "gas"
+    },
+    {
+     "id": "n52",
+     "name": "523i/528i/530i six (N52/N53, to 2011)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2011
+     ]
+    },
+    {
      "id": "n47",
      "name": "518d/520d (N47, to 2014)",
      "fuel": "diesel",
@@ -2929,11 +3714,6 @@
      "id": "n57",
      "name": "525d/530d/535d (N57)",
      "fuel": "diesel"
-    },
-    {
-     "id": "n63",
-     "name": "550i V8 (N63)",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -2947,7 +3727,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -2979,7 +3759,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -3061,6 +3841,48 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2013,
+      2017
+     ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n47",
+      "b47",
+      "n57"
+     ]
     }
    ],
    "buying_tips": [],
@@ -3139,7 +3961,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47",
       "b57"
@@ -3212,6 +4034,15 @@
      "fuel": "gas"
     },
     {
+     "id": "n52",
+     "name": "25i/28i six (N52, to 2011)",
+     "fuel": "gas",
+     "years": [
+      2009,
+      2011
+     ]
+    },
+    {
      "id": "n47",
      "name": "16d-25d (N47)",
      "fuel": "diesel"
@@ -3259,7 +4090,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -3320,6 +4151,23 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [],
@@ -3337,7 +4185,7 @@
    "id": "bmw_x1_f48",
    "make": "BMW",
    "model": "X1",
-   "generation": "F48 (incl. 2 Series Active Tourer)",
+   "generation": "F48",
    "years": [
     2015,
     2022
@@ -3374,6 +4222,15 @@
       2019,
       2022
      ]
+    },
+    {
+     "id": "phev225",
+     "name": "225xe plug-in hybrid (224 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2015,
+      2021
+     ]
     }
    ],
    "strengths": [
@@ -3401,7 +4258,9 @@
      "id": "f48_dct",
      "title": "7-speed dual-clutch (DCT) jerky at low speed",
      "engines": [
-      "all"
+      "b38",
+      "b48",
+      "b47"
      ],
      "frequency": "occasional",
      "severity": "minor",
@@ -3416,7 +4275,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47"
      ],
@@ -3450,6 +4309,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "oil_leak_minor"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2014,
+      2017
+     ]
     }
    ],
    "buying_tips": [],
@@ -3461,7 +4341,54 @@
      "5UX",
      "5YM"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "BMW",
+     "model": "X1",
+     "generation": "F48",
+     "years": [
+      2015,
+      2022
+     ],
+     "engines": [
+      "b38",
+      "b48",
+      "b47",
+      "phev"
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "2 Series Active Tourer",
+     "generation": "F45",
+     "years": [
+      2014,
+      2021
+     ],
+     "engines": [
+      "b38",
+      "b48",
+      "b47",
+      "phev225"
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "2 Series Gran Tourer",
+     "generation": "F46",
+     "years": [
+      2015,
+      2021
+     ],
+     "engines": [
+      "b38",
+      "b48",
+      "b47"
+     ]
+    }
+   ]
   },
   {
    "id": "bmw_x3_e83",
@@ -3484,6 +4411,15 @@
      "id": "n52",
      "name": "2.5i/3.0i/3.0si (M54/N52)",
      "fuel": "gas"
+    },
+    {
+     "id": "n46",
+     "name": "2.0i (N46, 150 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2010
+     ]
     },
     {
      "id": "m47",
@@ -3576,6 +4512,27 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "control_arm_bushings"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2005,
+      2010
+     ]
     }
    ],
    "buying_tips": [],
@@ -3668,7 +4625,7 @@
      "engines": [
       "n47"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "critical",
      "symptoms": [
       "Rattle/whine from the back of the engine, especially at idle"
@@ -3700,7 +4657,7 @@
      ],
      "years": [
       2011,
-      2016
+      2015
      ],
      "complaint_group": "engine",
      "repair_cost_id": "timing_chain"
@@ -3747,6 +4704,48 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2016,
+      2017
+     ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n47",
+      "b47",
+      "n57"
+     ]
     }
    ],
    "buying_tips": [],
@@ -3826,7 +4825,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "b47",
       "b57"
@@ -3910,14 +4909,28 @@
      ]
     },
     {
+     "id": "n63",
+     "name": "xDrive50i V8 (N63)",
+     "fuel": "gas"
+    },
+    {
+     "id": "n62",
+     "name": "4.8i V8 (N62, 355 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2010
+     ]
+    },
+    {
      "id": "m57",
      "name": "3.0d/xDrive30d (M57/N57)",
      "fuel": "diesel"
     },
     {
-     "id": "n63",
-     "name": "xDrive50i V8 (N63)",
-     "fuel": "gas"
+     "id": "m57s",
+     "name": "35d/40d/M50d (M57/N57, 286-381 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -4015,6 +5028,41 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "n62_seals",
+     "title": "Worn valve seals (blue smoke) and oil leak at the alternator bracket (N62 V8)",
+     "engines": [
+      "n62"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Blue smoke when you pull away after idling"
+     ],
+     "what_to_check": [
+      "Let it idle ten minutes, then watch the exhaust as it pulls away",
+      "Ask how much oil it uses"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair"
     }
    ],
    "buying_tips": [],
@@ -4133,7 +5181,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "n57"
      ],
@@ -4147,6 +5195,46 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2013,
+      2017
+     ]
+    },
+    {
+     "id": "bmw_egr_recall",
+     "title": "EGR cooler recall (diesel): leaking coolant can cause a fire",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Coolant level drops",
+      "Smoke or a smell of coolant"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Check the coolant level"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "egr_valve",
+     "engines": [
+      "n57"
+     ]
     }
    ],
    "buying_tips": [],
@@ -4164,7 +5252,7 @@
    "id": "mb_a_w169",
    "make": "Mercedes-Benz",
    "model": "A-Class",
-   "generation": "W169 (incl. B-Class W245)",
+   "generation": "W169",
    "years": [
     2004,
     2012
@@ -4179,17 +5267,17 @@
    "engines": [
     {
      "id": "m266",
-     "name": "A150-A200 petrol",
+     "name": "150/170/200 petrol (95-193 hp)",
      "fuel": "gas"
     },
     {
      "id": "om640",
-     "name": "A160-A200 CDI",
+     "name": "160/180/200 CDI (82-140 hp)",
      "fuel": "diesel"
     }
    ],
    "strengths": [
-    "Tall, practical, safe"
+    "Tall and practical"
    ],
    "problems": [
     {
@@ -4256,13 +5344,34 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "A-Class",
+     "generation": "W169",
+     "years": [
+      2004,
+      2012
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "B-Class",
+     "generation": "W245",
+     "years": [
+      2005,
+      2011
+     ]
+    }
+   ]
   },
   {
    "id": "mb_a_w176",
    "make": "Mercedes-Benz",
    "model": "A-Class",
-   "generation": "W176 (incl. B W246, CLA, GLA)",
+   "generation": "W176",
    "years": [
     2012,
     2019
@@ -4280,17 +5389,17 @@
    "engines": [
     {
      "id": "m270",
-     "name": "A180-A250 petrol (M270 1.6/2.0)",
+     "name": "160-250 petrol (1.6/2.0)",
      "fuel": "gas"
     },
     {
      "id": "om607",
-     "name": "A180d/B180d (1.5 dCi, Renault)",
+     "name": "160-180 CDI / d (1.5, Renault)",
      "fuel": "diesel"
     },
     {
      "id": "om651",
-     "name": "A200d/A220d (2.1/2.2 CDI)",
+     "name": "200-220 CDI / d (2.1)",
      "fuel": "diesel"
     }
    ],
@@ -4383,7 +5492,68 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "A-Class",
+     "generation": "W176",
+     "years": [
+      2012,
+      2018
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "B-Class",
+     "generation": "W246",
+     "years": [
+      2011,
+      2018
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "CLA",
+     "generation": "C117",
+     "years": [
+      2013,
+      2019
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLA",
+     "generation": "X156",
+     "years": [
+      2013,
+      2019
+     ]
+    },
+    {
+     "make": "Infiniti",
+     "model": "Q30",
+     "generation": "H15",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "make": "Infiniti",
+     "model": "QX30",
+     "generation": "H15",
+     "years": [
+      2016,
+      2019
+     ],
+     "engines": [
+      "m270",
+      "om651"
+     ]
+    }
+   ]
   },
   {
    "id": "mb_c_w203",
@@ -4410,14 +5580,28 @@
      "fuel": "gas"
     },
     {
+     "id": "v6",
+     "name": "C240-C350 V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "m111",
+     "name": "C180/C200 (M111, to 2002)",
+     "fuel": "gas",
+     "years": [
+      2000,
+      2002
+     ]
+    },
+    {
      "id": "om646",
      "name": "C200/C220 CDI",
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "C240-C350 V6",
-     "fuel": "gas"
+     "id": "cdi30",
+     "name": "C270/C320 CDI (170-224 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -4492,6 +5676,48 @@
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2004,
+      2007
+     ]
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2005,
+      2007
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [],
@@ -4567,7 +5793,7 @@
      ],
      "what_to_check": [
       "Listen at a cold start",
-      "Ask for chain kit"
+      "Ask for proof that the chain kit was replaced"
      ],
      "years": [
       2007,
@@ -4649,6 +5875,82 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2007,
+      2008
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
+    },
+    {
+     "id": "mb_rear_subframe",
+     "title": "Rear subframe can rust through from the inside",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2010,
+      2014
+     ],
+     "symptoms": [
+      "Knocks or loose handling at the back"
+     ],
+     "what_to_check": [
+      "Have a mechanic look at the rear subframe on a lift",
+      "In the US, ask a dealer about the longer warranty for this part"
+     ],
+     "complaint_group": "structure"
+    },
+    {
+     "id": "w204_steering_lock",
+     "title": "Electronic steering lock fails: the car won't start",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "The key goes in, but nothing happens"
+     ],
+     "what_to_check": [
+      "Start it several times, also after a break",
+      "Ask if the steering lock was replaced"
+     ],
+     "complaint_group": "electrical"
     }
    ],
    "buying_tips": [],
@@ -4687,7 +5989,12 @@
    "engines": [
     {
      "id": "m274",
-     "name": "C180-C300 petrol (M274/M264)",
+     "name": "C160-C300 petrol (M274/M264)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "C400/C43 V6 (333-390 hp)",
      "fuel": "gas"
     },
     {
@@ -4701,11 +6008,20 @@
     },
     {
      "id": "om654",
-     "name": "C200d/C220d (OM654, 2018+)",
+     "name": "C180d-C300d (OM654, 2018+)",
      "fuel": "diesel",
      "years": [
       2018,
       2021
+     ]
+    },
+    {
+     "id": "om626",
+     "name": "C180d/C200d 1.6 (OM626, 116-136 hp)",
+     "fuel": "diesel",
+     "years": [
+      2014,
+      2018
      ]
     },
     {
@@ -4765,7 +6081,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22",
       "om654"
@@ -4832,6 +6148,16 @@
    ],
    "engines": [
     {
+     "id": "v6",
+     "name": "E200K-E350 petrol",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "E500/E550 V8 (306-388 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "om646",
      "name": "E200/E220 CDI",
      "fuel": "diesel"
@@ -4842,9 +6168,13 @@
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "E200K-E350 petrol",
-     "fuel": "gas"
+     "id": "cdi6",
+     "name": "E270/E280/E320 CDI (OM647/OM648, to 2005)",
+     "fuel": "diesel",
+     "years": [
+      2002,
+      2005
+     ]
     }
    ],
    "strengths": [
@@ -4923,6 +6253,28 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6",
+      "v8"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2005,
+      2008
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [],
@@ -4960,16 +6312,6 @@
    ],
    "engines": [
     {
-     "id": "cdi22",
-     "name": "E200-E250 CDI (OM651)",
-     "fuel": "diesel"
-    },
-    {
-     "id": "cdi30",
-     "name": "E300/E350 CDI V6 (OM642)",
-     "fuel": "diesel"
-    },
-    {
      "id": "m274",
      "name": "E200/E250 petrol",
      "fuel": "gas",
@@ -4982,6 +6324,30 @@
      "id": "v6",
      "name": "E350 V6 petrol",
      "fuel": "gas"
+    },
+    {
+     "id": "m271",
+     "name": "E200/E250 CGI (M271, to 2013)",
+     "fuel": "gas",
+     "years": [
+      2009,
+      2013
+     ]
+    },
+    {
+     "id": "v8",
+     "name": "E500/E550 V8 (388-408 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "cdi22",
+     "name": "E200-E250 CDI (OM651)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "cdi30",
+     "name": "E300/E350 CDI V6 (OM642)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -5017,7 +6383,7 @@
      "engines": [
       "cdi30"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Oil in the engine valley, burning smell"
@@ -5061,6 +6427,48 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2010,
+      2016
+     ]
+    },
+    {
+     "id": "mb_rear_subframe",
+     "title": "Rear subframe can rust through from the inside",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2010,
+      2016
+     ],
+     "symptoms": [
+      "Knocks or loose handling at the back"
+     ],
+     "what_to_check": [
+      "Have a mechanic look at the rear subframe on a lift",
+      "In the US, ask a dealer about the longer warranty for this part"
+     ],
+     "complaint_group": "structure"
     }
    ],
    "buying_tips": [],
@@ -5101,6 +6509,11 @@
      "fuel": "gas"
     },
     {
+     "id": "v6",
+     "name": "E400/E450 six-cylinder petrol (333-367 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "om654",
      "name": "E200d/E220d (OM654)",
      "fuel": "diesel"
@@ -5109,6 +6522,15 @@
      "id": "om656",
      "name": "E350d/E400d (OM656)",
      "fuel": "diesel"
+    },
+    {
+     "id": "om642",
+     "name": "E350d V6 (OM642, to 2018)",
+     "fuel": "diesel",
+     "years": [
+      2016,
+      2018
+     ]
     },
     {
      "id": "phev",
@@ -5123,7 +6545,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "om654",
       "om656"
@@ -5192,7 +6614,7 @@
    "id": "mb_ml_w164",
    "make": "Mercedes-Benz",
    "model": "M-Class",
-   "generation": "W164 (incl. GL X164)",
+   "generation": "W164",
    "years": [
     2005,
     2011
@@ -5207,17 +6629,17 @@
    "engines": [
     {
      "id": "cdi30",
-     "name": "ML280/ML320/ML350 CDI (OM642)",
+     "name": "280/320/350 CDI V6",
      "fuel": "diesel"
     },
     {
      "id": "v6",
-     "name": "ML350 V6 petrol",
+     "name": "350 V6 petrol",
      "fuel": "gas"
     },
     {
      "id": "v8",
-     "name": "ML500 V8",
+     "name": "450/500/550 V8",
      "fuel": "gas"
     }
    ],
@@ -5292,6 +6714,28 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "m272_balance_shaft",
+     "title": "Worn balance shaft gear (V6/V8 petrol M272/M273, about 2004-2008)",
+     "engines": [
+      "v6",
+      "v8"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "years": [
+      2005,
+      2008
+     ],
+     "symptoms": [
+      "Engine light",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask for proof of the balance shaft repair, or have a mechanic read the codes and check the engine number"
+     ],
+     "complaint_group": "engine"
     }
    ],
    "buying_tips": [],
@@ -5306,12 +6750,37 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "M-Class",
+     "generation": "W164",
+     "years": [
+      2005,
+      2011
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GL",
+     "generation": "X164",
+     "years": [
+      2006,
+      2012
+     ],
+     "engines": [
+      "cdi30",
+      "v8"
+     ]
+    }
+   ]
   },
   {
    "id": "mb_ml_w166",
    "make": "Mercedes-Benz",
-   "model": "M-Class / GLE",
+   "model": "M-Class",
    "generation": "W166",
    "years": [
     2011,
@@ -5327,17 +6796,17 @@
    "engines": [
     {
      "id": "cdi22",
-     "name": "ML250 BlueTEC (OM651)",
+     "name": "250 BlueTEC / 250 d (2.1)",
      "fuel": "diesel"
     },
     {
      "id": "cdi30",
-     "name": "ML350 BlueTEC (OM642)",
+     "name": "350 BlueTEC / 350 d V6",
      "fuel": "diesel"
     },
     {
      "id": "v6",
-     "name": "ML350 / GLE400 petrol",
+     "name": "350/400 V6 petrol",
      "fuel": "gas"
     }
    ],
@@ -5374,7 +6843,7 @@
      "engines": [
       "cdi30"
      ],
-     "frequency": "common",
+     "frequency": "occasional",
      "severity": "major",
      "symptoms": [
       "Oil in the engine valley, burning smell"
@@ -5387,7 +6856,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22",
       "cdi30"
@@ -5433,7 +6902,37 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "M-Class",
+     "generation": "W166",
+     "years": [
+      2011,
+      2015
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE",
+     "generation": "W166",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE Coupe",
+     "generation": "C292",
+     "years": [
+      2015,
+      2019
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mb_glc_x253",
@@ -5463,6 +6962,15 @@
      "fuel": "diesel"
     },
     {
+     "id": "om642",
+     "name": "GLC 350d V6 (258 hp)",
+     "fuel": "diesel",
+     "years": [
+      2016,
+      2018
+     ]
+    },
+    {
      "id": "phev",
      "name": "GLC 300e/350e plug-in",
      "fuel": "hybrid"
@@ -5474,7 +6982,7 @@
    "problems": [
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22"
      ],
@@ -5542,13 +7050,34 @@
      "55S",
      "WDF"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC",
+     "generation": "X253",
+     "years": [
+      2015,
+      2022
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC Coupe",
+     "generation": "C253",
+     "years": [
+      2016,
+      2022
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "mb_sprinter_906",
    "make": "Mercedes-Benz",
    "model": "Sprinter",
-   "generation": "W906 (incl. VW Crafter 2006-2016)",
+   "generation": "W906",
    "years": [
     2006,
     2018
@@ -5653,7 +7182,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "cdi22",
       "cdi30"
@@ -5668,6 +7197,23 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
@@ -5691,7 +7237,7 @@
    "id": "fiat_500",
    "make": "Fiat",
    "model": "500",
-   "generation": "312 (incl. 500C)",
+   "generation": "312",
    "years": [
     2007,
     2024
@@ -5719,6 +7265,15 @@
      "id": "fire14",
      "name": "1.4 16v / Abarth 1.4 T-Jet",
      "fuel": "gas"
+    },
+    {
+     "id": "fire10",
+     "name": "1.0 mild hybrid (70 hp)",
+     "fuel": "gas",
+     "years": [
+      2020,
+      2024
+     ]
     },
     {
      "id": "mj13",
@@ -5763,7 +7318,12 @@
       "Test drive the automatic, select every gear"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "clutch"
+     "repair_cost_id": "clutch",
+     "cars": [
+      "500",
+      "500C",
+      "Ypsilon"
+     ]
     },
     {
      "id": "timing_belt_due",
@@ -5841,13 +7401,98 @@
      "ZFA",
      "ZFB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "500",
+     "generation": "312",
+     "years": [
+      2007,
+      2024
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "500C",
+     "generation": "312",
+     "years": [
+      2009,
+      2024
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Ka",
+     "generation": "Mk2",
+     "years": [
+      2008,
+      2016
+     ],
+     "engines": [
+      "fire12",
+      "mj13"
+     ]
+    },
+    {
+     "make": "Lancia",
+     "model": "Ypsilon",
+     "generation": "846",
+     "years": [
+      2011,
+      2024
+     ],
+     "engines": [
+      "fire12",
+      "twinair",
+      "fire10",
+      "mj13"
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "500",
+     "generation": "312",
+     "years": [
+      2008,
+      2024
+     ],
+     "engines": [
+      "fire14"
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "595",
+     "generation": "312",
+     "years": [
+      2012,
+      2024
+     ],
+     "engines": [
+      "fire14"
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "695",
+     "generation": "312",
+     "years": [
+      2010,
+      2024
+     ],
+     "engines": [
+      "fire14"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "fiat_punto",
    "make": "Fiat",
    "model": "Punto",
-   "generation": "Grande Punto / Punto Evo / Punto (199)",
+   "generation": "199",
    "years": [
     2005,
     2018
@@ -5981,13 +7626,54 @@
      "ZFA",
      "ZFB"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "Punto",
+     "generation": "199",
+     "years": [
+      2005,
+      2018
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "Grande Punto",
+     "generation": "199",
+     "years": [
+      2005,
+      2009
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "Punto Evo",
+     "generation": "199",
+     "years": [
+      2009,
+      2012
+     ]
+    },
+    {
+     "make": "Abarth",
+     "model": "Punto",
+     "generation": "199",
+     "years": [
+      2008,
+      2015
+     ],
+     "engines": [
+      "tjet"
+     ]
+    }
+   ]
   },
   {
    "id": "fiat_panda",
    "make": "Fiat",
    "model": "Panda",
-   "generation": "169 and 312/319",
+   "generation": "169 / 312 / 319",
    "years": [
     2003,
     2026
@@ -6000,14 +7686,23 @@
    ],
    "engines": [
     {
+     "id": "twinair",
+     "name": "0.9 TwinAir",
+     "fuel": "gas"
+    },
+    {
      "id": "fire12",
      "name": "1.1/1.2 8v (54-69 hp)",
      "fuel": "gas"
     },
     {
-     "id": "twinair",
-     "name": "0.9 TwinAir",
-     "fuel": "gas"
+     "id": "fire14",
+     "name": "1.4 16v 100HP (100 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2010
+     ]
     },
     {
      "id": "mj13",
@@ -6125,17 +7820,35 @@
    ],
    "engines": [
     {
+     "id": "fire10",
+     "name": "1.0 (100 hp)",
+     "fuel": "gas",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "id": "hyb15",
+     "name": "1.5 hybrid (130 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
      "id": "fire14",
      "name": "1.4 16v / 1.4 T-Jet",
      "fuel": "gas"
     },
     {
-     "id": "fire10",
-     "name": "1.0 / 1.5 hybrid",
+     "id": "etorq16",
+     "name": "1.6 E.torQ (110 hp)",
      "fuel": "gas",
      "years": [
-      2020,
-      2026
+      2016,
+      2020
      ]
     },
     {
@@ -6214,7 +7927,7 @@
    "id": "volvo_xc60_1",
    "make": "Volvo",
    "model": "XC60",
-   "generation": "1st gen (incl. S60/V60 2010-2018)",
+   "generation": "1st gen",
    "years": [
     2008,
     2017
@@ -6255,7 +7968,7 @@
     }
    ],
    "strengths": [
-    "Very safe, comfortable",
+    "Comfortable",
     "Durable 5-cylinder diesel"
    ],
    "problems": [
@@ -6355,7 +8068,42 @@
      "YV4",
      "LYV"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volvo",
+     "model": "XC60",
+     "generation": "1st gen",
+     "years": [
+      2008,
+      2017
+     ],
+     "engines": [
+      "d5",
+      "d4vea",
+      "t5"
+     ]
+    },
+    {
+     "make": "Volvo",
+     "model": "S60",
+     "generation": "2nd gen",
+     "years": [
+      2010,
+      2018
+     ]
+    },
+    {
+     "make": "Volvo",
+     "model": "V60",
+     "generation": "1st gen",
+     "years": [
+      2010,
+      2018
+     ]
+    }
+   ]
   },
   {
    "id": "volvo_xc90_2",
@@ -6364,7 +8112,7 @@
    "generation": "2nd gen",
    "years": [
     2015,
-    2025
+    2026
    ],
    "markets": [
     "eu",
@@ -6391,7 +8139,7 @@
     }
    ],
    "strengths": [
-    "Very safe 7-seater",
+    "Seats seven",
     "Luxurious"
    ],
    "problems": [
@@ -6448,7 +8196,7 @@
     },
     {
      "id": "adblue",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "d5"
      ],
@@ -6471,7 +8219,8 @@
      "YV4",
      "LYV"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "volvo_v40",
@@ -6510,7 +8259,7 @@
     }
    ],
    "strengths": [
-    "Safe, comfortable"
+    "Comfortable"
    ],
    "problems": [
     {
@@ -6576,6 +8325,2876 @@
      "LYV"
     ]
    }
+  },
+  {
+   "id": "bmw_1_f40",
+   "make": "BMW",
+   "model": "1 Series",
+   "generation": "F40",
+   "years": [
+    2019,
+    2024
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "b38",
+     "name": "116i/118i 1.5 (109-140 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b48",
+     "name": "128ti/M135i 2.0 (265-306 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b47",
+     "name": "116d/118d/120d 1.5/2.0 (116-190 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Modern safety equipment"
+   ],
+   "problems": [
+    {
+     "id": "f48_dct",
+     "title": "7-speed dual-clutch (DCT) jerky at low speed",
+     "engines": [
+      "b38"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Jerky pull-away"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "b47"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "For lots of city driving, choose petrol over diesel"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_1_f70",
+   "make": "BMW",
+   "model": "1 Series",
+   "generation": "F70",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "b38",
+     "name": "116/120 1.5 (122-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b47",
+     "name": "118d/120d 2.0 (150-163 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "b48",
+     "name": "M135 xDrive 2.0 (300 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_5_g60",
+   "make": "BMW",
+   "model": "5 Series",
+   "generation": "G60/G61",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "b48",
+     "name": "520i 2.0 (208 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b47",
+     "name": "520d 2.0 (197 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "b58",
+     "name": "540i 3.0 (US, 375 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "phev",
+     "name": "530e/550e plug-in hybrid (299-489 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "i5 electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "BMW",
+     "model": "5 Series",
+     "generation": "G60/G61",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "i5",
+     "generation": "G60/G61",
+     "years": [
+      2023,
+      2026
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bmw_x1_u11",
+   "make": "BMW",
+   "model": "X1",
+   "generation": "U11",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "b38",
+     "name": "sDrive18i/20i 1.5 (136-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b48",
+     "name": "xDrive28i 2.0 (US, 241 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b47",
+     "name": "18d/20d 2.0 (150-163 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "25e/30e plug-in hybrid (245-326 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "iX1 electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "BMW",
+     "model": "X1",
+     "generation": "U11",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "BMW",
+     "model": "iX1",
+     "generation": "U11",
+     "years": [
+      2022,
+      2026
+     ],
+     "engines": [
+      "ev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bmw_x3_g45",
+   "make": "BMW",
+   "model": "X3",
+   "generation": "G45",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "b48",
+     "name": "20 xDrive 2.0 mild hybrid (208 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b47",
+     "name": "20d xDrive 2.0 mild hybrid (197 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "30e xDrive plug-in hybrid (299 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "b58",
+     "name": "M50 xDrive 3.0 (398 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_x5_g05",
+   "make": "BMW",
+   "model": "X5",
+   "generation": "G05",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "b58",
+     "name": "40i 3.0 (340-381 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b57",
+     "name": "30d/40d 3.0 (265-352 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "45e/50e plug-in hybrid (394-489 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "n63",
+     "name": "M50i/M60i 4.4 V8",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Strong 6-cyl diesels",
+    "Comfortable and fast"
+   ],
+   "problems": [
+    {
+     "id": "air_suspension_7p",
+     "title": "Air suspension leaks and compressor failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Car sits low after standing",
+      "Suspension warning"
+     ],
+     "what_to_check": [
+      "Check the ride height after the car stood overnight"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "b57"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_a_w177",
+   "make": "Mercedes-Benz",
+   "model": "A-Class",
+   "generation": "W177",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "m282",
+     "name": "160/180/200 1.3 (109-163 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "m260",
+     "name": "220/250 2.0 (190-224 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "om608",
+     "name": "180 d 1.5 (116 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "om654",
+     "name": "200 d/220 d 2.0 (150-190 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "250 e plug-in hybrid (218 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Premium feel",
+    "Lots of tech and driver assists"
+   ],
+   "problems": [
+    {
+     "id": "7gdct",
+     "title": "7G-DCT dual-clutch: jerky shifts, mechatronic",
+     "engines": [
+      "m282",
+      "om608",
+      "phev"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky low-speed shifts"
+     ],
+     "what_to_check": [
+      "Test drive in traffic"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "om608",
+      "om654"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "A-Class",
+     "generation": "W177",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "B-Class",
+     "generation": "W247",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "CLA",
+     "generation": "C118",
+     "years": [
+      2019,
+      2025
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLA",
+     "generation": "H247",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLB",
+     "generation": "X247",
+     "years": [
+      2019,
+      2026
+     ],
+     "engines": [
+      "m282",
+      "m260",
+      "om608",
+      "om654"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mb_c_w206",
+   "make": "Mercedes-Benz",
+   "model": "C-Class",
+   "generation": "W206",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "m254",
+     "name": "C 180/200/300 1.5/2.0 mild hybrid (170-258 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "om654",
+     "name": "C 200 d/220 d/300 d 2.0 mild hybrid (163-265 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "C 300 e/C 300 de plug-in hybrid (313 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable and solid",
+    "Lots of tech and driver assists"
+   ],
+   "problems": [
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "om654"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_e_w214",
+   "make": "Mercedes-Benz",
+   "model": "E-Class",
+   "generation": "W214",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "m254",
+     "name": "E 200 2.0 mild hybrid (204 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "om654",
+     "name": "E 220 d 2.0 mild hybrid (197 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "E 300 e/E 400 e plug-in hybrid (313-381 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "m256",
+     "name": "E 450 3.0 (381 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_glc_x254",
+   "make": "Mercedes-Benz",
+   "model": "GLC",
+   "generation": "X254",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "m254",
+     "name": "GLC 200/300 2.0 mild hybrid (204-258 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "om654",
+     "name": "GLC 220 d 2.0 mild hybrid (197 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "GLC 300 e/400 e/300 de plug-in hybrid (313-381 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC",
+     "generation": "X254",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLC Coupe",
+     "generation": "C254",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mb_gle_w167",
+   "make": "Mercedes-Benz",
+   "model": "GLE",
+   "generation": "W167",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "m256",
+     "name": "GLE 350/450 2.0/3.0 (258-381 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "om654",
+     "name": "GLE 300 d/400 d 2.0/2.9 (245-330 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "GLE 350 de/400 e plug-in hybrid (320-381 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable premium SUV"
+   ],
+   "problems": [
+    {
+     "id": "w166_airmatic",
+     "title": "Air suspension faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Sits low"
+     ],
+     "what_to_check": [
+      "Check ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "om654"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE",
+     "generation": "W167",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLE Coupe",
+     "generation": "C167",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mb_sprinter_vs30",
+   "make": "Mercedes-Benz",
+   "model": "Sprinter",
+   "generation": "VS30",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "van"
+   ],
+   "engines": [
+    {
+     "id": "om651",
+     "name": "2.1/2.0 CDI (114-190 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "om642",
+     "name": "3.0 V6 CDI (190 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ev",
+     "name": "eSprinter electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [
+    "Huge, versatile van",
+    "Durable diesels"
+   ],
+   "problems": [
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "om651",
+      "om642"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Many were work vans: check for overloading and high real mileage"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_kuga_3",
+   "make": "Ford",
+   "model": "Kuga",
+   "generation": "Mk3",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "eb15",
+     "name": "1.5 EcoBoost (120-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "eb20",
+     "name": "2.0 EcoBoost (US, 250 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ecoblue",
+     "name": "1.5/2.0 EcoBlue (120-190 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "hev",
+     "name": "2.5 hybrid (190 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "phev",
+     "name": "2.5 plug-in hybrid (225-243 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Hybrids are very economical"
+   ],
+   "problems": [
+    {
+     "id": "kuga_phev_recall",
+     "title": "Plug-in hybrid battery recalls (fire risk, 2020-2024 cars)",
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "Owners were told not to charge until the fix"
+     ],
+     "what_to_check": [
+      "Ask for proof the battery recall was done"
+     ],
+     "complaint_group": "hybrid_ev",
+     "repair_cost_id": "hybrid_battery",
+     "engines": [
+      "phev"
+     ],
+     "years": [
+      2020,
+      2024
+     ]
+    },
+    {
+     "id": "adblue",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "8f_shift",
+     "title": "10-speed automatic harsh or erratic shifts",
+     "engines": [
+      "eb20"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Harsh 2-3 shift, clunks"
+     ],
+     "what_to_check": [
+      "Test drive; ask for software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "id": "ford_15_injector",
+     "title": "Fuel injector recall (1.5 EcoBoost): fire risk",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Smell of fuel"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "fuel",
+     "engines": [
+      "eb15"
+     ],
+     "years": [
+      2020,
+      2023
+     ],
+     "cars": [
+      "Escape"
+     ]
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Kuga",
+     "generation": "Mk3",
+     "years": [
+      2019,
+      2026
+     ],
+     "engines": [
+      "eb15",
+      "ecoblue",
+      "hev",
+      "phev"
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Escape",
+     "generation": "4th gen",
+     "years": [
+      2020,
+      2025
+     ],
+     "engines": [
+      "eb15",
+      "eb20",
+      "hev",
+      "phev"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ford_explorer_6",
+   "make": "Ford",
+   "model": "Explorer",
+   "generation": "6th gen",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "eb23",
+     "name": "2.3 EcoBoost (300 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "eb30",
+     "name": "3.0 EcoBoost V6 (365-400 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "3.3 hybrid (318 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Roomy 3-row SUV",
+    "Strong engines"
+   ],
+   "problems": [
+    {
+     "id": "explorer_axle_bolt",
+     "title": "Rear axle bolt can break, so the car may roll in Park (recall)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Clunk from the rear when pulling away"
+     ],
+     "what_to_check": [
+      "Ask for proof the rear axle recall was done",
+      "Always use the parking brake"
+     ],
+     "complaint_group": "suspension",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2020,
+      2022
+     ]
+    },
+    {
+     "id": "10r80_shift",
+     "title": "10-speed automatic harsh or erratic shifts",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Harsh 2-3 shift, clunks"
+     ],
+     "what_to_check": [
+      "Test drive; ask for software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "id": "ford_27_valve",
+     "title": "Engine valve recall (2.7/3.0 EcoBoost)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Sudden loss of power",
+      "The engine won't restart"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "eb30"
+     ],
+     "years": [
+      2021,
+      2022
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Check both keys and all driver-assist features work"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_f150_14",
+   "make": "Ford",
+   "model": "F-150",
+   "generation": "14th gen",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "pickup"
+   ],
+   "engines": [
+    {
+     "id": "v6_27",
+     "name": "2.7 EcoBoost V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6_35",
+     "name": "3.5 EcoBoost V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8_50",
+     "name": "5.0 V8",
+     "fuel": "gas"
+    },
+    {
+     "id": "hev",
+     "name": "3.5 PowerBoost hybrid",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Tough and capable",
+    "Huge parts supply"
+   ],
+   "problems": [
+    {
+     "id": "10r80_shift",
+     "title": "10-speed automatic harsh or erratic shifts",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Harsh 2-3 shift, clunks"
+     ],
+     "what_to_check": [
+      "Test drive; ask for software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_service"
+    },
+    {
+     "id": "ford_27_valve",
+     "title": "Engine valve recall (2.7/3.0 EcoBoost)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Sudden loss of power",
+      "The engine won't restart"
+     ],
+     "what_to_check": [
+      "Ask for proof that the recall was done",
+      "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement",
+     "engines": [
+      "v6_27"
+     ],
+     "years": [
+      2021,
+      2022
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Check how hard it worked: clutch, suspension and rust"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_fiesta_8",
+   "make": "Ford",
+   "model": "Fiesta",
+   "generation": "Mk8",
+   "years": [
+    2017,
+    2023
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "eb10",
+     "name": "1.0 EcoBoost (95-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ti11",
+     "name": "1.1 Ti-VCT (70-85 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "st15",
+     "name": "1.5 EcoBoost ST (200 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdci15",
+     "name": "1.5 TDCi (85-120 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Great to drive",
+    "Cheap to run"
+   ],
+   "problems": [
+    {
+     "id": "ecoboost10_belts",
+     "title": "Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Low oil pressure warning (belt debris)"
+     ],
+     "what_to_check": [
+      "Ask a Ford dealer, with the VIN, whether the engine has a timing belt or a chain",
+      "Ask when the belts were changed and which oil was used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt",
+     "engines": [
+      "eb10"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "For the 1.0 EcoBoost, ask about the oil-bath timing belt condition and the oil used"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_transit_custom_2",
+   "make": "Ford",
+   "model": "Transit Custom",
+   "generation": "2nd gen",
+   "years": [
+    2023,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "van"
+   ],
+   "engines": [
+    {
+     "id": "ecoblue",
+     "name": "2.0 EcoBlue (110-170 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "2.5 plug-in hybrid (233 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "E-Transit Custom electric",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "Transit Custom",
+     "generation": "2nd gen",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Tourneo Custom",
+     "generation": "2nd gen",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volvo_xc60_2",
+   "make": "Volvo",
+   "model": "XC60",
+   "generation": "2nd gen",
+   "years": [
+    2017,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "t5",
+     "name": "T4/T5/B4/B5 2.0 petrol (190-250 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d4",
+     "name": "D4/D5/B4/B5 2.0 diesel (190-235 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "t8",
+     "name": "T6/T8 plug-in hybrid (340-455 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable"
+   ],
+   "problems": [
+    {
+     "id": "drive_e_oil",
+     "title": "High oil consumption (2.0 petrol, early cars)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair",
+     "engines": [
+      "t5"
+     ],
+     "years": [
+      2017,
+      2019
+     ]
+    },
+    {
+     "id": "xc90_sensus",
+     "title": "Infotainment (Sensus) freezes and electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, warnings"
+     ],
+     "what_to_check": [
+      "Test the screen and all functions"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "d4"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_cla_c178",
+   "make": "Mercedes-Benz",
+   "model": "CLA",
+   "generation": "C178",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "ev",
+     "name": "Electric (CLA 200/250+/350)",
+     "fuel": "ev"
+    },
+    {
+     "id": "m252",
+     "name": "1.5 mild hybrid (136-190 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "fiat_500_hybrid_2025",
+   "make": "Fiat",
+   "model": "500",
+   "generation": "Hybrid",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "fire10",
+     "name": "1.0 mild hybrid (65 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Fiat",
+     "model": "500",
+     "generation": "Hybrid",
+     "years": [
+      2025,
+      2026
+     ]
+    },
+    {
+     "make": "Fiat",
+     "model": "500C",
+     "generation": "Hybrid",
+     "years": [
+      2025,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ford_puma_2",
+   "make": "Ford",
+   "model": "Puma",
+   "generation": "2nd gen",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "eb10",
+     "name": "1.0 EcoBoost / mild hybrid (95-155 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "st15",
+     "name": "1.5 EcoBoost ST (200 hp)",
+     "fuel": "gas",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "id": "ev",
+     "name": "Puma Gen-E electric",
+     "fuel": "ev",
+     "years": [
+      2025,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Great to drive",
+    "Practical"
+   ],
+   "problems": [
+    {
+     "id": "ecoboost10_belts",
+     "title": "Belts running in oil wear (1.0 EcoBoost): the timing belt on early cars, the oil-pump belt on later ones",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Low oil pressure warning (belt debris)"
+     ],
+     "what_to_check": [
+      "Ask a Ford dealer, with the VIN, whether the engine has a timing belt or a chain",
+      "Ask when the belts were changed and which oil was used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt",
+     "engines": [
+      "eb10"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "For the 1.0 EcoBoost, ask about the oil-bath timing belt condition and the oil used"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_smax_galaxy_2",
+   "make": "Ford",
+   "model": "S-Max",
+   "generation": "2nd gen",
+   "years": [
+    2015,
+    2023
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "eb15",
+     "name": "1.5 EcoBoost (160 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
+    },
+    {
+     "id": "eb20",
+     "name": "2.0 EcoBoost (240 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2018
+     ]
+    },
+    {
+     "id": "tdci",
+     "name": "2.0 TDCi (120-210 hp)",
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2018
+     ]
+    },
+    {
+     "id": "ecoblue",
+     "name": "2.0 EcoBlue (150-240 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2023
+     ]
+    },
+    {
+     "id": "hev",
+     "name": "2.5 hybrid (190 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2021,
+      2023
+     ]
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Comfortable long-distance car"
+   ],
+   "problems": [
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdci",
+      "ecoblue"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "adblue",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning with a countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2015,
+      2017
+     ]
+    },
+    {
+     "id": "ecoblue_wet_belt",
+     "title": "Oil-bath timing belt and oil pump issues (2.0 EcoBlue)",
+     "engines": [
+      "ecoblue"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning"
+     ],
+     "what_to_check": [
+      "Ask about belt condition and oil used"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    }
+   ],
+   "buying_tips": [
+    "Family cars: check the interior and rear seats for heavy wear"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Ford",
+     "model": "S-Max",
+     "generation": "2nd gen",
+     "years": [
+      2015,
+      2023
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Galaxy",
+     "generation": "4th gen",
+     "years": [
+      2015,
+      2023
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volvo_s60_v60_3",
+   "make": "Volvo",
+   "model": "S60",
+   "generation": "3rd gen",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "t5",
+     "name": "T4/T5/B4/B5 2.0 petrol (190-250 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "d4",
+     "name": "D3/D4 2.0 diesel (150-190 hp)",
+     "fuel": "diesel",
+     "years": [
+      2018,
+      2020
+     ]
+    },
+    {
+     "id": "t8",
+     "name": "T6/T8 plug-in hybrid (340-455 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable"
+   ],
+   "problems": [
+    {
+     "id": "drive_e_oil",
+     "title": "High oil consumption (2.0 petrol, early cars)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Low-oil warning between services"
+     ],
+     "what_to_check": [
+      "Ask how much oil it uses",
+      "Check the dipstick"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "oil_consumption_repair",
+     "engines": [
+      "t5"
+     ],
+     "years": [
+      2018,
+      2019
+     ]
+    },
+    {
+     "id": "xc90_sensus",
+     "title": "Infotainment (Sensus) freezes and electrical glitches",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, warnings"
+     ],
+     "what_to_check": [
+      "Test the screen and all functions"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "d4"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volvo",
+     "model": "S60",
+     "generation": "3rd gen",
+     "years": [
+      2018,
+      2026
+     ],
+     "engines": [
+      "t5",
+      "t8"
+     ]
+    },
+    {
+     "make": "Volvo",
+     "model": "V60",
+     "generation": "2nd gen",
+     "years": [
+      2018,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mb_gl_x166",
+   "make": "Mercedes-Benz",
+   "model": "GL",
+   "generation": "X166",
+   "years": [
+    2012,
+    2019
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "v6d",
+     "name": "GL 350 d / GLS 350 d 3.0 V6 diesel",
+     "fuel": "diesel"
+    },
+    {
+     "id": "v6",
+     "name": "GL 400 / GLS 400 3.0 V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "GL 500 / GLS 500 4.7 V8",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Roomy 3-row SUV",
+    "Comfortable premium SUV"
+   ],
+   "problems": [
+    {
+     "id": "w166_airmatic",
+     "title": "Air suspension faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Sits low"
+     ],
+     "what_to_check": [
+      "Check ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "v6d"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Mercedes-Benz",
+     "model": "GL",
+     "generation": "X166",
+     "years": [
+      2012,
+      2016
+     ]
+    },
+    {
+     "make": "Mercedes-Benz",
+     "model": "GLS",
+     "generation": "X166",
+     "years": [
+      2016,
+      2019
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mb_gls_x167",
+   "make": "Mercedes-Benz",
+   "model": "GLS",
+   "generation": "X167",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "i6",
+     "name": "GLS 450 3.0 mild hybrid (367-381 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i6d",
+     "name": "GLS 350 d / 400 d 2.9 (286-330 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "v8",
+     "name": "GLS 580 4.0 V8 mild hybrid",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Roomy 3-row SUV",
+    "Capable and luxurious"
+   ],
+   "problems": [
+    {
+     "id": "w166_airmatic",
+     "title": "Air suspension faults",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Sits low"
+     ],
+     "what_to_check": [
+      "Check ride height"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "i6d"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_2at_u06",
+   "make": "BMW",
+   "model": "2 Series Active Tourer",
+   "generation": "U06",
+   "years": [
+    2022,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "b38",
+     "name": "216/218/220 1.5 (122-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "b47",
+     "name": "218d/220d 2.0 (150-163 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "225e/230e plug-in hybrid (245-326 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_3_e46",
+   "make": "BMW",
+   "model": "3 Series",
+   "generation": "E46",
+   "years": [
+    1998,
+    2006
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate",
+    "coupe",
+    "convertible",
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "n42",
+     "name": "316i/318i 1.8/2.0 (115-143 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "m54",
+     "name": "320i-330i six-cylinder (150-231 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "m47",
+     "name": "318d/320d 2.0 (115-150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "m57",
+     "name": "330d 3.0 (184-204 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Rear-wheel drive handling",
+    "Smooth six-cylinder engines"
+   ],
+   "problems": [
+    {
+     "id": "cooling_plastic",
+     "title": "Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Coolant level drops",
+      "Temperature gauge climbs above the middle"
+     ],
+     "what_to_check": [
+      "Ask when the cooling system parts were last replaced",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "vanos",
+     "title": "VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Rough idle",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask whether the VANOS seals were renewed",
+      "Listen at a cold start"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "cam_phasers",
+     "engines": [
+      "n42",
+      "m54"
+     ]
+    },
+    {
+     "id": "e46_subframe",
+     "title": "Rear subframe mounts can crack the floor (saloon, coupé)",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Clunk from the rear under load"
+     ],
+     "what_to_check": [
+      "Have a mechanic check the rear subframe mounts on a lift"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "frame_damage",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "swirl_flaps",
+     "title": "Swirl flaps can break into the engine (older M47/M57 diesels)",
+     "engines": [
+      "m47",
+      "m57"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None before failure"
+     ],
+     "what_to_check": [
+      "Ask whether the swirl flaps were removed or replaced"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "At this age, condition matters more than the engine: look hard for rust and service history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "bmw_5_e39",
+   "make": "BMW",
+   "model": "5 Series",
+   "generation": "E39",
+   "years": [
+    1995,
+    2004
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "m54",
+     "name": "520i-530i six-cylinder (150-231 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "535i/540i V8 (235-286 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "diesel",
+     "name": "520d/525d/530d (136-193 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Smooth six-cylinder engines"
+   ],
+   "problems": [
+    {
+     "id": "cooling_plastic",
+     "title": "Plastic cooling parts crack (water pump, expansion tank, radiator): overheating risk",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Coolant level drops",
+      "Temperature gauge climbs above the middle"
+     ],
+     "what_to_check": [
+      "Ask when the cooling system parts were last replaced",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "vanos",
+     "title": "VANOS (variable valve timing) seal wear: rough idle, weak pull at low revs",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Rough idle",
+      "Rattle at start"
+     ],
+     "what_to_check": [
+      "Ask whether the VANOS seals were renewed",
+      "Listen at a cold start"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "cam_phasers",
+     "engines": [
+      "m54",
+      "v8"
+     ]
+    },
+    {
+     "id": "swirl_flaps",
+     "title": "Swirl flaps can break into the engine (older M47/M57 diesels)",
+     "engines": [
+      "diesel"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None before failure"
+     ],
+     "what_to_check": [
+      "Ask whether the swirl flaps were removed or replaced"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2000,
+      2004
+     ]
+    }
+   ],
+   "buying_tips": [
+    "At this age, condition matters more than the engine: look hard for rust and service history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_focus_1",
+   "make": "Ford",
+   "model": "Focus",
+   "generation": "Mk1",
+   "years": [
+    1998,
+    2004
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "zetec",
+     "name": "1.4/1.6/1.8/2.0 Zetec (75-130 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "st",
+     "name": "2.0 ST170 / RS (173-215 hp)",
+     "fuel": "gas",
+     "years": [
+      2002,
+      2004
+     ]
+    },
+    {
+     "id": "tddi",
+     "name": "1.8 TDDi / TDCi (75-115 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Great to drive",
+    "Cheap parts"
+   ],
+   "problems": [
+    {
+     "id": "rear_springs",
+     "title": "Coil springs breaking",
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Car sits low on one corner",
+      "Clunk over bumps"
+     ],
+     "what_to_check": [
+      "Look at the springs behind each wheel"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "focus2_rust",
+     "title": "Rust on rear wheel arches and sills (older cars)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check rear arches and sills"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "zetec"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_mondeo_3",
+   "make": "Ford",
+   "model": "Mondeo",
+   "generation": "Mk3",
+   "years": [
+    2000,
+    2007
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "duratec",
+     "name": "1.8/2.0 Duratec (110-145 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.5/3.0 V6 (170-226 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdci",
+     "name": "2.0/2.2 TDCi / TDDi (90-155 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Cheap parts"
+   ],
+   "problems": [
+    {
+     "id": "fiesta6_rust",
+     "title": "Rust (sills, arches)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills and arches"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "dual_mass_flywheel",
+     "title": "Dual-mass flywheel wear (manual)",
+     "engines": [
+      "tdci"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at idle that stops with the clutch pressed"
+     ],
+     "what_to_check": [
+      "Listen at idle, clutch released then pressed"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dual_mass_flywheel"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "ford_kuga_1",
+   "make": "Ford",
+   "model": "Kuga",
+   "generation": "Mk1",
+   "years": [
+    2008,
+    2012
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tdci",
+     "name": "2.0 TDCi (136-163 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "t25",
+     "name": "2.5 five-cylinder turbo (200 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Comfortable"
+   ],
+   "problems": [
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdci"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "dual_mass_flywheel",
+     "title": "Dual-mass flywheel wear (manual)",
+     "engines": [
+      "tdci"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at idle that stops with the clutch pressed"
+     ],
+     "what_to_check": [
+      "Listen at idle, clutch released then pressed"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "timing_belt_due",
+     "title": "Timing belt replacement due",
+     "engines": [
+      "tdci",
+      "t25"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "mb_e_w210",
+   "make": "Mercedes-Benz",
+   "model": "E-Class",
+   "generation": "W210",
+   "years": [
+    1995,
+    2002
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "petrol",
+     "name": "E 200-E 430 petrol (136-279 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "cdi",
+     "name": "E 200 CDI-E 320 CDI (102-197 hp)",
+     "fuel": "diesel",
+     "years": [
+      1998,
+      2002
+     ]
+    },
+    {
+     "id": "old_d",
+     "name": "E 220 D-E 300 TD (older diesels)",
+     "fuel": "diesel",
+     "years": [
+      1995,
+      1999
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Durable diesels"
+   ],
+   "problems": [
+    {
+     "id": "rust_b5",
+     "title": "Rust on older cars (sills, door bottoms, around the rear window)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills and door bottoms"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "om646_injectors",
+     "title": "Injector seal leaks / injectors (CDI)",
+     "engines": [
+      "cdi"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Diesel smell, puffing noise"
+     ],
+     "what_to_check": [
+      "Look for black deposits around injectors"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "fuel_injectors"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   }
  ]
 }

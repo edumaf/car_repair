@@ -26,7 +26,10 @@ function provider(outputs: (string | Error)[]): VisionProvider & { calls: Vision
   };
 }
 
-function gateQuota(listing: 'ok' | 'paywall' | 'daily_limit', vin: 'ok' | 'daily_limit' = 'ok'): Quota & { refunds: number } {
+function gateQuota(
+  listing: 'ok' | 'paywall' | 'daily_limit',
+  vin: 'ok' | 'daily_limit' | 'monthly_limit' = 'ok',
+): Quota & { refunds: number } {
   const q = {
     ...allowAllQuota,
     refunds: 0,
@@ -80,19 +83,23 @@ Deno.test('vin_ocr: cleans the VIN; unreadable → null', async () => {
     log: quiet,
   });
   assertEquals(await r1.json(), { vin: '1HGFC2F59JA012345'.slice(0, 17) });
+  const unreadable = gateQuota('ok');
   const r2 = await handleListingCheck(post({ mode: 'vin_ocr', images: [JPEG] }), {
     provider: provider([JSON.stringify({ vin: 'ABC' })]),
     authenticate: auth,
+    quota: unreadable,
     log: quiet,
   });
   assertEquals(await r2.json(), { vin: null });
+  assertEquals(unreadable.refunds, 1); // not charged
 });
 
-Deno.test('quota: listing screenshots are Premium (402), VIN reads have a daily cap (429)', async () => {
+Deno.test('quota: listing screenshots are Premium (402), VIN photos have a monthly one (429)', async () => {
   const deps = (q: Quota) => ({ provider: provider([]), authenticate: auth, quota: q, log: quiet });
   assertEquals((await handleListingCheck(post({ mode: 'listing', images: [JPEG] }), deps(gateQuota('paywall')))).status, 402);
   assertEquals((await handleListingCheck(post({ mode: 'listing', images: [JPEG] }), deps(gateQuota('daily_limit')))).status, 429);
-  assertEquals((await handleListingCheck(post({ mode: 'vin_ocr', images: [JPEG] }), deps(gateQuota('ok', 'daily_limit')))).status, 429);
+  const vin = await handleListingCheck(post({ mode: 'vin_ocr', images: [JPEG] }), deps(gateQuota('ok', 'monthly_limit')));
+  assertEquals([vin.status, await vin.json()], [429, { error: 'monthly_limit' }]);
 });
 
 Deno.test('retry then 502 refunds; model error refunds; bad input rejected', async () => {
@@ -127,5 +134,46 @@ Deno.test('helpers', () => {
   assertEquals(toNumber('call'), null);
   assertEquals(toNumber(-5), null);
   assertEquals(cleanVin('wvwzzz1kz9w?12345'), 'WVWZZZ1KZ9W?12345');
-  assertEquals(scrubContacts('tel 0722 123 456, year 2012'), 'tel [contact removed], year 2012');
+  assertEquals(toNumber('7.900 €'), 7900);
+  assertEquals(toNumber('180.000 km'), 180000);
+  assertEquals(toNumber('1.234,50'), 1234.5);
+});
+
+Deno.test('contacts are removed, prices, mileages, years and dates stay', () => {
+  for (const phone of [
+    '0722 123 456',
+    '0722.123.456',
+    '+40 722 123 456',
+    '+40722123456',
+    '0171/1234567',
+    '(021) 123 4567',
+    '06 12 34 56 78',
+    '07911 123456',
+    '555-123-4567',
+    '(555) 123-4567',
+    '555 234 5678',
+    '722123456',
+  ])
+    assertEquals(scrubContacts(`Tel ${phone}, 2012`), 'Tel [contact removed], 2012', phone);
+  for (const text of [
+    'An 2012 180000 km, 7.900 €',
+    '2012 180.000 km 7900 euro',
+    'Rulaj 180 000 2012 diesel',
+    'ITP 01.02.2027 120000 km',
+    '$12,500\n98,000 miles\n2013',
+    'VIN 1HGCM82633A004352',
+    '2.0 TDI 140 CP 4x4 2010 250 000 km',
+  ])
+    assertEquals(scrubContacts(text), text);
+});
+
+Deno.test('a price read as a decimal ("7.900 €" → 7.9) is thousands', async () => {
+  const out = { ...listingOut, fields: { ...listingOut.fields, price: 7.9, mileage: 112.5 } };
+  const res = await handleListingCheck(post({ mode: 'listing', images: [JPEG] }), {
+    provider: provider([JSON.stringify(out)]),
+    authenticate: auth,
+    log: quiet,
+  });
+  const body = await res.json();
+  assertEquals([body.fields.price, body.fields.mileage], [7900, 112500]);
 });

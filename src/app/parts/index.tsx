@@ -1,7 +1,7 @@
 // "Parts for each car" (owner decision 2026-12-07): the part categories that apply to this car, as a grid.
 // The car is a saved car (?carId=) or one picked make → model → engine → year (route params; nothing is saved).
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { partsCarToParams } from '@/core/parts/params';
@@ -13,6 +13,7 @@ import { radius, space, useTheme } from '@/design/tokens';
 import { CategoryTile, GearboxChips, PARTS_DISCLAIMER, PartsHero } from '@/features/parts/PartsUi';
 import { usePartsCar, type PartsRouteParams } from '@/features/parts/usePartsCar';
 import { useRegion } from '@/hooks/useRegion';
+import { router } from '@/navigation';
 
 export default function PartsHome() {
   const t = useTheme();
@@ -44,11 +45,7 @@ export default function PartsHome() {
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.content}>
       <PartsHero car={car} onChangeCar={pickCar} />
       {asksGearbox(car.powertrain) ? (
-        <GearboxChips
-          value={gearbox ?? defaultGearbox(car.powertrain)}
-          onChange={setGearbox}
-          allowUnsure={car.powertrain !== 'hybrid'}
-        />
+        <GearboxChips value={gearbox ?? defaultGearbox(car.powertrain)} onChange={setGearbox} allowUnsure={car.powertrain !== 'hybrid'} />
       ) : null}
       <View style={styles.sectionHead}>
         <AppText variant="title">Pick a part</AppText>
@@ -71,8 +68,7 @@ export default function PartsHome() {
         <View style={styles.trustRow}>
           <Ionicons name="barcode-outline" size={20} color={t.brand} />
           <AppText variant="label" style={{ flex: 1 }}>
-            Whether a part fits your car is never guessed by the app or AI. Give the parts shop or your mechanic your VIN
-            to get the exact part number.
+            We never guess if a part fits. Give the shop your VIN to get the exact part number.
           </AppText>
         </View>
         <View style={styles.trustRow}>

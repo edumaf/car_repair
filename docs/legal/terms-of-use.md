@@ -27,8 +27,7 @@ the checks you did. **Always get a pre-purchase inspection by an independent mec
 
 ## 3. Safety
 
-Only do the checks you can do safely. Never open a hot radiator cap, never get under a car that isn't safely
-supported on level ground, and only test drive where it is safe and legal, with the seller's agreement. If a red
+Only do the checks you can do safely. Never open a hot radiator cap, never get under the car, and only test drive where it is safe and legal, with the seller's agreement. If a red
 warning light comes on, stop and get the car checked.
 
 ## 4. Listings and sellers
@@ -41,10 +40,11 @@ anyone. Meet in a safe place and never pay before you've seen the car and its pa
 - **30-day Car Hunt Pass**: one payment, no subscription. Premium ends automatically 30 days after purchase.
 - **Pro, yearly**: an auto-renewing subscription. It renews unless you cancel at least 24 hours before the end of the
   period, in your Apple ID settings (Settings → [your name] → Subscriptions).
-- Payments are handled by Apple. Refunds follow Apple's rules (reportaproblem.apple.com).
+- Payments are handled by Apple. Refunds follow Apple's rules: **Settings → Ask Apple for a refund** in the app, or
+  reportaproblem.apple.com. When Apple refunds a purchase, its Premium ends.
 - You can restore purchases on the paywall or in Settings.
-- Free use includes vehicle reports, the pasted-text listing check, guides and one full inspection; limits are shown
-  in the app and may change.
+- Free use includes vehicle reports, the pasted-text listing check, guides and one full inspection a month
+  (with 10 AI photo checks); limits are shown in the app and may change.
 
 ## 6. Fair use
 

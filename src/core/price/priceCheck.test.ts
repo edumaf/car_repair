@@ -73,6 +73,50 @@ describe('priceCheck', () => {
     expect(r.stats!.max).toBe(9_100);
   });
 
+  it('never prices a car higher for having more miles', () => {
+    const odd = [
+      { price: 8_000, mileage: 60_000, year: 2016 },
+      { price: 9_000, mileage: 80_000, year: 2016 },
+      { price: 10_000, mileage: 100_000, year: 2016 },
+    ];
+    expect(priceCheck({ askingPrice: 9_000, mileage: 200_000, year: 2016 }, odd).predicted).toBe(9_000);
+  });
+
+  it('leaves a typing mistake out ($78,000 for $7,800), and says which', () => {
+    const typo = [
+      { price: 7_800, mileage: 70_000, year: 2016 },
+      { price: 7_200, mileage: 85_000, year: 2016 },
+      { price: 8_200, mileage: 62_000, year: 2016 },
+      { price: 78_000, mileage: 71_000, year: 2016 },
+    ];
+    const r = priceCheck({ askingPrice: 9_900, mileage: 75_000, year: 2016 }, typo);
+    expect(r.leftOut).toEqual([78_000]);
+    expect(r).toMatchObject({ position: 'above', note: 'ok' });
+    expect(r.fairRange!.high).toBeLessThan(8_800);
+  });
+
+  it('gives no range from listings of other years, or when they are all over the place', () => {
+    const older = comps.map((c) => ({ ...c, year: 2006 }));
+    expect(priceCheck({ askingPrice: 9_000, mileage: 70_000, year: 2016 }, older)).toMatchObject({
+      note: 'other_years',
+      fairRange: null,
+      position: 'unknown',
+    });
+    const wild = [
+      { price: 5_000, mileage: 70_000, year: 2016 },
+      { price: 11_500, mileage: 72_000, year: 2016 },
+      { price: 6_000, mileage: 74_000, year: 2016 },
+      { price: 12_000, mileage: 71_000, year: 2016 },
+    ];
+    expect(priceCheck({ askingPrice: 9_000, mileage: 72_000, year: 2016 }, wild)).toMatchObject({ note: 'too_different', fairRange: null });
+  });
+
+  it('gives no fair range far outside the listings, instead of a price near zero', () => {
+    const r = priceCheck({ askingPrice: 3_000, mileage: 220_000, year: 2016 }, comps);
+    expect(r).toMatchObject({ note: 'too_different', predicted: null, fairRange: null, position: 'unknown' });
+    expect(r.stats!.count).toBe(4);
+  });
+
   it('handles no comps and junk prices', () => {
     expect(priceCheck({ askingPrice: 1, mileage: 1, year: 1 }, []).note).toBe('no_comps');
     expect(priceCheck({ askingPrice: 1, mileage: 1, year: 1 }, [{ price: 0, mileage: 1, year: 1 }]).note).toBe('no_comps');

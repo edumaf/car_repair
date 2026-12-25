@@ -2,28 +2,26 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { openPhoneSettings } from '@/media/photoErrors';
 import { vinFromBarcode } from '@/core/vin/vin';
 import { AppText } from '@/design/components/AppText';
+import { VinScanDemo } from '@/design/components/VinScanDemo';
 import { Button } from '@/design/components/Button';
 import { radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
+import { router } from '@/navigation';
 
 const FRAME_H = 150;
 
 function SweepLine({ color }: { color: string }) {
   const y = useSharedValue(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then(setReduceMotion)
-      .catch(() => {});
-  }, []);
+  const reduceMotion = useReduceMotion();
   useEffect(() => {
     if (!reduceMotion) y.value = withRepeat(withTiming(FRAME_H - 4, { duration: 1400, easing: Easing.inOut(Easing.quad) }), -1, true);
   }, [reduceMotion, y]);
@@ -57,7 +55,9 @@ export default function ScanVin() {
   if (!permission.granted) {
     return (
       <SafeAreaView style={[styles.priming, { backgroundColor: t.bg }]}>
-        <Ionicons name="barcode-outline" size={56} color={t.brand} />
+        <View style={styles.demo}>
+          <VinScanDemo />
+        </View>
         <AppText variant="title" align="center">
           Scan the VIN barcode
         </AppText>
@@ -68,9 +68,12 @@ export default function ScanVin() {
           {permission.canAskAgain ? (
             <Button label="Allow camera" icon="camera" onPress={requestPermission} />
           ) : (
-            <AppText variant="label" tone="muted" align="center">
-              Camera access is off. Turn it on in the iPhone Settings app → Used Car Check (or Expo Go) → Camera.
-            </AppText>
+            <>
+              <AppText variant="label" tone="muted" align="center">
+                Camera access is off. Turn it on in Settings, then come back here.
+              </AppText>
+              <Button label="Open Settings" icon="settings-outline" onPress={openPhoneSettings} />
+            </>
           )}
           <Button label="Type the VIN instead" kind="ghost" onPress={() => router.replace('/add/vin')} />
         </View>
@@ -153,5 +156,6 @@ const styles = StyleSheet.create({
   white: { color: '#fff', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 6 },
   bottom: { padding: space.xl },
   priming: { flex: 1, padding: space.xxl, gap: space.md, alignItems: 'center', justifyContent: 'center' },
+  demo: { alignSelf: 'stretch' },
   primingButtons: { alignSelf: 'stretch', gap: space.sm, marginTop: space.md },
 });

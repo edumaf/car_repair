@@ -3,18 +3,21 @@
 // the inspection shown as a fuel gauge. Lamps do a short "bulb check" when the page opens, like a real dashboard at
 // ignition (skipped with Reduce Motion). Lamp states come from core/report/lamps.ts.
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Image } from 'expo-image';
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { tr } from '@/core/i18n/i18n';
-import { gaugeSegments, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
+import { gaugeSegments, NEEDS_VIN, NO_US_DATA, type Lamp, type LampId, type LampState } from '@/core/report/lamps';
 import type { BodyKind } from '@/core/vehicle/bodyKind';
 import { AppText } from '@/design/components/AppText';
+import { InfoLine } from '@/design/components/InfoLine';
 import { CarArt } from '@/design/components/CarArt';
 import { NightPanel } from '@/design/components/NightPanel';
 import { VinText } from '@/design/components/VinText';
 import { minTouch, space, useTheme, withAlpha } from '@/design/tokens';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
+import { photoFileUri } from '@/media/photos';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -22,6 +25,8 @@ const LAMP: Record<LampId, { icon: IconName; label: string }> = {
   problems: { icon: 'construct-outline', label: 'Problems' },
   recalls: { icon: 'alert-circle-outline', label: 'Recalls' },
   complaints: { icon: 'chatbubbles-outline', label: 'Complaints' },
+  // Outside the US: how the model does at the yearly inspection (Romanian: "La ITP").
+  inspection: { icon: 'clipboard-outline', label: 'Yearly test' },
   crash: { icon: 'star-outline', label: 'Crash test' },
 };
 
@@ -30,27 +35,37 @@ const A11Y: Record<LampId, Partial<Record<LampState, string>>> = {
   problems: { lit: 'Commonly reported problems for this engine', dim: 'None listed for this engine' },
   recalls: { lit: 'Ask the seller for proof each one was fixed', alert: 'NHTSA says some must be fixed before driving' },
   complaints: { lit: 'Owner complaints filed with NHTSA' },
-  crash: { good: 'NHTSA overall crash rating', lit: 'NHTSA overall crash rating', alert: 'NHTSA overall crash rating' },
+  inspection: {
+    lit: 'How often this model fails the yearly inspection the first time',
+    info: 'How often this model fails the yearly inspection the first time',
+  },
+  crash: {
+    good: 'NHTSA overall crash rating',
+    lit: 'NHTSA overall crash rating',
+    alert: 'NHTSA overall crash rating',
+    info: 'There is an official test you can open',
+  },
 };
 
 // On the night panel, signal colors need a little more light than on white to read as lit.
 const NIGHT_STOP = '#FF6B6B';
 const NIGHT_GO = '#4ADE80';
+const NIGHT_INFO = '#7CC4FF';
 const OFF = 'rgba(244,247,251,0.26)';
 const DIM = 'rgba(244,247,251,0.5)';
 
 function lampColor(state: LampState, lane: string): string {
-  return { lit: lane, alert: NIGHT_STOP, good: NIGHT_GO, dim: DIM, off: OFF }[state];
+  return { lit: lane, alert: NIGHT_STOP, good: NIGHT_GO, info: NIGHT_INFO, dim: DIM, off: OFF }[state];
 }
 
 const glow = (color: string) =>
   Platform.OS === 'web' ? {} : { textShadowColor: color, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } };
 
-function ClusterLamp({ lamp, testing, onPress }: { lamp: Lamp; testing: boolean; onPress: () => void }) {
+function ClusterLamp({ lamp, testing, onPress, hideNote }: { lamp: Lamp; testing: boolean; onPress: () => void; hideNote?: boolean }) {
   const t = useTheme();
   // During the bulb check every lamp shows lit, like a dashboard at ignition.
   const state: LampState = testing ? 'lit' : lamp.state;
-  const on = state === 'lit' || state === 'alert' || state === 'good';
+  const on = state === 'lit' || state === 'alert' || state === 'good' || state === 'info';
   const color = lampColor(state, t.lane);
   const meta = LAMP[lamp.id];
   const spoken = [
@@ -86,17 +101,27 @@ function ClusterLamp({ lamp, testing, onPress }: { lamp: Lamp; testing: boolean;
         ) : null}
       </View>
       <AppText
-        variant="overline"
+        variant="label"
         style={[styles.lampLabel, { color: on ? t.onNight : t.onNightMuted }]}
         numberOfLines={1}
         adjustsFontSizeToFit
         minimumFontScale={0.75}
+        maxFontSizeMultiplier={1.15}
         align="center">
         {meta.label}
       </AppText>
-      <AppText variant="caption" style={[styles.note, { color: t.onNightMuted }]} numberOfLines={1} align="center">
-        {lamp.note && !testing ? lamp.note : ' '}
-      </AppText>
+      {hideNote ? null : (
+        <AppText
+          variant="caption"
+          style={[styles.note, { color: t.onNightMuted }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
+          maxFontSizeMultiplier={1.15}
+          align="center">
+          {lamp.note && !testing ? lamp.note : ' '}
+        </AppText>
+      )}
     </Pressable>
   );
 }
@@ -131,8 +156,10 @@ export function FuelGauge({
         <AppText variant="overline" tone="lane">
           {label}
         </AppText>
-        <AppText variant="mono" style={{ color: t.onNightMuted, fontSize: 13 }}>
-          {checked ? tr('{checked} / {total} checks', { checked, total }) : tr('Not started · {total} checks', { total })}
+        <AppText variant="mono" align="right" style={{ flexShrink: 1, color: t.onNightMuted, fontSize: 13 }}>
+          {checked || label !== 'Inspection'
+            ? tr('{checked} / {total} checks', { checked, total })
+            : tr('Not started · {total} checks', { total })}
         </AppText>
       </View>
       <View style={styles.segments}>
@@ -165,6 +192,8 @@ export function ReportCluster({
   spec,
   vin,
   kind,
+  photo,
+  onPhoto,
   lamps,
   checked,
   total,
@@ -172,14 +201,19 @@ export function ReportCluster({
   onInspect,
 }: {
   title: string;
-  spec: string;
+  spec: readonly (string | null)[];
   vin: string | null;
   kind: BodyKind;
+  /** The user's own photo of the car, instead of the drawing. */
+  photo?: string | null;
+  /** Adds or changes the photo; left out when the car is only being looked at. */
+  onPhoto?: () => void;
   lamps: Lamp[];
-  checked: number;
-  total: number;
+  /** The inspection's progress; left out when the car is only being looked at. */
+  checked?: number;
+  total?: number;
   onLamp: (id: LampId) => void;
-  onInspect: () => void;
+  onInspect?: () => void;
 }) {
   const t = useTheme();
   const reduce = useReduceMotion();
@@ -189,29 +223,63 @@ export function ReportCluster({
     return () => clearTimeout(timer);
   }, []);
   const testing = bulbCheck && !reduce;
+  const { width } = useWindowDimensions();
+  const small = width < 400;
+  // Three lamps dark for the same reason ("Needs the VIN"): say it once under the row instead.
+  const shared = [NEEDS_VIN, NO_US_DATA].find((n) => lamps.filter((l) => l.note === n).length > 1);
 
   return (
     <NightPanel style={styles.panel}>
       <View style={styles.top}>
         <View style={{ flex: 1, gap: 2 }}>
-          <AppText variant="display" tone="onNight" accessibilityRole="header">
+          <AppText variant={small ? 'title' : 'display'} tone="onNight" accessibilityRole="header">
             {title}
           </AppText>
-          {spec ? (
-            <AppText variant="label" tone="onNightMuted">
-              {spec}
-            </AppText>
-          ) : null}
-          {vin ? <VinText vin={vin} onNight /> : null}
+          <InfoLine parts={spec} variant="label" tone="onNightMuted" />
         </View>
-        <CarArt kind={kind} width={104} color={t.onNight} style={{ marginTop: space.xs }} />
+        {onPhoto ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr(photo ? 'Change the photo' : 'Add a photo of the car')}
+            onPress={onPhoto}
+            hitSlop={8}
+            style={({ pressed }) => [styles.photoBox, { width: small ? 88 : 108 }, pressed && { opacity: 0.7 }]}>
+            {photo ? (
+              <Image source={{ uri: photoFileUri(photo) }} style={styles.photo} contentFit="cover" />
+            ) : (
+              <CarArt kind={kind} width={small ? 84 : 104} color={t.onNight} />
+            )}
+            <View style={[styles.photoBadge, { backgroundColor: t.nightRaised, borderColor: t.night }]}>
+              <Ionicons name="camera" size={13} color={t.onNight} />
+            </View>
+          </Pressable>
+        ) : (
+          <CarArt kind={kind} width={small ? 84 : 104} color={t.onNight} style={{ marginTop: space.xs }} />
+        )}
       </View>
+      {/* Full width, so the 17 characters stay on one line on small phones. */}
+      {vin ? (
+        <View style={styles.vin}>
+          <VinText vin={vin} onNight />
+        </View>
+      ) : null}
       <View style={styles.lamps}>
         {lamps.map((l) => (
-          <ClusterLamp key={l.id} lamp={l} testing={testing} onPress={() => onLamp(l.id)} />
+          <ClusterLamp key={l.id} lamp={l} testing={testing} hideNote={!!shared && l.note === shared} onPress={() => onLamp(l.id)} />
         ))}
       </View>
-      <FuelGauge checked={checked} total={total} onPress={onInspect} />
+      {shared ? (
+        <AppText variant="caption" tone="onNightMuted" align="center" style={styles.usOnly}>
+          {shared === NEEDS_VIN
+            ? 'Recalls, complaints and crash test: add the car by VIN'
+            : 'Recalls, complaints and crash test: no US data for this car'}
+        </AppText>
+      ) : null}
+      {checked !== undefined && total !== undefined ? (
+        <FuelGauge checked={checked} total={total} onPress={onInspect} />
+      ) : (
+        <View style={{ height: space.md }} />
+      )}
     </NightPanel>
   );
 }
@@ -249,11 +317,17 @@ export function ToolLamp({
         {art ?? (icon ? <Ionicons name={icon} size={26} color={color} style={disabled ? undefined : glow(color)} /> : null)}
         {locked ? (
           <View style={[styles.lock, { backgroundColor: t.surface, borderColor: t.border }]}>
-            <Ionicons name="lock-closed" size={11} color={t.scheme === 'light' ? '#B45309' : t.lane} />
+            <Ionicons name="lock-closed" size={11} color={t.scheme === 'light' ? t.text.caution : t.lane} />
           </View>
         ) : null}
       </View>
-      <AppText variant="label" tone={disabled ? 'faint' : 'ink'} numberOfLines={1}>
+      <AppText
+        variant="label"
+        tone={disabled ? 'faint' : 'ink'}
+        maxFontSizeMultiplier={1.3}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}>
         {label}
       </AppText>
     </Pressable>
@@ -262,6 +336,19 @@ export function ToolLamp({
 
 const styles = StyleSheet.create({
   panel: { padding: 0, gap: 0 },
+  photoBox: { alignSelf: 'flex-start', marginTop: space.xs, minHeight: minTouch, justifyContent: 'center' },
+  photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: 12 },
+  photoBadge: {
+    position: 'absolute',
+    right: -6,
+    bottom: -8,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   top: { flexDirection: 'row', gap: space.sm, paddingHorizontal: space.xl, paddingTop: space.xl },
   lamps: { flexDirection: 'row', paddingHorizontal: space.sm, paddingTop: space.lg, paddingBottom: space.sm },
   lampCell: { flex: 1, alignItems: 'center', gap: 6, minHeight: minTouch },
@@ -279,11 +366,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: { fontSize: 11, lineHeight: 14 },
-  lampLabel: { letterSpacing: 0.4, alignSelf: 'stretch', paddingHorizontal: 2 },
+  lampLabel: { alignSelf: 'stretch', paddingHorizontal: 2, fontSize: 13 },
+  vin: { paddingHorizontal: space.xl, paddingTop: space.sm },
+  usOnly: { paddingHorizontal: space.xl, marginTop: -space.xs, paddingBottom: space.sm },
   note: { fontSize: 11, lineHeight: 14, marginTop: -4 },
   gauge: { marginHorizontal: space.xl, paddingTop: space.md, paddingBottom: space.lg, borderTopWidth: 1, gap: space.sm },
   gaugeFlush: { marginHorizontal: 0, paddingBottom: 0 },
-  gaugeHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  gaugeHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md },
   segments: { flexDirection: 'row', gap: 3 },
   segment: { flex: 1, height: 10, borderRadius: 2 },
   tool: { flex: 1, alignItems: 'center', gap: 7 },

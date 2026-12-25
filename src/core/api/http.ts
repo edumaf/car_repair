@@ -14,7 +14,3 @@ export async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs
     clearTimeout(timer);
   }
 }
-
-export function isRetryable(e: unknown): boolean {
-  return e instanceof ApiError && (e.code === 'timeout' || e.code === 'network' || e.code === 'server');
-}

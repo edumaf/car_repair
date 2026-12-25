@@ -14,6 +14,9 @@ const cache: VehicleCache = db
       async put(key, payload) {
         const { error } = await db.from('vehicle_cache').upsert({ key, payload, fetched_at: new Date().toISOString() });
         if (error) throw new Error(error.message);
+        // Lookups older than 7 days go away with each new one, as the privacy policy says.
+        const old = await db.rpc('prune_vehicle_cache');
+        if (old.error) throw new Error(old.error.message);
       },
     }
   : noCache;

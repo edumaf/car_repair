@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { minTouch, radius, space, useTheme } from '../tokens';
 import { AppText } from './AppText';
@@ -23,10 +23,15 @@ export function ChoiceChips<T extends string>({
   label?: string;
 }) {
   const t = useTheme();
+  // Small phones: a little tighter, so four short choices stay on one row (Romanian words are longer).
+  const narrow = useWindowDimensions().width < 380;
   return (
     <View style={styles.wrap}>
       {label ? <AppText variant="label">{label}</AppText> : null}
-      <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={label ? tr(label) : undefined}>
+      <View
+        style={[styles.row, narrow && styles.rowNarrow]}
+        accessibilityRole="radiogroup"
+        accessibilityLabel={label ? tr(label) : undefined}>
         {choices.map((c) => {
           const on = c.value === value;
           return (
@@ -39,7 +44,11 @@ export function ChoiceChips<T extends string>({
                 Haptics.selectionAsync().catch(() => {});
                 onChange(c.value);
               }}
-              style={[styles.chip, { backgroundColor: on ? t.brand : t.surface, borderColor: on ? t.brand : t.border }]}>
+              style={[
+                styles.chip,
+                narrow && styles.chipNarrow,
+                { backgroundColor: on ? t.fill.brand : t.surface, borderColor: on ? t.fill.brand : t.border },
+              ]}>
               <AppText variant="label" style={{ color: on ? t.onBrand : t.ink }}>
                 {c.label}
               </AppText>
@@ -54,5 +63,7 @@ export function ChoiceChips<T extends string>({
 const styles = StyleSheet.create({
   wrap: { gap: space.xs },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  rowNarrow: { gap: 5 },
+  chipNarrow: { paddingHorizontal: 9 },
   chip: { minHeight: minTouch, paddingHorizontal: space.md, borderRadius: radius.pill, borderWidth: 1, justifyContent: 'center' },
 });

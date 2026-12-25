@@ -1,5 +1,5 @@
 {
-  "_meta": { "version": 1, "note": "Short offline guides (CLAUDE.md §6.9). Plain English, general guidance only: no legal advice. Drafted by AI 2026-11-17; review before launch." },
+  "_meta": { "version": 2, "note": "Short offline guides (CLAUDE.md §6.9). Plain English, general guidance only: no legal advice. Drafted by AI 2026-11-17; review before launch. A section with \"regions\" is shown only there (us, uk, ro, eu = the rest of Europe, other)." },
   "guides": [
     {
       "id": "tire_date",
@@ -19,7 +19,10 @@
       "minutes": 2,
       "sections": [
         { "text": ["Tread depth tells you how soon the tires need replacing, and uneven wear can point to suspension or alignment problems."] },
-        { "heading": "Quick check", "bullets": ["US: put a penny into the tread with Lincoln’s head upside down. If you can see all of his head, the tread is below about 2/32 in: the tires need replacing.", "Europe: the legal minimum is usually 1.6 mm. Many tires have small wear bars in the grooves: if the tread is level with them, it’s worn out.", "Check the inner, middle and outer part of each tire."] },
+        { "heading": "How to do it", "regions": ["us"], "bullets": ["Put a penny into the tread with Lincoln’s head upside down. If you can see all of his head, the tread is below about 2/32 in: the tires need replacing.", "Check the inner, middle and outer part of each tire."] },
+        { "heading": "How to do it", "regions": ["uk"], "bullets": ["Put a 20p coin into the main grooves. If you can see its outer band, the tread may be below the legal 1.6 mm: have it measured.", "Many tires have small wear bars in the grooves: if the tread is level with them, it’s worn out.", "Check the inner, middle and outer part of each tire."] },
+        { "heading": "How to do it", "regions": ["ro", "eu"], "bullets": ["The legal minimum is usually 1.6 mm. Many tires have small wear bars in the grooves: if the tread is level with them, it’s worn out.", "Put a 1 euro coin into the groove. Its gold edge is about 3 mm wide: if you can see all of it, new tires are due soon.", "Check the inner, middle and outer part of each tire."] },
+        { "heading": "How to do it", "regions": ["other"], "bullets": ["The legal minimum is often 1.6 mm. Many tires have small wear bars in the grooves: if the tread is level with them, it’s worn out.", "Check the inner, middle and outer part of each tire."] },
         { "heading": "Uneven wear", "bullets": ["Worn more on the inside or outside edge: often alignment or worn suspension parts.", "Wavy, scalloped wear (cupping): often worn shock absorbers.", "Worn in the middle: usually over-inflated."] }
       ]
     },
@@ -29,7 +32,7 @@
       "icon": "construct-outline",
       "minutes": 3,
       "sections": [
-        { "text": ["A pre-purchase inspection (PPI) is a check by an independent mechanic before you buy. It usually takes about an hour and costs far less than one surprise repair."] },
+        { "text": ["A pre-purchase inspection (PPI) is a check by an independent mechanic before you buy. It usually takes about an hour and usually costs far less than a big repair."] },
         { "heading": "What they do", "bullets": ["Lift the car to look at the underbody, frame, leaks and rust.", "Read stored and pending fault codes with a professional scanner.", "Check brakes, suspension, steering, fluids and the engine’s condition.", "Test drive with an expert ear."] },
         { "heading": "How to arrange it", "bullets": ["Pick a mechanic the seller doesn’t know.", "Ask the seller if you can take the car there, or if the mechanic can come to the car.", "A seller who refuses any inspection is a warning sign."] },
         { "text": ["This app’s check helps you decide whether a car is worth a PPI. It doesn’t replace one."] }
@@ -43,8 +46,11 @@
       "sections": [
         { "text": ["The paperwork tells you who really owns the car and whether it has a hidden past. Rules differ by country: this is general guidance, not legal advice."] },
         { "heading": "Everywhere", "bullets": ["The VIN on the papers matches the windshield and the door sticker.", "The seller’s name matches the ownership document and their ID.", "Service records: dates and mileage should rise steadily.", "Any recalls were done (ask for the dealer paperwork)."] },
-        { "heading": "United States", "bullets": ["Look at the title for brands like salvage, rebuilt, flood, lemon or junk.", "Check there’s no lien (money owed on the car).", "Be careful with titles from another state that were issued very recently."] },
-        { "heading": "Romania and Europe", "bullets": ["Registration certificate (talon) and, in Romania, the CIV (vehicle identity card) with the same VIN.", "A valid technical inspection (ITP in Romania) helps, but isn’t a full check.", "For imports: ask for the foreign registration papers and service history.", "In Romania, RAR offers a vehicle history check by VIN."] }
+        { "heading": "United States", "bullets": ["Look at the title for brands like salvage, rebuilt, flood, lemon or junk.", "Check there’s no lien (money owed on the car).", "Be careful with titles from another state that were issued very recently."], "regions": ["us"] },
+        { "heading": "United Kingdom", "regions": ["uk"], "bullets": ["The V5C (logbook) shows the registered keeper, not the owner: ask for the seller’s ID and a receipt too.", "Look up the MOT history on gov.uk. It’s free, and the mileage should rise every year.", "Check there’s no money still owed on the car: a paid history check shows it."] },
+        { "heading": "Romania", "regions": ["ro"], "bullets": ["The registration certificate (talon) and the CIV (vehicle identity card) show the same VIN.", "A valid technical inspection (ITP) helps, but isn’t a full check.", "For imports: ask for the foreign registration papers and service history."] },
+        { "heading": "Europe", "regions": ["eu"], "bullets": ["The registration papers show the same VIN as the car.", "A valid technical inspection helps, but isn’t a full check.", "For imports: ask for the foreign registration papers and service history."] },
+        { "heading": "In your country", "regions": ["other"], "bullets": ["The registration papers show the same VIN as the car.", "Ask the registration office how to see if the car was written off, stolen or has money owed on it."] }
       ]
     },
     {
@@ -54,7 +60,7 @@
       "minutes": 3,
       "sections": [
         { "heading": "Warning signs", "bullets": ["Asking for a deposit, wire transfer or gift cards before you’ve seen the car.", "“The car is in storage / with a shipping company”, or an “escrow service” you’ve never heard of.", "A price far below every similar car.", "The seller isn’t the owner on the papers (“selling for a friend”).", "Mileage that doesn’t match the wear on the seat, pedals and steering wheel.", "A car that smells damp, has silt under the carpets or rust on seat rails (flood car)."] },
-        { "heading": "Protect yourself", "bullets": ["See the car in person, in daylight, in a safe public place.", "Check the VIN everywhere on the car and on the papers.", "Pay at a bank or with a traceable method when the papers are signed. Never wire money in advance.", "Use the Listing check in this app on the ad text."] }
+        { "heading": "Protect yourself", "bullets": ["See the car in person, in daylight, in a safe public place.", "Check the VIN everywhere on the car and on the papers.", "Pay at a bank or with a traceable method when the papers are signed. Never wire money in advance.", "Paste the ad’s text into “Check an ad” in this app: it points out the warning signs."] }
       ]
     },
     {
@@ -64,7 +70,7 @@
       "minutes": 3,
       "sections": [
         { "text": ["Only drive where it’s safe and legal, with the seller’s permission. If a red warning light comes on, stop and don’t buy without a mechanic’s check."] },
-        { "heading": "A good 20-minute route", "bullets": ["Cold start: arrive before the engine is warmed up and listen for rattles or smoke.", "Slow streets: low-speed turns at full lock left and right, listen for clicks.", "A rough or bumpy road: listen for knocks from the suspension.", "A faster road: smooth acceleration through all gears, no vibrations at cruising speed.", "A safe empty spot: firm (not emergency) braking in a straight line; the car shouldn’t pull.", "Parking: reverse and park, check the steering and any cameras."] },
+        { "heading": "A good 20-minute route", "bullets": ["Cold start: arrive before the engine is warmed up, listen for rattles and look for smoke.", "Slow streets: low-speed turns at full lock left and right, listen for clicks.", "A rough or bumpy road: listen for knocks from the suspension.", "A faster road: smooth acceleration through all gears, no vibrations at cruising speed.", "A safe empty spot: firm (not emergency) braking in a straight line; the car shouldn’t pull.", "Parking: reverse and park, check the steering and any cameras."] },
         { "heading": "Afterwards", "bullets": ["Leave the engine running for a few minutes and look underneath for new drips.", "Check that no warning lights came on during the drive."] }
       ]
     },
@@ -74,9 +80,22 @@
       "icon": "hardware-chip-outline",
       "minutes": 3,
       "sections": [
-        { "text": ["Almost every car from about 2001 (Europe) or 1996 (US) has a diagnostic socket. A cheap reader (about $20 / 100 lei) shows fault codes you can look up in the Diagnose tab."] },
-        { "heading": "How to use it", "bullets": ["Find the socket under the dashboard, usually near the driver’s knees.", "Plug the reader in and switch the ignition on (engine off or running, as the reader says).", "Read stored and pending codes, then look them up in Diagnose → I have a code."] },
-        { "heading": "When buying a car", "bullets": ["Check the readiness monitors: several “not ready” monitors can mean the codes were cleared recently to hide a fault.", "Ask the seller before plugging in anything.", "Never clear codes on someone else’s car."] }
+        { "text": ["Cars from about 1996 (US), 2001 (petrol, Europe) or 2004 (diesel, Europe) have a diagnostic socket. A cheap reader shows codes for the Diagnose tab."] },
+        { "heading": "How to use it", "bullets": ["Find the socket under the dashboard, usually near the driver’s knees.", "Plug the reader in and switch the ignition on (engine off or running, as the reader says).", "Read stored and pending codes, then type them in the Diagnose tab."] },
+        { "heading": "When buying a car", "bullets": ["Check the readiness monitors: several “not ready” monitors can mean the codes were cleared recently. Ask why.", "Ask the seller before plugging in anything.", "Never clear codes on someone else’s car."] }
+      ]
+    },
+    {
+      "id": "used_ev",
+      "title": "Buying a used electric car",
+      "icon": "flash-outline",
+      "minutes": 3,
+      "sections": [
+        { "text": ["An electric car has no oil, clutch or exhaust to wear out. The battery is the expensive part, so ask about it first."] },
+        { "heading": "The battery", "bullets": ["Ask for a battery health report (State of Health). Dealers and battery test companies make one; some cars show it on their screen.", "Losing some range with age is normal. Charge it to 100% if you can, and compare the range with what the model had when it was new.", "Many makers cover the battery for about 8 years. Ask until when, and if the cover goes to the next owner.", "With some older models the battery was rented, not sold with the car (early Renault Zoe, Nissan Leaf). Ask for proof that it belongs to the car."] },
+        { "heading": "Try to charge it", "bullets": ["Plug it in while you’re there: does it start charging? Look for burnt or bent pins in the port and the cable.", "Try a fast charger too, if there’s one nearby.", "Check that its plug fits the fast chargers near you.", "Ask if the charging cables come with the car."] },
+        { "heading": "The rest of the car", "bullets": ["Tires can wear faster: the car is heavy and pulls hard from standstill.", "The brakes work less, so the discs can rust. Listen for grinding.", "Some models had battery recalls. A dealer can check by VIN, for free."] },
+        { "heading": "Stay safe", "bullets": ["Never touch orange cables or open anything under the floor. High voltage is only for trained people."] }
       ]
     },
     {

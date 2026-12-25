@@ -1,11 +1,13 @@
-jest.mock('./supabase', () => ({ getAccessToken: jest.fn() }));
-
 import { errorFor, localDay } from './callFunction';
+
+// (jest hoists this above the import.)
+jest.mock('./supabase', () => ({ getAccessToken: jest.fn() }));
 
 describe('errorFor', () => {
   it.each([
     [402, null, 'quota_exceeded'],
     [429, null, 'daily_limit'],
+    [429, { error: 'monthly_limit' }, 'daily_limit'],
     [404, { error: 'not_found' }, 'not_found'],
     [404, null, 'not_configured'],
     [504, null, 'timeout'],

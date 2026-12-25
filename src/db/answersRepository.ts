@@ -4,6 +4,7 @@ import type { PhotoCheckResult } from '@/core/photoCheck/types';
 import type { Answer } from '@/core/types';
 
 import { newId } from './ids';
+import { safeJson, safeList } from './safeJson';
 import type { SqlDb } from './sqlDb';
 
 export interface AnswerRecord {
@@ -36,11 +37,20 @@ export async function getAnswers(db: SqlDb, carId: string): Promise<Record<strin
         answer: r.answer,
         fromAi: r.ai_suggested === 1,
         note: r.note,
-        photoUris: JSON.parse(r.photo_uris_json),
+        photoUris: safeList(r.photo_uris_json),
         updatedAt: r.updated_at,
       },
     ]),
   );
+}
+
+// Saving reads the row, then writes all of it. Two saves at once (a note leaving the screen while an answer is
+// tapped) would both read the old row and the second would undo the first, so saves run one after the other.
+let lastSave: Promise<unknown> = Promise.resolve();
+function inTurn<T>(save: () => Promise<T>): Promise<T> {
+  const run = lastSave.then(save, save);
+  lastSave = run.catch(() => undefined);
+  return run;
 }
 
 async function upsert(db: SqlDb, carId: string, itemId: string, patch: Partial<Omit<AnswerRecord, 'itemId' | 'updatedAt'>>, now: number) {
@@ -67,36 +77,42 @@ async function upsert(db: SqlDb, carId: string, itemId: string, patch: Partial<O
 }
 
 export function setAnswer(db: SqlDb, carId: string, itemId: string, answer: Answer, opts: { fromAi?: boolean } = {}, now = Date.now()) {
-  return upsert(db, carId, itemId, { answer, fromAi: opts.fromAi ?? false }, now);
+  return inTurn(() => upsert(db, carId, itemId, { answer, fromAi: opts.fromAi ?? false }, now));
 }
 
 export function setNote(db: SqlDb, carId: string, itemId: string, note: string, now = Date.now()) {
-  return upsert(db, carId, itemId, { note: note.trim() || null }, now);
+  return inTurn(() => upsert(db, carId, itemId, { note: note.trim() || null }, now));
 }
 
 /** Photos and notes can exist before the item is answered (answer stays null). */
-export async function addPhoto(db: SqlDb, carId: string, itemId: string, uri: string, now = Date.now()) {
-  const current = (await getAnswers(db, carId))[itemId];
-  return upsert(db, carId, itemId, { photoUris: [...(current?.photoUris ?? []), uri] }, now);
+export function addPhoto(db: SqlDb, carId: string, itemId: string, uri: string, now = Date.now()) {
+  return inTurn(async () => {
+    const current = (await getAnswers(db, carId))[itemId];
+    await upsert(db, carId, itemId, { photoUris: [...(current?.photoUris ?? []), uri] }, now);
+  });
 }
 
-export async function removePhoto(db: SqlDb, carId: string, itemId: string, uri: string, now = Date.now()) {
-  const current = (await getAnswers(db, carId))[itemId];
-  if (!current) return;
-  await upsert(db, carId, itemId, { photoUris: current.photoUris.filter((u) => u !== uri) }, now);
-  await db.runAsync('DELETE FROM photo_checks WHERE car_id = ? AND item_id = ? AND photo_uri = ?', carId, itemId, uri);
+export function removePhoto(db: SqlDb, carId: string, itemId: string, uri: string, now = Date.now()) {
+  return inTurn(async () => {
+    const current = (await getAnswers(db, carId))[itemId];
+    if (!current) return;
+    await upsert(db, carId, itemId, { photoUris: current.photoUris.filter((u) => u !== uri) }, now);
+    await db.runAsync('DELETE FROM photo_checks WHERE car_id = ? AND item_id = ? AND photo_uri = ?', carId, itemId, uri);
+  });
+}
+
+/** Every photo saved for a car, so the files can go when the car does. */
+export async function photosOfCar(db: SqlDb, carId: string): Promise<string[]> {
+  return Object.values(await getAnswers(db, carId)).flatMap((a) => a.photoUris);
 }
 
 /** Un-answers an item, keeping its note and photos. */
 export function clearAnswer(db: SqlDb, carId: string, itemId: string, now = Date.now()) {
-  return upsert(db, carId, itemId, { answer: null, fromAi: false }, now);
+  return inTurn(() => upsert(db, carId, itemId, { answer: null, fromAi: false }, now));
 }
 
-/** The answers that count (CLAUDE.md §2.3, §8): item id → answer, unanswered items left out. */
 /** Every car's answered items and when its inspection last changed (garage progress and "continue" button). */
-export async function answerSummaries(
-  db: SqlDb,
-): Promise<Record<string, { answers: Record<string, Answer>; lastAt: number }>> {
+export async function answerSummaries(db: SqlDb): Promise<Record<string, { answers: Record<string, Answer>; lastAt: number }>> {
   const rows = await db.getAllAsync<{ car_id: string; item_id: string; answer: Answer; updated_at: number }>(
     'SELECT car_id, item_id, answer, updated_at FROM answers WHERE answer IS NOT NULL',
   );
@@ -109,6 +125,7 @@ export async function answerSummaries(
   return out;
 }
 
+/** The answers that count (CLAUDE.md §2.3, §8): item id → answer, unanswered items left out. */
 export function confirmedAnswers(records: Record<string, AnswerRecord>): Record<string, Answer> {
   const out: Record<string, Answer> = {};
   for (const r of Object.values(records)) if (r.answer) out[r.itemId] = r.answer;
@@ -163,8 +180,9 @@ export async function addPhotoCheck(
 
 export async function listPhotoChecks(db: SqlDb, carId: string): Promise<PhotoCheckRecord[]> {
   const rows = await db.getAllAsync<PhotoCheckRow>('SELECT * FROM photo_checks WHERE car_id = ? ORDER BY created_at', carId);
-  return rows.map((r) => {
-    const stored = JSON.parse(r.result_json) as { result: PhotoCheckResult; decisions: Decisions; sample: boolean };
+  return rows.flatMap((r) => {
+    const stored = safeJson<{ result?: PhotoCheckResult; decisions?: Decisions; sample?: boolean }>(r.result_json, {});
+    if (!stored.result) return []; // unreadable: the photo is offered for a check again
     return {
       id: r.id,
       itemId: r.item_id,
@@ -177,16 +195,27 @@ export async function listPhotoChecks(db: SqlDb, carId: string): Promise<PhotoCh
   });
 }
 
-export async function setDecision(db: SqlDb, photoCheckId: string, key: string, decision: 'confirmed' | 'dismissed'): Promise<void> {
-  const row = await db.getFirstAsync<PhotoCheckRow>('SELECT * FROM photo_checks WHERE id = ?', photoCheckId);
-  if (!row) return;
-  const stored = JSON.parse(row.result_json);
-  stored.decisions = { ...(stored.decisions ?? {}), [key]: decision };
-  await db.runAsync('UPDATE photo_checks SET result_json = ? WHERE id = ?', JSON.stringify(stored), photoCheckId);
+export function setDecision(db: SqlDb, photoCheckId: string, key: string, decision: 'confirmed' | 'dismissed'): Promise<void> {
+  return inTurn(async () => {
+    const row = await db.getFirstAsync<PhotoCheckRow>('SELECT * FROM photo_checks WHERE id = ?', photoCheckId);
+    if (!row) return;
+    const stored = safeJson<{ decisions?: Decisions } | null>(row.result_json, null);
+    if (!stored) return;
+    stored.decisions = { ...stored.decisions, [key]: decision };
+    await db.runAsync('UPDATE photo_checks SET result_json = ? WHERE id = ?', JSON.stringify(stored), photoCheckId);
+  });
 }
 
-/** Number of photo checks run for a car (free tier: 10 on the free inspection, CLAUDE.md §9). */
-export async function countPhotoChecks(db: SqlDb, carId: string): Promise<number> {
-  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM photo_checks WHERE car_id = ?', carId);
+/**
+ * AI photo checks between these moments, on every car. Like on the server, a photo the AI couldn't use doesn't count. The end
+ * matters too: photos taken while the phone's clock was a year ahead would count in every month until then.
+ */
+export async function countPhotoChecks(db: SqlDb, since: number, until: number): Promise<number> {
+  const row = await db.getFirstAsync<{ n: number }>(
+    `SELECT COUNT(*) AS n FROM photo_checks WHERE created_at >= ? AND created_at < ?
+       AND CASE WHEN json_valid(result_json) THEN json_extract(result_json, '$.result.quality.ok') = 1 ELSE 0 END`,
+    since,
+    until,
+  );
   return row?.n ?? 0;
 }

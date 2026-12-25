@@ -32,14 +32,23 @@ function palette(scheme: 'light' | 'dark') {
     /** A recessed surface: inputs, track of bars. */
     sunken: light ? '#EFEDE7' : '#16191C',
     ink,
-    muted: withAlpha(ink, 0.6),
-    faint: withAlpha(ink, 0.38),
+    // Quieter than ink, but still readable in sunlight (at least 4.5:1 on every surface, see tokens.test.ts).
+    muted: withAlpha(ink, light ? 0.66 : 0.64),
+    faint: withAlpha(ink, light ? 0.61 : 0.55),
     border: light ? '#E4E1D9' : '#2A2E33',
     borderStrong: light ? '#CFCBC0' : '#3A3F45',
+    /** Around a box you type in: 3:1 against it, so an empty one can be found in the sun and in dark mode. */
+    fieldBorder: light ? '#8F939B' : '#6E757E',
     ...base,
     /** Brand blue is slightly lighter on dark for contrast. */
     brand: light ? base.brand : '#4C8DF6',
     onBrand: '#FFFFFF',
+    /** The signal colors as words: the lamps themselves are too bright to read as small text. */
+    text: light
+      ? { brand: '#1A5FD0', go: '#11733A', caution: '#A14A07', warn: '#B23A0A', stop: '#C21D1D', slate: '#566376' }
+      : { brand: '#6BA1F8', go: '#22C55E', caution: '#F59E0B', warn: '#F97316', stop: '#F87171', slate: '#94A3B8' },
+    /** The same as a filled button or chip with white words on it (amber takes dark words). */
+    fill: { brand: base.brand, go: '#15803D', caution: base.caution, warn: '#C2410C', stop: base.stop, slate: '#566376' },
     /** Very light tints behind signal-colored content. */
     tint: {
       brand: withAlpha(base.brand, light ? 0.08 : 0.18),

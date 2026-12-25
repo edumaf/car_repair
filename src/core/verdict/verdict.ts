@@ -31,6 +31,8 @@ export interface VerdictResult {
   coverage: number;
   problemItems: ChecklistItem[];
   /** One line per distinct repair_cost_id among confirmed problems. */
+  /** Serious checks answered "Not sure": worth a question to the seller too. */
+  unsureItems: ChecklistItem[];
   repairs: RepairLine[];
   /** Sum of the distinct repair ranges, or null when no problem has a cost. */
   repairEstimate: CostRange | null;
@@ -41,6 +43,28 @@ export interface VerdictResult {
 }
 
 export const INCOMPLETE_COVERAGE = 0.4;
+/** With more serious checks open than this (skipped, or not reached yet), nothing "looks good so far". */
+export const OPEN_CRITICAL = 2;
+
+const SEVERITY_ORDER: Severity[] = ['critical', 'major', 'minor', 'info'];
+
+/** Said to a seller's face, these are an accusation (CLAUDE.md §2.6): a polite "no" leaves them out. */
+export const NOT_TO_THEIR_FACE: ReadonlySet<string> = new Set([
+  'vin_match',
+  'title_status',
+  'odometer_plausible',
+  'flood_signs_exterior',
+  'carpet_water',
+]);
+
+/** The found problems by name ("worn tires"), most serious first, then the most expensive to fix. */
+export function problemNames(result: Pick<VerdictResult, 'problemItems'>, except: ReadonlySet<string> = new Set()): string[] {
+  const cost = (i: ChecklistItem) => (i.repair_cost_id ? (getRepairCost(i.repair_cost_id)?.high ?? 0) : 0);
+  return result.problemItems
+    .filter((i) => !except.has(i.id))
+    .sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) || cost(b) - cost(a))
+    .map((i) => i.problem);
+}
 
 const bySeverity = (items: ChecklistItem[], s: Severity) => items.filter((i) => i.severity === s);
 
@@ -54,6 +78,8 @@ export function computeVerdict(input: VerdictInput): VerdictResult {
 
   const problems = items.filter((i) => answers[i.id] === 'problem');
   const notSureCritical = items.filter((i) => answers[i.id] === 'not_sure' && i.severity === 'critical');
+  // Skipped or never reached. ("Not sure" is an answer: it asks for a mechanic.)
+  const openCritical = items.filter((i) => i.severity === 'critical' && !['ok', 'problem', 'not_sure'].includes(answers[i.id] ?? ''));
   const flagsOf = (s: ListingFlag['severity']) => listingFlags.filter((f) => f.severity === s);
   const scam = flagsOf('scam');
   const criticalFlags = flagsOf('critical');
@@ -65,13 +91,14 @@ export function computeVerdict(input: VerdictInput): VerdictResult {
   // Reasons for every rule that holds, most serious first (the verdict comes from the first one).
   const reasons: string[] = [];
   if (scam.length) reasons.push(REASON.scamFlag(scam.length));
-  critical.forEach((i) => reasons.push(REASON.criticalProblem(i.title)));
+  critical.forEach((i) => reasons.push(REASON.criticalProblem(i.problem)));
   if (criticalFlags.length) reasons.push(REASON.criticalFlag(criticalFlags.length));
   if (coverage < INCOMPLETE_COVERAGE) reasons.push(REASON.lowCoverage(Math.round(coverage * 100)));
-  major.forEach((i) => reasons.push(REASON.majorProblem(i.title)));
-  notSureCritical.forEach((i) => reasons.push(REASON.notSureCritical(i.title)));
+  major.forEach((i) => reasons.push(REASON.majorProblem(i.problem)));
+  if (notSureCritical.length > 2) reasons.push(REASON.notSureMany(notSureCritical.map((i) => i.title)));
+  else notSureCritical.forEach((i) => reasons.push(REASON.notSureCritical(i.title)));
   if (majorFlags.length) reasons.push(REASON.majorFlag(majorFlags.length));
-  minor.forEach((i) => reasons.push(REASON.minorProblem(i.title)));
+  minor.forEach((i) => reasons.push(REASON.minorProblem(i.problem)));
   if (input.pricePosition === 'above') reasons.push(REASON.priceAbove);
 
   let verdict: Verdict;
@@ -83,6 +110,7 @@ export function computeVerdict(input: VerdictInput): VerdictResult {
   else if (coverage < INCOMPLETE_COVERAGE) verdict = 'INCOMPLETE';
   else if (major.length || notSureCritical.length || majorFlags.length) verdict = 'GET_PRO_INSPECTION';
   else if (minor.length || input.pricePosition === 'above') verdict = 'NEGOTIATE';
+  else if (openCritical.length > OPEN_CRITICAL) verdict = 'INCOMPLETE';
   else verdict = 'LOOKS_GOOD_SO_FAR';
 
   // The verdict came from a scam sign or a serious problem: don't say "finish more checks for a verdict".
@@ -92,6 +120,9 @@ export function computeVerdict(input: VerdictInput): VerdictResult {
     if (i !== -1) reasons[i] = REASON.lowCoverageAnyway(pct);
   }
   if (verdict === 'LOOKS_GOOD_SO_FAR') reasons.push(REASON.allClear);
+  // "Looks good so far" with the frame or the airbags skipped has to say so.
+  if (openCritical.length && coverage >= INCOMPLETE_COVERAGE && verdict !== 'WALK_AWAY')
+    reasons.push(REASON.openCritical(openCritical.map((i) => i.title)));
   if (input.openRecallCount > 0) reasons.push(REASON.openRecalls(input.openRecallCount));
 
   // Repair estimate: each distinct repair_cost_id counted once.
@@ -117,6 +148,7 @@ export function computeVerdict(input: VerdictInput): VerdictResult {
     possibleScam,
     coverage,
     problemItems: problems,
+    unsureItems: notSureCritical,
     repairs,
     repairEstimate,
     reasons,

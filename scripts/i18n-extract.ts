@@ -2,7 +2,7 @@
 //   npx tsx scripts/i18n-extract.ts            → prints missing Romanian keys as JSON (to paste and translate)
 //   npx tsx scripts/i18n-extract.ts --stale    → also lists ro.json keys no longer used
 // What counts as visible: JSX text; string literals used as JSX children (incl. `a ? 'x' : 'y'`); string props
-// in TEXT_PROPS; `title:`-like object properties; arguments of t(), tk(), plural() and Alert.alert(); ApiError messages.
+// in TEXT_PROPS; `title:`-like object properties; arguments of t(), tk(), plural() and showAlert(); ApiError messages.
 // Template literals with ${…} in those places can't be keys: they're reported as "dynamic" to rewrite with t().
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -35,8 +35,9 @@ const TEXT_PROPS = new Set([
 const TEXT_KEYS = new Set(['title', 'headerTitle', 'tabBarAccessibilityLabel', 'label', 'hint', 'body', 'subtitle', 'description']);
 // UPPER_CASE object constants whose string values are shown to the user.
 const LABEL_TABLE = /(LABELS?|HEADLINES?|HELP|BY_LETTER|TEXTS?)$/;
-// Any other multi-word literal is treated as visible text, except in these files (schemas, network, makes list).
-const NOT_UI = /(Schema\.ts|catalog\.ts|nhtsa\.ts|popularMakes\.ts|scripts\/)/;
+// Any other multi-word literal is treated as visible text, except in these files (schemas, network, makes list,
+// words people type into the searches).
+const NOT_UI = /(Schema\.ts|catalog\.ts|nhtsa\.ts|popularMakes\.ts|decodedNames\.ts|symptomWords\.ts|british\.ts|searchCars\.ts|listing\/denied\.ts|adLanguage\.ts|scripts\/)/;
 const SKIP_CALLS = /(Error|console\.|require|\.(get|run|exec|prepare)\w*Async|describe|^it$|^test$)/;
 const looksLikeText = (s: string) =>
   /^[A-Za-z“‘"(¿]/.test(s) && /[A-Za-z’']{2,} [A-Za-z(“]{1,}/.test(s) && !/^(SELECT|INSERT|UPDATE|DELETE|CREATE|PRAGMA|ALTER)\b/.test(s);
@@ -48,9 +49,19 @@ function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) return name === 'node_modules' || name === 'mocks' ? [] : files(p);
-    return /\.(tsx?|ts)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [p] : [];
+    // (i18n.ts holds the Romanian engine and generation words themselves.)
+    return /\.(tsx?|ts)$/.test(name) && !/\.test\.tsx?$/.test(name) && name !== 'i18n.ts' ? [p] : [];
   });
 }
+
+/** `{…} as const` and `{…} satisfies X` → the object itself. */
+const unwrap = (e: ts.Expression): ts.Expression =>
+  ts.isAsExpression(e) || ts.isSatisfiesExpression(e) || ts.isParenthesizedExpression(e) ? unwrap(e.expression) : e;
+/** tr(open ? 'Hide' : 'Show') → both texts. */
+const branches = (e: ts.Expression): ts.Expression[] => {
+  const x = unwrap(e);
+  return ts.isConditionalExpression(x) ? [...branches(x.whenTrue), ...branches(x.whenFalse)] : [x];
+};
 
 const hasLetters = (s: string) => /[A-Za-z]{2,}/.test(s);
 /** JSX text the way React renders it: lines trimmed, inner newlines collapsed. */
@@ -92,7 +103,15 @@ function shownPosition(node: ts.Node): boolean {
       n = p;
       continue;
     }
-    if (ts.isPropertyAssignment(p) && p.initializer === n) return TEXT_KEYS.has(p.name.getText());
+    if (ts.isPropertyAssignment(p) && p.initializer === n) {
+      // {{ year: 'Which year?', make: 'Which make?' }[step]}: a table read on the spot is shown where it is read.
+      const table = p.parent;
+      if (ts.isElementAccessExpression(table.parent) && table.parent.expression === table) {
+        n = table.parent;
+        continue;
+      }
+      return TEXT_KEYS.has(p.name.getText());
+    }
     return false;
   }
   return false;
@@ -111,8 +130,9 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
         file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
       );
       const where = (n: ts.Node) => `${relative(ROOT, file)}:${src.getLineAndCharacterOfPosition(n.getStart()).line + 1}`;
-      const add = (key: string, n: ts.Node) => {
-        if (hasLetters(key)) found.push({ key: key.trim(), where: where(n) });
+      // tr('e.g. 8500') has no two letters in a row but is still text to translate (it slipped through once).
+      const add = (key: string, n: ts.Node, translated = false) => {
+        if (hasLetters(key) || (translated && /[A-Za-z]/.test(key))) found.push({ key: key.trim(), where: where(n) });
       };
       const visit = (n: ts.Node) => {
         if (ts.isJsxText(n)) {
@@ -121,7 +141,7 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
         } else if (ts.isCallExpression(n)) {
           const callee = n.expression.getText(src);
           const isT = T_FUNCS.has(callee);
-          const isAlert = callee === 'Alert.alert';
+          const isAlert = callee === 'showAlert';
           if (isT || isAlert) {
             const args =
               isT && callee !== 'plural'
@@ -130,8 +150,10 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
                   ? n.arguments.slice(1, 3)
                   : n.arguments.slice(0, 2);
             for (const a of args) {
-              if (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) add(a.text, a);
-              else if (ts.isTemplateExpression(a) && isT) dynamic.push({ key: a.getText(src), where: where(a) });
+              for (const x of branches(a)) {
+                if (ts.isStringLiteral(x) || ts.isNoSubstitutionTemplateLiteral(x)) add(x.text, x, isT);
+              }
+              if (ts.isTemplateExpression(a) && isT) dynamic.push({ key: a.getText(src), where: where(a) });
             }
             // Alert button texts: [{ text: '…' }]
             if (isAlert && n.arguments[2] && ts.isArrayLiteralExpression(n.arguments[2])) {
@@ -152,7 +174,7 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
           add(n.text, n);
         } else if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && /^[A-Z][A-Z0-9_]+$/.test(n.name.text) && n.initializer) {
           // UPPER_CASE constants: a sentence (has a space), or a label table (name says so).
-          const init = n.initializer;
+          const init = unwrap(n.initializer);
           if ((ts.isStringLiteral(init) || ts.isNoSubstitutionTemplateLiteral(init)) && init.text.includes(' ')) add(init.text, init);
           if (ts.isObjectLiteralExpression(init) && LABEL_TABLE.test(n.name.text)) {
             for (const p of init.properties) {
@@ -167,6 +189,8 @@ export function extract(): { found: Found[]; dynamic: Found[] } {
           !ts.isImportDeclaration(n.parent) &&
           !ts.isExpressionStatement(n.parent) && // directives such as 'use no memo'
           !ts.isNewExpression(n.parent) &&
+          // plural(n, one, other, roOther20): the last one is already Romanian.
+          !(ts.isCallExpression(n.parent) && n.parent.expression.getText(src) === 'plural' && n.parent.arguments[3] === n) &&
           !(ts.isCallExpression(n.parent) && SKIP_CALLS.test(n.parent.expression.getText(src)))
         ) {
           add(n.text, n);

@@ -14,18 +14,31 @@ function photosDir(): Directory {
   return dir;
 }
 
+/**
+ * Where a saved photo is today. iOS moves the app's folder on every app update, so the address saved with the photo
+ * goes stale; its file name doesn't.
+ */
+export function photoFileUri(saved: string): string {
+  const name = saved.split('/photos/')[1];
+  if (Platform.OS === 'web' || !name) return saved;
+  return new File(photosDir(), name).uri;
+}
+
 export type PhotoSource = 'camera' | 'library';
 
 export class PhotoPermissionError extends Error {
-  constructor(public readonly source: PhotoSource) {
-    super(source === 'camera' ? 'Camera access is off.' : 'Photo access is off.');
+  constructor() {
+    super('Camera access is off.');
+    this.name = 'PhotoPermissionError';
   }
 }
 
-async function askPermission(source: PhotoSource): Promise<void> {
-  const perm =
-    source === 'camera' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!perm.granted) throw new PhotoPermissionError(source);
+/**
+ * Only the camera needs a permission. The phone's own photo picker runs outside the app and hands over just what is picked:
+ * asking for the whole library first would only lock out people who say no (and Apple wants apps not to ask).
+ */
+async function askCamera(source: PhotoSource): Promise<void> {
+  if (source === 'camera' && !(await ImagePicker.requestCameraPermissionsAsync()).granted) throw new PhotoPermissionError();
 }
 
 /** Resizes to 1280 px on the long side and re-encodes as JPEG (drops EXIF/GPS); moves the result into `dir`. */
@@ -47,8 +60,9 @@ const PICK_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], q
 
 /** Opens the camera or library; returns the saved photo's URI, or null if the user cancelled. */
 export async function capturePhoto(source: PhotoSource, prefix: string): Promise<string | null> {
-  await askPermission(source);
-  const result = source === 'camera' ? await ImagePicker.launchCameraAsync(PICK_OPTIONS) : await ImagePicker.launchImageLibraryAsync(PICK_OPTIONS);
+  await askCamera(source);
+  const result =
+    source === 'camera' ? await ImagePicker.launchCameraAsync(PICK_OPTIONS) : await ImagePicker.launchImageLibraryAsync(PICK_OPTIONS);
   if (result.canceled || !result.assets[0]) return null;
   return resizeInto(result.assets[0], photosDir, prefix);
 }
@@ -62,15 +76,15 @@ function tempDir(): Directory {
 
 /** One temporary photo to read text from (the VIN). Null if cancelled. Delete it with deleteTempImages. */
 export async function captureTempPhoto(source: PhotoSource): Promise<string | null> {
-  await askPermission(source);
-  const result = source === 'camera' ? await ImagePicker.launchCameraAsync(PICK_OPTIONS) : await ImagePicker.launchImageLibraryAsync(PICK_OPTIONS);
+  await askCamera(source);
+  const result =
+    source === 'camera' ? await ImagePicker.launchCameraAsync(PICK_OPTIONS) : await ImagePicker.launchImageLibraryAsync(PICK_OPTIONS);
   if (result.canceled || !result.assets[0]) return null;
   return resizeInto(result.assets[0], tempDir, 'read');
 }
 
 /** Up to `max` screenshots from the library (a listing ad), as temporary resized copies. Empty if cancelled. */
 export async function pickScreenshots(max: number): Promise<string[]> {
-  await askPermission('library');
   const result = await ImagePicker.launchImageLibraryAsync({ ...PICK_OPTIONS, allowsMultipleSelection: max > 1, selectionLimit: max });
   if (result.canceled) return [];
   return Promise.all(result.assets.slice(0, max).map((a, i) => resizeInto(a, tempDir, 'ad', i)));
@@ -90,8 +104,12 @@ export function deleteTempImages(uris: readonly string[]): void {
 
 export function deletePhotoFile(uri: string): void {
   if (Platform.OS === 'web') return;
-  const f = new File(uri);
-  if (f.exists) f.delete();
+  try {
+    const f = new File(photoFileUri(uri));
+    if (f.exists) f.delete();
+  } catch {
+    // Already gone: nothing to do.
+  }
 }
 
 /** Deletes every saved photo and any temporary image (used by "Delete all my data"). */

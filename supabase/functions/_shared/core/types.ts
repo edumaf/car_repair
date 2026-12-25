@@ -34,6 +34,10 @@ export type SellerType = (typeof SELLER_TYPES)[number];
 export const CAR_STATUSES = ['considering', 'bought', 'passed'] as const;
 export type CarStatus = (typeof CAR_STATUSES)[number];
 
+/** Why the car is in the garage: to buy it, or it's the user's own car to sell. */
+export const CAR_PURPOSES = ['buy', 'sell'] as const;
+export type CarPurpose = (typeof CAR_PURPOSES)[number];
+
 export const VERDICTS = ['WALK_AWAY', 'GET_PRO_INSPECTION', 'NEGOTIATE', 'LOOKS_GOOD_SO_FAR', 'INCOMPLETE'] as const;
 export type Verdict = (typeof VERDICTS)[number];
 
@@ -63,6 +67,16 @@ export interface Car {
   /** Our model database entry (data/models/*.json), if matched or picked. */
   modelId: string | null;
   engineId: string | null;
+  purpose: CarPurpose;
+  /** Money (core/deal): what was paid and when, the price it should sell for, the profit wanted, what it sold for. */
+  paidPrice: number | null;
+  paidOn: string | null;
+  targetPrice: number | null;
+  goalProfit: number | null;
+  soldPrice: number | null;
+  soldOn: string | null;
+  /** Selling steps ticked off (ids from data/selling_guide.json). */
+  ready: string[];
 }
 
 export type MileageUnit = 'mi' | 'km';

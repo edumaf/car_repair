@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-export const SHARED_FILES = ['types.ts', 'vehicle/types.ts', 'vehicle/normalize.ts', 'vehicle/nhtsa.ts', 'photoCheck/types.ts'] as const;
+export const SHARED_FILES = ['types.ts', 'vehicle/types.ts', 'vehicle/normalize.ts', 'vehicle/nhtsa.ts', 'photoCheck/types.ts', 'parseNumber.ts'] as const;
 
 const ROOT = join(__dirname, '..');
 export const SRC = join(ROOT, 'src/core');

@@ -3,6 +3,7 @@
 import type { CarModel, Engine } from '../data/knowledgeSchema';
 import type { Powertrain } from '../types';
 import type { VehicleReport } from '../vehicle/types';
+import { isFuelOnlyEngine } from './matchModels';
 
 export function manualReport(
   input:
@@ -37,7 +38,8 @@ export function manualReport(
       // The body the user picked when the model came in several; else the model page's first (or none).
       body: input.body ?? (fromDb ? input.model.body[0] : null),
       powertrain: fromDb ? (input.engine?.fuel ?? input.powertrain ?? input.model.engines[0].fuel) : input.powertrain,
-      engineDesc: fromDb ? (input.engine?.name ?? null) : (input.engineDesc ?? null),
+      // A fuel-only choice ("Diesel") isn't an engine: the fuel is saved as the powertrain.
+      engineDesc: fromDb ? (input.engine && !isFuelOnlyEngine(input.engine.name) ? input.engine.name : null) : (input.engineDesc ?? null),
       drive: null,
       plantCountry: null,
       decodeWarnings: [],

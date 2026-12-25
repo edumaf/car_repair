@@ -44,7 +44,7 @@ export function YearChoice({
               }}
               style={({ pressed }) => [
                 styles.cell,
-                { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.brand : pressed ? t.sunken : t.surface },
+                { borderColor: on ? t.fill.brand : t.border, backgroundColor: on ? t.fill.brand : pressed ? t.sunken : t.surface },
               ]}>
               <AppText variant="bodyStrong" style={{ color: on ? t.onBrand : t.ink, fontVariant: ['tabular-nums'] }}>
                 {y}
@@ -64,7 +64,14 @@ export function YearChoice({
         )}
       </View>
       {typing ? (
-        <TextField label="Older year" keyboardType="number-pad" value={value} onChangeText={onChange} placeholder={tr('e.g. 1987')} autoFocus />
+        <TextField
+          label="Older year"
+          keyboardType="number-pad"
+          value={value}
+          onChangeText={onChange}
+          placeholder={tr('e.g. 1987')}
+          autoFocus
+        />
       ) : null}
     </View>
   );

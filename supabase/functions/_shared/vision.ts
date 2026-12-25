@@ -1,6 +1,9 @@
 // Provider-neutral interface for the vision model call. Provider + model are server settings
 // (CLAUDE.md §3): VISION_PROVIDER=claude|gemini, then CLAUDE_MODEL / GEMINI_MODEL.
 
+/** A correction round (invalid JSON) only starts this early, so the answer comes before the app stops waiting (45 s). */
+export const CORRECTION_BEFORE_MS = 20_000;
+
 export type VisionUsage = { inputTokens: number; outputTokens: number; thinkingTokens: number };
 
 export type VisionRequest = {

@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { SEVERITIES } from '../types';
 
 const id = z.string().regex(/^[a-z0-9_]+$/, 'ids are lowercase snake_case');
-const yearRange = z.tuple([z.number().int().min(1980).max(2035), z.number().int().min(1980).max(2035)]);
+const yearRange = z.tuple([z.number().int().min(1960).max(2035), z.number().int().min(1960).max(2035)]);
 const text = z.string().min(1);
 
 export const FUELS = ['gas', 'diesel', 'hybrid', 'ev'] as const;
@@ -27,6 +27,8 @@ export const modelProblemSchema = z.object({
   /** "all" or engine ids from the same model. */
   engines: z.array(z.string().min(1)).min(1),
   years: yearRange.optional(),
+  /** On a page that covers several cars: the only ones this problem belongs to ("Tacoma", not the Hilux). */
+  cars: z.array(text).min(1).optional(),
   frequency: z.enum(['common', 'occasional']),
   severity: z.enum(SEVERITIES),
   symptoms: z.array(text).min(1),
@@ -35,25 +37,50 @@ export const modelProblemSchema = z.object({
   repair_cost_id: id.nullable().optional(),
 });
 
-export const modelSchema = z.object({
-  id,
-  make: text,
-  model: text,
-  generation: text,
-  years: yearRange,
-  markets: z.array(z.enum(MARKETS)).min(1),
-  body: z.array(text).min(1),
-  engines: z.array(engineSchema).min(1),
-  strengths: z.array(text).min(1),
-  problems: z.array(modelProblemSchema).min(1),
-  buying_tips: z.array(text).default([]),
-  vin: z
-    .object({
-      wmi: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{3}$/)).min(1),
-      model_codes: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{2}$/)).optional(),
-    })
-    .optional(),
-});
+export const modelSchema = z
+  .object({
+    id,
+    make: text,
+    model: text,
+    /** Empty when the car has no code or number worth showing (Volvo 850): the years say it all. */
+    generation: z.string(),
+    years: yearRange,
+    markets: z.array(z.enum(MARKETS)).min(1),
+    body: z.array(text).min(1),
+    engines: z.array(engineSchema).min(1),
+    strengths: z.array(text),
+    problems: z.array(modelProblemSchema),
+    buying_tips: z.array(text).default([]),
+    /**
+     * A generation on sale too briefly for problems to be known (owner, 2026-12-21): it can be picked and gets the
+     * model-aware inspection, but lists no problems and no strengths. Never invent problems for it.
+     */
+    too_new: z.boolean().optional(),
+    /**
+     * Added so the generation can be picked (name, years, engines), but its problems aren't drafted yet: shown like a
+     * car without a model page ("we don't have known problems for this model yet"). Mechanic review.
+     */
+    not_listed: z.boolean().optional(),
+    /**
+     * Every car this page covers, when it's more than one (VW up! / Skoda Citigo / Seat Mii; Mercedes A-Class / GLA):
+     * its own make, name, generation code and years, spelled as in data/catalog.json; `engines` when only some apply.
+     */
+    names: z
+      .array(z.object({ make: text, model: text, generation: z.string(), years: yearRange, engines: z.array(id).min(1).optional() }))
+      .min(1)
+      .optional(),
+    /** Added or changed after the first data round: shown in the mechanic review list (e.g. "2026-12 sweep"). */
+    review: z.string().optional(),
+    vin: z
+      .object({
+        wmi: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{3}$/)).min(1),
+        model_codes: z.array(z.string().regex(/^[A-HJ-NPR-Z0-9]{2}$/)).optional(),
+      })
+      .optional(),
+  })
+  .refine((m) => (m.too_new || m.not_listed ? m.problems.length === 0 : m.problems.length > 0 && m.strengths.length > 0), {
+    message: 'a model page lists problems and strengths, unless it is too_new or not_listed (then it lists no problems)',
+  });
 
 export const modelsFileSchema = z.object({
   _meta: z.object({ version: z.number().int(), note: z.string() }),
@@ -74,6 +101,8 @@ export const obdCodeSchema = z.object({
   severity: z.enum(SEVERITIES),
   /** ok = keep driving and get it checked; caution = short gentle trips only; stop = don't drive. */
   drive: z.enum(['ok', 'caution', 'stop']),
+  /** Said instead of the usual line under "Drive gently…", where that line would be wrong (a soot filter wants a longer drive). */
+  advice: text.optional(),
   causes: z.array(causeSchema).min(1),
   notes: z.string().optional(),
 });
@@ -100,8 +129,14 @@ export const symptomSchema = z.object({
         id,
         title: text,
         urgency: z.enum(['stop_now', 'soon', 'monitor']),
+        /** Said instead of the usual line of that urgency. */
+        advice: text.optional(),
         causes: z.array(causeSchema).min(1),
+        /** What turns "you can still drive" into "stop at once". Never hidden among the reasons to see a mechanic. */
+        stop_if: z.array(text).optional(),
         see_mechanic_if: z.array(text).default([]),
+        /** Why a mechanic is needed whatever you find (used instead of "see a mechanic if…"). */
+        see_mechanic: text.optional(),
       }),
     )
     .min(1),
@@ -164,13 +199,22 @@ export function validateKnowledge(
           problems.push(`${where}.${e.id}: engine years outside the model's years`);
         }
       }
+      for (const n of model.names ?? []) {
+        if (n.years[0] > n.years[1]) problems.push(`${where}: ${n.make} ${n.model}: years out of order`);
+        for (const e of n.engines ?? []) if (!engineIds.has(e)) problems.push(`${where}: ${n.make} ${n.model}: unknown engine "${e}"`);
+      }
       for (const d of dupes(model.engines.map((e) => e.id))) problems.push(`${where}: duplicate engine id ${d}`);
       for (const d of dupes(model.problems.map((p) => p.id))) problems.push(`${where}: duplicate problem id ${d}`);
       for (const p of model.problems) {
+        for (const c of p.cars ?? []) {
+          if (!model.names?.some((n) => n.model === c)) problems.push(`${where}.${p.id}: "${c}" is not a car on this page`);
+        }
         for (const e of p.engines) if (e !== 'all' && !engineIds.has(e)) problems.push(`${where}.${p.id}: unknown engine "${e}"`);
         if (p.engines.includes('all') && p.engines.length > 1)
           problems.push(`${where}.${p.id}: "all" must not be combined with engine ids`);
-        if (p.years && (p.years[0] > p.years[1] || p.years[1] < model.years[0] || p.years[0] > model.years[1])) {
+        // A page can cover a car that was sold later than its first one (the Audi 80 page and the Cabriolet).
+        const spans = model.names?.map((n) => n.years) ?? [model.years];
+        if (p.years && (p.years[0] > p.years[1] || !spans.some((y) => p.years![0] <= y[1] && p.years![1] >= y[0]))) {
           problems.push(`${where}.${p.id}: years outside the model's years`);
         }
         if (p.complaint_group && !refs.complaintGroups.has(p.complaint_group))

@@ -1,30 +1,34 @@
 // Paywall (CLAUDE.md §9). The 30-day pass is pre-selected. Real purchases arrive with RevenueCat in the dev build;
 // until then this screen explains that and, in dev builds, offers the "simulate premium" switch.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
-import { paywallHeadline, type PaywallPlacement } from '@/core/limits';
-import { META, getMeta } from '@/db/appMeta';
-import { getDb, saveFlag } from '@/db/db';
+import { nextFreeDay, paywallHeadline, type PaywallPlacement } from '@/core/limits';
+import { formatDate } from '@/core/region';
+import { PRIVACY_URL, TERMS_URL } from '@/core/legal';
+import { saveFlag } from '@/db/db';
+import { showAlert } from '@/design/alert';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { RoadScene } from '@/design/components/RoadScene';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 import { tr } from '@/core/i18n/i18n';
 import { track } from '@/analytics/analytics';
+import { useSide } from '@/hooks/useSide';
+import { router } from '@/navigation';
 
 const PLANS = [
   {
     id: 'car_hunt_pass_30d',
     title: '30-day Car Hunt Pass',
     price: '$14.99',
-    detail: 'One payment, no subscription',
-    badge: 'Most popular',
+    detail: 'Everything in Premium for 30 days',
+    // Never "most popular": nobody has bought anything yet.
+    badge: 'One payment, no subscription',
   },
   {
     id: 'pro_annual',
@@ -39,42 +43,42 @@ const PLANS = [
 
 // Short enough for one line each, so the whole paywall fits on one screen without scrolling (owner, 2026-12-20).
 const BENEFITS = [
-  { icon: 'clipboard-outline', text: 'Unlimited inspections and AI photo checks' },
+  { icon: 'clipboard-outline', text: 'Unlimited inspections, up to 60 AI photos a day' },
   { icon: 'pricetag-outline', text: 'Price check and side-by-side compare' },
-  { icon: 'images-outline', text: 'Listing screenshots checked for red flags' },
-  { icon: 'share-outline', text: 'Share cards without the "Free check" mark' },
+  { icon: 'images-outline', text: 'Screenshots of ads checked for warning signs' },
+  { icon: 'share-outline', text: 'Share cards without the “Free check” mark' },
 ] as const;
 
-const REASON: Record<PaywallPlacement, string | null> = {
-  first_report: null,
-  second_inspection: 'Your free inspection was used on another car.',
-  photo_limit: 'You’ve used the 10 free AI photo checks.',
-  premium_feature: 'This is a Premium feature.',
-};
+/** Why they see this page, and when the next free check is: nobody should think the free plan is over for good. */
+function reasonFor(placement: PaywallPlacement, freeCar: string | undefined): string {
+  const date = formatDate(nextFreeDay(new Date()).getTime());
+  if (placement === 'second_inspection')
+    return freeCar
+      ? tr('Free again on {date}. This month’s check: {car}.', { car: freeCar, date })
+      : tr('You’ve used this month’s free check. Free again on {date}.', { date });
+  if (placement === 'photo_limit') return tr('You’ve used this month’s 10 free AI photos. 10 new ones: {date}.', { date });
+  if (placement === 'premium_feature') return tr('This is a Premium feature.');
+  return tr('One car a month is free. Premium is for more.');
+}
 
 export default function Paywall() {
   const t = useTheme();
   const { placement = 'first_report', freeCar } = useLocalSearchParams<{ placement?: PaywallPlacement; freeCar?: string }>();
-  const reason =
-    placement === 'second_inspection' && freeCar
-      ? tr('Your free inspection is on the {car}.', { car: freeCar })
-      : REASON[placement as PaywallPlacement];
+  const reason = reasonFor(placement as PaywallPlacement, freeCar);
   const [plan, setPlan] = useState<(typeof PLANS)[number]['id']>('car_hunt_pass_30d');
   const insets = useSafeAreaInsets();
   const { height, fontScale } = useWindowDimensions();
   // iPhone SE / mini size or big text: no road, tighter spacing, so it still fits without scrolling.
   const compact = height < 760 || fontScale > 1.2;
-  const answers = useQuery({
-    queryKey: ['meta', 'onboarding'],
-    queryFn: async () => JSON.parse((await getMeta(getDb(), META.onboardingAnswers)) ?? '{}') as Record<string, string>,
-  });
+  const roomy = height >= 880 && fontScale <= 1.1;
+  const side = useSide();
 
   useEffect(() => track('paywall_shown', { placement }), [placement]);
 
   const buy = () => {
     track('purchase_started', { product: plan });
     if (__DEV__) {
-      Alert.alert(
+      showAlert(
         'Purchases come with the test build',
         'In Expo Go, purchases can’t run. Turn on simulated Premium to try Premium features?',
         [
@@ -90,7 +94,7 @@ export default function Paywall() {
         ],
       );
     } else {
-      Alert.alert('Not available yet', 'Purchases will be available soon.');
+      showAlert('Not available yet', 'Purchases will be available soon.');
     }
   };
 
@@ -102,7 +106,7 @@ export default function Paywall() {
         <View style={[styles.hero, { backgroundColor: t.night, paddingTop: Math.max(insets.top, space.sm) }]}>
           <View style={styles.heroTop}>
             <AppText variant="overline" tone="lane" style={{ flex: 1 }} numberOfLines={2}>
-              {reason ?? 'Used Car Check Premium'}
+              {reason}
             </AppText>
             <Pressable
               accessibilityRole="button"
@@ -121,18 +125,24 @@ export default function Paywall() {
             adjustsFontSizeToFit
             minimumFontScale={0.7}
             style={[styles.headline, compact && styles.headlineCompact]}>
-            {paywallHeadline(answers.data?.worry)}
+            {paywallHeadline(side)}
           </AppText>
-          {compact ? null : <RoadScene hero="suv" heroWidth={88} height={52} />}
+          {compact ? null : <RoadScene hero="suv" heroWidth={roomy ? 120 : 88} height={roomy ? 84 : 52} />}
         </View>
         <View style={[styles.content, compact && styles.contentCompact, { paddingBottom: Math.max(insets.bottom, space.lg) }]}>
-          <View style={compact ? styles.benefitsCompact : styles.benefits}>
+          <View style={compact ? styles.benefitsCompact : roomy ? styles.benefitsRoomy : styles.benefits}>
             {BENEFITS.map((b) => (
               <View key={b.text} style={styles.benefit}>
-                <View style={[styles.benefitIcon, compact && styles.benefitIconCompact, { backgroundColor: t.night }]}>
-                  <Ionicons name={b.icon} size={15} color={t.lane} />
+                <View
+                  style={[
+                    styles.benefitIcon,
+                    compact && styles.benefitIconCompact,
+                    roomy && styles.benefitIconRoomy,
+                    { backgroundColor: t.night },
+                  ]}>
+                  <Ionicons name={b.icon} size={roomy ? 20 : 15} color={t.lane} />
                 </View>
-                <AppText variant="label" style={{ flex: 1 }}>
+                <AppText variant={roomy ? 'bodyStrong' : 'label'} style={{ flex: 1 }}>
                   {b.text}
                 </AppText>
               </View>
@@ -155,21 +165,21 @@ export default function Paywall() {
                       { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : t.surface },
                     ]}>
                     <Ionicons name={on ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={on ? t.brand : t.faint} />
-                  <View style={{ flex: 1, gap: 1 }}>
-                    <View style={styles.planHead}>
-                      <AppText variant="heading" style={{ flex: 1 }}>
-                        {p.title}
+                    <View style={{ flex: 1, gap: 1 }}>
+                      <View style={styles.planHead}>
+                        <AppText variant="heading" style={{ flex: 1 }}>
+                          {p.title}
+                        </AppText>
+                        <AppText variant="bodyStrong">{p.price}</AppText>
+                      </View>
+                      {/* Never cut: the renewal terms must be readable in full. */}
+                      <AppText variant="caption" tone="muted">
+                        {p.detail}
                       </AppText>
-                      <AppText variant="bodyStrong">{p.price}</AppText>
                     </View>
-                    {/* Never cut: the renewal terms must be readable in full. */}
-                    <AppText variant="caption" tone="muted">
-                      {p.detail}
-                    </AppText>
-                  </View>
-                  {p.badge ? (
-                      <View style={[styles.badge, { backgroundColor: t.brand }]}>
-                        <AppText variant="overline" style={{ color: t.onBrand }}>
+                    {p.badge ? (
+                      <View style={[styles.badge, { backgroundColor: t.fill.brand }]}>
+                        <AppText variant="overline" maxFontSizeMultiplier={1.1} style={{ color: t.onBrand }}>
                           {p.badge}
                         </AppText>
                       </View>
@@ -185,13 +195,31 @@ export default function Paywall() {
               <Button label="Continue" icon="arrow-forward" onPress={buy} />
               <Pressable
                 accessibilityRole="button"
-                onPress={() => Alert.alert('Nothing to restore yet', 'Purchases arrive with the test build.')}
+                onPress={() => showAlert('Nothing to restore yet', 'Purchases arrive with the test build.')}
                 style={styles.restore}
                 hitSlop={6}>
                 <AppText variant="label" tone="brand">
                   Restore purchases
                 </AppText>
               </Pressable>
+              {PRIVACY_URL && TERMS_URL ? (
+                <View style={styles.legal}>
+                  {[
+                    ['Terms of use', TERMS_URL],
+                    ['Privacy policy', PRIVACY_URL],
+                  ].map(([label, url]) => (
+                    <Pressable
+                      key={label}
+                      accessibilityRole="link"
+                      onPress={() => Linking.openURL(url).catch(() => undefined)}
+                      hitSlop={10}>
+                      <AppText variant="caption" tone="muted" style={{ textDecorationLine: 'underline' }}>
+                        {label}
+                      </AppText>
+                    </Pressable>
+                  ))}
+                </View>
+              ) : null}
               {__DEV__ ? (
                 <AppText variant="caption" tone="faint" align="center">
                   Prices are examples until the store products exist.
@@ -216,9 +244,12 @@ const styles = StyleSheet.create({
   contentCompact: { paddingTop: space.md, gap: space.md },
   benefits: { gap: 6 },
   benefitsCompact: { gap: space.xxs },
+  // Tall phones: the list fills the space instead of leaving a hole in the middle of the screen.
+  benefitsRoomy: { flexGrow: 1, maxHeight: 290, justifyContent: 'space-evenly' },
   benefit: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   benefitIcon: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   benefitIconCompact: { width: 24, height: 24, borderRadius: 12 },
+  benefitIconRoomy: { width: 40, height: 40, borderRadius: 12 },
   plans: { gap: space.md, paddingTop: space.sm },
   plan: {
     flexDirection: 'row',
@@ -235,5 +266,6 @@ const styles = StyleSheet.create({
   buy: { gap: space.lg },
   buyCompact: { gap: space.sm },
   bottom: { gap: space.sm },
+  legal: { flexDirection: 'row', justifyContent: 'center', gap: space.xl, paddingBottom: space.sm },
   restore: { alignSelf: 'center', minHeight: minTouch, justifyContent: 'center', paddingHorizontal: space.lg },
 });

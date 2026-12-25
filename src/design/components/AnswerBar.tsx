@@ -25,9 +25,9 @@ export function AnswerBar({ value, onChange }: { value: Answer | null; onChange:
     <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={tr('Your answer')}>
       {OPTIONS.map((o) => {
         const on = value === o.value;
-        const color = o.color === 'caution' && t.scheme === 'light' ? '#B45309' : t[o.color];
+        const color = t.text[o.color];
         // Always in its own color; the chosen one fills in solid so it's obvious the answer was saved.
-        const solid = t[o.color];
+        const solid = t.fill[o.color];
         const onSolid = o.color === 'caution' ? t.night : '#FFFFFF';
         return (
           <Pressable
@@ -45,7 +45,14 @@ export function AnswerBar({ value, onChange }: { value: Answer | null; onChange:
               (pressed || on) && { transform: [{ scale: pressed ? 0.96 : 1.02 }] },
             ]}>
             <Ionicons name={on ? o.icon : (`${o.icon}-outline` as never)} size={22} color={on ? onSolid : color} />
-            <AppText variant="label" style={{ color: on ? onSolid : color, fontSize: 12, fontWeight: '600' }} numberOfLines={1}>
+            <AppText
+              variant="label"
+              style={{ color: on ? onSolid : color, fontSize: 12, fontWeight: '600' }}
+              // Four in a row: with a large text size they'd all read "Loo…".
+              maxFontSizeMultiplier={1.3}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}>
               {o.label}
             </AppText>
           </Pressable>

@@ -5,13 +5,16 @@ import { useLocalSearchParams } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { toGarage } from '@/features/car/CarMissing';
 import { getSymptom } from '@/core/data/knowledge';
+import { outcomeUrgency } from '@/core/diagnose/codes';
+import { announce } from '@/design/announce';
 import { AppText } from '@/design/components/AppText';
 import { Button } from '@/design/components/Button';
 import { Card } from '@/design/components/Card';
 import { ErrorState } from '@/design/components/States';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
-import { CauseList, DIAGNOSE_DISCLAIMER, UrgencyBanner } from '@/features/diagnose/Diagnosis';
+import { CauseList, DIAGNOSE_DISCLAIMER, StopIf, UrgencyBanner } from '@/features/diagnose/Diagnosis';
 import { tr } from '@/core/i18n/i18n';
 
 export default function SymptomFlow() {
@@ -22,7 +25,7 @@ export default function SymptomFlow() {
   const [outcomeId, setOutcomeId] = useState<string | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
-  if (!symptom) return <ErrorState title="Not found" message="Go back and pick a symptom." />;
+  if (!symptom) return <ErrorState title="Not found" message="Go back and pick a symptom." action={toGarage} />;
 
   const question = symptom.questions.find((q) => q.id === path[path.length - 1]);
   const outcome = outcomeId ? symptom.outcomes.find((o) => o.id === outcomeId) : null;
@@ -31,6 +34,7 @@ export default function SymptomFlow() {
     Haptics.selectionAsync().catch(() => {});
     if (out) setOutcomeId(out);
     else if (next) setPath([...path, next]);
+    announce(symptom.outcomes.find((o) => o.id === out)?.title ?? symptom.questions.find((q) => q.id === next)?.text);
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
   const back = () => {
@@ -54,21 +58,23 @@ export default function SymptomFlow() {
 
       {outcome ? (
         <>
-          <AppText variant="heading">{outcome.title}</AppText>
-          <UrgencyBanner urgency={outcome.urgency} />
+          <AppText variant="heading" accessibilityRole="header">
+            {outcome.title}
+          </AppText>
+          <UrgencyBanner urgency={outcomeUrgency(symptom.id, outcome.urgency)} advice={outcome.advice} />
+          {outcome.stop_if ? <StopIf signs={outcome.stop_if} /> : null}
+          {/* In an emergency what to do comes before why it happened. */}
+          {outcome.see_mechanic && outcome.urgency === 'stop_now' ? <MechanicCard text={outcome.see_mechanic} title="What to do" /> : null}
           <CauseList causes={outcome.causes} />
-          {outcome.see_mechanic_if.length ? (
+          {outcome.see_mechanic && outcome.urgency !== 'stop_now' ? (
+            <MechanicCard text={outcome.see_mechanic} title="A mechanic should look at this" />
+          ) : outcome.see_mechanic_if.length ? (
             <Card>
               <AppText variant="overline" tone="muted">
                 See a mechanic if
               </AppText>
               {outcome.see_mechanic_if.map((x, i) => (
-                <View key={i} style={styles.bullet}>
-                  <Ionicons name="construct-outline" size={16} color={t.warn} style={{ marginTop: 2 }} />
-                  <AppText variant="label" style={{ flex: 1 }}>
-                    {x}
-                  </AppText>
-                </View>
+                <MechanicNote key={i} text={x} />
               ))}
             </Card>
           ) : null}
@@ -83,7 +89,9 @@ export default function SymptomFlow() {
           <AppText variant="overline" tone="muted">
             Question {path.length}
           </AppText>
-          <AppText variant="heading">{question.text}</AppText>
+          <AppText variant="heading" accessibilityRole="header">
+            {question.text}
+          </AppText>
           {question.options.map((o) => (
             <Pressable
               key={o.label}
@@ -101,6 +109,29 @@ export default function SymptomFlow() {
         </>
       ) : null}
     </ScrollView>
+  );
+}
+
+function MechanicCard({ text, title }: { text: string; title: string }) {
+  return (
+    <Card>
+      <AppText variant="overline" tone="muted">
+        {title}
+      </AppText>
+      <MechanicNote text={text} />
+    </Card>
+  );
+}
+
+function MechanicNote({ text }: { text: string }) {
+  const t = useTheme();
+  return (
+    <View style={styles.bullet}>
+      <Ionicons name="construct-outline" size={16} color={t.warn} style={{ marginTop: 2 }} />
+      <AppText variant="label" style={{ flex: 1 }}>
+        {text}
+      </AppText>
+    </View>
   );
 }
 

@@ -19,25 +19,52 @@ export const SELF_CHECK_DISCLAIMER =
 
 export const REPAIR_COST_DISCLAIMER = 'Typical US range at an independent shop. Your price will vary.';
 
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 /** "Why" lines, one per rule that fired (CLAUDE.md §8.2). Built when shown, in the current language. */
 export const REASON = {
   scamFlag: (n: number) =>
-    n === 1 ? tr('The listing has a classic scam warning sign.') : tr('The listing has {n} classic scam warning signs.', { n }),
-  criticalProblem: (title: string) => tr('Serious: you found a problem at “{title}”.', { title: tr(title) }),
+    n === 1 ? tr('The ad has a classic scam warning sign.') : tr('The ad has {n} classic scam warning signs.', { n }),
+  criticalProblem: (problem: string) => tr('{problem}: a serious problem.', { problem: capital(tr(problem)) }),
   criticalFlag: (n: number) =>
     n === 1
-      ? tr('The listing has a serious warning sign (title, legal or structural).')
-      : tr('The listing has {n} serious warning signs (title, legal or structural).', { n }),
-  lowCoverage: (pct: number) => tr('Only {pct}% of the checks are done. Finish more checks for a verdict.', { pct }),
+      ? tr('The ad has a serious warning sign (title, legal or structural).')
+      : tr('The ad has {n} serious warning signs (title, legal or structural).', { n }),
+  lowCoverage: (pct: number) =>
+    pct === 0
+      ? tr('No checks done yet. Do a few for a verdict.')
+      : tr('Only {pct}% of the checks are done. Finish more checks for a verdict.', { pct }),
   /** Low coverage when a verdict was reached anyway (a scam sign or a serious problem). */
-  lowCoverageAnyway: (pct: number) => tr('Only {pct}% of the checks are done, so there may be more to find.', { pct }),
-  majorProblem: (title: string) => tr('Possibly expensive: you found a problem at “{title}”.', { title: tr(title) }),
-  notSureCritical: (title: string) => tr('Not sure about an important check: “{title}”.', { title: tr(title) }),
+  lowCoverageAnyway: (pct: number) =>
+    pct === 0
+      ? tr('No checks done yet, so there may be more to find.')
+      : tr('Only {pct}% of the checks are done, so there may be more to find.', { pct }),
+  majorProblem: (problem: string) => tr('{problem}: can be costly.', { problem: capital(tr(problem)) }),
+  notSureCritical: (title: string) => tr('{title}: important, and you weren’t sure.', { title: tr(title) }),
+  /** Many "Not sure" answers: one line that names the first few, not a line for each. */
+  notSureMany: (titles: readonly string[]) =>
+    tr('{n} important points you weren’t sure about: {points}.', {
+      n: titles.length,
+      points:
+        titles
+          .slice(0, 3)
+          .map((x) => tr(x))
+          .join(', ') + (titles.length > 3 ? '…' : ''),
+    }).replace('….', '…'),
+  /** Serious checks skipped or not reached. */
+  openCritical: (titles: readonly string[]) =>
+    tr('Serious checks still to do: {points}.', {
+      points:
+        titles
+          .slice(0, 4)
+          .map((x) => tr(x))
+          .join(', ') + (titles.length > 4 ? '…' : ''),
+    }).replace('….', '…'),
   majorFlag: (n: number) =>
     n === 1
-      ? tr('The listing has a warning sign that needs proof from the seller.')
-      : tr('The listing has {n} warning signs that need proof from the seller.', { n }),
-  minorProblem: (title: string) => tr('Small: you found a problem at “{title}”.', { title: tr(title) }),
+      ? tr('The ad has a warning sign that needs proof from the seller.')
+      : tr('The ad has {n} warning signs that need proof from the seller.', { n }),
+  minorProblem: (problem: string) => tr('{problem}: a small problem.', { problem: capital(tr(problem)) }),
   get priceAbove() {
     return tr('The asking price is above similar cars you compared.');
   },

@@ -14,7 +14,7 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 /** A small pill: colored dot/icon + words (color is never the only signal). */
 export function Tag({ label, color, icon }: { label: string; color: SignalColor; icon?: IconName }) {
   const t = useTheme();
-  const fg = color === 'caution' && t.scheme === 'light' ? '#B45309' : t[color];
+  const fg = t.text[color];
   return (
     <View style={[styles.tag, { backgroundColor: t.tint[color] }]} accessible accessibilityLabel={tr(label)}>
       {icon ? <Ionicons name={icon} size={13} color={fg} /> : <View style={[styles.dot, { backgroundColor: t[color] }]} />}
@@ -26,7 +26,7 @@ export function Tag({ label, color, icon }: { label: string; color: SignalColor;
   );
 }
 
-const SEVERITY_LABEL: Record<Severity, string> = { info: 'Info', minor: 'Minor', major: 'Major', critical: 'Critical' };
+export const SEVERITY_LABEL: Record<Severity, string> = { info: 'Info', minor: 'Minor', major: 'Major', critical: 'Serious' };
 const SEVERITY_ICON: Record<Severity, IconName> = {
   info: 'information-circle',
   minor: 'remove-circle',
@@ -44,10 +44,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.xs,
     alignSelf: 'flex-start',
+    // Long labels wrap inside the pill instead of running out of their card.
+    maxWidth: '100%',
     paddingHorizontal: space.sm,
     paddingVertical: 3,
     borderRadius: radius.pill,
   },
   dot: { width: 7, height: 7, borderRadius: 4 },
-  label: { fontFamily: fonts.sansBold, fontSize: 12, lineHeight: 16 },
+  label: { fontFamily: fonts.sansBold, fontSize: 12, lineHeight: 16, flexShrink: 1 },
 });

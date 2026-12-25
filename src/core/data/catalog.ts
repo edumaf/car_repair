@@ -20,9 +20,16 @@ const modelEntry = z
     // [name, fuel] for the whole model range, or [name, fuel, from, to] when the engine was fitted only those years
     // (to = null: until the model's last year).
     engines: z
-      .array(z.union([z.tuple([z.string().min(1), z.enum(FUELS)]), z.tuple([z.string().min(1), z.enum(FUELS), z.number().int(), z.number().int().nullable()])]))
+      .array(
+        z.union([
+          z.tuple([z.string().min(1), z.enum(FUELS)]),
+          z.tuple([z.string().min(1), z.enum(FUELS), z.number().int(), z.number().int().nullable()]),
+        ]),
+      )
       .min(1)
       .optional(),
+    // First and last year of a break in sales between two generations (Fiat Tipo 1996-2014): not offered.
+    not_sold: z.tuple([z.number().int(), z.number().int()]).optional(),
   })
   .strict()
   .refine((m) => m.years[1] === null || m.years[0] <= m.years[1], 'years must go forward')
@@ -47,12 +54,17 @@ export interface CatalogModel {
   years: [number, number | null];
   /** Engines as sold; `years` when fitted only part of the model's years (last = null: to the model's end). */
   engines: { name: string; fuel: Fuel; years?: [number, number | null] }[];
+  /** A break in sales between two generations: these years aren't offered. */
+  notSold?: [number, number];
+  /** Only the years of a model that no model page covers (listed next to the model's pages). */
+  partial?: boolean;
 }
 export const catalogModel = (m: CatalogMake['models'][number]): CatalogModel => ({
   name: m.name,
   bodies: m.body,
   years: m.years,
   engines: (m.engines ?? []).map((e) => (e.length === 4 ? { name: e[0], fuel: e[1], years: [e[2], e[3]] } : { name: e[0], fuel: e[1] })),
+  ...(m.not_sold ? { notSold: m.not_sold } : {}),
 });
 
 export const rawCatalog: unknown = catalogJson;

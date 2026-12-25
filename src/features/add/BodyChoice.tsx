@@ -4,12 +4,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { BodyType } from '@/core/data/catalog';
 import { tr } from '@/core/i18n/i18n';
+import { getRegion } from '@/core/region';
 import { bodyKind } from '@/core/vehicle/bodyKind';
 import { AppText } from '@/design/components/AppText';
 import { CarArt } from '@/design/components/CarArt';
 import { minTouch, radius, space, useTheme } from '@/design/tokens';
 
-export const BODY_LABEL: Record<BodyType, string> = {
+const BODY_LABEL: Record<BodyType, string> = {
   hatchback: 'Hatchback',
   sedan: 'Sedan',
   estate: 'Estate',
@@ -20,6 +21,10 @@ export const BODY_LABEL: Record<BodyType, string> = {
   coupe: 'Coupe',
   convertible: 'Convertible',
 };
+
+/** Americans say "wagon", the British "saloon". */
+const bodyLabel = (b: BodyType) =>
+  b === 'estate' && getRegion() === 'us' ? 'Wagon' : b === 'sedan' && getRegion() === 'uk' ? 'Saloon' : BODY_LABEL[b];
 
 export function BodyChoice({
   bodies,
@@ -42,15 +47,15 @@ export function BodyChoice({
               key={b}
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
-              accessibilityLabel={tr(BODY_LABEL[b])}
+              accessibilityLabel={tr(bodyLabel(b))}
               onPress={() => onChange(b)}
               style={({ pressed }) => [
                 styles.option,
                 { borderColor: on ? t.brand : t.border, backgroundColor: on ? t.tint.brand : pressed ? t.sunken : t.surface },
               ]}>
               <CarArt kind={bodyKind(b)} width={84} color={on ? t.brand : t.ink} />
-              <AppText variant="label" style={{ color: on ? t.brand : t.ink }}>
-                {BODY_LABEL[b]}
+              <AppText variant="label" style={{ color: on ? t.text.brand : t.ink }}>
+                {bodyLabel(b)}
               </AppText>
             </Pressable>
           );

@@ -34,8 +34,8 @@ describe('mock fixtures', () => {
     }
   });
 
-  it('include a model with no complaint data (partial results case)', () => {
-    expect(FIXTURE_REPORTS.f150_2015.complaints?.total).toBe(0);
+  it('include a pickup NHTSA files by cab: its complaints are all there', () => {
+    expect(FIXTURE_REPORTS.f150_2015.complaints!.total).toBeGreaterThan(1000);
   });
 });
 

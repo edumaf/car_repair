@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": 1,
-  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model."
+  "note": "Drafted by AI from general automotive knowledge (commonly reported issues), 2026-11-16. NOT a diagnosis and not exhaustive. A mechanic must review before launch. VIN model codes (positions 7-8) are pre-fill hints only; the user always confirms the model. Pages marked `review` were added or changed in the 2026-12 sweep (newer cars up to 2026); `too_new` pages list no problems on purpose."
  },
  "models": [
   {
@@ -23,8 +23,33 @@
    ],
    "engines": [
     {
+     "id": "i14",
+     "name": "1.4 16v (75 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "mpi16",
      "name": "1.6 (75-105 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas18t",
+     "name": "1.8 T (150-180 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas20",
+     "name": "2.0 (115-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v5",
+     "name": "2.3 V5 (150-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.8 V6 / R32 (174-241 hp)",
      "fuel": "gas"
     },
     {
@@ -33,9 +58,9 @@
      "fuel": "diesel"
     },
     {
-     "id": "gas18t",
-     "name": "1.8 T (150-180 hp)",
-     "fuel": "gas"
+     "id": "sdi19",
+     "name": "1.9 SDI (68 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -118,7 +143,12 @@
      "id": "timing_belt_mk4",
      "title": "Timing belt overdue (interference engines)",
      "engines": [
-      "all"
+      "i14",
+      "mpi16",
+      "gas18t",
+      "gas20",
+      "tdi19",
+      "sdi19"
      ],
      "frequency": "common",
      "severity": "critical",
@@ -145,7 +175,28 @@
     "model_codes": [
      "1J"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk4",
+     "years": [
+      1997,
+      2006
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk4",
+     "years": [
+      1999,
+      2006
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk5",
@@ -166,6 +217,29 @@
    ],
    "engines": [
     {
+     "id": "tsi14tc",
+     "name": "1.4 TSI twincharger (140-170 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2009
+     ]
+    },
+    {
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi14",
+     "name": "1.4 TSI (122 hp)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2009
+     ]
+    },
+    {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
      "fuel": "gas"
@@ -176,8 +250,18 @@
      "fuel": "gas"
     },
     {
-     "id": "tsi14tc",
-     "name": "1.4 TSI twincharger (140-170 hp)",
+     "id": "tfsi20",
+     "name": "2.0 TFSI GTI (200 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas25",
+     "name": "2.5 five-cylinder (US, 150-170 hp)",
      "fuel": "gas",
      "years": [
       2006,
@@ -185,9 +269,13 @@
      ]
     },
     {
-     "id": "tfsi20",
-     "name": "2.0 TFSI GTI (200 hp)",
-     "fuel": "gas"
+     "id": "v6",
+     "name": "3.2 V6 R32 (250 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2009
+     ]
     },
     {
      "id": "tdi19",
@@ -196,7 +284,12 @@
     },
     {
      "id": "tdi20pd",
-     "name": "2.0 TDI PD (140 hp)",
+     "name": "2.0 TDI PD (140-170 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "sdi20",
+     "name": "2.0 SDI (75 hp)",
      "fuel": "diesel"
     }
    ],
@@ -210,7 +303,8 @@
      "id": "timing_chain_tsi",
      "title": "Timing chain stretch (1.2/1.4 TSI petrol, older type)",
      "engines": [
-      "tsi14tc"
+      "tsi14tc",
+      "tsi14"
      ],
      "frequency": "common",
      "severity": "major",
@@ -310,7 +404,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -356,7 +450,7 @@
     }
    ],
    "buying_tips": [
-    "The 1.6 MPI and 1.9 TDI are the simplest, most durable choices"
+    "The 1.6 MPI and 1.9 TDI are the simplest choices"
    ],
    "vin": {
     "wmi": [
@@ -368,7 +462,49 @@
     "model_codes": [
      "1K"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk5",
+     "years": [
+      2003,
+      2009
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk5",
+     "years": [
+      2007,
+      2009
+     ],
+     "engines": [
+      "tsi14tc",
+      "i14",
+      "tsi14",
+      "fsi16",
+      "mpi16",
+      "tdi19",
+      "tdi20pd"
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "GTI",
+     "generation": "Mk5",
+     "years": [
+      2006,
+      2009
+     ],
+     "engines": [
+      "tfsi20"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk6",
@@ -400,13 +536,28 @@
      "fuel": "gas"
     },
     {
+     "id": "i14",
+     "name": "1.4 16v (80 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "mpi16",
      "name": "1.6 MPI (102 hp)",
      "fuel": "gas"
     },
     {
+     "id": "tsi18",
+     "name": "1.8 TSI (160 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tsi20",
-     "name": "2.0 TSI GTI (210 hp)",
+     "name": "2.0 TSI GTI/R (210-270 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas25",
+     "name": "2.5 five-cylinder (US, 170 hp)",
      "fuel": "gas"
     },
     {
@@ -418,11 +569,6 @@
      "id": "tdi20",
      "name": "2.0 TDI (110-170 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "gas25",
-     "name": "2.5 five-cylinder (US, 170 hp)",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -461,7 +607,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -472,7 +622,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -491,7 +641,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -619,6 +769,31 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "high_pressure_fuel_pump"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2008,
+      2013
+     ],
+     "cars": [
+      "Golf",
+      "Golf Variant"
+     ]
     }
    ],
    "buying_tips": [
@@ -637,7 +812,48 @@
      "5K",
      "AJ"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk6",
+     "years": [
+      2008,
+      2013
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk6",
+     "years": [
+      2009,
+      2013
+     ],
+     "engines": [
+      "tsi12",
+      "tsi14",
+      "i14",
+      "mpi16",
+      "tdi16",
+      "tdi20"
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "GTI",
+     "generation": "Mk6",
+     "years": [
+      2009,
+      2014
+     ],
+     "engines": [
+      "tsi20"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk7",
@@ -722,7 +938,6 @@
    "strengths": [
     "Very refined and practical",
     "Modern engines are generally sound",
-    "Good safety ratings",
     "Strong resale value"
    ],
    "problems": [
@@ -730,7 +945,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -741,7 +960,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -750,7 +969,13 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -760,7 +985,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -845,26 +1070,6 @@
      ],
      "complaint_group": "driver_assist",
      "repair_cost_id": "adas_sensor"
-    },
-    {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
     }
    ],
    "buying_tips": [
@@ -883,7 +1088,65 @@
      "5G",
      "BA"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk7",
+     "years": [
+      2012,
+      2020
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk7",
+     "years": [
+      2013,
+      2020
+     ],
+     "engines": [
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Sportsvan",
+     "generation": "1st gen",
+     "years": [
+      2014,
+      2020
+     ],
+     "engines": [
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "tdi16",
+      "tdi20"
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "GTI",
+     "generation": "Mk7",
+     "years": [
+      2014,
+      2021
+     ],
+     "engines": [
+      "tsi20"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_golf_mk8",
@@ -956,7 +1219,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -967,14 +1231,14 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
     },
     {
      "id": "adblue_golf8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -1003,7 +1267,46 @@
     "model_codes": [
      "CD"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "generation": "Mk8",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Variant",
+     "generation": "Mk8",
+     "years": [
+      2020,
+      2026
+     ],
+     "engines": [
+      "tsi10",
+      "tsi15",
+      "tsi20",
+      "tdi20"
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "GTI",
+     "generation": "Mk8",
+     "years": [
+      2021,
+      2026
+     ],
+     "engines": [
+      "tsi20"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_polo_6r",
@@ -1022,6 +1325,24 @@
    ],
    "engines": [
     {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-110 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2017
+     ]
+    },
+    {
+     "id": "mpi10",
+     "name": "1.0 MPI (60-75 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2017
+     ]
+    },
+    {
      "id": "mpi12",
      "name": "1.2 (60-70 hp, 3-cyl)",
      "fuel": "gas",
@@ -1036,11 +1357,20 @@
      "fuel": "gas"
     },
     {
-     "id": "tsi10",
-     "name": "1.0 TSI (95-110 hp)",
+     "id": "i14",
+     "name": "1.4 16v (85 hp)",
      "fuel": "gas",
      "years": [
-      2015,
+      2009,
+      2014
+     ]
+    },
+    {
+     "id": "gti",
+     "name": "1.4/1.8 TSI GTI (180-192 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
       2017
      ]
     },
@@ -1054,21 +1384,21 @@
      ]
     },
     {
-     "id": "tdi16",
-     "name": "1.6 TDI (75-105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2014
-     ]
-    },
-    {
      "id": "tdi14",
      "name": "1.4 TDI (75-90 hp)",
      "fuel": "diesel",
      "years": [
       2014,
       2017
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (75-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2014
      ]
     }
    ],
@@ -1139,7 +1469,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -1202,10 +1532,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "coolant_leak_minor"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
-    "The 1.2 TSI from 2014+ (belt-driven) is a safer choice than early chain engines"
+    "The 1.2 TSI from 2014 on has a belt: fewer known faults than the early chain engines"
    ],
    "vin": {
     "wmi": [
@@ -1270,7 +1617,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -1281,7 +1629,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -1359,9 +1707,9 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI (100-130 hp)",
-     "fuel": "diesel"
+     "id": "i16",
+     "name": "1.6 (100-102 hp)",
+     "fuel": "gas"
     },
     {
      "id": "gas18t",
@@ -1369,14 +1717,43 @@
      "fuel": "gas"
     },
     {
-     "id": "tdi25",
-     "name": "2.5 V6 TDI (150-180 hp)",
-     "fuel": "diesel"
+     "id": "i18",
+     "name": "1.8 20v (125 hp)",
+     "fuel": "gas"
     },
     {
      "id": "gas20",
      "name": "2.0 (115 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "v5",
+     "name": "2.3 V5 (150-170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.8 V6 / 4.0 W8 (190-275 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi20pd",
+     "name": "2.0 TDI PD (136 hp)",
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2005
+     ]
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (150-180 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -1491,8 +1868,22 @@
    ],
    "engines": [
     {
+     "id": "tsi14",
+     "name": "1.4 TSI (122 hp)",
+     "fuel": "gas",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
      "fuel": "gas"
     },
     {
@@ -1504,6 +1895,25 @@
      "id": "tfsi20",
      "name": "2.0 TFSI (200 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.2/3.6 V6 (250-300 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2010
+     ]
     },
     {
      "id": "tdi19",
@@ -1640,7 +2050,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -1700,10 +2110,51 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "fuel_injectors"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "timing_chain_tsi",
+     "title": "Timing chain stretch (1.2/1.4 TSI petrol, older type)",
+     "engines": [
+      "tsi14"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle for 2-3 seconds at cold start",
+      "Check-engine light",
+      "Rough running"
+     ],
+     "what_to_check": [
+      "Listen at a COLD start (ask the seller not to warm it up)",
+      "Ask for an invoice for a chain/tensioner replacement"
+     ],
+     "years": [
+      2007,
+      2010
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_chain"
     }
    ],
    "buying_tips": [
-    "The 1.9 TDI and later 2.0 TDI CR (2008+) are the safer diesels"
+    "The 1.9 TDI and later 2.0 TDI CR (2008+) have the better name among the diesels"
    ],
    "vin": {
     "wmi": [
@@ -1721,7 +2172,7 @@
    "id": "vw_passat_b7",
    "make": "Volkswagen",
    "model": "Passat",
-   "generation": "B7 / US NMS",
+   "generation": "B7",
    "years": [
     2010,
     2015
@@ -1746,14 +2197,9 @@
      "fuel": "gas"
     },
     {
-     "id": "tdi16",
-     "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel"
-    },
-    {
-     "id": "tdi20",
-     "name": "2.0 TDI (140-177 hp)",
-     "fuel": "diesel"
+     "id": "tsi20",
+     "name": "2.0 TSI (210 hp)",
+     "fuel": "gas"
     },
     {
      "id": "gas25",
@@ -1764,6 +2210,16 @@
      "id": "vr6",
      "name": "3.6 VR6 (US)",
      "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (140-177 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -1823,7 +2279,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -1834,7 +2292,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -1853,7 +2311,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -1919,6 +2377,23 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
@@ -1961,6 +2436,15 @@
      "fuel": "gas"
     },
     {
+     "id": "tsi18",
+     "name": "1.8 TSI (180 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
      "id": "tsi20",
      "name": "2.0 TSI (190-280 hp)",
      "fuel": "gas"
@@ -1990,7 +2474,10 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2000,7 +2487,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2010,7 +2497,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2021,7 +2510,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -2070,7 +2559,7 @@
     },
     {
      "id": "adblue_b8",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -2137,22 +2626,13 @@
    ],
    "engines": [
     {
-     "id": "gas20",
-     "name": "2.0 (115 hp, US base)",
+     "id": "tsi12",
+     "name": "1.2 TSI (105 hp)",
      "fuel": "gas"
     },
     {
-     "id": "gas25",
-     "name": "2.5 five-cylinder (170 hp)",
-     "fuel": "gas",
-     "years": [
-      2010,
-      2014
-     ]
-    },
-    {
      "id": "tsi14",
-     "name": "1.4 TSI (150 hp)",
+     "name": "1.4 TSI (122-160 hp)",
      "fuel": "gas"
     },
     {
@@ -2165,8 +2645,32 @@
      ]
     },
     {
+     "id": "gas20",
+     "name": "2.0 (115 hp, US base)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI GLI (200-210 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas25",
+     "name": "2.5 five-cylinder (170 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2014
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel"
+    },
+    {
      "id": "tdi20",
-     "name": "2.0 TDI (140 hp)",
+     "name": "2.0 TDI (110-150 hp)",
      "fuel": "diesel"
     },
     {
@@ -2207,7 +2711,11 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "gas20",
+      "gas25",
+      "tsi14",
+      "tsi18",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2217,7 +2725,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2441,7 +2949,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2503,6 +3011,27 @@
      ],
      "complaint_group": "structure",
      "repair_cost_id": "sunroof_drains"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2014,
+      2017
+     ]
     }
    ],
    "buying_tips": [
@@ -2564,14 +3093,16 @@
    ],
    "strengths": [
     "Spacious and refined",
-    "Good safety equipment"
+    "Modern safety equipment"
    ],
    "problems": [
     {
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2581,7 +3112,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2591,7 +3122,7 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2602,7 +3133,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -2652,7 +3183,9 @@
      "id": "haldex_awd",
      "title": "4x4 coupling (Haldex) pump or oil not serviced",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -2668,7 +3201,7 @@
     },
     {
      "id": "adblue_tiguan2",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -2699,7 +3232,33 @@
      "BW",
      "5N"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Tiguan",
+     "generation": "2nd gen (AD/BW)",
+     "years": [
+      2016,
+      2024
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Tiguan Allspace",
+     "generation": "1st gen",
+     "years": [
+      2017,
+      2024
+     ],
+     "engines": [
+      "tsi14",
+      "tsi20",
+      "tdi20"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_touran_1",
@@ -2718,6 +3277,33 @@
    ],
    "engines": [
     {
+     "id": "tsi12",
+     "name": "1.2 TSI (105 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
+     "id": "tsi14",
+     "name": "1.4 TSI (140-170 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
+     "id": "cng",
+     "name": "1.4/2.0 EcoFuel (CNG, 109-150 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2015
+     ]
+    },
+    {
      "id": "fsi16",
      "name": "1.6 FSI (115 hp)",
      "fuel": "gas",
@@ -2727,11 +3313,29 @@
      ]
     },
     {
-     "id": "tsi14",
-     "name": "1.4 TSI (140-170 hp)",
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
      "fuel": "gas",
      "years": [
-      2006,
+      2003,
+      2010
+     ]
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2008
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2010,
       2015
      ]
     },
@@ -2754,15 +3358,6 @@
      ]
     },
     {
-     "id": "tdi16",
-     "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2010,
-      2015
-     ]
-    },
-    {
      "id": "tdi20",
      "name": "2.0 TDI CR (140 hp)",
      "fuel": "diesel",
@@ -2774,7 +3369,7 @@
    ],
    "strengths": [
     "Very practical family car, 7 seats available",
-    "Durable 1.9 TDI"
+    "Simple 1.9 TDI"
    ],
    "problems": [
     {
@@ -2839,7 +3434,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -2849,7 +3444,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "cng",
+      "mpi16",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -2860,7 +3459,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -3031,7 +3630,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -3094,6 +3693,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2010,
+      2015
+     ]
     }
    ],
    "buying_tips": [],
@@ -3127,6 +3747,16 @@
    ],
    "engines": [
     {
+     "id": "v6",
+     "name": "3.2/3.6 V6",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "4.2 V8 / 6.0 W12 (306-450 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi25",
      "name": "2.5 R5 TDI (174 hp)",
      "fuel": "diesel"
@@ -3137,9 +3767,9 @@
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "3.2/3.6 V6",
-     "fuel": "gas"
+     "id": "v10d",
+     "name": "5.0 V10 TDI (313-350 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -3234,14 +3864,19 @@
    ],
    "engines": [
     {
+     "id": "v6",
+     "name": "3.6 V6",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi30",
      "name": "3.0 V6 TDI (204-262 hp)",
      "fuel": "diesel"
     },
     {
-     "id": "v6",
-     "name": "3.6 V6",
-     "fuel": "gas"
+     "id": "v8d",
+     "name": "4.2 V8 TDI (340 hp)",
+     "fuel": "diesel"
     },
     {
      "id": "hybrid",
@@ -3310,25 +3945,6 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "egr_valve"
-    },
-    {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi30"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
     }
    ],
    "buying_tips": [],
@@ -3348,7 +3964,7 @@
    "id": "vw_up",
    "make": "Volkswagen",
    "model": "up!",
-   "generation": "1st gen (also Skoda Citigo, Seat Mii)",
+   "generation": "1st gen",
    "years": [
     2011,
     2023
@@ -3382,6 +3998,15 @@
       2013,
       2023
      ]
+    },
+    {
+     "id": "citigo_ev",
+     "name": "Electric (83 hp)",
+     "fuel": "ev",
+     "years": [
+      2019,
+      2021
+     ]
     }
    ],
    "strengths": [
@@ -3394,7 +4019,7 @@
      "id": "asg_gearbox_up",
      "title": "Automated manual gearbox (ASG) slow and jerky shifts",
      "engines": [
-      "all"
+      "mpi10"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -3422,6 +4047,31 @@
       "Check carpets and the spare wheel well for water"
      ],
      "complaint_group": "structure"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2011,
+      2016
+     ],
+     "cars": [
+      "Citigo",
+      "up!"
+     ]
     }
    ],
    "buying_tips": [
@@ -3438,7 +4088,62 @@
      "AA",
      "12"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "up!",
+     "generation": "1st gen",
+     "years": [
+      2011,
+      2023
+     ],
+     "engines": [
+      "mpi10",
+      "tsi10",
+      "eup"
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "e-up!",
+     "generation": "1st gen",
+     "years": [
+      2013,
+      2023
+     ],
+     "engines": [
+      "eup"
+     ]
+    },
+    {
+     "make": "Skoda",
+     "model": "Citigo",
+     "generation": "1st gen",
+     "years": [
+      2011,
+      2020
+     ],
+     "engines": [
+      "mpi10",
+      "citigo_ev"
+     ]
+    },
+    {
+     "make": "Seat",
+     "model": "Mii",
+     "generation": "1st gen",
+     "years": [
+      2011,
+      2021
+     ],
+     "engines": [
+      "mpi10",
+      "citigo_ev"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_t_roc",
@@ -3447,7 +4152,7 @@
    "generation": "1st gen",
    "years": [
     2017,
-    2026
+    2025
    ],
    "markets": [
     "eu"
@@ -3486,7 +4191,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -3497,7 +4203,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -3552,7 +4258,8 @@
     "model_codes": [
      "A1"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_caddy_3",
@@ -3572,12 +4279,26 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI",
-     "fuel": "diesel",
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas",
      "years": [
-      2003,
+      2004,
       2010
+     ]
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6/1.2 TSI petrol",
+     "fuel": "gas"
+    },
+    {
+     "id": "cng",
+     "name": "2.0 EcoFuel / 1.4 TGI (CNG, 109-110 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2020
      ]
     },
     {
@@ -3590,14 +4311,27 @@
      ]
     },
     {
+     "id": "tdi19",
+     "name": "1.9 TDI",
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2010
+     ]
+    },
+    {
      "id": "tdi20",
      "name": "2.0 TDI",
      "fuel": "diesel"
     },
     {
-     "id": "mpi16",
-     "name": "1.6/1.2 TSI petrol",
-     "fuel": "gas"
+     "id": "sdi20",
+     "name": "2.0 SDI (69-70 hp)",
+     "fuel": "diesel",
+     "years": [
+      2004,
+      2010
+     ]
     }
    ],
    "strengths": [
@@ -3734,17 +4468,22 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI (85-105 hp)",
-     "fuel": "diesel",
+     "id": "gas20",
+     "name": "2.0 petrol / 2.0 TSI (115-204 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.2 V6 (231-235 hp)",
+     "fuel": "gas",
      "years": [
       2003,
       2009
      ]
     },
     {
-     "id": "tdi25",
-     "name": "2.5 TDI R5 (130-174 hp)",
+     "id": "tdi19",
+     "name": "1.9 TDI (85-105 hp)",
      "fuel": "diesel",
      "years": [
       2003,
@@ -3758,6 +4497,15 @@
      "years": [
       2009,
       2015
+     ]
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 TDI R5 (130-174 hp)",
+     "fuel": "diesel",
+     "years": [
+      2003,
+      2009
      ]
     }
    ],
@@ -3861,6 +4609,30 @@
      ],
      "complaint_group": "fuel",
      "repair_cost_id": "fuel_injectors"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2007,
+      2015
+     ],
+     "cars": [
+      "Transporter"
+     ]
     }
    ],
    "buying_tips": [
@@ -3877,7 +4649,46 @@
      "7H",
      "7J"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Transporter",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Caravelle",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Multivan",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "California",
+     "generation": "T5 / T5.1",
+     "years": [
+      2003,
+      2015
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "vw_transporter_t6",
@@ -3897,13 +4708,18 @@
    ],
    "engines": [
     {
+     "id": "tsi20",
+     "name": "2.0 TSI (150-204 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tdi20",
      "name": "2.0 TDI (84-204 hp)",
      "fuel": "diesel"
     }
    ],
    "strengths": [
-    "Modern safety and engines",
+    "Modern engines",
     "Very versatile"
    ],
    "problems": [
@@ -3967,7 +4783,7 @@
     },
     {
      "id": "adblue_t6",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -3997,7 +4813,46 @@
      "7H",
      "7J"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Transporter",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2024
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Caravelle",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2024
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Multivan",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2021
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "California",
+     "generation": "T6 / T6.1",
+     "years": [
+      2015,
+      2024
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "skoda_octavia_1",
@@ -4017,9 +4872,9 @@
    ],
    "engines": [
     {
-     "id": "tdi19",
-     "name": "1.9 TDI (90-130 hp)",
-     "fuel": "diesel"
+     "id": "i14",
+     "name": "1.4 (60-75 hp)",
+     "fuel": "gas"
     },
     {
      "id": "mpi16",
@@ -4030,6 +4885,26 @@
      "id": "gas18t",
      "name": "1.8 T (150-180 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "i18",
+     "name": "1.8 20v (125 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas20",
+     "name": "2.0 (115-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "sdi19",
+     "name": "1.9 SDI (68 hp)",
+     "fuel": "diesel"
     }
    ],
    "strengths": [
@@ -4139,20 +5014,6 @@
    ],
    "engines": [
     {
-     "id": "mpi16",
-     "name": "1.6 MPI (102 hp)",
-     "fuel": "gas"
-    },
-    {
-     "id": "fsi16",
-     "name": "1.6 FSI (115 hp)",
-     "fuel": "gas",
-     "years": [
-      2004,
-      2008
-     ]
-    },
-    {
      "id": "tsi12",
      "name": "1.2 TSI (105 hp)",
      "fuel": "gas",
@@ -4171,6 +5032,25 @@
      ]
     },
     {
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "fsi16",
+     "name": "1.6 FSI (115 hp)",
+     "fuel": "gas",
+     "years": [
+      2004,
+      2008
+     ]
+    },
+    {
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
      "fuel": "gas",
@@ -4183,6 +5063,24 @@
      "id": "tfsi20",
      "name": "2.0 TFSI RS (200 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2004,
+      2008
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2013
+     ]
     },
     {
      "id": "tdi19",
@@ -4200,15 +5098,6 @@
      "years": [
       2004,
       2008
-     ]
-    },
-    {
-     "id": "tdi16",
-     "name": "1.6 TDI (105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2013
      ]
     },
     {
@@ -4348,7 +5237,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -4359,7 +5252,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -4378,7 +5271,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -4449,7 +5342,7 @@
     }
    ],
    "buying_tips": [
-    "1.6 MPI and 1.9 TDI are the most robust; check chain history on TSI petrols"
+    "1.6 MPI and 1.9 TDI are the simplest; check chain history on TSI petrols"
    ],
    "vin": {
     "wmi": [
@@ -4497,6 +5390,15 @@
      "fuel": "gas"
     },
     {
+     "id": "cng",
+     "name": "1.4/1.5 G-TEC (CNG, 110-130 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2020
+     ]
+    },
+    {
      "id": "tsi18",
      "name": "1.8 TSI (180 hp)",
      "fuel": "gas"
@@ -4527,7 +5429,12 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "cng",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -4538,7 +5445,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -4557,7 +5464,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -4607,26 +5514,6 @@
      "repair_cost_id": "dpf_clean"
     },
     {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
-    },
-    {
      "id": "dual_mass_flywheel",
      "title": "Dual-mass flywheel wear (manual gearbox)",
      "engines": [
@@ -4659,6 +5546,27 @@
      ],
      "what_to_check": [
       "Compare wear with the claimed mileage"
+     ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2013,
+      2017
      ]
     }
    ],
@@ -4744,7 +5652,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -4755,14 +5664,14 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
     },
     {
      "id": "adblue_oct4",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -4825,8 +5734,22 @@
      "fuel": "gas"
     },
     {
-     "id": "tdi16",
-     "name": "1.6 TDI (75-105 hp)",
+     "id": "tsi14rs",
+     "name": "1.4 TSI RS (180 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2014
+     ]
+    },
+    {
+     "id": "i16",
+     "name": "1.6 16v (105 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi12",
+     "name": "1.2 TDI (75 hp)",
      "fuel": "diesel",
      "years": [
       2010,
@@ -4836,6 +5759,24 @@
     {
      "id": "tdi14",
      "name": "1.4 TDI PD (70-80 hp)",
+     "fuel": "diesel",
+     "years": [
+      2007,
+      2010
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (75-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2014
+     ]
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI PD (105 hp)",
      "fuel": "diesel",
      "years": [
       2007,
@@ -4909,7 +5850,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -4969,6 +5910,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2013,
+      2014
+     ]
     }
    ],
    "buying_tips": [],
@@ -5034,7 +5996,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5075,6 +6037,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2014,
+      2017
+     ]
     }
    ],
    "buying_tips": [],
@@ -5115,6 +6098,15 @@
      "fuel": "gas"
     },
     {
+     "id": "tsi20",
+     "name": "2.0 TSI (200 hp)",
+     "fuel": "gas",
+     "years": [
+      2010,
+      2015
+     ]
+    },
+    {
      "id": "v6",
      "name": "3.6 V6 4x4",
      "fuel": "gas"
@@ -5123,6 +6115,15 @@
      "id": "tdi16",
      "name": "1.6 TDI (105 hp)",
      "fuel": "diesel"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2010
+     ]
     },
     {
      "id": "tdi20",
@@ -5220,7 +6221,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -5230,7 +6231,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5241,7 +6244,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5306,6 +6309,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2013,
+      2015
+     ]
     }
    ],
    "buying_tips": [
@@ -5343,6 +6367,15 @@
      "fuel": "gas"
     },
     {
+     "id": "tsi18",
+     "name": "1.8 TSI (180 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2018
+     ]
+    },
+    {
      "id": "tsi20",
      "name": "2.0 TSI (190-280 hp)",
      "fuel": "gas"
@@ -5376,7 +6409,10 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -5386,7 +6422,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -5396,7 +6432,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5407,7 +6445,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5456,7 +6494,7 @@
     },
     {
      "id": "adblue_superb3",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -5487,6 +6525,27 @@
      ],
      "complaint_group": "engine",
      "repair_cost_id": "egr_valve"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2015,
+      2017
+     ]
     }
    ],
    "buying_tips": [
@@ -5505,7 +6564,7 @@
    "id": "skoda_rapid",
    "make": "Skoda",
    "model": "Rapid",
-   "generation": "NH (also Seat Toledo)",
+   "generation": "NH",
    "years": [
     2012,
     2019
@@ -5532,6 +6591,20 @@
      "id": "tsi14",
      "name": "1.4 TSI (122-125 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 MPI (90-110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi14",
+     "name": "1.4 TDI (90 hp)",
+     "fuel": "diesel",
+     "years": [
+      2015,
+      2019
+     ]
     },
     {
      "id": "tdi16",
@@ -5583,7 +6656,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5626,6 +6699,27 @@
       2009,
       2016
      ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2017
+     ]
     }
    ],
    "buying_tips": [],
@@ -5636,7 +6730,28 @@
     "model_codes": [
      "NH"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Skoda",
+     "model": "Rapid",
+     "generation": "NH",
+     "years": [
+      2012,
+      2019
+     ]
+    },
+    {
+     "make": "Seat",
+     "model": "Toledo",
+     "generation": "4th gen",
+     "years": [
+      2012,
+      2019
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "skoda_yeti",
@@ -5668,6 +6783,15 @@
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2010,
+      2015
+     ]
     },
     {
      "id": "tdi20",
@@ -5751,7 +6875,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5762,7 +6888,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5781,7 +6907,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -5844,6 +6970,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2014,
+      2016
+     ]
     }
    ],
    "buying_tips": [],
@@ -5907,7 +7054,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -5917,7 +7064,7 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14"
      ],
      "frequency": "common",
      "severity": "major",
@@ -5928,7 +7075,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -5994,7 +7141,7 @@
     },
     {
      "id": "adblue_kodiaq",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20"
      ],
@@ -6061,7 +7208,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6072,7 +7220,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6146,11 +7294,6 @@
    ],
    "engines": [
     {
-     "id": "mpi16",
-     "name": "1.6 MPI (102 hp)",
-     "fuel": "gas"
-    },
-    {
      "id": "tsi12",
      "name": "1.2 TSI (105 hp)",
      "fuel": "gas",
@@ -6169,6 +7312,16 @@
      ]
     },
     {
+     "id": "i14",
+     "name": "1.4 16v (85-86 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 MPI (102 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tsi18",
      "name": "1.8 TSI (160 hp)",
      "fuel": "gas",
@@ -6181,6 +7334,24 @@
      "id": "tfsi20",
      "name": "2.0 TFSI FR/Cupra (200-265 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2009
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (90-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2012
+     ]
     },
     {
      "id": "tdi19",
@@ -6198,15 +7369,6 @@
      "years": [
       2005,
       2009
-     ]
-    },
-    {
-     "id": "tdi16",
-     "name": "1.6 TDI (90-105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2012
      ]
     },
     {
@@ -6345,7 +7507,11 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6356,7 +7522,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6375,7 +7541,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -6443,6 +7609,27 @@
       2009,
       2016
      ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2008,
+      2012
+     ]
     }
    ],
    "buying_tips": [
@@ -6494,6 +7681,15 @@
      "fuel": "gas"
     },
     {
+     "id": "cng",
+     "name": "1.4/1.5 TGI (CNG, 110-130 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2020
+     ]
+    },
+    {
      "id": "tsi18",
      "name": "1.8 TSI (180 hp)",
      "fuel": "gas"
@@ -6523,7 +7719,12 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "cng",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6534,7 +7735,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6553,7 +7754,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -6603,26 +7804,6 @@
      "repair_cost_id": "dpf_clean"
     },
     {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
-    },
-    {
      "id": "dual_mass_flywheel",
      "title": "Dual-mass flywheel wear (manual gearbox)",
      "engines": [
@@ -6641,6 +7822,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2012,
+      2017
+     ]
     }
    ],
    "buying_tips": [],
@@ -6671,13 +7873,17 @@
    ],
    "engines": [
     {
-     "id": "mpi12",
-     "name": "1.2 (60-70 hp, 3-cyl)",
-     "fuel": "gas"
+     "id": "tsi10",
+     "name": "1.0 MPI / TSI (75-110 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2017
+     ]
     },
     {
-     "id": "mpi14",
-     "name": "1.4 (85 hp)",
+     "id": "mpi12",
+     "name": "1.2 (60-70 hp, 3-cyl)",
      "fuel": "gas"
     },
     {
@@ -6690,9 +7896,46 @@
      ]
     },
     {
+     "id": "mpi14",
+     "name": "1.4 (85 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tsi14",
      "name": "1.4 TSI (150-180 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 16v (105 hp)",
+     "fuel": "gas",
+     "years": [
+      2008,
+      2015
+     ]
+    },
+    {
+     "id": "tsi18",
+     "name": "1.8 TSI Cupra (192 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2017
+     ]
+    },
+    {
+     "id": "tdi12",
+     "name": "1.2 TDI",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2015
+     ]
+    },
+    {
+     "id": "tdi14",
+     "name": "1.4 TDI (75-105 hp)",
+     "fuel": "diesel"
     },
     {
      "id": "tdi16",
@@ -6700,8 +7943,17 @@
      "fuel": "diesel"
     },
     {
-     "id": "tdi12",
-     "name": "1.2 TDI",
+     "id": "tdi19",
+     "name": "1.9 TDI (90-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2008,
+      2010
+     ]
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI FR (143 hp)",
      "fuel": "diesel",
      "years": [
       2009,
@@ -6764,7 +8016,12 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi12",
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6775,7 +8032,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6819,6 +8076,27 @@
      "years": [
       2009,
       2016
+     ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2015,
+      2017
      ]
     }
    ],
@@ -6889,7 +8167,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -6972,7 +8250,8 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi15"
      ],
      "frequency": "common",
      "severity": "major",
@@ -6983,7 +8262,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -7002,7 +8281,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7067,6 +8346,27 @@
       "Check for an AWD warning on the dash"
      ],
      "complaint_group": "transmission"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2016,
+      2017
+     ]
     }
    ],
    "buying_tips": [],
@@ -7078,7 +8378,31 @@
      "KH",
      "5F"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Seat",
+     "model": "Ateca",
+     "generation": "1st gen",
+     "years": [
+      2016,
+      2026
+     ]
+    },
+    {
+     "make": "Cupra",
+     "model": "Ateca",
+     "generation": "",
+     "years": [
+      2018,
+      2026
+     ],
+     "engines": [
+      "tsi15",
+      "tsi20"
+     ]
+    }
+   ]
   },
   {
    "id": "seat_alhambra_2",
@@ -7142,7 +8466,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7205,6 +8529,27 @@
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dual_mass_flywheel"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2010,
+      2017
+     ]
     }
    ],
    "buying_tips": [],
@@ -7236,11 +8581,6 @@
    ],
    "engines": [
     {
-     "id": "mpi16",
-     "name": "1.6 (102 hp)",
-     "fuel": "gas"
-    },
-    {
      "id": "tsi14",
      "name": "1.2/1.4 TFSI (105-125 hp)",
      "fuel": "gas",
@@ -7248,6 +8588,11 @@
       2007,
       2013
      ]
+    },
+    {
+     "id": "mpi16",
+     "name": "1.6 (102 hp)",
+     "fuel": "gas"
     },
     {
      "id": "tsi18",
@@ -7262,6 +8607,33 @@
      "id": "tfsi20",
      "name": "2.0 TFSI (200 hp)",
      "fuel": "gas"
+    },
+    {
+     "id": "fsi20",
+     "name": "2.0 FSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2008
+     ]
+    },
+    {
+     "id": "v6",
+     "name": "3.2 V6 (250 hp)",
+     "fuel": "gas",
+     "years": [
+      2003,
+      2009
+     ]
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (90-105 hp)",
+     "fuel": "diesel",
+     "years": [
+      2009,
+      2013
+     ]
     },
     {
      "id": "tdi19",
@@ -7279,15 +8651,6 @@
      "years": [
       2003,
       2008
-     ]
-    },
-    {
-     "id": "tdi16",
-     "name": "1.6 TDI (90-105 hp)",
-     "fuel": "diesel",
-     "years": [
-      2009,
-      2013
      ]
     },
     {
@@ -7425,7 +8788,10 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi14",
+      "mpi16",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7436,7 +8802,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -7455,7 +8821,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7522,6 +8888,27 @@
      "years": [
       2009,
       2016
+     ]
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2005,
+      2013
      ]
     }
    ],
@@ -7600,7 +8987,9 @@
      "id": "dsg7_dq200",
      "title": "7-speed DSG (dry clutch) faults",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi18",
+      "tdi16"
      ],
      "frequency": "common",
      "severity": "major",
@@ -7611,7 +9000,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -7620,7 +9009,11 @@
      "id": "dsg6_service",
      "title": "6-speed DSG (wet clutch) neglected oil service or mechatronic fault",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -7630,7 +9023,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -7680,30 +9073,14 @@
      "repair_cost_id": "dpf_clean"
     },
     {
-     "id": "ea189_recall",
-     "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
-     "engines": [
-      "tdi16",
-      "tdi20"
-     ],
-     "frequency": "common",
-     "severity": "minor",
-     "symptoms": [
-      "None while driving; some owners report EGR or injector issues after the fix"
-     ],
-     "what_to_check": [
-      "Ask for proof the recall update was done (a dealer can check by VIN)"
-     ],
-     "years": [
-      2009,
-      2016
-     ]
-    },
-    {
      "id": "haldex_awd",
      "title": "4x4 coupling (Haldex) pump or oil not serviced",
      "engines": [
-      "all"
+      "tsi10",
+      "tsi18",
+      "tsi20",
+      "tdi16",
+      "tdi20"
      ],
      "frequency": "occasional",
      "severity": "major",
@@ -7750,8 +9127,28 @@
    ],
    "engines": [
     {
+     "id": "i16",
+     "name": "1.6 (102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t18",
+     "name": "1.8 T (163 hp)",
+     "fuel": "gas"
+    },
+    {
      "id": "tfsi20",
      "name": "2.0 TFSI (200 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i20",
+     "name": "2.0 (130 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.2 FSI V6 (255 hp)",
      "fuel": "gas"
     },
     {
@@ -7873,6 +9270,23 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "control_arm_bushings"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ]
     }
    ],
    "buying_tips": [
@@ -8007,7 +9421,10 @@
       "Ask for gearbox oil changes and repair invoices"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_repair",
+     "cars": [
+      "A4"
+     ]
     },
     {
      "id": "egr_dpf",
@@ -8096,7 +9513,34 @@
      "8K",
      "8R"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A4",
+     "generation": "B8 / B8.5",
+     "years": [
+      2007,
+      2015
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A4 allroad",
+     "generation": "B8 / B8.5",
+     "years": [
+      2009,
+      2015
+     ],
+     "engines": [
+      "tsi20",
+      "tdi20",
+      "tdi30",
+      "v6"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "audi_a4_b9",
@@ -8105,7 +9549,7 @@
    "generation": "B9",
    "years": [
     2015,
-    2024
+    2025
    ],
    "markets": [
     "eu",
@@ -8116,6 +9560,15 @@
     "estate"
    ],
    "engines": [
+    {
+     "id": "tsi14",
+     "name": "1.4 TFSI (150 hp)",
+     "fuel": "gas",
+     "years": [
+      2015,
+      2019
+     ]
+    },
     {
      "id": "tsi20",
      "name": "2.0 TFSI (150-265 hp)",
@@ -8197,7 +9650,7 @@
     },
     {
      "id": "adblue_b9",
-     "title": "AdBlue (DEF) system faults",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
      "engines": [
       "tdi20",
       "tdi30"
@@ -8225,7 +9678,33 @@
      "8W",
      "F4"
     ]
-   }
+   },
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A4",
+     "generation": "B9",
+     "years": [
+      2015,
+      2025
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A4 allroad",
+     "generation": "B9",
+     "years": [
+      2016,
+      2024
+     ],
+     "engines": [
+      "tsi20",
+      "tdi20",
+      "tdi30"
+     ]
+    }
+   ]
   },
   {
    "id": "audi_a6_c6",
@@ -8245,6 +9724,25 @@
     "estate"
    ],
    "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (170 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2011
+     ]
+    },
+    {
+     "id": "v6",
+     "name": "2.4/2.8/3.2 V6, 3.0 TFSI",
+     "fuel": "gas"
+    },
+    {
+     "id": "v8",
+     "name": "4.2 V8 (335-350 hp)",
+     "fuel": "gas"
+    },
     {
      "id": "tdi20pd",
      "name": "2.0 TDI PD (140 hp)",
@@ -8267,11 +9765,6 @@
      "id": "tdi27",
      "name": "2.7/3.0 V6 TDI (180-240 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "v6",
-     "name": "2.4/2.8/3.2 V6, 3.0 TFSI",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -8331,7 +9824,10 @@
       "Ask for gearbox oil changes and repair invoices"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_repair",
+     "cars": [
+      "A6"
+     ]
     },
     {
      "id": "air_susp_c6",
@@ -8366,6 +9862,30 @@
      ],
      "complaint_group": "electrical",
      "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2004,
+      2011
+     ],
+     "cars": [
+      "A6"
+     ]
     }
    ],
    "buying_tips": [],
@@ -8378,7 +9898,32 @@
     "model_codes": [
      "4F"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C6",
+     "years": [
+      2004,
+      2011
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C6",
+     "years": [
+      2006,
+      2011
+     ],
+     "engines": [
+      "tdi27",
+      "v6"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "audi_a6_c7",
@@ -8399,8 +9944,22 @@
    ],
    "engines": [
     {
+     "id": "tsi18",
+     "name": "1.8 TFSI (190 hp)",
+     "fuel": "gas",
+     "years": [
+      2014,
+      2018
+     ]
+    },
+    {
      "id": "tsi20",
      "name": "2.0 TFSI (180-252 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "3.0 TFSI supercharged",
      "fuel": "gas"
     },
     {
@@ -8412,11 +9971,6 @@
      "id": "tdi30",
      "name": "3.0 V6 TDI (204-326 hp)",
      "fuel": "diesel"
-    },
-    {
-     "id": "v6",
-     "name": "3.0 TFSI supercharged",
-     "fuel": "gas"
     }
    ],
    "strengths": [
@@ -8473,8 +10027,7 @@
      "id": "ea189_recall",
      "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
      "engines": [
-      "tdi20",
-      "tdi30"
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -8507,7 +10060,10 @@
       "Ask for gearbox oil changes and repair invoices"
      ],
      "complaint_group": "transmission",
-     "repair_cost_id": "transmission_repair"
+     "repair_cost_id": "transmission_repair",
+     "cars": [
+      "A6"
+     ]
     },
     {
      "id": "v6tdi_chain_c7",
@@ -8554,7 +10110,32 @@
     "model_codes": [
      "4G"
     ]
-   }
+   },
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C7",
+     "years": [
+      2011,
+      2018
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C7",
+     "years": [
+      2012,
+      2018
+     ],
+     "engines": [
+      "tdi30",
+      "v6"
+     ]
+    }
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
   },
   {
    "id": "audi_q5_1",
@@ -8671,8 +10252,7 @@
      "id": "ea189_recall",
      "title": "Emissions software recall (EA189 diesels, \"Dieselgate\")",
      "engines": [
-      "tdi20",
-      "tdi30"
+      "tdi20"
      ],
      "frequency": "common",
      "severity": "minor",
@@ -8722,6 +10302,27 @@
      ],
      "complaint_group": "suspension",
      "repair_cost_id": "control_arm_bushings"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2008,
+      2012
+     ]
     }
    ],
    "buying_tips": [],
@@ -8787,7 +10388,7 @@
       "Limp mode"
      ],
      "what_to_check": [
-      "Ask for DSG oil changes every ~60,000 km / 40,000 mi",
+      "Ask for proof of DSG oil changes every ~60,000 km / 40,000 mi",
       "Feel for harsh shifts when warm"
      ],
      "complaint_group": "transmission",
@@ -8957,7 +10558,7 @@
      ],
      "what_to_check": [
       "Test drive in stop-and-go traffic and pull away gently several times",
-      "Ask for mechatronic/clutch replacement or software updates"
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
      ],
      "complaint_group": "transmission",
      "repair_cost_id": "dsg_mechatronic"
@@ -9011,6 +10612,3001 @@
     ],
     "model_codes": [
      "8X"
+    ]
+   }
+  },
+  {
+   "id": "audi_a1_gb",
+   "make": "Audi",
+   "model": "A1",
+   "generation": "2nd gen (GB)",
+   "years": [
+    2018,
+    2025
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "tfsi10",
+     "name": "1.0 TFSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (200-207 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "Good to drive"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tfsi10",
+      "tfsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "15tsi_kangaroo",
+     "title": "Hesitation / \"kangaroo\" jerking when cold (1.5 TSI, early cars)",
+     "engines": [
+      "tfsi15"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Jerky low-speed driving in the first minutes"
+     ],
+     "what_to_check": [
+      "Drive from a cold start and check for software updates"
+     ],
+     "complaint_group": "engine"
+    }
+   ],
+   "buying_tips": [
+    "Prefer cars with documented DSG and timing-chain history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "GB"
+    ]
+   }
+  },
+  {
+   "id": "audi_a3_8y",
+   "make": "Audi",
+   "model": "A3",
+   "generation": "4th gen (8Y)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "tfsi10",
+     "name": "1.0 TFSI (110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI (150 hp, mild hybrid with S tronic)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (190-333 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (116-200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "1.4/1.5 TFSI e plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "Modern and efficient"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tfsi10",
+      "tfsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "tfsi15"
+     ]
+    },
+    {
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "GY"
+    ]
+   }
+  },
+  {
+   "id": "audi_a6_c8",
+   "make": "Audi",
+   "model": "A6",
+   "generation": "C8",
+   "years": [
+    2018,
+    2025
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (190-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi30",
+     "name": "3.0 TFSI (340 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (163-204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi30",
+     "name": "3.0 TDI (231-344 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "2.0 TFSI e plug-in hybrid (299-367 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi20",
+      "tdi30"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "air_suspension_7p",
+     "title": "Air suspension leaks and compressor failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Car sits low after standing",
+      "Suspension warning"
+     ],
+     "what_to_check": [
+      "Check the ride height after the car stood overnight"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C8",
+     "years": [
+      2018,
+      2025
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C8",
+     "years": [
+      2019,
+      2025
+     ],
+     "engines": [
+      "tfsi20",
+      "tfsi30",
+      "tdi20",
+      "tdi30"
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "F2"
+    ]
+   }
+  },
+  {
+   "id": "audi_a6_c9",
+   "make": "Audi",
+   "model": "A6",
+   "generation": "C9",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI mild hybrid (204 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI mild hybrid (204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsi30",
+     "name": "3.0 TFSI mild hybrid (367 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_q3_f3",
+   "make": "Audi",
+   "model": "Q3",
+   "generation": "2nd gen (F3)",
+   "years": [
+    2018,
+    2025
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (190-245 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-200 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "1.4 TFSI e plug-in hybrid (245 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Practical, efficient",
+    "Premium feel"
+   ],
+   "problems": [
+    {
+     "id": "15tsi_kangaroo",
+     "title": "Hesitation / \"kangaroo\" jerking when cold (1.5 TSI, early cars)",
+     "engines": [
+      "tfsi15"
+     ],
+     "frequency": "occasional",
+     "severity": "minor",
+     "symptoms": [
+      "Jerky low-speed driving in the first minutes"
+     ],
+     "what_to_check": [
+      "Drive from a cold start and check for software updates"
+     ],
+     "complaint_group": "engine"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU",
+     "TRU"
+    ],
+    "model_codes": [
+     "F3"
+    ]
+   }
+  },
+  {
+   "id": "audi_q3_3",
+   "make": "Audi",
+   "model": "Q3",
+   "generation": "3rd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi15",
+     "name": "1.5 TFSI mild hybrid (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "1.5 TFSI e plug-in hybrid (272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_q5_fy",
+   "make": "Audi",
+   "model": "Q5",
+   "generation": "2nd gen (FY)",
+   "years": [
+    2017,
+    2024
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi30",
+     "name": "3.0 TDI (286-347 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsie",
+     "name": "2.0 TFSI e plug-in hybrid (299-367 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable premium SUV",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "tdi20"
+     ],
+     "years": [
+      2020,
+      2024
+     ]
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi20",
+      "tdi30"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    },
+    {
+     "id": "air_suspension_7p",
+     "title": "Air suspension leaks and compressor failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Car sits low after standing",
+      "Suspension warning"
+     ],
+     "what_to_check": [
+      "Check the ride height after the car stood overnight"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU",
+     "WA1"
+    ],
+    "model_codes": [
+     "FY"
+    ]
+   }
+  },
+  {
+   "id": "audi_q5_3",
+   "make": "Audi",
+   "model": "Q5",
+   "generation": "3rd gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tfsi20",
+     "name": "2.0 TFSI mild hybrid (204-272 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI mild hybrid (204 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tfsi30",
+     "name": "SQ5 3.0 TFSI (367 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tfsie",
+     "name": "2.0 TFSI e plug-in hybrid (299-367 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2025,
+      2026
+     ]
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_passat_b9",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "generation": "B9",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "etsi15",
+     "name": "1.5 eTSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (122-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.5 eHybrid plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_tiguan_3",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "generation": "3rd gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu",
+    "us"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "etsi15",
+     "name": "1.5 eTSI (130-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (201-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.5 eHybrid plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_touareg_cr",
+   "make": "Volkswagen",
+   "model": "Touareg",
+   "generation": "3rd gen (CR)",
+   "years": [
+    2018,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tdi30",
+     "name": "3.0 V6 TDI (231-286 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tsi30",
+     "name": "3.0 V6 TSI (340 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "ehybrid",
+     "name": "3.0 V6 eHybrid plug-in hybrid (381-462 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Comfortable, strong diesels",
+    "Capable and luxurious"
+   ],
+   "problems": [
+    {
+     "id": "air_suspension_7p",
+     "title": "Air suspension leaks and compressor failure",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Car sits low after standing",
+      "Suspension warning"
+     ],
+     "what_to_check": [
+      "Check the ride height after the car stood overnight"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "shocks_struts_pair"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi30"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Big, complex car: budget for expensive repairs"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WVG"
+    ],
+    "model_codes": [
+     "CR"
+    ]
+   }
+  },
+  {
+   "id": "vw_touran_2",
+   "make": "Volkswagen",
+   "model": "Touran",
+   "generation": "2nd gen (5T)",
+   "years": [
+    2015,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "tsi",
+     "name": "1.0/1.2/1.4/1.5 TSI (110-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (110-115 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (122-190 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi",
+      "tdi16"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    },
+    {
+     "id": "egr_dpf",
+     "title": "EGR valve and DPF clogging (diesel, short trips)",
+     "engines": [
+      "tdi16",
+      "tdi20"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "DPF or engine light",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Ask how the car was used",
+      "Check for warning lights after a 15-minute drive"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "dpf_clean"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Family cars: check the interior and rear seats for heavy wear"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WVG"
+    ],
+    "model_codes": [
+     "5T"
+    ]
+   }
+  },
+  {
+   "id": "vw_t_roc_2",
+   "make": "Volkswagen",
+   "model": "T-Roc",
+   "generation": "2nd gen",
+   "years": [
+    2025,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "etsi15",
+     "name": "1.5 eTSI mild hybrid (116-150 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_transporter_t7",
+   "make": "Volkswagen",
+   "model": "Transporter",
+   "generation": "T7",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "van"
+   ],
+   "engines": [
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (110-170 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "phev",
+     "name": "2.5 plug-in hybrid (232 hp)",
+     "fuel": "hybrid"
+    },
+    {
+     "id": "ev",
+     "name": "Electric (e-Transporter)",
+     "fuel": "ev"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Transporter",
+     "generation": "T7",
+     "years": [
+      2024,
+      2026
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Caravelle",
+     "generation": "T7",
+     "years": [
+      2024,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vw_caddy_5",
+   "make": "Volkswagen",
+   "model": "Caddy",
+   "generation": "5th gen",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "van",
+    "mpv"
+   ],
+   "engines": [
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (114 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (75-122 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.5 eHybrid plug-in hybrid (150 hp)",
+     "fuel": "hybrid",
+     "years": [
+      2024,
+      2026
+     ]
+    }
+   ],
+   "strengths": [
+    "Very practical",
+    "Modern and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Many were work vans: check for overloading and high real mileage"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WV1",
+     "WV2"
+    ],
+    "model_codes": [
+     "SK"
+    ]
+   },
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "Caddy",
+     "generation": "5th gen",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Tourneo Connect",
+     "generation": "3rd gen",
+     "years": [
+      2022,
+      2026
+     ]
+    },
+    {
+     "make": "Ford",
+     "model": "Transit Connect",
+     "generation": "3rd gen",
+     "years": [
+      2024,
+      2026
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seat_leon_4",
+   "make": "Seat",
+   "model": "Leon",
+   "generation": "4th gen (KL)",
+   "years": [
+    2020,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI / eTSI (90-110 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI / eTSI (130-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (190-310 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (115-150 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "ehybrid",
+     "name": "1.4/1.5 eHybrid plug-in hybrid (204-272 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Modern and efficient"
+   ],
+   "problems": [
+    {
+     "id": "infotainment_golf8",
+     "title": "Infotainment and touch controls freezing or rebooting",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Screen freezes, controls not responding"
+     ],
+     "what_to_check": [
+      "Use the screen, climate and steering-wheel controls for a few minutes",
+      "Ask whether software updates were done"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "infotainment"
+    },
+    {
+     "id": "mhev48",
+     "title": "48 V mild-hybrid system faults (warnings, stalling or no-start)",
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Electrical system warning on the dashboard",
+      "Engine stalls or won't restart"
+     ],
+     "what_to_check": [
+      "Ask for software updates and any 48 V battery or starter-generator replacement",
+      "Start the car several times and watch for warnings"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ]
+    },
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "adblue_golf8",
+     "title": "AdBlue (DEF) system faults (diesels with an AdBlue tank)",
+     "engines": [
+      "tdi20"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "AdBlue warning, countdown to no-start"
+     ],
+     "what_to_check": [
+      "Check for AdBlue warnings"
+     ],
+     "complaint_group": "fuel",
+     "repair_cost_id": "adblue_system"
+    }
+   ],
+   "buying_tips": [
+    "Check every software update was done at the dealer"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Seat",
+     "model": "Leon",
+     "generation": "4th gen (KL)",
+     "years": [
+      2020,
+      2026
+     ]
+    },
+    {
+     "make": "Cupra",
+     "model": "Leon",
+     "generation": "KL",
+     "years": [
+      2020,
+      2026
+     ],
+     "engines": [
+      "tsi15",
+      "tsi20",
+      "tdi20",
+      "ehybrid"
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "VSS"
+    ],
+    "model_codes": [
+     "KL"
+    ]
+   }
+  },
+  {
+   "id": "skoda_fabia_4",
+   "make": "Skoda",
+   "model": "Fabia",
+   "generation": "4th gen (PJ)",
+   "years": [
+    2021,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "mpi10",
+     "name": "1.0 MPI (65-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Roomy for its size",
+    "Cheap to run"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "Simple 1.0 MPI with manual gearbox is the cheapest to maintain"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "TMB"
+    ],
+    "model_codes": [
+     "PJ"
+    ]
+   }
+  },
+  {
+   "id": "skoda_kodiaq_2",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "generation": "2nd gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI mild hybrid (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (150-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "iv",
+     "name": "1.5 TSI iV plug-in hybrid (204 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "skoda_superb_4",
+   "make": "Skoda",
+   "model": "Superb",
+   "generation": "4th gen",
+   "years": [
+    2024,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI mild hybrid (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi20",
+     "name": "2.0 TSI (204-265 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi20",
+     "name": "2.0 TDI (122-193 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "iv",
+     "name": "1.5 TSI iV plug-in hybrid (204 hp)",
+     "fuel": "hybrid"
+    }
+   ],
+   "strengths": [],
+   "problems": [],
+   "buying_tips": [
+    "Ask for the service history and the warranty papers: it may still be under the factory warranty",
+    "Ask a dealer to check the VIN for open recalls: the repair is usually free"
+   ],
+   "too_new": true,
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "vw_jetta_mk7",
+   "make": "Volkswagen",
+   "model": "Jetta",
+   "generation": "Mk7",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "us"
+   ],
+   "body": [
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "tsi14",
+     "name": "1.4/1.5 TSI (147-158 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gli",
+     "name": "GLI 2.0 TSI (228 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Efficient",
+    "Roomy and comfortable"
+   ],
+   "problems": [
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi14"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "Prefer a full VW service history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "skoda_kamiq_scala",
+   "make": "Skoda",
+   "model": "Kamiq",
+   "generation": "1st gen",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv",
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (95-116 hp)",
+     "fuel": "diesel",
+     "years": [
+      2019,
+      2021
+     ]
+    }
+   ],
+   "strengths": [
+    "Roomy for its size",
+    "Practical, efficient"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Skoda",
+     "model": "Kamiq",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Skoda",
+     "model": "Scala",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "TMB"
+    ],
+    "model_codes": [
+     "NW"
+    ]
+   }
+  },
+  {
+   "id": "vw_tcross_taigo",
+   "make": "Volkswagen",
+   "model": "T-Cross",
+   "generation": "1st gen",
+   "years": [
+    2019,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (95 hp)",
+     "fuel": "diesel",
+     "years": [
+      2019,
+      2021
+     ]
+    }
+   ],
+   "strengths": [
+    "Compact and practical",
+    "Modern safety equipment"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Volkswagen",
+     "model": "T-Cross",
+     "generation": "1st gen",
+     "years": [
+      2019,
+      2026
+     ]
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Taigo",
+     "generation": "1st gen",
+     "years": [
+      2021,
+      2026
+     ],
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seat_arona_1",
+   "make": "Seat",
+   "model": "Arona",
+   "generation": "1st gen",
+   "years": [
+    2017,
+    2026
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "suv"
+   ],
+   "engines": [
+    {
+     "id": "tsi10",
+     "name": "1.0 TSI (95-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tsi15",
+     "name": "1.5 TSI (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi16",
+     "name": "1.6 TDI (95-115 hp)",
+     "fuel": "diesel",
+     "years": [
+      2017,
+      2021
+     ]
+    },
+    {
+     "id": "tgi",
+     "name": "1.0 TGI (CNG, 90 hp)",
+     "fuel": "gas"
+    }
+   ],
+   "strengths": [
+    "Good to drive",
+    "Compact and practical"
+   ],
+   "problems": [
+    {
+     "id": "dsg7_dq200",
+     "title": "7-speed DSG (dry clutch) faults",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Jerky or shuddering pull-away",
+      "Clunks in 1st-2nd gear",
+      "Flashing gear display or limp mode"
+     ],
+     "what_to_check": [
+      "Test drive in stop-and-go traffic and pull away gently several times",
+      "Ask for proof of a mechatronic or clutch replacement, or of software updates"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "dsg_mechatronic"
+    },
+    {
+     "id": "coolant_housing_leak",
+     "title": "Coolant leak from the plastic water pump / thermostat housing",
+     "engines": [
+      "tsi10",
+      "tsi15"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Coolant level drops",
+      "Sweet smell after driving",
+      "Coolant warning light"
+     ],
+     "what_to_check": [
+      "Look for pink/purple crust around the water pump area",
+      "Check the coolant level when cold"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "water_pump"
+    }
+   ],
+   "buying_tips": [
+    "A diesel used mostly in the city is a DPF risk"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review"
+  },
+  {
+   "id": "audi_a4_b5",
+   "make": "Audi",
+   "model": "A4",
+   "generation": "B5",
+   "years": [
+    1994,
+    2001
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "i16",
+     "name": "1.6 (100-102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t18",
+     "name": "1.8 / 1.8 T (125-150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.4/2.8 V6 (165-193 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-115 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (150 hp)",
+     "fuel": "diesel",
+     "years": [
+      1997,
+      2001
+     ]
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "ignition_coils_18t",
+     "title": "Ignition coil failures (1.8 T)",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, flashing check-engine light"
+     ],
+     "what_to_check": [
+      "Check for misfires at idle and under load"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "oil_sludge_18t",
+     "title": "Oil sludge in the 1.8 T if oil changes were skipped",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Turbo failure"
+     ],
+     "what_to_check": [
+      "Ask for regular oil-change records",
+      "Check under the oil cap for sludge"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "turbo"
+    },
+    {
+     "id": "v6tdi_camshafts",
+     "title": "Camshaft and follower wear (2.5 V6 TDI)",
+     "engines": [
+      "tdi25"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking noise",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Avoid unless there is proof of camshaft replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    },
+    {
+     "id": "rust_b5",
+     "title": "Rust on older cars (sills, door bottoms, around the rear window)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills and door bottoms"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      1997,
+      1999
+     ]
+    }
+   ],
+   "buying_tips": [
+    "At this age, condition matters more than the engine: look hard for rust and service history"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "8D"
+    ]
+   }
+  },
+  {
+   "id": "audi_a4_b6",
+   "make": "Audi",
+   "model": "A4",
+   "generation": "B6",
+   "years": [
+    2000,
+    2004
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate",
+    "convertible"
+   ],
+   "engines": [
+    {
+     "id": "i16",
+     "name": "1.6 (102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t18",
+     "name": "1.8 T (150-190 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "petrol",
+     "name": "2.0/3.0 petrol (130-220 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.4 V6 (170 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (100-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (155-180 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "multitronic",
+     "title": "Multitronic CVT automatic failure (judder, slipping, limp mode)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Limp mode"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for proof of gearbox repairs"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_repair",
+     "engines": [
+      "all"
+     ]
+    },
+    {
+     "id": "ignition_coils_18t",
+     "title": "Ignition coil failures (1.8 T)",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, flashing check-engine light"
+     ],
+     "what_to_check": [
+      "Check for misfires at idle and under load"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "oil_sludge_18t",
+     "title": "Oil sludge in the 1.8 T if oil changes were skipped",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Turbo failure"
+     ],
+     "what_to_check": [
+      "Ask for regular oil-change records",
+      "Check under the oil cap for sludge"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "turbo"
+    },
+    {
+     "id": "v6tdi_camshafts",
+     "title": "Camshaft and follower wear (2.5 V6 TDI)",
+     "engines": [
+      "tdi25"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking noise",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Avoid unless there is proof of camshaft replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    }
+   ],
+   "buying_tips": [
+    "Avoid Multitronic (CVT) automatics without proof of repair"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "8E"
+    ]
+   }
+  },
+  {
+   "id": "audi_a6_c5",
+   "make": "Audi",
+   "model": "A6",
+   "generation": "C5",
+   "years": [
+    1997,
+    2004
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "sedan",
+    "estate"
+   ],
+   "engines": [
+    {
+     "id": "t18",
+     "name": "1.8 T (150 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6",
+     "name": "2.4/2.8/3.0 V6 (165-220 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "v6t",
+     "name": "2.7 biturbo V6 (230-250 hp)",
+     "fuel": "gas",
+     "years": [
+      1999,
+      2004
+     ]
+    },
+    {
+     "id": "v8",
+     "name": "4.2 V8 (300 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (110-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "tdi25",
+     "name": "2.5 V6 TDI (150-180 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Comfortable long-distance car",
+    "Quattro available"
+   ],
+   "problems": [
+    {
+     "id": "multitronic",
+     "title": "Multitronic CVT automatic failure (judder, slipping, limp mode)",
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Judder pulling away",
+      "Limp mode"
+     ],
+     "what_to_check": [
+      "Test drive from a stop several times and on a hill",
+      "Ask for proof of gearbox repairs"
+     ],
+     "complaint_group": "transmission",
+     "repair_cost_id": "transmission_repair",
+     "engines": [
+      "all"
+     ],
+     "cars": [
+      "A6"
+     ]
+    },
+    {
+     "id": "v6tdi_camshafts",
+     "title": "Camshaft and follower wear (2.5 V6 TDI)",
+     "engines": [
+      "tdi25"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Ticking noise",
+      "Loss of power"
+     ],
+     "what_to_check": [
+      "Avoid unless there is proof of camshaft replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "engine_replacement"
+    },
+    {
+     "id": "oil_sludge_18t",
+     "title": "Oil sludge in the 1.8 T if oil changes were skipped",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "Oil-pressure warning",
+      "Turbo failure"
+     ],
+     "what_to_check": [
+      "Ask for regular oil-change records",
+      "Check under the oil cap for sludge"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "turbo"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "front_arms_b5",
+     "title": "Worn front suspension arms (knocking)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Knocks over bumps",
+      "Vague steering"
+     ],
+     "what_to_check": [
+      "Drive over bumps and listen"
+     ],
+     "complaint_group": "suspension",
+     "repair_cost_id": "control_arm_bushings"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      1997,
+      1999
+     ],
+     "cars": [
+      "A6"
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Avoid Multitronic (CVT) automatics without proof of repair"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "names": [
+    {
+     "make": "Audi",
+     "model": "A6",
+     "generation": "C5",
+     "years": [
+      1997,
+      2004
+     ]
+    },
+    {
+     "make": "Audi",
+     "model": "A6 allroad",
+     "generation": "C5",
+     "years": [
+      2000,
+      2005
+     ],
+     "engines": [
+      "v6t",
+      "tdi25"
+     ]
+    }
+   ],
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "4B"
+    ]
+   }
+  },
+  {
+   "id": "audi_a3_8l",
+   "make": "Audi",
+   "model": "A3",
+   "generation": "8L",
+   "years": [
+    1996,
+    2003
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback"
+   ],
+   "engines": [
+    {
+     "id": "i16",
+     "name": "1.6 (101-102 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "t18",
+     "name": "1.8 / 1.8 T (125-225 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi19",
+     "name": "1.9 TDI (90-130 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "1.9 TDI is famously durable"
+   ],
+   "problems": [
+    {
+     "id": "ignition_coils_18t",
+     "title": "Ignition coil failures (1.8 T)",
+     "engines": [
+      "t18"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Misfire, shaking, flashing check-engine light"
+     ],
+     "what_to_check": [
+      "Check for misfires at idle and under load"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "spark_plugs_coils"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    },
+    {
+     "id": "instrument_cluster_mk4",
+     "title": "Instrument cluster faults (gauges or display stop working)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Fuel or temperature gauge stuck",
+      "Dead display pixels"
+     ],
+     "what_to_check": [
+      "Watch all gauges move at start-up"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "electrical_diagnosis"
+    },
+    {
+     "id": "rust_mk4",
+     "title": "Rust on sills, wheel arches and around the tailgate on older cars",
+     "engines": [
+      "all"
+     ],
+     "frequency": "occasional",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check the sills, wheel arches and tailgate edges"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    }
+   ],
+   "buying_tips": [
+    "The 1.6 MPI and 1.9 TDI are the simplest, most durable choices"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WAU"
+    ],
+    "model_codes": [
+     "8L"
+    ]
+   }
+  },
+  {
+   "id": "skoda_fabia_1",
+   "make": "Skoda",
+   "model": "Fabia",
+   "generation": "1st gen (6Y)",
+   "years": [
+    1999,
+    2007
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "estate",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "htp12",
+     "name": "1.2 HTP three-cylinder (54-64 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i14",
+     "name": "1.4 (60-100 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "gas20",
+     "name": "2.0 (115-116 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "tdi",
+     "name": "1.4/1.9 TDI / SDI (64-130 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Cheap to run",
+    "1.9 TDI is famously durable"
+   ],
+   "problems": [
+    {
+     "id": "mpi12_chain",
+     "title": "Timing chain wear on the 1.2 three-cylinder (60-70 hp)",
+     "engines": [
+      "htp12"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at start",
+      "Rough running"
+     ],
+     "what_to_check": [
+      "Listen at a cold start",
+      "Ask about chain replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_chain"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "i14",
+      "tdi"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    },
+    {
+     "id": "rust_oct1",
+     "title": "Rust on older cars (sills, wheel arches, tailgate)",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Bubbling paint"
+     ],
+     "what_to_check": [
+      "Check sills, arches and tailgate"
+     ],
+     "complaint_group": "structure",
+     "repair_cost_id": "rust_repair"
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "TMB"
+    ],
+    "model_codes": [
+     "6Y"
+    ]
+   }
+  },
+  {
+   "id": "vw_polo_9n",
+   "make": "Volkswagen",
+   "model": "Polo",
+   "generation": "9N / 9N3",
+   "years": [
+    2001,
+    2009
+   ],
+   "markets": [
+    "eu"
+   ],
+   "body": [
+    "hatchback",
+    "sedan"
+   ],
+   "engines": [
+    {
+     "id": "htp12",
+     "name": "1.2 three-cylinder (55-70 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i14",
+     "name": "1.4 16v (75-80 hp)",
+     "fuel": "gas"
+    },
+    {
+     "id": "i16",
+     "name": "1.6 16v (105 hp)",
+     "fuel": "gas",
+     "years": [
+      2006,
+      2009
+     ]
+    },
+    {
+     "id": "gti18",
+     "name": "1.8 T GTI (150-180 hp)",
+     "fuel": "gas",
+     "years": [
+      2005,
+      2009
+     ]
+    },
+    {
+     "id": "tdi",
+     "name": "1.4/1.9 TDI (70-130 hp)",
+     "fuel": "diesel"
+    },
+    {
+     "id": "sdi19",
+     "name": "1.9 SDI (64 hp)",
+     "fuel": "diesel"
+    }
+   ],
+   "strengths": [
+    "Solid small car with a quality feel",
+    "Cheap to run"
+   ],
+   "problems": [
+    {
+     "id": "mpi12_chain",
+     "title": "Timing chain wear on the 1.2 three-cylinder (60-70 hp)",
+     "engines": [
+      "htp12"
+     ],
+     "frequency": "common",
+     "severity": "major",
+     "symptoms": [
+      "Rattle at start",
+      "Rough running"
+     ],
+     "what_to_check": [
+      "Listen at a cold start",
+      "Ask about chain replacement"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_chain"
+    },
+    {
+     "id": "timing_belt_mk4",
+     "title": "Timing belt overdue (interference engines)",
+     "engines": [
+      "i14",
+      "tdi"
+     ],
+     "frequency": "common",
+     "severity": "critical",
+     "symptoms": [
+      "None until it breaks, then severe engine damage"
+     ],
+     "what_to_check": [
+      "Ask for the last timing belt + water pump change (date and km)"
+     ],
+     "complaint_group": "engine",
+     "repair_cost_id": "timing_belt"
+    },
+    {
+     "id": "window_regulators_mk4",
+     "title": "Window regulators and door lock modules failing",
+     "engines": [
+      "all"
+     ],
+     "frequency": "common",
+     "severity": "minor",
+     "symptoms": [
+      "Window drops",
+      "Doors do not lock with the remote"
+     ],
+     "what_to_check": [
+      "Test every window and the central locking"
+     ],
+     "complaint_group": "electrical",
+     "repair_cost_id": "window_regulator"
+    },
+    {
+     "id": "takata_air_bag",
+     "title": "Takata air bag recall: the air bag can explode in a crash",
+     "frequency": "occasional",
+     "severity": "critical",
+     "symptoms": [
+      "None: it only shows in a crash"
+     ],
+     "what_to_check": [
+      "Ask a dealer to check the VIN for open air bag recalls: the repair is usually free",
+      "Ask for the invoice of the recall repair"
+     ],
+     "complaint_group": "airbags",
+     "engines": [
+      "all"
+     ],
+     "years": [
+      2006,
+      2009
+     ]
+    }
+   ],
+   "buying_tips": [
+    "Buy on condition: rust and service history matter most at this age"
+   ],
+   "review": "2026-12 sweep: AI-drafted, needs the mechanic review",
+   "vin": {
+    "wmi": [
+     "WVW"
+    ],
+    "model_codes": [
+     "9N"
     ]
    }
   }

@@ -11,21 +11,23 @@ export const FAR_BELOW_SHARE = 0.75;
 
 export function priceFarBelowSimilar(askingPrice: number | null, price: PriceCheckResult | null): boolean {
   if (askingPrice == null || askingPrice <= 0 || !price) return false;
+  if (price.fairRange && price.position !== 'below') return false; // never "far below" and "in line with similar cars" together
   const reference = price.predicted ?? (price.stats && price.stats.count >= 2 ? price.stats.median : null);
   return reference != null && reference > 0 && askingPrice < reference * FAR_BELOW_SHARE;
 }
 
-const fold = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+/** "98,000 original miles" */
+const WORDS = String.raw`(?:(?:original|actual|true|genuine|real|highway|freeway|motorway)\s+){0,2}`;
+const UNIT = String.raw`(?:mi|miles?|km|kms|kilomet\w*)\b`;
 const MILEAGE_PATTERNS = [
-  /\b\d{1,3}(?:[,. ]\d{3})+\s*(?:mi|miles|km|kms|kilomet\w*)\b/, // 112,000 miles · 180.000 km
-  /\b\d{2,7}\s*(?:mi|miles|km|kms|kilomet\w*)\b/, // 98000 miles · 180000km
-  /\b\d{1,3}(?:[.,]\d)?\s*k\b/, // 112k · 112k miles · 150k km
-  /\b(?:mileage|odometer|odo|kilometraj|rulaj|km reali)\s*[:\-]?\s*\d/, // Mileage: 112000 · rulaj 180000
+  new RegExp(String.raw`\b\d{1,3}(?:[,.' ](?:\d{3}|x{3}))+\s*(?:de )?${WORDS}${UNIT}`), // 112,000 original miles · 180.000 km · 98,xxx miles
+  new RegExp(String.raw`\b(?:\d{2,7}|\d{2,3}x{3})\s*(?:de )?${WORDS}${UNIT}`), // 98000 miles · 180000km · 98xxx miles
+  /\b(?:km|kms|miles|kilomet\w*)\s*[:-]?\s*\d{2,3}[., ]?\d{3}\b/, // Km: 189.000 · Kilometer: 142.000
+  /\b\d{1,3}(?:[.,]\d)?\s*(?:k|tkm|tys\.? km|mii(?: de)? (?:km|kilomet\w*|mile))\b/, // 112k · 150k km · 180 mii km · 150 tkm
+  // Mileage: 112000 · rulaj real 180000 · the mileage is 98,000 · przebieg 189 000
+  /\b(?:mileage|odometer|odo|kilometraj\w*|rulaj\w*|km reali|parcurs|kilometerstand|laufleistung|gelaufen|przebieg|kilometrage|chilometri|kilometraje)\s*[:-]?\s*(?:(?:real|is|reads|of|este|e|de|ca|aprox|circa|von)\b\.? ?){0,3}\d/,
 ];
 
 /** Does the listing text state the mileage anywhere? Errs on "yes" (a missed warning is a caution only). */
@@ -34,7 +36,13 @@ export function mentionsMileage(text: string): boolean {
   return MILEAGE_PATTERNS.some((re) => re.test(t));
 }
 
-const asListingFlag = (f: FieldFlag): ListingFlag => ({ id: f.id, match: [], severity: f.severity, explanation: f.explanation, ask_seller: f.ask_seller });
+const asListingFlag = (f: FieldFlag): ListingFlag => ({
+  id: f.id,
+  match: [],
+  severity: f.severity,
+  explanation: f.explanation,
+  ask_seller: f.ask_seller,
+});
 
 export interface ListingInput {
   listingText: string | null;
