@@ -34,7 +34,7 @@ KNOW THE CAR BEFORE YOU GO
   the crash test where there is one
 • Common problems for the model and engine, and what to check for each one
 
-A GUIDED 15-MINUTE INSPECTION
+A GUIDED INSPECTION, STEP BY STEP
 • A step-by-step checklist that puts this model's known problem areas first
 • Take photos of tires, rust, paint and the dashboard: AI points out what it sees, you confirm or dismiss
 • Works offline, except AI photo checks
